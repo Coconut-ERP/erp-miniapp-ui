@@ -1,0 +1,533 @@
+{
+  "components": {
+    "composed-appshell": {
+      "id": "composed-appshell",
+      "name": "AppShell",
+      "path": "./src/components/composed/app-shell.stories.tsx",
+      "import": "import { AppShell } from 'erp-miniapp-ui/composed/app-shell';\nimport { AppSidebar } from 'erp-miniapp-ui/composed/app-sidebar';\nimport { Button } from 'erp-miniapp-ui/button';\nimport { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from 'erp-miniapp-ui/sidebar';\nimport {\n  BarChart3Icon,\n  BoxesIcon,\n  Building2Icon,\n  LayoutDashboardIcon,\n  PlusIcon,\n  ReceiptIcon,\n  SettingsIcon,\n  ShoppingCartIcon,\n} from 'lucide-react';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "composed-appshell--default": {
+          "id": "composed-appshell--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <AppShell\n    sidebar={<AppSidebar\n      activeValue=\"orders\"\n      header={\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton size=\"lg\">\n              <div className=\"flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground\">\n                <Building2Icon className=\"size-4\" />\n              </div>\n              <span className=\"truncate font-semibold\">Acme ERP</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      }\n      groups={[\n        {\n          label: \"Overview\",\n          items: [\n            {\n              value: \"dashboard\",\n              label: \"Dashboard\",\n              href: \"#dashboard\",\n              icon: <LayoutDashboardIcon />,\n            },\n            {\n              value: \"reports\",\n              label: \"Reports\",\n              href: \"#reports\",\n              icon: <BarChart3Icon />,\n            },\n          ],\n        },\n        {\n          label: \"Operations\",\n          items: [\n            {\n              value: \"sales\",\n              label: \"Sales\",\n              icon: <ShoppingCartIcon />,\n              items: [\n                { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n                { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n              ],\n            },\n            {\n              value: \"inventory\",\n              label: \"Inventory\",\n              href: \"#inventory\",\n              icon: <BoxesIcon />,\n            },\n            {\n              value: \"invoices\",\n              label: \"Invoices\",\n              href: \"#invoices\",\n              icon: <ReceiptIcon />,\n            },\n          ],\n        },\n        {\n          items: [\n            {\n              value: \"settings\",\n              label: \"Settings\",\n              href: \"#settings\",\n              icon: <SettingsIcon />,\n            },\n          ],\n        },\n      ]}\n    />}\n  >\n    <div className=\"p-4 text-sm\">Orders of this month</div>\n  </AppShell>\n);",
+          "template": [
+            "const Default = () => (\n  <AppShell",
+            {
+              "kind": "attr",
+              "arg": "sidebar",
+              "text": "\n    sidebar={<AppSidebar\n      activeValue=\"orders\"\n      header={\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton size=\"lg\">\n              <div className=\"flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground\">\n                <Building2Icon className=\"size-4\" />\n              </div>\n              <span className=\"truncate font-semibold\">Acme ERP</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      }\n      groups={[\n        {\n          label: \"Overview\",\n          items: [\n            {\n              value: \"dashboard\",\n              label: \"Dashboard\",\n              href: \"#dashboard\",\n              icon: <LayoutDashboardIcon />,\n            },\n            {\n              value: \"reports\",\n              label: \"Reports\",\n              href: \"#reports\",\n              icon: <BarChart3Icon />,\n            },\n          ],\n        },\n        {\n          label: \"Operations\",\n          items: [\n            {\n              value: \"sales\",\n              label: \"Sales\",\n              icon: <ShoppingCartIcon />,\n              items: [\n                { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n                { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n              ],\n            },\n            {\n              value: \"inventory\",\n              label: \"Inventory\",\n              href: \"#inventory\",\n              icon: <BoxesIcon />,\n            },\n            {\n              value: \"invoices\",\n              label: \"Invoices\",\n              href: \"#invoices\",\n              icon: <ReceiptIcon />,\n            },\n          ],\n        },\n        {\n          items: [\n            {\n              value: \"settings\",\n              label: \"Settings\",\n              href: \"#settings\",\n              icon: <SettingsIcon />,\n            },\n          ],\n        },\n      ]}\n    />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sidebar",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div className=\"p-4 text-sm\">Orders of this month</div>",
+              "space": "\n    "
+            },
+            "\n  </AppShell>\n);"
+          ],
+          "description": "Without `breadcrumb` or `actions` there is no header on desktop; the AppSidebar collapses to its\nicon rail from its own trigger and expands again from the trigger above its footer.",
+          "summary": "for the standard page of an app"
+        },
+        "composed-appshell--with-breadcrumb": {
+          "id": "composed-appshell--with-breadcrumb",
+          "name": "With Breadcrumb",
+          "snippet": "const WithBreadcrumb = () => (\n  <AppShell\n    sidebar={<AppSidebar\n      activeValue=\"orders\"\n      header={\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton size=\"lg\">\n              <div className=\"flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground\">\n                <Building2Icon className=\"size-4\" />\n              </div>\n              <span className=\"truncate font-semibold\">Acme ERP</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      }\n      groups={[\n        {\n          label: \"Overview\",\n          items: [\n            {\n              value: \"dashboard\",\n              label: \"Dashboard\",\n              href: \"#dashboard\",\n              icon: <LayoutDashboardIcon />,\n            },\n            {\n              value: \"reports\",\n              label: \"Reports\",\n              href: \"#reports\",\n              icon: <BarChart3Icon />,\n            },\n          ],\n        },\n        {\n          label: \"Operations\",\n          items: [\n            {\n              value: \"sales\",\n              label: \"Sales\",\n              icon: <ShoppingCartIcon />,\n              items: [\n                { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n                { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n              ],\n            },\n            {\n              value: \"inventory\",\n              label: \"Inventory\",\n              href: \"#inventory\",\n              icon: <BoxesIcon />,\n            },\n            {\n              value: \"invoices\",\n              label: \"Invoices\",\n              href: \"#invoices\",\n              icon: <ReceiptIcon />,\n            },\n          ],\n        },\n        {\n          items: [\n            {\n              value: \"settings\",\n              label: \"Settings\",\n              href: \"#settings\",\n              icon: <SettingsIcon />,\n            },\n          ],\n        },\n      ]}\n    />}\n    breadcrumb={[{ label: \"Sales\", href: \"#sales\" }, { label: \"Orders\" }]}\n  >\n    <div className=\"p-4 text-sm\">Orders of this month</div>\n  </AppShell>\n);",
+          "template": [
+            "const WithBreadcrumb = () => (\n  <AppShell",
+            {
+              "kind": "attr",
+              "arg": "sidebar",
+              "text": "\n    sidebar={<AppSidebar\n      activeValue=\"orders\"\n      header={\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton size=\"lg\">\n              <div className=\"flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground\">\n                <Building2Icon className=\"size-4\" />\n              </div>\n              <span className=\"truncate font-semibold\">Acme ERP</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      }\n      groups={[\n        {\n          label: \"Overview\",\n          items: [\n            {\n              value: \"dashboard\",\n              label: \"Dashboard\",\n              href: \"#dashboard\",\n              icon: <LayoutDashboardIcon />,\n            },\n            {\n              value: \"reports\",\n              label: \"Reports\",\n              href: \"#reports\",\n              icon: <BarChart3Icon />,\n            },\n          ],\n        },\n        {\n          label: \"Operations\",\n          items: [\n            {\n              value: \"sales\",\n              label: \"Sales\",\n              icon: <ShoppingCartIcon />,\n              items: [\n                { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n                { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n              ],\n            },\n            {\n              value: \"inventory\",\n              label: \"Inventory\",\n              href: \"#inventory\",\n              icon: <BoxesIcon />,\n            },\n            {\n              value: \"invoices\",\n              label: \"Invoices\",\n              href: \"#invoices\",\n              icon: <ReceiptIcon />,\n            },\n          ],\n        },\n        {\n          items: [\n            {\n              value: \"settings\",\n              label: \"Settings\",\n              href: \"#settings\",\n              icon: <SettingsIcon />,\n            },\n          ],\n        },\n      ]}\n    />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "breadcrumb",
+              "text": "\n    breadcrumb={[{ label: \"Sales\", href: \"#sales\" }, { label: \"Orders\" }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sidebar",
+                "breadcrumb",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div className=\"p-4 text-sm\">Orders of this month</div>",
+              "space": "\n    "
+            },
+            "\n  </AppShell>\n);"
+          ],
+          "description": "With `breadcrumb` the desktop header shows the trail, without a trigger: that stays in the\nsidebar.",
+          "summary": "for pages deeper in the navigation"
+        },
+        "composed-appshell--sticky-header": {
+          "id": "composed-appshell--sticky-header",
+          "name": "Sticky Header",
+          "snippet": "const StickyHeader = () => (\n  <AppShell\n    sidebar={<AppSidebar\n      activeValue=\"orders\"\n      header={\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton size=\"lg\">\n              <div className=\"flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground\">\n                <Building2Icon className=\"size-4\" />\n              </div>\n              <span className=\"truncate font-semibold\">Acme ERP</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      }\n      groups={[\n        {\n          label: \"Overview\",\n          items: [\n            {\n              value: \"dashboard\",\n              label: \"Dashboard\",\n              href: \"#dashboard\",\n              icon: <LayoutDashboardIcon />,\n            },\n            {\n              value: \"reports\",\n              label: \"Reports\",\n              href: \"#reports\",\n              icon: <BarChart3Icon />,\n            },\n          ],\n        },\n        {\n          label: \"Operations\",\n          items: [\n            {\n              value: \"sales\",\n              label: \"Sales\",\n              icon: <ShoppingCartIcon />,\n              items: [\n                { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n                { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n              ],\n            },\n            {\n              value: \"inventory\",\n              label: \"Inventory\",\n              href: \"#inventory\",\n              icon: <BoxesIcon />,\n            },\n            {\n              value: \"invoices\",\n              label: \"Invoices\",\n              href: \"#invoices\",\n              icon: <ReceiptIcon />,\n            },\n          ],\n        },\n        {\n          items: [\n            {\n              value: \"settings\",\n              label: \"Settings\",\n              href: \"#settings\",\n              icon: <SettingsIcon />,\n            },\n          ],\n        },\n      ]}\n    />}\n    breadcrumb={[{ label: \"Sales\", href: \"#sales\" }, { label: \"Orders\" }]}\n    stickyHeader\n  >\n    <div className=\"flex flex-col gap-4 p-4\">\n      {Array.from({ length: 24 }, (_, index) => (\n        <div key={index} className=\"h-24 rounded-lg bg-muted\" />\n      ))}\n    </div>\n  </AppShell>\n);",
+          "template": [
+            "const StickyHeader = () => (\n  <AppShell",
+            {
+              "kind": "attr",
+              "arg": "sidebar",
+              "text": "\n    sidebar={<AppSidebar\n      activeValue=\"orders\"\n      header={\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton size=\"lg\">\n              <div className=\"flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground\">\n                <Building2Icon className=\"size-4\" />\n              </div>\n              <span className=\"truncate font-semibold\">Acme ERP</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      }\n      groups={[\n        {\n          label: \"Overview\",\n          items: [\n            {\n              value: \"dashboard\",\n              label: \"Dashboard\",\n              href: \"#dashboard\",\n              icon: <LayoutDashboardIcon />,\n            },\n            {\n              value: \"reports\",\n              label: \"Reports\",\n              href: \"#reports\",\n              icon: <BarChart3Icon />,\n            },\n          ],\n        },\n        {\n          label: \"Operations\",\n          items: [\n            {\n              value: \"sales\",\n              label: \"Sales\",\n              icon: <ShoppingCartIcon />,\n              items: [\n                { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n                { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n              ],\n            },\n            {\n              value: \"inventory\",\n              label: \"Inventory\",\n              href: \"#inventory\",\n              icon: <BoxesIcon />,\n            },\n            {\n              value: \"invoices\",\n              label: \"Invoices\",\n              href: \"#invoices\",\n              icon: <ReceiptIcon />,\n            },\n          ],\n        },\n        {\n          items: [\n            {\n              value: \"settings\",\n              label: \"Settings\",\n              href: \"#settings\",\n              icon: <SettingsIcon />,\n            },\n          ],\n        },\n      ]}\n    />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "breadcrumb",
+              "text": "\n    breadcrumb={[{ label: \"Sales\", href: \"#sales\" }, { label: \"Orders\" }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stickyHeader",
+              "text": "\n    stickyHeader",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sidebar",
+                "breadcrumb",
+                "stickyHeader",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div className=\"flex flex-col gap-4 p-4\">\n      {Array.from({ length: 24 }, (_, index) => (\n        <div key={index} className=\"h-24 rounded-lg bg-muted\" />\n      ))}\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </AppShell>\n);"
+          ],
+          "description": "`stickyHeader` keeps the header with the trigger and breadcrumb at the top while the page\nscrolls.",
+          "summary": "for long pages such as lists and reports"
+        },
+        "composed-appshell--with-actions": {
+          "id": "composed-appshell--with-actions",
+          "name": "With Actions",
+          "snippet": "const WithActions = () => (\n  <AppShell\n    sidebar={<AppSidebar\n      activeValue=\"orders\"\n      header={\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton size=\"lg\">\n              <div className=\"flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground\">\n                <Building2Icon className=\"size-4\" />\n              </div>\n              <span className=\"truncate font-semibold\">Acme ERP</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      }\n      groups={[\n        {\n          label: \"Overview\",\n          items: [\n            {\n              value: \"dashboard\",\n              label: \"Dashboard\",\n              href: \"#dashboard\",\n              icon: <LayoutDashboardIcon />,\n            },\n            {\n              value: \"reports\",\n              label: \"Reports\",\n              href: \"#reports\",\n              icon: <BarChart3Icon />,\n            },\n          ],\n        },\n        {\n          label: \"Operations\",\n          items: [\n            {\n              value: \"sales\",\n              label: \"Sales\",\n              icon: <ShoppingCartIcon />,\n              items: [\n                { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n                { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n              ],\n            },\n            {\n              value: \"inventory\",\n              label: \"Inventory\",\n              href: \"#inventory\",\n              icon: <BoxesIcon />,\n            },\n            {\n              value: \"invoices\",\n              label: \"Invoices\",\n              href: \"#invoices\",\n              icon: <ReceiptIcon />,\n            },\n          ],\n        },\n        {\n          items: [\n            {\n              value: \"settings\",\n              label: \"Settings\",\n              href: \"#settings\",\n              icon: <SettingsIcon />,\n            },\n          ],\n        },\n      ]}\n    />}\n    breadcrumb={[{ label: \"Sales\", href: \"#sales\" }, { label: \"Orders\" }]}\n    actions={<>\n      <Button variant=\"outline\" size=\"sm\">\n        Export\n      </Button>\n      <Button size=\"sm\">\n        <PlusIcon />\n        New order\n      </Button>\n    </>}\n  >\n    <div className=\"p-4 text-sm\">Orders of this month</div>\n  </AppShell>\n);",
+          "template": [
+            "const WithActions = () => (\n  <AppShell",
+            {
+              "kind": "attr",
+              "arg": "sidebar",
+              "text": "\n    sidebar={<AppSidebar\n      activeValue=\"orders\"\n      header={\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton size=\"lg\">\n              <div className=\"flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground\">\n                <Building2Icon className=\"size-4\" />\n              </div>\n              <span className=\"truncate font-semibold\">Acme ERP</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      }\n      groups={[\n        {\n          label: \"Overview\",\n          items: [\n            {\n              value: \"dashboard\",\n              label: \"Dashboard\",\n              href: \"#dashboard\",\n              icon: <LayoutDashboardIcon />,\n            },\n            {\n              value: \"reports\",\n              label: \"Reports\",\n              href: \"#reports\",\n              icon: <BarChart3Icon />,\n            },\n          ],\n        },\n        {\n          label: \"Operations\",\n          items: [\n            {\n              value: \"sales\",\n              label: \"Sales\",\n              icon: <ShoppingCartIcon />,\n              items: [\n                { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n                { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n              ],\n            },\n            {\n              value: \"inventory\",\n              label: \"Inventory\",\n              href: \"#inventory\",\n              icon: <BoxesIcon />,\n            },\n            {\n              value: \"invoices\",\n              label: \"Invoices\",\n              href: \"#invoices\",\n              icon: <ReceiptIcon />,\n            },\n          ],\n        },\n        {\n          items: [\n            {\n              value: \"settings\",\n              label: \"Settings\",\n              href: \"#settings\",\n              icon: <SettingsIcon />,\n            },\n          ],\n        },\n      ]}\n    />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "breadcrumb",
+              "text": "\n    breadcrumb={[{ label: \"Sales\", href: \"#sales\" }, { label: \"Orders\" }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={<>\n      <Button variant=\"outline\" size=\"sm\">\n        Export\n      </Button>\n      <Button size=\"sm\">\n        <PlusIcon />\n        New order\n      </Button>\n    </>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sidebar",
+                "breadcrumb",
+                "actions",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div className=\"p-4 text-sm\">Orders of this month</div>",
+              "space": "\n    "
+            },
+            "\n  </AppShell>\n);"
+          ],
+          "description": "`actions` sit on the right of the header, such as the main action of the page.",
+          "summary": "for page-level buttons such as \"New order\""
+        },
+        "composed-appshell--controlled": {
+          "id": "composed-appshell--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => (\n  <AppShell\n    sidebar={<AppSidebar\n      activeValue=\"orders\"\n      header={\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton size=\"lg\">\n              <div className=\"flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground\">\n                <Building2Icon className=\"size-4\" />\n              </div>\n              <span className=\"truncate font-semibold\">Acme ERP</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      }\n      groups={[\n        {\n          label: \"Overview\",\n          items: [\n            {\n              value: \"dashboard\",\n              label: \"Dashboard\",\n              href: \"#dashboard\",\n              icon: <LayoutDashboardIcon />,\n            },\n            {\n              value: \"reports\",\n              label: \"Reports\",\n              href: \"#reports\",\n              icon: <BarChart3Icon />,\n            },\n          ],\n        },\n        {\n          label: \"Operations\",\n          items: [\n            {\n              value: \"sales\",\n              label: \"Sales\",\n              icon: <ShoppingCartIcon />,\n              items: [\n                { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n                { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n              ],\n            },\n            {\n              value: \"inventory\",\n              label: \"Inventory\",\n              href: \"#inventory\",\n              icon: <BoxesIcon />,\n            },\n            {\n              value: \"invoices\",\n              label: \"Invoices\",\n              href: \"#invoices\",\n              icon: <ReceiptIcon />,\n            },\n          ],\n        },\n        {\n          items: [\n            {\n              value: \"settings\",\n              label: \"Settings\",\n              href: \"#settings\",\n              icon: <SettingsIcon />,\n            },\n          ],\n        },\n      ]}\n    />}\n    open\n    onOpenChange={fn()}\n  >\n    <div className=\"p-4 text-sm\">Orders of this month</div>\n  </AppShell>\n);",
+          "template": [
+            "const Controlled = () => (\n  <AppShell",
+            {
+              "kind": "attr",
+              "arg": "sidebar",
+              "text": "\n    sidebar={<AppSidebar\n      activeValue=\"orders\"\n      header={\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton size=\"lg\">\n              <div className=\"flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground\">\n                <Building2Icon className=\"size-4\" />\n              </div>\n              <span className=\"truncate font-semibold\">Acme ERP</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      }\n      groups={[\n        {\n          label: \"Overview\",\n          items: [\n            {\n              value: \"dashboard\",\n              label: \"Dashboard\",\n              href: \"#dashboard\",\n              icon: <LayoutDashboardIcon />,\n            },\n            {\n              value: \"reports\",\n              label: \"Reports\",\n              href: \"#reports\",\n              icon: <BarChart3Icon />,\n            },\n          ],\n        },\n        {\n          label: \"Operations\",\n          items: [\n            {\n              value: \"sales\",\n              label: \"Sales\",\n              icon: <ShoppingCartIcon />,\n              items: [\n                { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n                { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n              ],\n            },\n            {\n              value: \"inventory\",\n              label: \"Inventory\",\n              href: \"#inventory\",\n              icon: <BoxesIcon />,\n            },\n            {\n              value: \"invoices\",\n              label: \"Invoices\",\n              href: \"#invoices\",\n              icon: <ReceiptIcon />,\n            },\n          ],\n        },\n        {\n          items: [\n            {\n              value: \"settings\",\n              label: \"Settings\",\n              href: \"#settings\",\n              icon: <SettingsIcon />,\n            },\n          ],\n        },\n      ]}\n    />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "open",
+              "text": "\n    open",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n    onOpenChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sidebar",
+                "open",
+                "onOpenChange",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div className=\"p-4 text-sm\">Orders of this month</div>",
+              "space": "\n    "
+            },
+            "\n  </AppShell>\n);"
+          ],
+          "description": "With `open` set, the shell is controlled: the trigger in the sidebar calls `onOpenChange` with\nthe new state and the sidebar follows `open` only.",
+          "summary": "to keep the sidebar state in your own store"
+        },
+        "composed-appshell--inset": {
+          "id": "composed-appshell--inset",
+          "name": "Inset",
+          "snippet": "const Inset = () => (\n  <AppShell\n    sidebar={<AppSidebar\n      variant=\"inset\"\n      activeValue=\"dashboard\"\n      groups={[\n        {\n          items: [\n            {\n              value: \"dashboard\",\n              label: \"Dashboard\",\n              href: \"#dashboard\",\n              icon: <LayoutDashboardIcon />,\n            },\n            {\n              value: \"reports\",\n              label: \"Reports\",\n              href: \"#reports\",\n              icon: <BarChart3Icon />,\n            },\n          ],\n        },\n      ]}\n    />}\n    breadcrumb={[{ label: \"Dashboard\" }]}\n  >\n    <div className=\"p-4 text-sm\">Sales this week</div>\n  </AppShell>\n);",
+          "template": [
+            "const Inset = () => (\n  <AppShell",
+            {
+              "kind": "attr",
+              "arg": "sidebar",
+              "text": "\n    sidebar={<AppSidebar\n      variant=\"inset\"\n      activeValue=\"dashboard\"\n      groups={[\n        {\n          items: [\n            {\n              value: \"dashboard\",\n              label: \"Dashboard\",\n              href: \"#dashboard\",\n              icon: <LayoutDashboardIcon />,\n            },\n            {\n              value: \"reports\",\n              label: \"Reports\",\n              href: \"#reports\",\n              icon: <BarChart3Icon />,\n            },\n          ],\n        },\n      ]}\n    />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "breadcrumb",
+              "text": "\n    breadcrumb={[{ label: \"Dashboard\" }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sidebar",
+                "breadcrumb",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div className=\"p-4 text-sm\">Sales this week</div>",
+              "space": "\n    "
+            },
+            "\n  </AppShell>\n);"
+          ],
+          "description": "An AppSidebar with `variant=\"inset\"` frames the page, header included, as a card beside the\nnavigation.",
+          "summary": "to frame the page as a card"
+        },
+        "composed-appshell--inset-right": {
+          "id": "composed-appshell--inset-right",
+          "name": "Inset Right",
+          "snippet": "const InsetRight = () => (\n  <AppShell\n    sidebar={<AppSidebar\n      variant=\"inset\"\n      side=\"right\"\n      activeValue=\"dashboard\"\n      groups={insetGroups}\n    />}\n    breadcrumb={[{ label: \"Dashboard\" }]}\n  >\n    <div className=\"p-4 text-sm\">Sales this week</div>\n  </AppShell>\n);",
+          "template": [
+            "const InsetRight = () => (\n  <AppShell",
+            {
+              "kind": "attr",
+              "arg": "sidebar",
+              "text": "\n    sidebar={<AppSidebar\n      variant=\"inset\"\n      side=\"right\"\n      activeValue=\"dashboard\"\n      groups={insetGroups}\n    />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "breadcrumb",
+              "text": "\n    breadcrumb={[{ label: \"Dashboard\" }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sidebar",
+                "breadcrumb",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div className=\"p-4 text-sm\">Sales this week</div>",
+              "space": "\n    "
+            },
+            "\n  </AppShell>\n);"
+          ],
+          "description": "An inset AppSidebar on the right: the page card keeps an 8px margin on the outer edge and an 8px\ngap to the sidebar, expanded and collapsed.",
+          "summary": "to frame the page as a card beside a right sidebar",
+          "warning": "Incomplete snippet: `insetGroups` could not be resolved statically."
+        },
+        "composed-appshell--offcanvas": {
+          "id": "composed-appshell--offcanvas",
+          "name": "Offcanvas",
+          "snippet": "const Offcanvas = () => (\n  <AppShell\n    sidebar={<AppSidebar\n      collapsible=\"offcanvas\"\n      activeValue=\"dashboard\"\n      groups={insetGroups}\n    />}\n  >\n    <div className=\"p-4 text-sm\">Sales this week</div>\n  </AppShell>\n);",
+          "template": [
+            "const Offcanvas = () => (\n  <AppShell",
+            {
+              "kind": "attr",
+              "arg": "sidebar",
+              "text": "\n    sidebar={<AppSidebar\n      collapsible=\"offcanvas\"\n      activeValue=\"dashboard\"\n      groups={insetGroups}\n    />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sidebar",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div className=\"p-4 text-sm\">Sales this week</div>",
+              "space": "\n    "
+            },
+            "\n  </AppShell>\n);"
+          ],
+          "description": "With `collapsible=\"offcanvas\"` the sidebar leaves the screen; the header and its menu button then\nshow on desktop too, so the sidebar can be reopened without the edge rail or Ctrl+B.",
+          "summary": "when the sidebar should hide completely",
+          "warning": "Incomplete snippet: `insetGroups` could not be resolved statically."
+        },
+        "composed-appshell--empty-breadcrumb": {
+          "id": "composed-appshell--empty-breadcrumb",
+          "name": "Empty Breadcrumb",
+          "snippet": "const EmptyBreadcrumb = () => (\n  <AppShell\n    sidebar={<AppSidebar\n      activeValue=\"orders\"\n      header={\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton size=\"lg\">\n              <div className=\"flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground\">\n                <Building2Icon className=\"size-4\" />\n              </div>\n              <span className=\"truncate font-semibold\">Acme ERP</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      }\n      groups={[\n        {\n          label: \"Overview\",\n          items: [\n            {\n              value: \"dashboard\",\n              label: \"Dashboard\",\n              href: \"#dashboard\",\n              icon: <LayoutDashboardIcon />,\n            },\n            {\n              value: \"reports\",\n              label: \"Reports\",\n              href: \"#reports\",\n              icon: <BarChart3Icon />,\n            },\n          ],\n        },\n        {\n          label: \"Operations\",\n          items: [\n            {\n              value: \"sales\",\n              label: \"Sales\",\n              icon: <ShoppingCartIcon />,\n              items: [\n                { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n                { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n              ],\n            },\n            {\n              value: \"inventory\",\n              label: \"Inventory\",\n              href: \"#inventory\",\n              icon: <BoxesIcon />,\n            },\n            {\n              value: \"invoices\",\n              label: \"Invoices\",\n              href: \"#invoices\",\n              icon: <ReceiptIcon />,\n            },\n          ],\n        },\n        {\n          items: [\n            {\n              value: \"settings\",\n              label: \"Settings\",\n              href: \"#settings\",\n              icon: <SettingsIcon />,\n            },\n          ],\n        },\n      ]}\n    />}\n    breadcrumb={[]}\n  >\n    <div className=\"p-4 text-sm\">Orders of this month</div>\n  </AppShell>\n);",
+          "template": [
+            "const EmptyBreadcrumb = () => (\n  <AppShell",
+            {
+              "kind": "attr",
+              "arg": "sidebar",
+              "text": "\n    sidebar={<AppSidebar\n      activeValue=\"orders\"\n      header={\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton size=\"lg\">\n              <div className=\"flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground\">\n                <Building2Icon className=\"size-4\" />\n              </div>\n              <span className=\"truncate font-semibold\">Acme ERP</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      }\n      groups={[\n        {\n          label: \"Overview\",\n          items: [\n            {\n              value: \"dashboard\",\n              label: \"Dashboard\",\n              href: \"#dashboard\",\n              icon: <LayoutDashboardIcon />,\n            },\n            {\n              value: \"reports\",\n              label: \"Reports\",\n              href: \"#reports\",\n              icon: <BarChart3Icon />,\n            },\n          ],\n        },\n        {\n          label: \"Operations\",\n          items: [\n            {\n              value: \"sales\",\n              label: \"Sales\",\n              icon: <ShoppingCartIcon />,\n              items: [\n                { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n                { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n              ],\n            },\n            {\n              value: \"inventory\",\n              label: \"Inventory\",\n              href: \"#inventory\",\n              icon: <BoxesIcon />,\n            },\n            {\n              value: \"invoices\",\n              label: \"Invoices\",\n              href: \"#invoices\",\n              icon: <ReceiptIcon />,\n            },\n          ],\n        },\n        {\n          items: [\n            {\n              value: \"settings\",\n              label: \"Settings\",\n              href: \"#settings\",\n              icon: <SettingsIcon />,\n            },\n          ],\n        },\n      ]}\n    />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "breadcrumb",
+              "text": "\n    breadcrumb={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sidebar",
+                "breadcrumb",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div className=\"p-4 text-sm\">Orders of this month</div>",
+              "space": "\n    "
+            },
+            "\n  </AppShell>\n);"
+          ],
+          "description": "An empty `breadcrumb` counts as none: no breadcrumb, and no header on desktop.",
+          "summary": "when the trail is built from data that can be empty"
+        },
+        "composed-appshell--mobile": {
+          "id": "composed-appshell--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <AppShell\n    sidebar={<AppSidebar\n      activeValue=\"orders\"\n      header={\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton size=\"lg\">\n              <div className=\"flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground\">\n                <Building2Icon className=\"size-4\" />\n              </div>\n              <span className=\"truncate font-semibold\">Acme ERP</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      }\n      groups={[\n        {\n          label: \"Overview\",\n          items: [\n            {\n              value: \"dashboard\",\n              label: \"Dashboard\",\n              href: \"#dashboard\",\n              icon: <LayoutDashboardIcon />,\n            },\n            {\n              value: \"reports\",\n              label: \"Reports\",\n              href: \"#reports\",\n              icon: <BarChart3Icon />,\n            },\n          ],\n        },\n        {\n          label: \"Operations\",\n          items: [\n            {\n              value: \"sales\",\n              label: \"Sales\",\n              icon: <ShoppingCartIcon />,\n              items: [\n                { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n                { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n              ],\n            },\n            {\n              value: \"inventory\",\n              label: \"Inventory\",\n              href: \"#inventory\",\n              icon: <BoxesIcon />,\n            },\n            {\n              value: \"invoices\",\n              label: \"Invoices\",\n              href: \"#invoices\",\n              icon: <ReceiptIcon />,\n            },\n          ],\n        },\n        {\n          items: [\n            {\n              value: \"settings\",\n              label: \"Settings\",\n              href: \"#settings\",\n              icon: <SettingsIcon />,\n            },\n          ],\n        },\n      ]}\n    />}\n    breadcrumb={[{ label: \"Sales\", href: \"#sales\" }, { label: \"Orders\" }]}\n  >\n    <div className=\"p-4 text-sm\">Orders of this month</div>\n  </AppShell>\n);",
+          "template": [
+            "const Mobile = () => (\n  <AppShell",
+            {
+              "kind": "attr",
+              "arg": "sidebar",
+              "text": "\n    sidebar={<AppSidebar\n      activeValue=\"orders\"\n      header={\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton size=\"lg\">\n              <div className=\"flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground\">\n                <Building2Icon className=\"size-4\" />\n              </div>\n              <span className=\"truncate font-semibold\">Acme ERP</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      }\n      groups={[\n        {\n          label: \"Overview\",\n          items: [\n            {\n              value: \"dashboard\",\n              label: \"Dashboard\",\n              href: \"#dashboard\",\n              icon: <LayoutDashboardIcon />,\n            },\n            {\n              value: \"reports\",\n              label: \"Reports\",\n              href: \"#reports\",\n              icon: <BarChart3Icon />,\n            },\n          ],\n        },\n        {\n          label: \"Operations\",\n          items: [\n            {\n              value: \"sales\",\n              label: \"Sales\",\n              icon: <ShoppingCartIcon />,\n              items: [\n                { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n                { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n              ],\n            },\n            {\n              value: \"inventory\",\n              label: \"Inventory\",\n              href: \"#inventory\",\n              icon: <BoxesIcon />,\n            },\n            {\n              value: \"invoices\",\n              label: \"Invoices\",\n              href: \"#invoices\",\n              icon: <ReceiptIcon />,\n            },\n          ],\n        },\n        {\n          items: [\n            {\n              value: \"settings\",\n              label: \"Settings\",\n              href: \"#settings\",\n              icon: <SettingsIcon />,\n            },\n          ],\n        },\n      ]}\n    />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "breadcrumb",
+              "text": "\n    breadcrumb={[{ label: \"Sales\", href: \"#sales\" }, { label: \"Orders\" }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sidebar",
+                "breadcrumb",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div className=\"p-4 text-sm\">Orders of this month</div>",
+              "space": "\n    "
+            },
+            "\n  </AppShell>\n);"
+          ],
+          "description": "Below 768px the header always shows; its menu button opens the sidebar as a Sheet.",
+          "summary": "for small screens and mini-apps on phones"
+        },
+        "composed-appshell--trigger-end": {
+          "id": "composed-appshell--trigger-end",
+          "name": "Trigger End",
+          "snippet": "const TriggerEnd = () => (\n  <AppShell\n    sidebar={<AppSidebar\n      activeValue=\"orders\"\n      header={\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton size=\"lg\">\n              <div className=\"flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground\">\n                <Building2Icon className=\"size-4\" />\n              </div>\n              <span className=\"truncate font-semibold\">Acme ERP</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      }\n      groups={[\n        {\n          label: \"Overview\",\n          items: [\n            {\n              value: \"dashboard\",\n              label: \"Dashboard\",\n              href: \"#dashboard\",\n              icon: <LayoutDashboardIcon />,\n            },\n            {\n              value: \"reports\",\n              label: \"Reports\",\n              href: \"#reports\",\n              icon: <BarChart3Icon />,\n            },\n          ],\n        },\n        {\n          label: \"Operations\",\n          items: [\n            {\n              value: \"sales\",\n              label: \"Sales\",\n              icon: <ShoppingCartIcon />,\n              items: [\n                { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n                { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n              ],\n            },\n            {\n              value: \"inventory\",\n              label: \"Inventory\",\n              href: \"#inventory\",\n              icon: <BoxesIcon />,\n            },\n            {\n              value: \"invoices\",\n              label: \"Invoices\",\n              href: \"#invoices\",\n              icon: <ReceiptIcon />,\n            },\n          ],\n        },\n        {\n          items: [\n            {\n              value: \"settings\",\n              label: \"Settings\",\n              href: \"#settings\",\n              icon: <SettingsIcon />,\n            },\n          ],\n        },\n      ]}\n    />}\n    breadcrumb={[{ label: \"Sales\", href: \"#sales\" }, { label: \"Orders\" }]}\n    triggerPosition=\"end\"\n    actions={<Button size=\"sm\">\n      <PlusIcon />\n      New\n    </Button>}\n  >\n    <div className=\"p-4 text-sm\">Orders of this month</div>\n  </AppShell>\n);",
+          "template": [
+            "const TriggerEnd = () => (\n  <AppShell",
+            {
+              "kind": "attr",
+              "arg": "sidebar",
+              "text": "\n    sidebar={<AppSidebar\n      activeValue=\"orders\"\n      header={\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton size=\"lg\">\n              <div className=\"flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground\">\n                <Building2Icon className=\"size-4\" />\n              </div>\n              <span className=\"truncate font-semibold\">Acme ERP</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      }\n      groups={[\n        {\n          label: \"Overview\",\n          items: [\n            {\n              value: \"dashboard\",\n              label: \"Dashboard\",\n              href: \"#dashboard\",\n              icon: <LayoutDashboardIcon />,\n            },\n            {\n              value: \"reports\",\n              label: \"Reports\",\n              href: \"#reports\",\n              icon: <BarChart3Icon />,\n            },\n          ],\n        },\n        {\n          label: \"Operations\",\n          items: [\n            {\n              value: \"sales\",\n              label: \"Sales\",\n              icon: <ShoppingCartIcon />,\n              items: [\n                { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n                { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n              ],\n            },\n            {\n              value: \"inventory\",\n              label: \"Inventory\",\n              href: \"#inventory\",\n              icon: <BoxesIcon />,\n            },\n            {\n              value: \"invoices\",\n              label: \"Invoices\",\n              href: \"#invoices\",\n              icon: <ReceiptIcon />,\n            },\n          ],\n        },\n        {\n          items: [\n            {\n              value: \"settings\",\n              label: \"Settings\",\n              href: \"#settings\",\n              icon: <SettingsIcon />,\n            },\n          ],\n        },\n      ]}\n    />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "breadcrumb",
+              "text": "\n    breadcrumb={[{ label: \"Sales\", href: \"#sales\" }, { label: \"Orders\" }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "triggerPosition",
+              "text": "\n    triggerPosition=\"end\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={<Button size=\"sm\">\n      <PlusIcon />\n      New\n    </Button>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sidebar",
+                "breadcrumb",
+                "triggerPosition",
+                "actions",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div className=\"p-4 text-sm\">Orders of this month</div>",
+              "space": "\n    "
+            },
+            "\n  </AppShell>\n);"
+          ],
+          "description": "`triggerPosition=\"end\"` puts the mobile menu button on the right of the header, after the\n`actions`.",
+          "summary": "for apps that open navigation from the right"
+        },
+        "composed-appshell--right-sidebar": {
+          "id": "composed-appshell--right-sidebar",
+          "name": "Right Sidebar",
+          "snippet": "const RightSidebar = () => (\n  <AppShell\n    sidebar={<AppSidebar\n      side=\"right\"\n      activeValue=\"dashboard\"\n      groups={[\n        {\n          items: [\n            {\n              value: \"dashboard\",\n              label: \"Dashboard\",\n              href: \"#dashboard\",\n              icon: <LayoutDashboardIcon />,\n            },\n            {\n              value: \"reports\",\n              label: \"Reports\",\n              href: \"#reports\",\n              icon: <BarChart3Icon />,\n            },\n          ],\n        },\n      ]}\n    />}\n  >\n    <div className=\"p-4 text-sm\">Sales this week</div>\n  </AppShell>\n);",
+          "template": [
+            "const RightSidebar = () => (\n  <AppShell",
+            {
+              "kind": "attr",
+              "arg": "sidebar",
+              "text": "\n    sidebar={<AppSidebar\n      side=\"right\"\n      activeValue=\"dashboard\"\n      groups={[\n        {\n          items: [\n            {\n              value: \"dashboard\",\n              label: \"Dashboard\",\n              href: \"#dashboard\",\n              icon: <LayoutDashboardIcon />,\n            },\n            {\n              value: \"reports\",\n              label: \"Reports\",\n              href: \"#reports\",\n              icon: <BarChart3Icon />,\n            },\n          ],\n        },\n      ]}\n    />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sidebar",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div className=\"p-4 text-sm\">Sales this week</div>",
+              "space": "\n    "
+            },
+            "\n  </AppShell>\n);"
+          ],
+          "description": "A `side=\"right\"` sidebar goes to the right of the page; the shell reverses the row so the page\nkeeps clear of it, and the sidebar trigger points the other way.",
+          "summary": "to put the navigation on the right"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

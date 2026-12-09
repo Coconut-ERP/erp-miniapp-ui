@@ -1,0 +1,404 @@
+{
+  "components": {
+    "composed-appshell": {
+      "id": "composed-appshell",
+      "path": "./src/components/composed/app-shell.stories.tsx",
+      "name": "AppShell",
+      "description": "AppShell is the page frame of an app: the `sidebar` slot (usually an AppSidebar) beside the page.\nOn desktop the collapse trigger is in the AppSidebar and the header shows only with a breadcrumb\nfrom `breadcrumb` or `actions` on the right. Below 768px the header always shows, with a menu\nbutton (`triggerPosition` start or end) that opens the sidebar as a Sheet. `stickyHeader` keeps\nthe header in view; `defaultOpen` / `open` / `onOpenChange` control the sidebar.\nUse when a page needs the standard app frame; for custom layouts use [Sidebar](?path=/docs/ui-sidebar--docs).",
+      "summary": "a page frame with a sidebar slot, a header with breadcrumb and actions, and the page body",
+      "jsDocTags": {
+        "summary": [
+          "a page frame with a sidebar slot, a header with breadcrumb and actions, and the page body"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "AppShell",
+        "exportName": "AppShell",
+        "filePath": "src/components/composed/app-shell.tsx",
+        "props": {
+          "sidebar": {
+            "name": "sidebar",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The navigation column, usually an `<AppSidebar />`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppShellProps",
+              "fileName": "src/components/composed/app-shell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/app-shell.tsx"
+              }
+            ]
+          },
+          "breadcrumb": {
+            "name": "breadcrumb",
+            "required": false,
+            "type": {
+              "name": "readonly BreadcrumbNavItem[]",
+              "element": {
+                "name": "BreadcrumbNavItem"
+              }
+            },
+            "description": "Levels of the page header breadcrumb, from the root to the current page.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppShellProps",
+              "fileName": "src/components/composed/app-shell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/app-shell.tsx"
+              }
+            ]
+          },
+          "renderBreadcrumbLink": {
+            "name": "renderBreadcrumbLink",
+            "required": false,
+            "type": {
+              "name": "(item: BreadcrumbNavItem) => ReactElement<unknown, string | JSXElementConstructor<any>>"
+            },
+            "description": "Returns the link element for a breadcrumb parent, such as `<Link href={item.href} />` for client routing.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppShellProps",
+              "fileName": "src/components/composed/app-shell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/app-shell.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content on the right of the page header, such as buttons.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppShellProps",
+              "fileName": "src/components/composed/app-shell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/app-shell.tsx"
+              }
+            ]
+          },
+          "triggerPosition": {
+            "name": "triggerPosition",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"end\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"end\""
+                }
+              ]
+            },
+            "description": "Side of the mobile header the menu button sits on.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppShellProps",
+              "fileName": "src/components/composed/app-shell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/app-shell.tsx"
+              }
+            ]
+          },
+          "stickyHeader": {
+            "name": "stickyHeader",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Keeps the page header at the top while the page scrolls.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppShellProps",
+              "fileName": "src/components/composed/app-shell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/app-shell.tsx"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the desktop sidebar starts open when `open` is not set; the mobile Sheet always starts closed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppShellProps",
+              "fileName": "src/components/composed/app-shell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/app-shell.tsx"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the desktop sidebar is open, for a controlled shell; the mobile Sheet keeps its own state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppShellProps",
+              "fileName": "src/components/composed/app-shell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/app-shell.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Called with the new open state when the desktop sidebar opens or closes; not called for the mobile Sheet.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppShellProps",
+              "fileName": "src/components/composed/app-shell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/app-shell.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The page body, shown below the header.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppShellProps",
+              "fileName": "src/components/composed/app-shell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/app-shell.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Classes for the root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppShellProps",
+              "fileName": "src/components/composed/app-shell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/app-shell.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "sidebar": {
+          "name": "sidebar",
+          "description": "The navigation column, usually an `<AppSidebar />`.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "breadcrumb": {
+          "name": "breadcrumb",
+          "description": "Levels of the page header breadcrumb, from the root to the current page.",
+          "type": {
+            "required": false,
+            "raw": "readonly BreadcrumbNavItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "BreadcrumbNavItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly BreadcrumbNavItem[]"
+            }
+          }
+        },
+        "renderBreadcrumbLink": {
+          "name": "renderBreadcrumbLink",
+          "description": "Returns the link element for a breadcrumb parent, such as `<Link href={item.href} />` for client routing.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(item: BreadcrumbNavItem) => ReactElement<unknown, string | JSXElementConstructor<any>>"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: BreadcrumbNavItem) => ReactElement<unknown, string | JSXElementConstructor<any>>"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "Content on the right of the page header, such as buttons.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "triggerPosition": {
+          "name": "triggerPosition",
+          "description": "Side of the mobile header the menu button sits on.",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"end\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "end"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"end\""
+            }
+          }
+        },
+        "stickyHeader": {
+          "name": "stickyHeader",
+          "description": "Keeps the page header at the top while the page scrolls.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Whether the desktop sidebar starts open when `open` is not set; the mobile Sheet always starts closed.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "Whether the desktop sidebar is open, for a controlled shell; the mobile Sheet keeps its own state.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Called with the new open state when the desktop sidebar opens or closes; not called for the mobile Sheet.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The page body, shown below the header.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Classes for the root element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

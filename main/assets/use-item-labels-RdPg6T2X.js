@@ -1,1 +1,0 @@
-import{a as e,n as t}from"./rolldown-runtime-Dxh6kD9_.js";import{z as n}from"./iframe-kAvd67qV.js";function r(e){let[t]=i.useState(()=>new Map);for(let n of e)t.set(n.value,n.label);return i.useCallback(e=>t.get(e)??e,[t])}var i;function a(){return(a=t((()=>{i=e(n(),1)})))()}export{r as n,a as t};

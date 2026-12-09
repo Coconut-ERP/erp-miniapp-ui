@@ -1,0 +1,80 @@
+import{a as e,n as t}from"./rolldown-runtime-Dxh6kD9_.js";import{B as n,S as r,V as i,n as a,r as o,z as s}from"./iframe-jjVPm5WF.js";import{n as c,t as l}from"./dist-B1ljAZPu.js";import{i as u,n as d,r as f,t as p}from"./formatErrorMessage-DzL2CKYe.js";import{r as m,t as h}from"./useRenderElement-cHQBbIB0.js";import{n as g,t as _}from"./useBaseUiId-eNephB_V.js";import{N as v,d as y,j as b,u as x}from"./reason-parts-EkI5gbAy.js";import{f as S,u as C}from"./floating-ui.utils.dom-C4H73stC.js";import{n as w,t as T}from"./useOpenChangeComplete-Tg6yJAO9.js";import{dt as ee,lt as E,st as D}from"./composite-DrexQtJl.js";import{_ as O,a as k,g as te,i as ne,n as re,r as ie,t as ae}from"./ReactStore-DSFDpm6r.js";import{a as oe,i as se,n as ce,o as le,r as ue,t as de}from"./safePolygon-Cin7UMIp.js";import{C as fe,D as pe,E as me,O as he,T as ge,_ as _e,a as ve,d as A,f as ye,h as be,i as xe,m as Se,o as Ce,p as we,r as Te,s as Ee,w as De}from"./FloatingRootStore-CfwzDx0_.js";import{n as Oe,r as ke,t as Ae}from"./store-D4ATZ1J7.js";import{n as je,t as Me}from"./usePopupHandleStore-B2nchAik.js";import{n as Ne,t as Pe}from"./useFocus-zt2OP1Vd.js";import{d as Fe,i as Ie,n as Le,r as Re,t as ze,u as Be}from"./usePositioner-Brana7sz.js";import{n as Ve,t as He}from"./FloatingPortalLite-DqLGtANE.js";import{o as Ue,r as We,s as Ge,t as Ke}from"./avatar-B0FJ4kUZ.js";function j(e,t,n,r){return{left:e,top:t,right:n,bottom:r,x:e,y:t,width:n-e,height:r-t}}function qe(e){return{left:e.left,top:e.top,right:e.right,bottom:e.bottom,width:e.width,height:e.height}}function Je(e){let t=[],n,r=1/0,i=1/0,a=-1/0,o=-1/0;for(let s of Array.from(e).sort((e,t)=>e.top-t.top)){if(r=Math.min(r,s.left),i=Math.min(i,s.top),a=Math.max(a,s.right),o=Math.max(o,s.bottom),!n||s.top-n.top>n.height/2)t.push(qe(s));else{let e=t[t.length-1];e.left=Math.min(e.left,s.left),e.right=Math.max(e.right,s.right),e.bottom=Math.max(e.bottom,s.bottom),e.width=e.right-e.left,e.height=e.bottom-e.top}n=s}return{lines:t,fallback:j(r,i,a,o)}}function Ye(e,t,n){return e.findIndex(e=>t>e.left-2&&t<e.right+2&&n>e.top-2&&n<e.bottom+2)}function Xe(e){return j(e.left,e.top,e.right,e.bottom)}function Ze(e,t,n){let{lines:r}=Je(e.getClientRects());if(r.length<2)return;let i=Ye(r,t,n);return{x:t,y:n,lineIndex:i===-1?void 0:i,element:e}}function Qe(e,t,n){let{lines:r,fallback:i}=Je(e.getClientRects());if(r.length<2)return null;let a=n?.x,o=n?.y,s=t[0];if(n?.lineIndex!=null&&r[n.lineIndex])return Xe(r[n.lineIndex]);if(a!=null&&o!=null){let e=Ye(r,a,o);if(e!==-1)return Xe(r[e])}if(r.length===2&&r[0].left>r[1].right&&a!=null&&o!=null)return i;if(s===`t`||s===`b`){let e=r[0],t=r[r.length-1],n=s===`t`?e:t;return j(n.left,e.top,n.right,t.bottom)}let c=s===`l`,l=r[0].left,u=r[0].right,d=c?1/0:-1/0,f=r[0],p=r[0];for(let e of r){l=Math.min(l,e.left),u=Math.max(u,e.right);let t=c?e.left:e.right;c&&t<d||!c&&t>d?(d=t,f=e,p=e):t===d&&(p=e)}return j(l,f.top,u,p.bottom)}function $e(e){return`contextElement`in e&&e.contextElement?e.contextElement:S(e)?e:void 0}function et(e,t){function n(t){tt(e,t.currentTarget,t.clientX,t.clientY)}function r(e){t||n(e)}return{onFocus(){e.current=void 0},onMouseEnter:r,onMouseMove:r}}function tt(e,t,n,r){let i=Ze(t,n,r);return e.current=i,i}function nt(e){return{name:`inline`,async fn(t){let n=t.elements.reference;if(typeof n?.getClientRects!=`function`)return{};let r=$e(n),i=e.current,a=i?.element===n||i?.element===r?i:void 0,o=Qe(n,t.placement,a);if(!o||typeof t.platform.getElementRects!=`function`)return{};let s=await t.platform.getElementRects({reference:{contextElement:r,getBoundingClientRect(){return o}},floating:t.elements.floating,strategy:t.strategy});return t.rects.reference.x===s.reference.x&&t.rects.reference.y===s.reference.y&&t.rects.reference.width===s.reference.width&&t.rects.reference.height===s.reference.height?{}:{reset:{rects:s}}}}}function M(){return(M=t((()=>{C()})))()}function N(e){let t=P.useContext(F);if(t===void 0&&!e)throw Error(p(50));return t}var P,F;function I(){return(I=t((()=>{d(),P=e(s(),1),F=P.createContext(void 0)})))()}function rt(e,t,n,r=!1){return{...Ae(t,n,r),instantType:void 0,adaptiveOrigin:void 0,closeDelay:300,...e}}function it(e){return{popupRef:at.createRef(),onOpenChange:void 0,onOpenChangeComplete:void 0,triggerElements:e,inlineRectCoordsRef:{current:void 0}}}var at,ot,st;function ct(){return(ct=t((()=>{at=e(s(),1),re(),A(),Oe(),xe(),M(),y(),ot={...ke,instantType:e=>e.instantType,adaptiveOrigin:e=>e.adaptiveOrigin,closeDelay:e=>e.closeDelay},st=class extends ae{constructor(e,t,n){let r=new Te;super(rt(e,r,t,n),it(r),ot)}setOpen=(e,t)=>{let{inlineRectCoordsRef:n}=this.context;Ee(this,e,t,{onBeforeDispatch(){let r=t.event;e&&t.reason===`trigger-hover`&&t.trigger&&`clientX`in r&&`clientY`in r&&n.current?.element!==t.trigger&&tt(n,t.trigger,r.clientX,r.clientY)}})}}})))()}function lt(e){let{open:t,defaultOpen:n=!1,onOpenChange:r,onOpenChangeComplete:i,actionsRef:a,handle:o,triggerId:s,defaultTriggerId:c=null,children:l}=e,d=be((e,r)=>new st({open:n,openProp:t,activeTriggerId:c,triggerIdProp:s},e,r));d.useControlledProp(`openProp`,t),d.useControlledProp(`triggerIdProp`,s),d.useContextCallback(`onOpenChange`,r),d.useContextCallback(`onOpenChangeComplete`,i);let f=d.useState(`open`),p=d.useState(`activeTriggerId`),m=d.useState(`mounted`),h=d.useState(`payload`);ye(d,{closeOnActiveTriggerUnmount:!0});let{forceUnmount:g}=we(f,d,()=>{d.context.inlineRectCoordsRef.current=void 0});u(()=>{f&&(p??d.set(`payload`,void 0))},[d,p,f]),dt.useImperativeHandle(a,()=>({unmount:g,close:()=>d.setOpen(!1,b(x))}),[g,d]);let _=f||m||o!=null;return(0,L.jsxs)(F.Provider,{value:d,children:[o&&(0,L.jsx)(Ce,{handle:o,store:d}),_&&(0,L.jsx)(ut,{store:d}),typeof l==`function`?l({payload:h}):l]})}function ut({store:e}){let t=e.useState(`floatingRootContext`),n=De(t);return Se(e,{activeTriggerProps:n.reference,inactiveTriggerProps:n.trigger,popupProps:n.floating}),null}var dt,L,ft;function pt(){return(pt=t((()=>{dt=e(s(),1),k(),f(),fe(),pe(),I(),v(),y(),ct(),A(),L=r(),ft=ie(function(e){return N(!0)?(0,L.jsx)(lt,{...e}):(0,L.jsx)(me,{children:(0,L.jsx)(lt,{...e})})})})))()}function mt(){let e=R.useContext(z);if(e===void 0)throw Error(p(48));return e}var R,z;function ht(){return(ht=t((()=>{d(),R=e(s(),1),z=R.createContext(void 0)})))()}var gt,B,_t;function vt(){return(vt=t((()=>{gt=e(s(),1),I(),ht(),Ve(),B=r(),_t=gt.forwardRef(function(e,t){let{keepMounted:n=!1,...r}=e;return N().useState(`mounted`)||n?(0,B.jsx)(z.Provider,{value:n,children:(0,B.jsx)(He,{ref:t,...r})}):null})})))()}var yt,bt;function xt(){return(xt=t((()=>{d(),yt=e(s(),1),k(),I(),D(),h(),_(),M(),Me(),A(),de(),Pe(),ue(),bt=ne(function(e,t){let{render:n,className:r,delay:i,closeDelay:a,id:o,payload:s,handle:c,style:l,...u}=e,d=N(!0),f=je(c)??d;if(!f)throw Error(p(89));let h=g(o),_=f.useState(`isTriggerActive`,h),v=f.useState(`isOpenedByTrigger`,h),y=f.useState(`floatingRootContext`),b=f.context.inlineRectCoordsRef,x=yt.useRef(null),S=i??600,C=a??300,{registerTrigger:w,isMountedByThisTrigger:T}=_e(h,x,f,{payload:s,closeDelay:C}),E=se(y,{mouseOnly:!0,move:!1,handleClose:ce(),delay:()=>({open:S,close:C}),triggerElementRef:x,isActiveTrigger:_,isClosing:()=>f.select(`transitionStatus`)===`ending`}),D=Ne(y,{delay:S}),O={open:v},k=f.useState(`triggerProps`,T),te=et(b,v);return m(`a`,e,{state:O,ref:[t,w,x],props:[E,D.reference,k,te,{id:h},u],stateAttributesMapping:ee})})})))()}function St(){let e=V.useContext(H);if(e===void 0)throw Error(p(49));return e}var V,H;function U(){return(U=t((()=>{d(),V=e(s(),1),H=V.createContext(void 0)})))()}var Ct,W,wt;function Tt(){return(Tt=t((()=>{Ct=e(s(),1),f(),I(),U(),pe(),Re(),ht(),O(),ze(),M(),W=r(),wt=Ct.forwardRef(function(e,t){let{render:n,className:r,anchor:i,positionMethod:a=`absolute`,side:o=`bottom`,align:s=`center`,sideOffset:c=0,alignOffset:l=0,collisionBoundary:d=`clipping-ancestors`,collisionPadding:f=5,arrowPadding:p=5,sticky:m=!1,disableAnchorTracking:h=!1,collisionAvoidance:g=te,style:_,...v}=e,y=N(),b=mt(),x=he(),S=y.useState(`open`),C=y.useState(`mounted`),w=y.useState(`floatingRootContext`),T=y.useState(`instantType`),ee=y.useState(`transitionStatus`),E=y.useState(`adaptiveOrigin`),D=y.context.inlineRectCoordsRef,O=Ie({anchor:i,floatingRootContext:w,positionMethod:a,mounted:C,side:o,sideOffset:c,align:s,alignOffset:l,arrowPadding:p,collisionBoundary:d,collisionPadding:f,sticky:m,disableAnchorTracking:h,keepMounted:b,nodeId:x,collisionAvoidance:g,adaptiveOrigin:E,inline:nt(D)}),k=O.update;u(()=>{S&&C&&k()},[S,C,k]);let ne={open:S,side:O.side,align:O.align,anchorHidden:O.anchorHidden,instant:T},re=Le(e,ne,{styles:O.positionerStyles,transitionStatus:ee,props:v,refs:[t,y.useStateSetter(`positionerElement`)],hidden:!C,inert:!S});return(0,W.jsx)(H.Provider,{value:O,children:(0,W.jsx)(ge,{id:x,children:re})})})})))()}var Et,Dt;function Ot(){return(Ot=t((()=>{Et=e(s(),1),I(),U(),D(),T(),h(),Fe(),oe(),A(),Dt=Et.forwardRef(function(e,t){let{className:n,render:r,style:i,...a}=e,o=N(),{side:s,align:c}=St(),l=o.useState(`open`),u=o.useState(`instantType`),d=o.useState(`transitionStatus`),f=o.useState(`popupProps`),p=o.useState(`floatingRootContext`),h=o.useState(`closeDelay`);return w({open:l,ref:o.context.popupRef,onComplete(){l&&o.context.onOpenChangeComplete?.(!0)}}),le(p,{closeDelay:h}),m(`div`,e,{state:{open:l,side:s,align:c,instant:u,transitionStatus:d},ref:[t,o.context.popupRef,o.useStateSetter(`popupElement`)],props:[ve,f,Be(d),a],stateAttributesMapping:E})})})))()}function kt({...e}){return(0,K.jsx)(ft,{"data-slot":`hover-card`,...e})}function At({...e}){return(0,K.jsx)(bt,{"data-slot":`hover-card-trigger`,...e})}function G({className:e,side:t=`bottom`,sideOffset:n=4,align:r=`center`,alignOffset:i=4,...a}){return(0,K.jsx)(_t,{"data-slot":`hover-card-portal`,children:(0,K.jsx)(wt,{align:r,alignOffset:i,side:t,sideOffset:n,className:`isolate z-50`,children:(0,K.jsx)(Dt,{"data-slot":`hover-card-content`,className:l(`z-50 w-64 origin-(--transform-origin) rounded-lg bg-popover p-4 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95`,e),...a})})})}var K;function jt(){return(jt=t((()=>{pt(),xt(),vt(),Tt(),Ot(),c(),K=r()})))()}var q,J,Y,X,Z,Q,$,Mt;function Nt(){return(Nt=t((()=>{n(),a(),Ge(),jt(),q=r(),i(),{expect:J,screen:Y,waitFor:X}=__STORYBOOK_MODULE_TEST__,Z=o.meta({title:`UI/Hover Card`,component:kt,subcomponents:{HoverCardTrigger:At,HoverCardContent:G},parameters:{docs:{description:{component:`Hover Card previews what a link points to (a profile, a page, a ticket) when the pointer rests on it or
+it gets keyboard focus. The trigger is a link (\`href\`) and stays the main action; the card only adds
+context and must not hold anything the user needs, since touch users never see it. For a short label
+use [Tooltip](?path=/docs/ui-tooltip--docs); for interactive content on click use
+[Popover](?path=/docs/ui-popover--docs).
+
+@summary a preview card for a link, shown on hover or focus`}}}}),Q=Z.story({name:`Default`,render:e=>(0,q.jsxs)(kt,{...e,children:[(0,q.jsx)(At,{href:`#`,className:`font-medium underline underline-offset-4`,children:`@ada`}),(0,q.jsx)(G,{children:(0,q.jsxs)(`div`,{className:`flex gap-3`,children:[(0,q.jsxs)(Ke,{children:[(0,q.jsx)(Ue,{src:`/favicon.svg`,alt:`Ada Lovelace`}),(0,q.jsx)(We,{children:`AL`})]}),(0,q.jsxs)(`div`,{className:`grid gap-1`,children:[(0,q.jsx)(`p`,{className:`font-medium`,children:`Ada Lovelace`}),(0,q.jsx)(`p`,{className:`text-muted-foreground`,children:`Writes the first programs. Joined March 2024.`})]})]})})]}),play:async({canvas:e,userEvent:t})=>{let n=e.getByRole(`link`,{name:`@ada`});await t.hover(n);let r=await Y.findByText(`Ada Lovelace`,{},{timeout:2e3});await X(()=>J(r).toBeVisible()),await t.unhover(n),await X(()=>J(Y.queryByText(`Ada Lovelace`)).not.toBeInTheDocument(),{timeout:2e3})}}),$=Z.story({name:`Side`,render:e=>(0,q.jsxs)(kt,{...e,children:[(0,q.jsx)(At,{href:`#`,className:`font-medium underline underline-offset-4`,children:`ENG-142`}),(0,q.jsxs)(G,{side:`right`,children:[(0,q.jsx)(`p`,{className:`font-medium`,children:`Fix login redirect`}),(0,q.jsx)(`p`,{className:`text-muted-foreground`,children:`In progress · assigned to Ada`})]})]}),play:async({canvas:e,userEvent:t})=>{await t.hover(e.getByRole(`link`,{name:`ENG-142`}));let n=await Y.findByText(`Fix login redirect`,{},{timeout:2e3});await X(()=>J(n).toBeVisible()),await t.keyboard(`{Escape}`),await X(()=>J(Y.queryByText(`Fix login redirect`)).not.toBeInTheDocument())}}),Mt=[`Default`,`Side`],Q.input.parameters={...Q.input.parameters,docs:{...Q.input.parameters?.docs,source:{originalSource:`meta.story({
+  name: "Default",
+  render: (args) => (
+    <HoverCard {...args}>
+      <HoverCardTrigger
+        href="#"
+        className="font-medium underline underline-offset-4"
+      >
+        @ada
+      </HoverCardTrigger>
+      <HoverCardContent>
+        <div className="flex gap-3">
+          <Avatar>
+            <AvatarImage src="/favicon.svg" alt="Ada Lovelace" />
+            <AvatarFallback>AL</AvatarFallback>
+          </Avatar>
+          <div className="grid gap-1">
+            <p className="font-medium">Ada Lovelace</p>
+            <p className="text-muted-foreground">
+              Writes the first programs. Joined March 2024.
+            </p>
+          </div>
+        </div>
+      </HoverCardContent>
+    </HoverCard>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const link = canvas.getByRole("link", { name: "@ada" })
+    await userEvent.hover(link)
+    const card = await screen.findByText("Ada Lovelace", {}, { timeout: 2000 })
+    await waitFor(() => expect(card).toBeVisible())
+    await userEvent.unhover(link)
+    await waitFor(
+      () => expect(screen.queryByText("Ada Lovelace")).not.toBeInTheDocument(),
+      {
+        timeout: 2000,
+      }
+    )
+  },
+})`,...Q.input.parameters?.docs?.source},description:{story:`A user mention that previews the profile. Moving the pointer away closes the card.
+
+@summary to preview a profile behind a user mention`,...Q.input.parameters?.docs?.description}}},$.input.parameters={...$.input.parameters,docs:{...$.input.parameters?.docs,source:{originalSource:`meta.story({
+  name: "Side",
+  render: (args) => (
+    <HoverCard {...args}>
+      <HoverCardTrigger
+        href="#"
+        className="font-medium underline underline-offset-4"
+      >
+        ENG-142
+      </HoverCardTrigger>
+      <HoverCardContent side="right">
+        <p className="font-medium">Fix login redirect</p>
+        <p className="text-muted-foreground">In progress · assigned to Ada</p>
+      </HoverCardContent>
+    </HoverCard>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.hover(canvas.getByRole("link", { name: "ENG-142" }))
+    const card = await screen.findByText(
+      "Fix login redirect",
+      {},
+      { timeout: 2000 }
+    )
+    await waitFor(() => expect(card).toBeVisible())
+    await userEvent.keyboard("{Escape}")
+    await waitFor(() =>
+      expect(screen.queryByText("Fix login redirect")).not.toBeInTheDocument()
+    )
+  },
+})`,...$.input.parameters?.docs?.source},description:{story:`\`side\` (bottom by default) keeps the card clear of nearby content, such as above a link at the
+bottom of a list. It flips automatically when there is no room.
+
+@summary when the default position would cover nearby content`,...$.input.parameters?.docs?.description}}}})))()}Nt();export{Q as Default,$ as Side,Mt as __namedExportsOrder,Z as default};

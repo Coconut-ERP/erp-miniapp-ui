@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{r as t,t as n}from"./useRenderElement-DE6HWQoh.js";function r(e){return t(e.defaultTagName??`div`,e,e)}function i(){return(i=e((()=>{n()})))()}export{r as n,i as t};

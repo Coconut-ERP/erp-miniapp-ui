@@ -1,0 +1,449 @@
+{
+  "components": {
+    "composed-appsidebar": {
+      "id": "composed-appsidebar",
+      "path": "./src/components/composed/app-sidebar.stories.tsx",
+      "name": "AppSidebar",
+      "description": "AppSidebar renders a Sidebar from `groups[].items`: links with icons and badges, one level of\ncollapsible submenus, the current page from `activeValue`, `header` / `footer` slots,\n`renderLink` for router links and a desktop collapse trigger (`showTrigger`). `variant`, `collapsible` and `side` go to the Sidebar. Place it\ninside `SidebarProvider`, next to `SidebarInset`.\nUse when the navigation comes from data, such as a route config; for custom layouts use [Sidebar](?path=/docs/ui-sidebar--docs).",
+      "summary": "a navigation sidebar built from a groups list, with submenus, icon collapse and slots",
+      "jsDocTags": {
+        "summary": [
+          "a navigation sidebar built from a groups list, with submenus, icon collapse and slots"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "AppSidebar",
+        "exportName": "AppSidebar",
+        "filePath": "src/components/composed/app-sidebar.tsx",
+        "props": {
+          "groups": {
+            "name": "groups",
+            "required": true,
+            "type": {
+              "name": "readonly AppSidebarGroup[]",
+              "element": {
+                "name": "AppSidebarGroup"
+              }
+            },
+            "description": "Groups of navigation entries, rendered in this order.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppSidebarProps",
+              "fileName": "src/components/composed/app-sidebar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/app-sidebar.tsx"
+              }
+            ]
+          },
+          "activeValue": {
+            "name": "activeValue",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Value of the current page; its entry is marked active and its submenu opens.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppSidebarProps",
+              "fileName": "src/components/composed/app-sidebar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/app-sidebar.tsx"
+              }
+            ]
+          },
+          "renderLink": {
+            "name": "renderLink",
+            "required": false,
+            "type": {
+              "name": "(item: AppSidebarSubItem) => ReactElement<unknown, string | JSXElementConstructor<any>>"
+            },
+            "description": "Returns the link element for an entry with `href`, such as `<Link href={item.href} />` for client routing; it must set `href` itself and gets the button classes and content.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppSidebarProps",
+              "fileName": "src/components/composed/app-sidebar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/app-sidebar.tsx"
+              }
+            ]
+          },
+          "header": {
+            "name": "header",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content above the navigation, such as a team switcher.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppSidebarProps",
+              "fileName": "src/components/composed/app-sidebar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/app-sidebar.tsx"
+              }
+            ]
+          },
+          "footer": {
+            "name": "footer",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content below the navigation, such as a user menu.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppSidebarProps",
+              "fileName": "src/components/composed/app-sidebar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/app-sidebar.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"floating\" | \"inset\" | \"sidebar\"",
+              "value": [
+                {
+                  "value": "\"floating\""
+                },
+                {
+                  "value": "\"inset\""
+                },
+                {
+                  "value": "\"sidebar\""
+                }
+              ]
+            },
+            "description": "Look of the sidebar: attached column, floating panel, or beside an inset page.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppSidebarProps",
+              "fileName": "src/components/composed/app-sidebar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/app-sidebar.tsx"
+              }
+            ]
+          },
+          "collapsible": {
+            "name": "collapsible",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"icon\" | \"none\" | \"offcanvas\"",
+              "value": [
+                {
+                  "value": "\"icon\""
+                },
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"offcanvas\""
+                }
+              ]
+            },
+            "description": "How it collapses: to an icon rail (default), off screen (reopened from the edge rail, Ctrl+B or the AppShell menu button), or not at all (\"none\": desktop with a left sidebar only, as it never becomes a mobile Sheet).",
+            "defaultValue": {
+              "value": "\"icon\""
+            },
+            "parent": {
+              "name": "AppSidebarProps",
+              "fileName": "src/components/composed/app-sidebar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/app-sidebar.tsx"
+              }
+            ]
+          },
+          "showTrigger": {
+            "name": "showTrigger",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Shows the desktop collapse trigger: at the end of the header row when expanded, above the footer in the icon rail or when there is no `header`.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "AppSidebarProps",
+              "fileName": "src/components/composed/app-sidebar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/app-sidebar.tsx"
+              }
+            ]
+          },
+          "triggerLabels": {
+            "name": "triggerLabels",
+            "required": false,
+            "type": {
+              "name": "{ collapse?: string | undefined; expand?: string | undefined; }"
+            },
+            "description": "Text of the bottom trigger entry, expanded (\"Collapse\") and as its tooltip in the icon rail (\"Expand\").",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppSidebarProps",
+              "fileName": "src/components/composed/app-sidebar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/app-sidebar.tsx"
+              }
+            ]
+          },
+          "side": {
+            "name": "side",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"left\" | \"right\"",
+              "value": [
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                }
+              ]
+            },
+            "description": "Edge of the screen the sidebar sits on; `AppShell` handles \"right\", by hand render it after `SidebarInset`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppSidebarProps",
+              "fileName": "src/components/composed/app-sidebar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/app-sidebar.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Classes for the root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AppSidebarProps",
+              "fileName": "src/components/composed/app-sidebar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/app-sidebar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "groups": {
+          "name": "groups",
+          "description": "Groups of navigation entries, rendered in this order.",
+          "type": {
+            "required": true,
+            "raw": "readonly AppSidebarGroup[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "AppSidebarGroup"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly AppSidebarGroup[]"
+            }
+          }
+        },
+        "activeValue": {
+          "name": "activeValue",
+          "description": "Value of the current page; its entry is marked active and its submenu opens.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "renderLink": {
+          "name": "renderLink",
+          "description": "Returns the link element for an entry with `href`, such as `<Link href={item.href} />` for client routing; it must set `href` itself and gets the button classes and content.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(item: AppSidebarSubItem) => ReactElement<unknown, string | JSXElementConstructor<any>>"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: AppSidebarSubItem) => ReactElement<unknown, string | JSXElementConstructor<any>>"
+            }
+          }
+        },
+        "header": {
+          "name": "header",
+          "description": "Content above the navigation, such as a team switcher.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "footer": {
+          "name": "footer",
+          "description": "Content below the navigation, such as a user menu.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Look of the sidebar: attached column, floating panel, or beside an inset page.",
+          "type": {
+            "required": false,
+            "raw": "\"floating\" | \"inset\" | \"sidebar\"",
+            "name": "enum",
+            "value": [
+              "floating",
+              "inset",
+              "sidebar"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"floating\" | \"inset\" | \"sidebar\""
+            }
+          }
+        },
+        "collapsible": {
+          "name": "collapsible",
+          "description": "How it collapses: to an icon rail (default), off screen (reopened from the edge rail, Ctrl+B or the AppShell menu button), or not at all (\"none\": desktop with a left sidebar only, as it never becomes a mobile Sheet).",
+          "type": {
+            "required": false,
+            "raw": "\"icon\" | \"none\" | \"offcanvas\"",
+            "name": "enum",
+            "value": [
+              "icon",
+              "none",
+              "offcanvas"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"icon\" | \"none\" | \"offcanvas\""
+            },
+            "defaultValue": {
+              "summary": "\"icon\""
+            }
+          }
+        },
+        "showTrigger": {
+          "name": "showTrigger",
+          "description": "Shows the desktop collapse trigger: at the end of the header row when expanded, above the footer in the icon rail or when there is no `header`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "triggerLabels": {
+          "name": "triggerLabels",
+          "description": "Text of the bottom trigger entry, expanded (\"Collapse\") and as its tooltip in the icon rail (\"Expand\").",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ collapse?: string | undefined; expand?: string | undefined; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ collapse?: string | undefined; expand?: string | undefined; }"
+            }
+          }
+        },
+        "side": {
+          "name": "side",
+          "description": "Edge of the screen the sidebar sits on; `AppShell` handles \"right\", by hand render it after `SidebarInset`.",
+          "type": {
+            "required": false,
+            "raw": "\"left\" | \"right\"",
+            "name": "enum",
+            "value": [
+              "left",
+              "right"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"left\" | \"right\""
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Classes for the root element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

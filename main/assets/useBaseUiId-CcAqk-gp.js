@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,t as n}from"./useId-DdeFnlMU.js";function r(e){return t(e,`base-ui`)}function i(){return(i=e((()=>{n()})))()}export{r as n,i as t};

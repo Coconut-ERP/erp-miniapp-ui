@@ -1,0 +1,282 @@
+{
+  "components": {
+    "composed-sectiondialog": {
+      "id": "composed-sectiondialog",
+      "name": "SectionDialog",
+      "path": "./src/components/composed/section-dialog.stories.tsx",
+      "import": "import {\n  BellIcon,\n  CreditCardIcon,\n  GlobeIcon,\n  LockIcon,\n  PaletteIcon,\n  SettingsIcon,\n  UsersIcon,\n} from 'lucide-react';\nimport { Button } from 'erp-miniapp-ui/button';\nimport { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel } from 'erp-miniapp-ui/field';\nimport { NativeSelect, NativeSelectOption } from 'erp-miniapp-ui/native-select';\nimport { SectionDialog } from 'erp-miniapp-ui/composed/section-dialog';\nimport { Switch } from 'erp-miniapp-ui/switch';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "composed-sectiondialog--default": {
+          "id": "composed-sectiondialog--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <SectionDialog\n    trigger={<Button variant=\"outline\">Company settings</Button>}\n    title=\"Company settings\"\n    description=\"Changes apply to every member of the company.\"\n    items={[\n      {\n        value: \"general\",\n        label: \"General\",\n        icon: <SettingsIcon />,\n        content: <p>Company name, address and fiscal year.</p>,\n      },\n      {\n        value: \"billing\",\n        label: \"Billing\",\n        icon: <CreditCardIcon />,\n        content: <p>Plan, payment method and invoices.</p>,\n      },\n      {\n        value: \"team\",\n        label: \"Team\",\n        icon: <UsersIcon />,\n        content: <p>Members, roles and pending invites.</p>,\n      },\n    ]}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <SectionDialog",
+            {
+              "kind": "attr",
+              "arg": "trigger",
+              "text": "\n    trigger={<Button variant=\"outline\">Company settings</Button>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Company settings\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Changes apply to every member of the company.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      {\n        value: \"general\",\n        label: \"General\",\n        icon: <SettingsIcon />,\n        content: <p>Company name, address and fiscal year.</p>,\n      },\n      {\n        value: \"billing\",\n        label: \"Billing\",\n        icon: <CreditCardIcon />,\n        content: <p>Plan, payment method and invoices.</p>,\n      },\n      {\n        value: \"team\",\n        label: \"Team\",\n        icon: <UsersIcon />,\n        content: <p>Members, roles and pending invites.</p>,\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "trigger",
+                "title",
+                "description",
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The `trigger` opens the dialog on the first section; a nav entry switches the panel.",
+          "summary": "to open sections from a button"
+        },
+        "composed-sectiondialog--controlled": {
+          "id": "composed-sectiondialog--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = (args) => {\n  const [value, setValue] = useState(\"billing\")\n  return (\n    <SectionDialog\n      title=\"Company settings\" items={[\n        {\n          value: \"general\",\n          label: \"General\",\n          icon: <SettingsIcon />,\n          content: <p>Company name, address and fiscal year.</p>,\n        },\n        {\n          value: \"billing\",\n          label: \"Billing\",\n          icon: <CreditCardIcon />,\n          content: <p>Plan, payment method and invoices.</p>,\n        },\n        {\n          value: \"team\",\n          label: \"Team\",\n          icon: <UsersIcon />,\n          content: <p>Members, roles and pending invites.</p>,\n        },\n      ]} defaultOpen\n      value={value}\n      onValueChange={(next) => {\n        setValue(next)\n        args.onValueChange?.(next)\n      }}\n    />\n  )\n};",
+          "template": [
+            "const Controlled = (args) => {\n  const [value, setValue] = useState(\"billing\")\n  return (\n    <SectionDialog",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n      title=\"Company settings\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": " items={[\n        {\n          value: \"general\",\n          label: \"General\",\n          icon: <SettingsIcon />,\n          content: <p>Company name, address and fiscal year.</p>,\n        },\n        {\n          value: \"billing\",\n          label: \"Billing\",\n          icon: <CreditCardIcon />,\n          content: <p>Plan, payment method and invoices.</p>,\n        },\n        {\n          value: \"team\",\n          label: \"Team\",\n          icon: <UsersIcon />,\n          content: <p>Members, roles and pending invites.</p>,\n        },\n      ]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultOpen",
+              "text": " defaultOpen",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onValueChange",
+                "title",
+                "items",
+                "defaultOpen"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      value={value}\n      onValueChange={(next) => {\n        setValue(next)\n        args.onValueChange?.(next)\n      }}\n    />\n  )\n};"
+          ],
+          "description": "The parent owns the section through `value` / `onValueChange`, such as to sync it with a URL\nparam.",
+          "summary": "when the parent owns the selected section"
+        },
+        "composed-sectiondialog--default-open": {
+          "id": "composed-sectiondialog--default-open",
+          "name": "Default Open",
+          "snippet": "const DefaultOpen = () => (\n  <SectionDialog\n    title=\"Company settings\"\n    items={[\n      {\n        value: \"general\",\n        label: \"General\",\n        icon: <SettingsIcon />,\n        content: <p>Company name, address and fiscal year.</p>,\n      },\n      {\n        value: \"billing\",\n        label: \"Billing\",\n        icon: <CreditCardIcon />,\n        content: <p>Plan, payment method and invoices.</p>,\n      },\n      {\n        value: \"team\",\n        label: \"Team\",\n        icon: <UsersIcon />,\n        content: <p>Members, roles and pending invites.</p>,\n      },\n    ]}\n    defaultOpen\n    defaultValue=\"team\"\n  />\n);",
+          "template": [
+            "const DefaultOpen = () => (\n  <SectionDialog",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Company settings\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      {\n        value: \"general\",\n        label: \"General\",\n        icon: <SettingsIcon />,\n        content: <p>Company name, address and fiscal year.</p>,\n      },\n      {\n        value: \"billing\",\n        label: \"Billing\",\n        icon: <CreditCardIcon />,\n        content: <p>Plan, payment method and invoices.</p>,\n      },\n      {\n        value: \"team\",\n        label: \"Team\",\n        icon: <UsersIcon />,\n        content: <p>Members, roles and pending invites.</p>,\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultOpen",
+              "text": "\n    defaultOpen",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"team\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "items",
+                "defaultOpen",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`defaultOpen` shows the dialog on first render and `defaultValue` picks its first section, such\nas when a link deep-links into one section.",
+          "summary": "when the dialog starts open on a given section"
+        },
+        "composed-sectiondialog--disabled-item": {
+          "id": "composed-sectiondialog--disabled-item",
+          "name": "Disabled Item",
+          "snippet": "const DisabledItem = () => (\n  <SectionDialog\n    title=\"Company settings\"\n    defaultOpen\n    items={[\n      {\n        value: \"general\",\n        label: \"General\",\n        icon: <SettingsIcon />,\n        content: <p>Company name, address and fiscal year.</p>,\n      },\n      {\n        value: \"billing\",\n        label: \"Billing\",\n        icon: <CreditCardIcon />,\n        disabled: true,\n        content: <p>Plan, payment method and invoices.</p>,\n      },\n    ]}\n  />\n);",
+          "template": [
+            "const DisabledItem = () => (\n  <SectionDialog",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Company settings\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultOpen",
+              "text": "\n    defaultOpen",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      {\n        value: \"general\",\n        label: \"General\",\n        icon: <SettingsIcon />,\n        content: <p>Company name, address and fiscal year.</p>,\n      },\n      {\n        value: \"billing\",\n        label: \"Billing\",\n        icon: <CreditCardIcon />,\n        disabled: true,\n        content: <p>Plan, payment method and invoices.</p>,\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "defaultOpen",
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`disabled` on an item keeps it in the nav but blocks opening it, such as a section the plan\ndoes not include.",
+          "summary": "when a section is not available"
+        },
+        "composed-sectiondialog--mobile": {
+          "id": "composed-sectiondialog--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <SectionDialog\n    title=\"Company settings\"\n    items={[\n      {\n        value: \"general\",\n        label: \"General\",\n        icon: <SettingsIcon />,\n        content: <p>Company name, address and fiscal year.</p>,\n      },\n      {\n        value: \"billing\",\n        label: \"Billing\",\n        icon: <CreditCardIcon />,\n        content: <p>Plan, payment method and invoices.</p>,\n      },\n      {\n        value: \"team\",\n        label: \"Team\",\n        icon: <UsersIcon />,\n        content: <p>Members, roles and pending invites.</p>,\n      },\n    ]}\n    defaultOpen\n  />\n);",
+          "template": [
+            "const Mobile = () => (\n  <SectionDialog",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Company settings\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      {\n        value: \"general\",\n        label: \"General\",\n        icon: <SettingsIcon />,\n        content: <p>Company name, address and fiscal year.</p>,\n      },\n      {\n        value: \"billing\",\n        label: \"Billing\",\n        icon: <CreditCardIcon />,\n        content: <p>Plan, payment method and invoices.</p>,\n      },\n      {\n        value: \"team\",\n        label: \"Team\",\n        icon: <UsersIcon />,\n        content: <p>Members, roles and pending invites.</p>,\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultOpen",
+              "text": "\n    defaultOpen",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "items",
+                "defaultOpen"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "On a phone the side nav is replaced by a select above the panel.",
+          "summary": "on small screens, where the nav becomes a select"
+        },
+        "composed-sectiondialog--settings": {
+          "id": "composed-sectiondialog--settings",
+          "name": "Settings",
+          "snippet": "const Settings = () => (\n  <SectionDialog\n    trigger={<Button variant=\"outline\">Settings</Button>}\n    title=\"Settings\"\n    description=\"Preferences for your account on this device.\"\n    items={[\n      {\n        value: \"notifications\",\n        label: \"Notifications\",\n        icon: <BellIcon />,\n        content: (\n          <FieldGroup>\n            <Field orientation=\"horizontal\">\n              <FieldContent>\n                <FieldLabel htmlFor=\"settings-orders\">New orders</FieldLabel>\n                <FieldDescription>\n                  When a customer places an order.\n                </FieldDescription>\n              </FieldContent>\n              <Switch id=\"settings-orders\" defaultChecked />\n            </Field>\n            <Field orientation=\"horizontal\">\n              <FieldContent>\n                <FieldLabel htmlFor=\"settings-stock\">Low stock</FieldLabel>\n                <FieldDescription>\n                  When an item drops below its reorder level.\n                </FieldDescription>\n              </FieldContent>\n              <Switch id=\"settings-stock\" />\n            </Field>\n          </FieldGroup>\n        ),\n      },\n      {\n        value: \"appearance\",\n        label: \"Appearance\",\n        icon: <PaletteIcon />,\n        content: (\n          <Field>\n            <FieldLabel htmlFor=\"settings-theme\">Theme</FieldLabel>\n            <NativeSelect id=\"settings-theme\" defaultValue=\"system\">\n              <NativeSelectOption value=\"system\">System</NativeSelectOption>\n              <NativeSelectOption value=\"light\">Light</NativeSelectOption>\n              <NativeSelectOption value=\"dark\">Dark</NativeSelectOption>\n            </NativeSelect>\n          </Field>\n        ),\n      },\n      {\n        value: \"language\",\n        label: \"Language\",\n        icon: <GlobeIcon />,\n        content: (\n          <Field>\n            <FieldLabel htmlFor=\"settings-language\">Language</FieldLabel>\n            <NativeSelect id=\"settings-language\" defaultValue=\"en\">\n              <NativeSelectOption value=\"en\">English</NativeSelectOption>\n              <NativeSelectOption value=\"vi\">Tiếng Việt</NativeSelectOption>\n            </NativeSelect>\n            <FieldDescription>\n              Used for menus, emails and PDFs.\n            </FieldDescription>\n          </Field>\n        ),\n      },\n      {\n        value: \"privacy\",\n        label: \"Privacy\",\n        icon: <LockIcon />,\n        content: (\n          <Field orientation=\"horizontal\">\n            <FieldContent>\n              <FieldLabel htmlFor=\"settings-analytics\">\n                Usage analytics\n              </FieldLabel>\n              <FieldDescription>\n                Share anonymous usage data to improve the app.\n              </FieldDescription>\n            </FieldContent>\n            <Switch id=\"settings-analytics\" />\n          </Field>\n        ),\n      },\n    ]}\n  />\n);",
+          "template": [
+            "const Settings = () => (\n  <SectionDialog",
+            {
+              "kind": "attr",
+              "arg": "trigger",
+              "text": "\n    trigger={<Button variant=\"outline\">Settings</Button>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Settings\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Preferences for your account on this device.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      {\n        value: \"notifications\",\n        label: \"Notifications\",\n        icon: <BellIcon />,\n        content: (\n          <FieldGroup>\n            <Field orientation=\"horizontal\">\n              <FieldContent>\n                <FieldLabel htmlFor=\"settings-orders\">New orders</FieldLabel>\n                <FieldDescription>\n                  When a customer places an order.\n                </FieldDescription>\n              </FieldContent>\n              <Switch id=\"settings-orders\" defaultChecked />\n            </Field>\n            <Field orientation=\"horizontal\">\n              <FieldContent>\n                <FieldLabel htmlFor=\"settings-stock\">Low stock</FieldLabel>\n                <FieldDescription>\n                  When an item drops below its reorder level.\n                </FieldDescription>\n              </FieldContent>\n              <Switch id=\"settings-stock\" />\n            </Field>\n          </FieldGroup>\n        ),\n      },\n      {\n        value: \"appearance\",\n        label: \"Appearance\",\n        icon: <PaletteIcon />,\n        content: (\n          <Field>\n            <FieldLabel htmlFor=\"settings-theme\">Theme</FieldLabel>\n            <NativeSelect id=\"settings-theme\" defaultValue=\"system\">\n              <NativeSelectOption value=\"system\">System</NativeSelectOption>\n              <NativeSelectOption value=\"light\">Light</NativeSelectOption>\n              <NativeSelectOption value=\"dark\">Dark</NativeSelectOption>\n            </NativeSelect>\n          </Field>\n        ),\n      },\n      {\n        value: \"language\",\n        label: \"Language\",\n        icon: <GlobeIcon />,\n        content: (\n          <Field>\n            <FieldLabel htmlFor=\"settings-language\">Language</FieldLabel>\n            <NativeSelect id=\"settings-language\" defaultValue=\"en\">\n              <NativeSelectOption value=\"en\">English</NativeSelectOption>\n              <NativeSelectOption value=\"vi\">Tiếng Việt</NativeSelectOption>\n            </NativeSelect>\n            <FieldDescription>\n              Used for menus, emails and PDFs.\n            </FieldDescription>\n          </Field>\n        ),\n      },\n      {\n        value: \"privacy\",\n        label: \"Privacy\",\n        icon: <LockIcon />,\n        content: (\n          <Field orientation=\"horizontal\">\n            <FieldContent>\n              <FieldLabel htmlFor=\"settings-analytics\">\n                Usage analytics\n              </FieldLabel>\n              <FieldDescription>\n                Share anonymous usage data to improve the app.\n              </FieldDescription>\n            </FieldContent>\n            <Switch id=\"settings-analytics\" />\n          </Field>\n        ),\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "trigger",
+                "title",
+                "description",
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A realistic settings dialog: notifications, appearance, language and privacy, each with its own\ncontrols.",
+          "summary": "user settings split into sections"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

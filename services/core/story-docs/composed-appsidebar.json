@@ -1,0 +1,540 @@
+{
+  "components": {
+    "composed-appsidebar": {
+      "id": "composed-appsidebar",
+      "name": "AppSidebar",
+      "path": "./src/components/composed/app-sidebar.stories.tsx",
+      "import": "import { AppSidebar } from 'erp-miniapp-ui/composed/app-sidebar';\nimport { Avatar, AvatarFallback } from 'erp-miniapp-ui/avatar';\nimport { Button } from 'erp-miniapp-ui/button';\nimport { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from 'erp-miniapp-ui/dropdown-menu';\nimport { SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger } from 'erp-miniapp-ui/sidebar';\nimport {\n  BarChart3Icon,\n  BoxesIcon,\n  ChevronsUpDownIcon,\n  LayoutDashboardIcon,\n  LogOutIcon,\n  ReceiptIcon,\n  SettingsIcon,\n  ShoppingCartIcon,\n  UserIcon,\n  UsersIcon,\n} from 'lucide-react';",
+      "stories": {
+        "composed-appsidebar--default": {
+          "id": "composed-appsidebar--default",
+          "name": "Grouped",
+          "snippet": "const Default = () => (\n  <AppSidebar\n    groups={[\n      {\n        label: \"Overview\",\n        items: [\n          {\n            value: \"dashboard\",\n            label: \"Dashboard\",\n            href: \"#dashboard\",\n            icon: <LayoutDashboardIcon />,\n          },\n          {\n            value: \"reports\",\n            label: \"Reports\",\n            href: \"#reports\",\n            icon: <BarChart3Icon />,\n          },\n        ],\n      },\n      {\n        label: \"Operations\",\n        items: [\n          {\n            value: \"sales\",\n            label: \"Sales\",\n            icon: <ShoppingCartIcon />,\n            items: [\n              { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n              { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n            ],\n          },\n          {\n            value: \"inventory\",\n            label: \"Inventory\",\n            icon: <BoxesIcon />,\n            items: [\n              { value: \"products\", label: \"Products\", href: \"#products\" },\n              { value: \"stock\", label: \"Stock\", href: \"#stock\" },\n            ],\n          },\n          {\n            value: \"invoices\",\n            label: \"Invoices\",\n            href: \"#invoices\",\n            icon: <ReceiptIcon />,\n          },\n          {\n            value: \"customers\",\n            label: \"Customers\",\n            href: \"#customers\",\n            icon: <UsersIcon />,\n            disabled: true,\n          },\n        ],\n      },\n      {\n        items: [\n          {\n            value: \"settings\",\n            label: \"Settings\",\n            href: \"#settings\",\n            icon: <SettingsIcon />,\n          },\n        ],\n      },\n    ]}\n    activeValue=\"dashboard\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <AppSidebar",
+            {
+              "kind": "attr",
+              "arg": "groups",
+              "text": "\n    groups={[\n      {\n        label: \"Overview\",\n        items: [\n          {\n            value: \"dashboard\",\n            label: \"Dashboard\",\n            href: \"#dashboard\",\n            icon: <LayoutDashboardIcon />,\n          },\n          {\n            value: \"reports\",\n            label: \"Reports\",\n            href: \"#reports\",\n            icon: <BarChart3Icon />,\n          },\n        ],\n      },\n      {\n        label: \"Operations\",\n        items: [\n          {\n            value: \"sales\",\n            label: \"Sales\",\n            icon: <ShoppingCartIcon />,\n            items: [\n              { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n              { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n            ],\n          },\n          {\n            value: \"inventory\",\n            label: \"Inventory\",\n            icon: <BoxesIcon />,\n            items: [\n              { value: \"products\", label: \"Products\", href: \"#products\" },\n              { value: \"stock\", label: \"Stock\", href: \"#stock\" },\n            ],\n          },\n          {\n            value: \"invoices\",\n            label: \"Invoices\",\n            href: \"#invoices\",\n            icon: <ReceiptIcon />,\n          },\n          {\n            value: \"customers\",\n            label: \"Customers\",\n            href: \"#customers\",\n            icon: <UsersIcon />,\n            disabled: true,\n          },\n        ],\n      },\n      {\n        items: [\n          {\n            value: \"settings\",\n            label: \"Settings\",\n            href: \"#settings\",\n            icon: <SettingsIcon />,\n          },\n        ],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "activeValue",
+              "text": "\n    activeValue=\"dashboard\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "groups",
+                "activeValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Entries in labelled groups; a group without `label` has no heading. A `disabled` entry stays\nvisible but cannot be reached.",
+          "summary": "for the main navigation of an app"
+        },
+        "composed-appsidebar--with-submenus": {
+          "id": "composed-appsidebar--with-submenus",
+          "name": "With Submenus",
+          "snippet": "const WithSubmenus = () => (\n  <AppSidebar\n    groups={[\n      {\n        label: \"Overview\",\n        items: [\n          {\n            value: \"dashboard\",\n            label: \"Dashboard\",\n            href: \"#dashboard\",\n            icon: <LayoutDashboardIcon />,\n          },\n          {\n            value: \"reports\",\n            label: \"Reports\",\n            href: \"#reports\",\n            icon: <BarChart3Icon />,\n          },\n        ],\n      },\n      {\n        label: \"Operations\",\n        items: [\n          {\n            value: \"sales\",\n            label: \"Sales\",\n            icon: <ShoppingCartIcon />,\n            items: [\n              { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n              { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n            ],\n          },\n          {\n            value: \"inventory\",\n            label: \"Inventory\",\n            icon: <BoxesIcon />,\n            items: [\n              { value: \"products\", label: \"Products\", href: \"#products\" },\n              { value: \"stock\", label: \"Stock\", href: \"#stock\" },\n            ],\n          },\n          {\n            value: \"invoices\",\n            label: \"Invoices\",\n            href: \"#invoices\",\n            icon: <ReceiptIcon />,\n          },\n          {\n            value: \"customers\",\n            label: \"Customers\",\n            href: \"#customers\",\n            icon: <UsersIcon />,\n            disabled: true,\n          },\n        ],\n      },\n      {\n        items: [\n          {\n            value: \"settings\",\n            label: \"Settings\",\n            href: \"#settings\",\n            icon: <SettingsIcon />,\n          },\n        ],\n      },\n    ]}\n  />\n);",
+          "template": [
+            "const WithSubmenus = () => (\n  <AppSidebar",
+            {
+              "kind": "attr",
+              "arg": "groups",
+              "text": "\n    groups={[\n      {\n        label: \"Overview\",\n        items: [\n          {\n            value: \"dashboard\",\n            label: \"Dashboard\",\n            href: \"#dashboard\",\n            icon: <LayoutDashboardIcon />,\n          },\n          {\n            value: \"reports\",\n            label: \"Reports\",\n            href: \"#reports\",\n            icon: <BarChart3Icon />,\n          },\n        ],\n      },\n      {\n        label: \"Operations\",\n        items: [\n          {\n            value: \"sales\",\n            label: \"Sales\",\n            icon: <ShoppingCartIcon />,\n            items: [\n              { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n              { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n            ],\n          },\n          {\n            value: \"inventory\",\n            label: \"Inventory\",\n            icon: <BoxesIcon />,\n            items: [\n              { value: \"products\", label: \"Products\", href: \"#products\" },\n              { value: \"stock\", label: \"Stock\", href: \"#stock\" },\n            ],\n          },\n          {\n            value: \"invoices\",\n            label: \"Invoices\",\n            href: \"#invoices\",\n            icon: <ReceiptIcon />,\n          },\n          {\n            value: \"customers\",\n            label: \"Customers\",\n            href: \"#customers\",\n            icon: <UsersIcon />,\n            disabled: true,\n          },\n        ],\n      },\n      {\n        items: [\n          {\n            value: \"settings\",\n            label: \"Settings\",\n            href: \"#settings\",\n            icon: <SettingsIcon />,\n          },\n        ],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "groups"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "An entry with `items` opens and closes a submenu of its pages instead of linking.",
+          "summary": "when sections have pages of their own"
+        },
+        "composed-appsidebar--active-item": {
+          "id": "composed-appsidebar--active-item",
+          "name": "Active Item",
+          "snippet": "const ActiveItem = () => (\n  <AppSidebar\n    groups={[\n      {\n        label: \"Overview\",\n        items: [\n          {\n            value: \"dashboard\",\n            label: \"Dashboard\",\n            href: \"#dashboard\",\n            icon: <LayoutDashboardIcon />,\n          },\n          {\n            value: \"reports\",\n            label: \"Reports\",\n            href: \"#reports\",\n            icon: <BarChart3Icon />,\n          },\n        ],\n      },\n      {\n        label: \"Operations\",\n        items: [\n          {\n            value: \"sales\",\n            label: \"Sales\",\n            icon: <ShoppingCartIcon />,\n            items: [\n              { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n              { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n            ],\n          },\n          {\n            value: \"inventory\",\n            label: \"Inventory\",\n            icon: <BoxesIcon />,\n            items: [\n              { value: \"products\", label: \"Products\", href: \"#products\" },\n              { value: \"stock\", label: \"Stock\", href: \"#stock\" },\n            ],\n          },\n          {\n            value: \"invoices\",\n            label: \"Invoices\",\n            href: \"#invoices\",\n            icon: <ReceiptIcon />,\n          },\n          {\n            value: \"customers\",\n            label: \"Customers\",\n            href: \"#customers\",\n            icon: <UsersIcon />,\n            disabled: true,\n          },\n        ],\n      },\n      {\n        items: [\n          {\n            value: \"settings\",\n            label: \"Settings\",\n            href: \"#settings\",\n            icon: <SettingsIcon />,\n          },\n        ],\n      },\n    ]}\n    activeValue=\"stock\"\n  />\n);",
+          "template": [
+            "const ActiveItem = () => (\n  <AppSidebar",
+            {
+              "kind": "attr",
+              "arg": "groups",
+              "text": "\n    groups={[\n      {\n        label: \"Overview\",\n        items: [\n          {\n            value: \"dashboard\",\n            label: \"Dashboard\",\n            href: \"#dashboard\",\n            icon: <LayoutDashboardIcon />,\n          },\n          {\n            value: \"reports\",\n            label: \"Reports\",\n            href: \"#reports\",\n            icon: <BarChart3Icon />,\n          },\n        ],\n      },\n      {\n        label: \"Operations\",\n        items: [\n          {\n            value: \"sales\",\n            label: \"Sales\",\n            icon: <ShoppingCartIcon />,\n            items: [\n              { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n              { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n            ],\n          },\n          {\n            value: \"inventory\",\n            label: \"Inventory\",\n            icon: <BoxesIcon />,\n            items: [\n              { value: \"products\", label: \"Products\", href: \"#products\" },\n              { value: \"stock\", label: \"Stock\", href: \"#stock\" },\n            ],\n          },\n          {\n            value: \"invoices\",\n            label: \"Invoices\",\n            href: \"#invoices\",\n            icon: <ReceiptIcon />,\n          },\n          {\n            value: \"customers\",\n            label: \"Customers\",\n            href: \"#customers\",\n            icon: <UsersIcon />,\n            disabled: true,\n          },\n        ],\n      },\n      {\n        items: [\n          {\n            value: \"settings\",\n            label: \"Settings\",\n            href: \"#settings\",\n            icon: <SettingsIcon />,\n          },\n        ],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "activeValue",
+              "text": "\n    activeValue=\"stock\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "groups",
+                "activeValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`activeValue` marks the current page with `aria-current=\"page\"`; when it is a submenu page, that\nsubmenu starts open.",
+          "summary": "to show where the user is"
+        },
+        "composed-appsidebar--active-item-change": {
+          "id": "composed-appsidebar--active-item-change",
+          "name": "Active Item Change",
+          "snippet": "const ActiveItemChange = (args) => {\n  const [activeValue, setActiveValue] = useState(args.activeValue)\n  return (\n    <AppSidebar\n      groups={[\n        {\n          label: \"Overview\",\n          items: [\n            {\n              value: \"dashboard\",\n              label: \"Dashboard\",\n              href: \"#dashboard\",\n              icon: <LayoutDashboardIcon />,\n            },\n            {\n              value: \"reports\",\n              label: \"Reports\",\n              href: \"#reports\",\n              icon: <BarChart3Icon />,\n            },\n          ],\n        },\n        {\n          label: \"Operations\",\n          items: [\n            {\n              value: \"sales\",\n              label: \"Sales\",\n              icon: <ShoppingCartIcon />,\n              items: [\n                { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n                { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n              ],\n            },\n            {\n              value: \"inventory\",\n              label: \"Inventory\",\n              icon: <BoxesIcon />,\n              items: [\n                { value: \"products\", label: \"Products\", href: \"#products\" },\n                { value: \"stock\", label: \"Stock\", href: \"#stock\" },\n              ],\n            },\n            {\n              value: \"invoices\",\n              label: \"Invoices\",\n              href: \"#invoices\",\n              icon: <ReceiptIcon />,\n            },\n            {\n              value: \"customers\",\n              label: \"Customers\",\n              href: \"#customers\",\n              icon: <UsersIcon />,\n              disabled: true,\n            },\n          ],\n        },\n        {\n          items: [\n            {\n              value: \"settings\",\n              label: \"Settings\",\n              href: \"#settings\",\n              icon: <SettingsIcon />,\n            },\n          ],\n        },\n      ]}\n      activeValue={activeValue}\n      footer={\n        <Button variant=\"outline\" onClick={() => setActiveValue(\"stock\")}>\n          Go to Stock\n        </Button>\n      }\n    />\n  )\n};",
+          "template": [
+            "const ActiveItemChange = (args) => {\n  const [activeValue, setActiveValue] = useState(args.activeValue)\n  return (\n    <AppSidebar",
+            {
+              "kind": "attr",
+              "arg": "groups",
+              "text": "\n      groups={[\n        {\n          label: \"Overview\",\n          items: [\n            {\n              value: \"dashboard\",\n              label: \"Dashboard\",\n              href: \"#dashboard\",\n              icon: <LayoutDashboardIcon />,\n            },\n            {\n              value: \"reports\",\n              label: \"Reports\",\n              href: \"#reports\",\n              icon: <BarChart3Icon />,\n            },\n          ],\n        },\n        {\n          label: \"Operations\",\n          items: [\n            {\n              value: \"sales\",\n              label: \"Sales\",\n              icon: <ShoppingCartIcon />,\n              items: [\n                { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n                { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n              ],\n            },\n            {\n              value: \"inventory\",\n              label: \"Inventory\",\n              icon: <BoxesIcon />,\n              items: [\n                { value: \"products\", label: \"Products\", href: \"#products\" },\n                { value: \"stock\", label: \"Stock\", href: \"#stock\" },\n              ],\n            },\n            {\n              value: \"invoices\",\n              label: \"Invoices\",\n              href: \"#invoices\",\n              icon: <ReceiptIcon />,\n            },\n            {\n              value: \"customers\",\n              label: \"Customers\",\n              href: \"#customers\",\n              icon: <UsersIcon />,\n              disabled: true,\n            },\n          ],\n        },\n        {\n          items: [\n            {\n              value: \"settings\",\n              label: \"Settings\",\n              href: \"#settings\",\n              icon: <SettingsIcon />,\n            },\n          ],\n        },\n      ]}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "activeValue",
+                "footer",
+                "groups"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      activeValue={activeValue}\n      footer={\n        <Button variant=\"outline\" onClick={() => setActiveValue(\"stock\")}>\n          Go to Stock\n        </Button>\n      }\n    />\n  )\n};"
+          ],
+          "description": "When `activeValue` changes to a page of a closed submenu, such as after browser back, that\nsubmenu opens.",
+          "summary": "when the current page changes from outside the sidebar"
+        },
+        "composed-appsidebar--collapsible-icon": {
+          "id": "composed-appsidebar--collapsible-icon",
+          "name": "Collapsible Icon",
+          "snippet": "const CollapsibleIcon = () => (\n  <AppSidebar\n    groups={[\n      {\n        label: \"Overview\",\n        items: [\n          {\n            value: \"dashboard\",\n            label: \"Dashboard\",\n            href: \"#dashboard\",\n            icon: <LayoutDashboardIcon />,\n          },\n          {\n            value: \"reports\",\n            label: \"Reports\",\n            href: \"#reports\",\n            icon: <BarChart3Icon />,\n          },\n        ],\n      },\n      {\n        label: \"Operations\",\n        items: [\n          {\n            value: \"sales\",\n            label: \"Sales\",\n            icon: <ShoppingCartIcon />,\n            items: [\n              { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n              { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n            ],\n          },\n          {\n            value: \"inventory\",\n            label: \"Inventory\",\n            icon: <BoxesIcon />,\n            items: [\n              { value: \"products\", label: \"Products\", href: \"#products\" },\n              { value: \"stock\", label: \"Stock\", href: \"#stock\" },\n            ],\n          },\n          {\n            value: \"invoices\",\n            label: \"Invoices\",\n            href: \"#invoices\",\n            icon: <ReceiptIcon />,\n          },\n          {\n            value: \"customers\",\n            label: \"Customers\",\n            href: \"#customers\",\n            icon: <UsersIcon />,\n            disabled: true,\n          },\n        ],\n      },\n      {\n        items: [\n          {\n            value: \"settings\",\n            label: \"Settings\",\n            href: \"#settings\",\n            icon: <SettingsIcon />,\n          },\n        ],\n      },\n    ]}\n    activeValue=\"dashboard\"\n  />\n);",
+          "template": [
+            "const CollapsibleIcon = () => (\n  <AppSidebar",
+            {
+              "kind": "attr",
+              "arg": "groups",
+              "text": "\n    groups={[\n      {\n        label: \"Overview\",\n        items: [\n          {\n            value: \"dashboard\",\n            label: \"Dashboard\",\n            href: \"#dashboard\",\n            icon: <LayoutDashboardIcon />,\n          },\n          {\n            value: \"reports\",\n            label: \"Reports\",\n            href: \"#reports\",\n            icon: <BarChart3Icon />,\n          },\n        ],\n      },\n      {\n        label: \"Operations\",\n        items: [\n          {\n            value: \"sales\",\n            label: \"Sales\",\n            icon: <ShoppingCartIcon />,\n            items: [\n              { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n              { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n            ],\n          },\n          {\n            value: \"inventory\",\n            label: \"Inventory\",\n            icon: <BoxesIcon />,\n            items: [\n              { value: \"products\", label: \"Products\", href: \"#products\" },\n              { value: \"stock\", label: \"Stock\", href: \"#stock\" },\n            ],\n          },\n          {\n            value: \"invoices\",\n            label: \"Invoices\",\n            href: \"#invoices\",\n            icon: <ReceiptIcon />,\n          },\n          {\n            value: \"customers\",\n            label: \"Customers\",\n            href: \"#customers\",\n            icon: <UsersIcon />,\n            disabled: true,\n          },\n        ],\n      },\n      {\n        items: [\n          {\n            value: \"settings\",\n            label: \"Settings\",\n            href: \"#settings\",\n            icon: <SettingsIcon />,\n          },\n        ],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "activeValue",
+              "text": "\n    activeValue=\"dashboard\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "groups",
+                "activeValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`collapsible=\"icon\"` (the default) shrinks to an icon rail: group labels and submenus hide and\neach icon names its entry in a tooltip. With no `header` the trigger sits above the footer, on the\nmenu icon column, in both states; with one it moves to the end of the header row when expanded.",
+          "summary": "when users want more room but quick access to every section"
+        },
+        "composed-appsidebar--hide-trigger": {
+          "id": "composed-appsidebar--hide-trigger",
+          "name": "Hide Trigger",
+          "snippet": "const HideTrigger = () => (\n  <AppSidebar\n    groups={[\n      {\n        label: \"Overview\",\n        items: [\n          {\n            value: \"dashboard\",\n            label: \"Dashboard\",\n            href: \"#dashboard\",\n            icon: <LayoutDashboardIcon />,\n          },\n          {\n            value: \"reports\",\n            label: \"Reports\",\n            href: \"#reports\",\n            icon: <BarChart3Icon />,\n          },\n        ],\n      },\n      {\n        label: \"Operations\",\n        items: [\n          {\n            value: \"sales\",\n            label: \"Sales\",\n            icon: <ShoppingCartIcon />,\n            items: [\n              { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n              { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n            ],\n          },\n          {\n            value: \"inventory\",\n            label: \"Inventory\",\n            icon: <BoxesIcon />,\n            items: [\n              { value: \"products\", label: \"Products\", href: \"#products\" },\n              { value: \"stock\", label: \"Stock\", href: \"#stock\" },\n            ],\n          },\n          {\n            value: \"invoices\",\n            label: \"Invoices\",\n            href: \"#invoices\",\n            icon: <ReceiptIcon />,\n          },\n          {\n            value: \"customers\",\n            label: \"Customers\",\n            href: \"#customers\",\n            icon: <UsersIcon />,\n            disabled: true,\n          },\n        ],\n      },\n      {\n        items: [\n          {\n            value: \"settings\",\n            label: \"Settings\",\n            href: \"#settings\",\n            icon: <SettingsIcon />,\n          },\n        ],\n      },\n    ]}\n    activeValue=\"dashboard\"\n    showTrigger={false}\n  />\n);",
+          "template": [
+            "const HideTrigger = () => (\n  <AppSidebar",
+            {
+              "kind": "attr",
+              "arg": "groups",
+              "text": "\n    groups={[\n      {\n        label: \"Overview\",\n        items: [\n          {\n            value: \"dashboard\",\n            label: \"Dashboard\",\n            href: \"#dashboard\",\n            icon: <LayoutDashboardIcon />,\n          },\n          {\n            value: \"reports\",\n            label: \"Reports\",\n            href: \"#reports\",\n            icon: <BarChart3Icon />,\n          },\n        ],\n      },\n      {\n        label: \"Operations\",\n        items: [\n          {\n            value: \"sales\",\n            label: \"Sales\",\n            icon: <ShoppingCartIcon />,\n            items: [\n              { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n              { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n            ],\n          },\n          {\n            value: \"inventory\",\n            label: \"Inventory\",\n            icon: <BoxesIcon />,\n            items: [\n              { value: \"products\", label: \"Products\", href: \"#products\" },\n              { value: \"stock\", label: \"Stock\", href: \"#stock\" },\n            ],\n          },\n          {\n            value: \"invoices\",\n            label: \"Invoices\",\n            href: \"#invoices\",\n            icon: <ReceiptIcon />,\n          },\n          {\n            value: \"customers\",\n            label: \"Customers\",\n            href: \"#customers\",\n            icon: <UsersIcon />,\n            disabled: true,\n          },\n        ],\n      },\n      {\n        items: [\n          {\n            value: \"settings\",\n            label: \"Settings\",\n            href: \"#settings\",\n            icon: <SettingsIcon />,\n          },\n        ],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "activeValue",
+              "text": "\n    activeValue=\"dashboard\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showTrigger",
+              "text": "\n    showTrigger={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "groups",
+                "activeValue",
+                "showTrigger"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`showTrigger={false}` leaves out the collapse trigger, such as when the page header has its own;\nthe edge rail and Ctrl+B still toggle the sidebar.",
+          "summary": "when the app places the toggle elsewhere"
+        },
+        "composed-appsidebar--trigger-labels": {
+          "id": "composed-appsidebar--trigger-labels",
+          "name": "Trigger Labels",
+          "snippet": "const TriggerLabels = () => (\n  <AppSidebar\n    groups={[\n      {\n        label: \"Overview\",\n        items: [\n          {\n            value: \"dashboard\",\n            label: \"Dashboard\",\n            href: \"#dashboard\",\n            icon: <LayoutDashboardIcon />,\n          },\n          {\n            value: \"reports\",\n            label: \"Reports\",\n            href: \"#reports\",\n            icon: <BarChart3Icon />,\n          },\n        ],\n      },\n      {\n        label: \"Operations\",\n        items: [\n          {\n            value: \"sales\",\n            label: \"Sales\",\n            icon: <ShoppingCartIcon />,\n            items: [\n              { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n              { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n            ],\n          },\n          {\n            value: \"inventory\",\n            label: \"Inventory\",\n            icon: <BoxesIcon />,\n            items: [\n              { value: \"products\", label: \"Products\", href: \"#products\" },\n              { value: \"stock\", label: \"Stock\", href: \"#stock\" },\n            ],\n          },\n          {\n            value: \"invoices\",\n            label: \"Invoices\",\n            href: \"#invoices\",\n            icon: <ReceiptIcon />,\n          },\n          {\n            value: \"customers\",\n            label: \"Customers\",\n            href: \"#customers\",\n            icon: <UsersIcon />,\n            disabled: true,\n          },\n        ],\n      },\n      {\n        items: [\n          {\n            value: \"settings\",\n            label: \"Settings\",\n            href: \"#settings\",\n            icon: <SettingsIcon />,\n          },\n        ],\n      },\n    ]}\n    activeValue=\"dashboard\"\n    triggerLabels={{ collapse: \"Thu gọn\", expand: \"Mở rộng\" }}\n  />\n);",
+          "template": [
+            "const TriggerLabels = () => (\n  <AppSidebar",
+            {
+              "kind": "attr",
+              "arg": "groups",
+              "text": "\n    groups={[\n      {\n        label: \"Overview\",\n        items: [\n          {\n            value: \"dashboard\",\n            label: \"Dashboard\",\n            href: \"#dashboard\",\n            icon: <LayoutDashboardIcon />,\n          },\n          {\n            value: \"reports\",\n            label: \"Reports\",\n            href: \"#reports\",\n            icon: <BarChart3Icon />,\n          },\n        ],\n      },\n      {\n        label: \"Operations\",\n        items: [\n          {\n            value: \"sales\",\n            label: \"Sales\",\n            icon: <ShoppingCartIcon />,\n            items: [\n              { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n              { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n            ],\n          },\n          {\n            value: \"inventory\",\n            label: \"Inventory\",\n            icon: <BoxesIcon />,\n            items: [\n              { value: \"products\", label: \"Products\", href: \"#products\" },\n              { value: \"stock\", label: \"Stock\", href: \"#stock\" },\n            ],\n          },\n          {\n            value: \"invoices\",\n            label: \"Invoices\",\n            href: \"#invoices\",\n            icon: <ReceiptIcon />,\n          },\n          {\n            value: \"customers\",\n            label: \"Customers\",\n            href: \"#customers\",\n            icon: <UsersIcon />,\n            disabled: true,\n          },\n        ],\n      },\n      {\n        items: [\n          {\n            value: \"settings\",\n            label: \"Settings\",\n            href: \"#settings\",\n            icon: <SettingsIcon />,\n          },\n        ],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "activeValue",
+              "text": "\n    activeValue=\"dashboard\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "triggerLabels",
+              "text": "\n    triggerLabels={{ collapse: \"Thu gọn\", expand: \"Mở rộng\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "groups",
+                "activeValue",
+                "triggerLabels"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`triggerLabels` changes the text of the bottom trigger entry, such as for a translated app; the\nexpand text is its tooltip in the icon rail.",
+          "summary": "to translate the collapse entry"
+        },
+        "composed-appsidebar--right-side": {
+          "id": "composed-appsidebar--right-side",
+          "name": "Right Side",
+          "snippet": "const RightSide = () => (\n  <AppSidebar\n    groups={[\n      {\n        label: \"Overview\",\n        items: [\n          {\n            value: \"dashboard\",\n            label: \"Dashboard\",\n            href: \"#dashboard\",\n            icon: <LayoutDashboardIcon />,\n          },\n          {\n            value: \"reports\",\n            label: \"Reports\",\n            href: \"#reports\",\n            icon: <BarChart3Icon />,\n          },\n        ],\n      },\n      {\n        label: \"Operations\",\n        items: [\n          {\n            value: \"sales\",\n            label: \"Sales\",\n            icon: <ShoppingCartIcon />,\n            items: [\n              { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n              { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n            ],\n          },\n          {\n            value: \"inventory\",\n            label: \"Inventory\",\n            icon: <BoxesIcon />,\n            items: [\n              { value: \"products\", label: \"Products\", href: \"#products\" },\n              { value: \"stock\", label: \"Stock\", href: \"#stock\" },\n            ],\n          },\n          {\n            value: \"invoices\",\n            label: \"Invoices\",\n            href: \"#invoices\",\n            icon: <ReceiptIcon />,\n          },\n          {\n            value: \"customers\",\n            label: \"Customers\",\n            href: \"#customers\",\n            icon: <UsersIcon />,\n            disabled: true,\n          },\n        ],\n      },\n      {\n        items: [\n          {\n            value: \"settings\",\n            label: \"Settings\",\n            href: \"#settings\",\n            icon: <SettingsIcon />,\n          },\n        ],\n      },\n    ]}\n    activeValue=\"dashboard\"\n    side=\"right\"\n  />\n);",
+          "template": [
+            "const RightSide = () => (\n  <AppSidebar",
+            {
+              "kind": "attr",
+              "arg": "groups",
+              "text": "\n    groups={[\n      {\n        label: \"Overview\",\n        items: [\n          {\n            value: \"dashboard\",\n            label: \"Dashboard\",\n            href: \"#dashboard\",\n            icon: <LayoutDashboardIcon />,\n          },\n          {\n            value: \"reports\",\n            label: \"Reports\",\n            href: \"#reports\",\n            icon: <BarChart3Icon />,\n          },\n        ],\n      },\n      {\n        label: \"Operations\",\n        items: [\n          {\n            value: \"sales\",\n            label: \"Sales\",\n            icon: <ShoppingCartIcon />,\n            items: [\n              { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n              { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n            ],\n          },\n          {\n            value: \"inventory\",\n            label: \"Inventory\",\n            icon: <BoxesIcon />,\n            items: [\n              { value: \"products\", label: \"Products\", href: \"#products\" },\n              { value: \"stock\", label: \"Stock\", href: \"#stock\" },\n            ],\n          },\n          {\n            value: \"invoices\",\n            label: \"Invoices\",\n            href: \"#invoices\",\n            icon: <ReceiptIcon />,\n          },\n          {\n            value: \"customers\",\n            label: \"Customers\",\n            href: \"#customers\",\n            icon: <UsersIcon />,\n            disabled: true,\n          },\n        ],\n      },\n      {\n        items: [\n          {\n            value: \"settings\",\n            label: \"Settings\",\n            href: \"#settings\",\n            icon: <SettingsIcon />,\n          },\n        ],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "activeValue",
+              "text": "\n    activeValue=\"dashboard\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "side",
+              "text": "\n    side=\"right\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "groups",
+                "activeValue",
+                "side"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`side=\"right\"` puts the sidebar on the right edge; the trigger stays at the end of the header row\nand above the footer in the rail.",
+          "summary": "for right-to-left reading or a secondary navigation"
+        },
+        "composed-appsidebar--inset": {
+          "id": "composed-appsidebar--inset",
+          "name": "Inset",
+          "snippet": "const Inset = () => (\n  <AppSidebar\n    groups={[\n      {\n        label: \"Overview\",\n        items: [\n          {\n            value: \"dashboard\",\n            label: \"Dashboard\",\n            href: \"#dashboard\",\n            icon: <LayoutDashboardIcon />,\n          },\n          {\n            value: \"reports\",\n            label: \"Reports\",\n            href: \"#reports\",\n            icon: <BarChart3Icon />,\n          },\n        ],\n      },\n      {\n        label: \"Operations\",\n        items: [\n          {\n            value: \"sales\",\n            label: \"Sales\",\n            icon: <ShoppingCartIcon />,\n            items: [\n              { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n              { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n            ],\n          },\n          {\n            value: \"inventory\",\n            label: \"Inventory\",\n            icon: <BoxesIcon />,\n            items: [\n              { value: \"products\", label: \"Products\", href: \"#products\" },\n              { value: \"stock\", label: \"Stock\", href: \"#stock\" },\n            ],\n          },\n          {\n            value: \"invoices\",\n            label: \"Invoices\",\n            href: \"#invoices\",\n            icon: <ReceiptIcon />,\n          },\n          {\n            value: \"customers\",\n            label: \"Customers\",\n            href: \"#customers\",\n            icon: <UsersIcon />,\n            disabled: true,\n          },\n        ],\n      },\n      {\n        items: [\n          {\n            value: \"settings\",\n            label: \"Settings\",\n            href: \"#settings\",\n            icon: <SettingsIcon />,\n          },\n        ],\n      },\n    ]}\n    activeValue=\"dashboard\"\n    variant=\"inset\"\n  />\n);",
+          "template": [
+            "const Inset = () => (\n  <AppSidebar",
+            {
+              "kind": "attr",
+              "arg": "groups",
+              "text": "\n    groups={[\n      {\n        label: \"Overview\",\n        items: [\n          {\n            value: \"dashboard\",\n            label: \"Dashboard\",\n            href: \"#dashboard\",\n            icon: <LayoutDashboardIcon />,\n          },\n          {\n            value: \"reports\",\n            label: \"Reports\",\n            href: \"#reports\",\n            icon: <BarChart3Icon />,\n          },\n        ],\n      },\n      {\n        label: \"Operations\",\n        items: [\n          {\n            value: \"sales\",\n            label: \"Sales\",\n            icon: <ShoppingCartIcon />,\n            items: [\n              { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n              { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n            ],\n          },\n          {\n            value: \"inventory\",\n            label: \"Inventory\",\n            icon: <BoxesIcon />,\n            items: [\n              { value: \"products\", label: \"Products\", href: \"#products\" },\n              { value: \"stock\", label: \"Stock\", href: \"#stock\" },\n            ],\n          },\n          {\n            value: \"invoices\",\n            label: \"Invoices\",\n            href: \"#invoices\",\n            icon: <ReceiptIcon />,\n          },\n          {\n            value: \"customers\",\n            label: \"Customers\",\n            href: \"#customers\",\n            icon: <UsersIcon />,\n            disabled: true,\n          },\n        ],\n      },\n      {\n        items: [\n          {\n            value: \"settings\",\n            label: \"Settings\",\n            href: \"#settings\",\n            icon: <SettingsIcon />,\n          },\n        ],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "activeValue",
+              "text": "\n    activeValue=\"dashboard\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"inset\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "groups",
+                "activeValue",
+                "variant"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`variant=\"inset\"` frames the page content as a card beside the navigation.",
+          "summary": "to frame the page content as a card"
+        },
+        "composed-appsidebar--floating": {
+          "id": "composed-appsidebar--floating",
+          "name": "Floating",
+          "snippet": "const Floating = () => (\n  <AppSidebar\n    groups={[\n      {\n        label: \"Overview\",\n        items: [\n          {\n            value: \"dashboard\",\n            label: \"Dashboard\",\n            href: \"#dashboard\",\n            icon: <LayoutDashboardIcon />,\n          },\n          {\n            value: \"reports\",\n            label: \"Reports\",\n            href: \"#reports\",\n            icon: <BarChart3Icon />,\n          },\n        ],\n      },\n      {\n        label: \"Operations\",\n        items: [\n          {\n            value: \"sales\",\n            label: \"Sales\",\n            icon: <ShoppingCartIcon />,\n            items: [\n              { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n              { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n            ],\n          },\n          {\n            value: \"inventory\",\n            label: \"Inventory\",\n            icon: <BoxesIcon />,\n            items: [\n              { value: \"products\", label: \"Products\", href: \"#products\" },\n              { value: \"stock\", label: \"Stock\", href: \"#stock\" },\n            ],\n          },\n          {\n            value: \"invoices\",\n            label: \"Invoices\",\n            href: \"#invoices\",\n            icon: <ReceiptIcon />,\n          },\n          {\n            value: \"customers\",\n            label: \"Customers\",\n            href: \"#customers\",\n            icon: <UsersIcon />,\n            disabled: true,\n          },\n        ],\n      },\n      {\n        items: [\n          {\n            value: \"settings\",\n            label: \"Settings\",\n            href: \"#settings\",\n            icon: <SettingsIcon />,\n          },\n        ],\n      },\n    ]}\n    activeValue=\"dashboard\"\n    variant=\"floating\"\n  />\n);",
+          "template": [
+            "const Floating = () => (\n  <AppSidebar",
+            {
+              "kind": "attr",
+              "arg": "groups",
+              "text": "\n    groups={[\n      {\n        label: \"Overview\",\n        items: [\n          {\n            value: \"dashboard\",\n            label: \"Dashboard\",\n            href: \"#dashboard\",\n            icon: <LayoutDashboardIcon />,\n          },\n          {\n            value: \"reports\",\n            label: \"Reports\",\n            href: \"#reports\",\n            icon: <BarChart3Icon />,\n          },\n        ],\n      },\n      {\n        label: \"Operations\",\n        items: [\n          {\n            value: \"sales\",\n            label: \"Sales\",\n            icon: <ShoppingCartIcon />,\n            items: [\n              { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n              { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n            ],\n          },\n          {\n            value: \"inventory\",\n            label: \"Inventory\",\n            icon: <BoxesIcon />,\n            items: [\n              { value: \"products\", label: \"Products\", href: \"#products\" },\n              { value: \"stock\", label: \"Stock\", href: \"#stock\" },\n            ],\n          },\n          {\n            value: \"invoices\",\n            label: \"Invoices\",\n            href: \"#invoices\",\n            icon: <ReceiptIcon />,\n          },\n          {\n            value: \"customers\",\n            label: \"Customers\",\n            href: \"#customers\",\n            icon: <UsersIcon />,\n            disabled: true,\n          },\n        ],\n      },\n      {\n        items: [\n          {\n            value: \"settings\",\n            label: \"Settings\",\n            href: \"#settings\",\n            icon: <SettingsIcon />,\n          },\n        ],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "activeValue",
+              "text": "\n    activeValue=\"dashboard\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"floating\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "groups",
+                "activeValue",
+                "variant"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`variant=\"floating\"` detaches the sidebar into a rounded panel.",
+          "summary": "for lighter, card-like layouts"
+        },
+        "composed-appsidebar--header-footer-slots": {
+          "id": "composed-appsidebar--header-footer-slots",
+          "name": "Header and Footer Slots",
+          "snippet": "const HeaderFooterSlots = () => (\n  <AppSidebar\n    groups={[\n      {\n        label: \"Overview\",\n        items: [\n          {\n            value: \"dashboard\",\n            label: \"Dashboard\",\n            href: \"#dashboard\",\n            icon: <LayoutDashboardIcon />,\n          },\n          {\n            value: \"reports\",\n            label: \"Reports\",\n            href: \"#reports\",\n            icon: <BarChart3Icon />,\n          },\n        ],\n      },\n      {\n        label: \"Operations\",\n        items: [\n          {\n            value: \"sales\",\n            label: \"Sales\",\n            icon: <ShoppingCartIcon />,\n            items: [\n              { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n              { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n            ],\n          },\n          {\n            value: \"inventory\",\n            label: \"Inventory\",\n            icon: <BoxesIcon />,\n            items: [\n              { value: \"products\", label: \"Products\", href: \"#products\" },\n              { value: \"stock\", label: \"Stock\", href: \"#stock\" },\n            ],\n          },\n          {\n            value: \"invoices\",\n            label: \"Invoices\",\n            href: \"#invoices\",\n            icon: <ReceiptIcon />,\n          },\n          {\n            value: \"customers\",\n            label: \"Customers\",\n            href: \"#customers\",\n            icon: <UsersIcon />,\n            disabled: true,\n          },\n        ],\n      },\n      {\n        items: [\n          {\n            value: \"settings\",\n            label: \"Settings\",\n            href: \"#settings\",\n            icon: <SettingsIcon />,\n          },\n        ],\n      },\n    ]}\n    activeValue=\"dashboard\"\n    header={<SidebarMenu>\n      <SidebarMenuItem>\n        <DropdownMenu>\n          <DropdownMenuTrigger render={<SidebarMenuButton size=\"lg\" />}>\n            <Avatar className=\"rounded-lg\">\n              <AvatarFallback className=\"rounded-lg\">AC</AvatarFallback>\n            </Avatar>\n            <div className=\"grid flex-1 text-left text-sm leading-tight\">\n              <span className=\"truncate font-medium\">Acme Inc</span>\n              <span className=\"truncate text-xs\">Enterprise</span>\n            </div>\n            <ChevronsUpDownIcon className=\"ml-auto\" />\n          </DropdownMenuTrigger>\n          <DropdownMenuContent align=\"start\" className=\"min-w-56\">\n            <DropdownMenuGroup>\n              <DropdownMenuLabel>Teams</DropdownMenuLabel>\n              <DropdownMenuItem>Acme Inc</DropdownMenuItem>\n              <DropdownMenuItem>Acme Corp.</DropdownMenuItem>\n            </DropdownMenuGroup>\n          </DropdownMenuContent>\n        </DropdownMenu>\n      </SidebarMenuItem>\n    </SidebarMenu>}\n    footer={<SidebarMenu>\n      <SidebarMenuItem>\n        <DropdownMenu>\n          <DropdownMenuTrigger render={<SidebarMenuButton size=\"lg\" />}>\n            <Avatar>\n              <AvatarFallback>LN</AvatarFallback>\n            </Avatar>\n            <div className=\"grid flex-1 text-left text-sm leading-tight\">\n              <span className=\"truncate font-medium\">Lan Nguyen</span>\n              <span className=\"truncate text-xs\">lan@acme.vn</span>\n            </div>\n            <ChevronsUpDownIcon className=\"ml-auto\" />\n          </DropdownMenuTrigger>\n          <DropdownMenuContent align=\"end\" side=\"top\" className=\"min-w-56\">\n            <DropdownMenuItem>\n              <UserIcon />\n              Account\n            </DropdownMenuItem>\n            <DropdownMenuSeparator />\n            <DropdownMenuItem>\n              <LogOutIcon />\n              Log out\n            </DropdownMenuItem>\n          </DropdownMenuContent>\n        </DropdownMenu>\n      </SidebarMenuItem>\n    </SidebarMenu>}\n  />\n);",
+          "template": [
+            "const HeaderFooterSlots = () => (\n  <AppSidebar",
+            {
+              "kind": "attr",
+              "arg": "groups",
+              "text": "\n    groups={[\n      {\n        label: \"Overview\",\n        items: [\n          {\n            value: \"dashboard\",\n            label: \"Dashboard\",\n            href: \"#dashboard\",\n            icon: <LayoutDashboardIcon />,\n          },\n          {\n            value: \"reports\",\n            label: \"Reports\",\n            href: \"#reports\",\n            icon: <BarChart3Icon />,\n          },\n        ],\n      },\n      {\n        label: \"Operations\",\n        items: [\n          {\n            value: \"sales\",\n            label: \"Sales\",\n            icon: <ShoppingCartIcon />,\n            items: [\n              { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n              { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n            ],\n          },\n          {\n            value: \"inventory\",\n            label: \"Inventory\",\n            icon: <BoxesIcon />,\n            items: [\n              { value: \"products\", label: \"Products\", href: \"#products\" },\n              { value: \"stock\", label: \"Stock\", href: \"#stock\" },\n            ],\n          },\n          {\n            value: \"invoices\",\n            label: \"Invoices\",\n            href: \"#invoices\",\n            icon: <ReceiptIcon />,\n          },\n          {\n            value: \"customers\",\n            label: \"Customers\",\n            href: \"#customers\",\n            icon: <UsersIcon />,\n            disabled: true,\n          },\n        ],\n      },\n      {\n        items: [\n          {\n            value: \"settings\",\n            label: \"Settings\",\n            href: \"#settings\",\n            icon: <SettingsIcon />,\n          },\n        ],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "activeValue",
+              "text": "\n    activeValue=\"dashboard\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "header",
+              "text": "\n    header={<SidebarMenu>\n      <SidebarMenuItem>\n        <DropdownMenu>\n          <DropdownMenuTrigger render={<SidebarMenuButton size=\"lg\" />}>\n            <Avatar className=\"rounded-lg\">\n              <AvatarFallback className=\"rounded-lg\">AC</AvatarFallback>\n            </Avatar>\n            <div className=\"grid flex-1 text-left text-sm leading-tight\">\n              <span className=\"truncate font-medium\">Acme Inc</span>\n              <span className=\"truncate text-xs\">Enterprise</span>\n            </div>\n            <ChevronsUpDownIcon className=\"ml-auto\" />\n          </DropdownMenuTrigger>\n          <DropdownMenuContent align=\"start\" className=\"min-w-56\">\n            <DropdownMenuGroup>\n              <DropdownMenuLabel>Teams</DropdownMenuLabel>\n              <DropdownMenuItem>Acme Inc</DropdownMenuItem>\n              <DropdownMenuItem>Acme Corp.</DropdownMenuItem>\n            </DropdownMenuGroup>\n          </DropdownMenuContent>\n        </DropdownMenu>\n      </SidebarMenuItem>\n    </SidebarMenu>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "footer",
+              "text": "\n    footer={<SidebarMenu>\n      <SidebarMenuItem>\n        <DropdownMenu>\n          <DropdownMenuTrigger render={<SidebarMenuButton size=\"lg\" />}>\n            <Avatar>\n              <AvatarFallback>LN</AvatarFallback>\n            </Avatar>\n            <div className=\"grid flex-1 text-left text-sm leading-tight\">\n              <span className=\"truncate font-medium\">Lan Nguyen</span>\n              <span className=\"truncate text-xs\">lan@acme.vn</span>\n            </div>\n            <ChevronsUpDownIcon className=\"ml-auto\" />\n          </DropdownMenuTrigger>\n          <DropdownMenuContent align=\"end\" side=\"top\" className=\"min-w-56\">\n            <DropdownMenuItem>\n              <UserIcon />\n              Account\n            </DropdownMenuItem>\n            <DropdownMenuSeparator />\n            <DropdownMenuItem>\n              <LogOutIcon />\n              Log out\n            </DropdownMenuItem>\n          </DropdownMenuContent>\n        </DropdownMenu>\n      </SidebarMenuItem>\n    </SidebarMenu>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "groups",
+                "activeValue",
+                "header",
+                "footer"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`header` and `footer` take any content; here a team switcher and a user menu built from\nDropdownMenu and Avatar inside a `SidebarMenu`. The trigger sits beside the team switcher when\nexpanded and above the user menu in the icon rail.",
+          "summary": "for a team switcher above and a user menu below the navigation"
+        },
+        "composed-appsidebar--with-badges": {
+          "id": "composed-appsidebar--with-badges",
+          "name": "With Badges",
+          "snippet": "const WithBadges = () => (\n  <AppSidebar\n    activeValue=\"inbox\"\n    groups={[\n      {\n        label: \"Work\",\n        items: [\n          {\n            value: \"inbox\",\n            label: \"Approvals\",\n            href: \"#approvals\",\n            icon: <ReceiptIcon />,\n            badge: 12,\n          },\n          {\n            value: \"orders\",\n            label: \"Orders\",\n            href: \"#orders\",\n            icon: <ShoppingCartIcon />,\n            badge: \"New\",\n          },\n          {\n            value: \"reports\",\n            label: \"Reports\",\n            href: \"#reports\",\n            icon: <BarChart3Icon />,\n          },\n        ],\n      },\n    ]}\n  />\n);",
+          "template": [
+            "const WithBadges = () => (\n  <AppSidebar",
+            {
+              "kind": "attr",
+              "arg": "activeValue",
+              "text": "\n    activeValue=\"inbox\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "groups",
+              "text": "\n    groups={[\n      {\n        label: \"Work\",\n        items: [\n          {\n            value: \"inbox\",\n            label: \"Approvals\",\n            href: \"#approvals\",\n            icon: <ReceiptIcon />,\n            badge: 12,\n          },\n          {\n            value: \"orders\",\n            label: \"Orders\",\n            href: \"#orders\",\n            icon: <ShoppingCartIcon />,\n            badge: \"New\",\n          },\n          {\n            value: \"reports\",\n            label: \"Reports\",\n            href: \"#reports\",\n            icon: <BarChart3Icon />,\n          },\n        ],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "activeValue",
+                "groups"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`badge` shows a count or short status on the right of an entry, such as orders waiting.",
+          "summary": "to show unread or pending counts next to an entry"
+        },
+        "composed-appsidebar--mobile": {
+          "id": "composed-appsidebar--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <AppSidebar\n    groups={[\n      {\n        label: \"Overview\",\n        items: [\n          {\n            value: \"dashboard\",\n            label: \"Dashboard\",\n            href: \"#dashboard\",\n            icon: <LayoutDashboardIcon />,\n          },\n          {\n            value: \"reports\",\n            label: \"Reports\",\n            href: \"#reports\",\n            icon: <BarChart3Icon />,\n          },\n        ],\n      },\n      {\n        label: \"Operations\",\n        items: [\n          {\n            value: \"sales\",\n            label: \"Sales\",\n            icon: <ShoppingCartIcon />,\n            items: [\n              { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n              { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n            ],\n          },\n          {\n            value: \"inventory\",\n            label: \"Inventory\",\n            icon: <BoxesIcon />,\n            items: [\n              { value: \"products\", label: \"Products\", href: \"#products\" },\n              { value: \"stock\", label: \"Stock\", href: \"#stock\" },\n            ],\n          },\n          {\n            value: \"invoices\",\n            label: \"Invoices\",\n            href: \"#invoices\",\n            icon: <ReceiptIcon />,\n          },\n          {\n            value: \"customers\",\n            label: \"Customers\",\n            href: \"#customers\",\n            icon: <UsersIcon />,\n            disabled: true,\n          },\n        ],\n      },\n      {\n        items: [\n          {\n            value: \"settings\",\n            label: \"Settings\",\n            href: \"#settings\",\n            icon: <SettingsIcon />,\n          },\n        ],\n      },\n    ]}\n    activeValue=\"dashboard\"\n    renderLink={(item) => (\n      <a href={item.href} onClick={(event) => event.preventDefault()} />\n    )}\n  />\n);",
+          "template": [
+            "const Mobile = () => (\n  <AppSidebar",
+            {
+              "kind": "attr",
+              "arg": "groups",
+              "text": "\n    groups={[\n      {\n        label: \"Overview\",\n        items: [\n          {\n            value: \"dashboard\",\n            label: \"Dashboard\",\n            href: \"#dashboard\",\n            icon: <LayoutDashboardIcon />,\n          },\n          {\n            value: \"reports\",\n            label: \"Reports\",\n            href: \"#reports\",\n            icon: <BarChart3Icon />,\n          },\n        ],\n      },\n      {\n        label: \"Operations\",\n        items: [\n          {\n            value: \"sales\",\n            label: \"Sales\",\n            icon: <ShoppingCartIcon />,\n            items: [\n              { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n              { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n            ],\n          },\n          {\n            value: \"inventory\",\n            label: \"Inventory\",\n            icon: <BoxesIcon />,\n            items: [\n              { value: \"products\", label: \"Products\", href: \"#products\" },\n              { value: \"stock\", label: \"Stock\", href: \"#stock\" },\n            ],\n          },\n          {\n            value: \"invoices\",\n            label: \"Invoices\",\n            href: \"#invoices\",\n            icon: <ReceiptIcon />,\n          },\n          {\n            value: \"customers\",\n            label: \"Customers\",\n            href: \"#customers\",\n            icon: <UsersIcon />,\n            disabled: true,\n          },\n        ],\n      },\n      {\n        items: [\n          {\n            value: \"settings\",\n            label: \"Settings\",\n            href: \"#settings\",\n            icon: <SettingsIcon />,\n          },\n        ],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "activeValue",
+              "text": "\n    activeValue=\"dashboard\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "renderLink",
+              "text": "\n    renderLink={(item) => (\n      <a href={item.href} onClick={(event) => event.preventDefault()} />\n    )}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "groups",
+                "activeValue",
+                "renderLink"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Below 768px the sidebar opens as a Sheet from the trigger; a link closes it.",
+          "summary": "for small screens and mini-apps on phones"
+        },
+        "composed-appsidebar--custom-link": {
+          "id": "composed-appsidebar--custom-link",
+          "name": "Custom Link",
+          "snippet": "const CustomLink = () => (\n  <AppSidebar\n    groups={[\n      {\n        label: \"Overview\",\n        items: [\n          {\n            value: \"dashboard\",\n            label: \"Dashboard\",\n            href: \"#dashboard\",\n            icon: <LayoutDashboardIcon />,\n          },\n          {\n            value: \"reports\",\n            label: \"Reports\",\n            href: \"#reports\",\n            icon: <BarChart3Icon />,\n          },\n        ],\n      },\n      {\n        label: \"Operations\",\n        items: [\n          {\n            value: \"sales\",\n            label: \"Sales\",\n            icon: <ShoppingCartIcon />,\n            items: [\n              { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n              { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n            ],\n          },\n          {\n            value: \"inventory\",\n            label: \"Inventory\",\n            icon: <BoxesIcon />,\n            items: [\n              { value: \"products\", label: \"Products\", href: \"#products\" },\n              { value: \"stock\", label: \"Stock\", href: \"#stock\" },\n            ],\n          },\n          {\n            value: \"invoices\",\n            label: \"Invoices\",\n            href: \"#invoices\",\n            icon: <ReceiptIcon />,\n          },\n          {\n            value: \"customers\",\n            label: \"Customers\",\n            href: \"#customers\",\n            icon: <UsersIcon />,\n            disabled: true,\n          },\n        ],\n      },\n      {\n        items: [\n          {\n            value: \"settings\",\n            label: \"Settings\",\n            href: \"#settings\",\n            icon: <SettingsIcon />,\n          },\n        ],\n      },\n    ]}\n    activeValue=\"dashboard\"\n    renderLink={(item) => (\n      <a\n        href={item.href}\n        data-router-link=\"\"\n        onClick={(event) => event.preventDefault()}\n      />\n    )}\n  />\n);",
+          "template": [
+            "const CustomLink = () => (\n  <AppSidebar",
+            {
+              "kind": "attr",
+              "arg": "groups",
+              "text": "\n    groups={[\n      {\n        label: \"Overview\",\n        items: [\n          {\n            value: \"dashboard\",\n            label: \"Dashboard\",\n            href: \"#dashboard\",\n            icon: <LayoutDashboardIcon />,\n          },\n          {\n            value: \"reports\",\n            label: \"Reports\",\n            href: \"#reports\",\n            icon: <BarChart3Icon />,\n          },\n        ],\n      },\n      {\n        label: \"Operations\",\n        items: [\n          {\n            value: \"sales\",\n            label: \"Sales\",\n            icon: <ShoppingCartIcon />,\n            items: [\n              { value: \"orders\", label: \"Orders\", href: \"#orders\" },\n              { value: \"quotes\", label: \"Quotes\", href: \"#quotes\" },\n            ],\n          },\n          {\n            value: \"inventory\",\n            label: \"Inventory\",\n            icon: <BoxesIcon />,\n            items: [\n              { value: \"products\", label: \"Products\", href: \"#products\" },\n              { value: \"stock\", label: \"Stock\", href: \"#stock\" },\n            ],\n          },\n          {\n            value: \"invoices\",\n            label: \"Invoices\",\n            href: \"#invoices\",\n            icon: <ReceiptIcon />,\n          },\n          {\n            value: \"customers\",\n            label: \"Customers\",\n            href: \"#customers\",\n            icon: <UsersIcon />,\n            disabled: true,\n          },\n        ],\n      },\n      {\n        items: [\n          {\n            value: \"settings\",\n            label: \"Settings\",\n            href: \"#settings\",\n            icon: <SettingsIcon />,\n          },\n        ],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "activeValue",
+              "text": "\n    activeValue=\"dashboard\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "renderLink",
+              "text": "\n    renderLink={(item) => (\n      <a\n        href={item.href}\n        data-router-link=\"\"\n        onClick={(event) => event.preventDefault()}\n      />\n    )}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "groups",
+                "activeValue",
+                "renderLink"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`renderLink` returns the link element for each entry with `href`, such as\n`<Link href={item.href} />` from a router, so navigation stays client-side.",
+          "summary": "with Next.js or another router"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

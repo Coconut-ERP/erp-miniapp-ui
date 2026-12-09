@@ -1,0 +1,390 @@
+{
+  "components": {
+    "composed-sectiondialog": {
+      "id": "composed-sectiondialog",
+      "path": "./src/components/composed/section-dialog.stories.tsx",
+      "name": "SectionDialog",
+      "description": "SectionDialog renders a Dialog whose body is a side nav of `items` and the panel of the selected\none. The selection is `value` / `defaultValue` / `onValueChange`; the dialog opens from `trigger`\nor through `open` / `defaultOpen` / `onOpenChange`. Below 768px the side nav becomes a select\nabove the panel, so it fits a phone.\nUse when one dialog holds several related pages, such as settings; for custom layouts use [Dialog](?path=/docs/ui-dialog--docs).",
+      "summary": "a dialog split into sections by a side nav, such as settings",
+      "jsDocTags": {
+        "summary": [
+          "a dialog split into sections by a side nav, such as settings"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "SectionDialog",
+        "exportName": "SectionDialog",
+        "filePath": "src/components/composed/section-dialog.tsx",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "readonly SectionDialogItem<string>[]",
+              "element": {
+                "name": "SectionDialogItem<string>"
+              }
+            },
+            "description": "Sections, rendered in this order in the nav.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SectionDialogProps",
+              "fileName": "src/components/composed/section-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/section-dialog.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Selected section. Use when controlled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SectionDialogProps",
+              "fileName": "src/components/composed/section-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/section-dialog.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Section selected on first render. Use when uncontrolled; defaults to the first enabled item.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SectionDialogProps",
+              "fileName": "src/components/composed/section-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/section-dialog.tsx"
+              }
+            ]
+          },
+          "onValueChange": {
+            "name": "onValueChange",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "Called with the new value when the user picks a section.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SectionDialogProps",
+              "fileName": "src/components/composed/section-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/section-dialog.tsx"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the dialog is open. Use when controlled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SectionDialogProps",
+              "fileName": "src/components/composed/section-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/section-dialog.tsx"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the dialog is open on first render. Use when uncontrolled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SectionDialogProps",
+              "fileName": "src/components/composed/section-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/section-dialog.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Called when the dialog opens or closes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SectionDialogProps",
+              "fileName": "src/components/composed/section-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/section-dialog.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Dialog title; also names the section nav for screen readers.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SectionDialogProps",
+              "fileName": "src/components/composed/section-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/section-dialog.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Text under the title.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SectionDialogProps",
+              "fileName": "src/components/composed/section-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/section-dialog.tsx"
+              }
+            ]
+          },
+          "trigger": {
+            "name": "trigger",
+            "required": false,
+            "type": {
+              "name": "ReactElement<unknown, string | JSXElementConstructor<any>>"
+            },
+            "description": "Element that opens the dialog, such as a `Button`. Use when uncontrolled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SectionDialogProps",
+              "fileName": "src/components/composed/section-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/section-dialog.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Classes for the dialog popup.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SectionDialogProps",
+              "fileName": "src/components/composed/section-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/section-dialog.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "Sections, rendered in this order in the nav.",
+          "type": {
+            "required": true,
+            "raw": "readonly SectionDialogItem<string>[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "SectionDialogItem<string>"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly SectionDialogItem<string>[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Selected section. Use when controlled.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "Section selected on first render. Use when uncontrolled; defaults to the first enabled item.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onValueChange": {
+          "name": "onValueChange",
+          "description": "Called with the new value when the user picks a section.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "Whether the dialog is open. Use when controlled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Whether the dialog is open on first render. Use when uncontrolled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Called when the dialog opens or closes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Dialog title; also names the section nav for screen readers.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "Text under the title.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "trigger": {
+          "name": "trigger",
+          "description": "Element that opens the dialog, such as a `Button`. Use when uncontrolled.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactElement<unknown, string | JSXElementConstructor<any>>"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactElement<unknown, string | JSXElementConstructor<any>>"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Classes for the dialog popup.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}
