@@ -63,9 +63,26 @@ import { cn } from "erp-miniapp-ui/lib/utils"
 
 Client components keep their `"use client"` directive, so they work in React Server Component apps.
 
-### Component docs for your agents (Storybook)
+### Docs for AI agents
 
-The published Storybook (`"storybook".url` in package.json) serves a components manifest with props, usage examples and `erp-miniapp-ui/<component>` import paths. If your app has Storybook 11, add a ref in `.storybook/main.ts` (`npx storybook tools docs` and the agent skills read `refs` only):
+The package ships docs for agents in `node_modules/erp-miniapp-ui/dist/docs/`: `llms.txt` is an index (with an `@doc-version` line) that links one page per component under `components/`, each with its imports and usage examples. Props are documented as JSDoc in the `.d.ts` files the pages link to. The docs match the installed version.
+
+Paste this block into your app's `AGENTS.md` (or `CLAUDE.md`):
+
+```md
+<!-- BEGIN:erp-miniapp-ui-agent-rules -->
+
+## erp-miniapp-ui
+
+Before writing UI with `erp-miniapp-ui`, read `node_modules/erp-miniapp-ui/dist/docs/llms.txt` (resolve
+`node_modules` from this file's directory; in a monorepo it may sit in the app package) and open the matching page.
+These docs match the installed version; prefer them over memory. Prefer `composed/` components when the UI is driven
+by data (`items`). Import from subpaths only (`erp-miniapp-ui/<name>`); there is no root import. Setup (peers, CSS
+`@source`) is in `node_modules/erp-miniapp-ui/README.md`.
+<!-- END:erp-miniapp-ui-agent-rules -->
+```
+
+If your app has Storybook 11, you can also read the hosted Storybook (`"storybook".url` in package.json), whose components manifest has props, usage examples and `erp-miniapp-ui/<component>` import paths. Add a ref in `.storybook/main.ts` (`npx storybook tools docs` and the agent skills read `refs` only):
 
 ```ts
 refs: {
@@ -80,17 +97,17 @@ npx storybook tools docs show --id ui-button --storybookId erp-miniapp-ui
 
 ## Development
 
-| Script                         | Purpose                                                 |
-| ------------------------------ | ------------------------------------------------------- |
-| `npm run storybook`            | Storybook dev server on port 6006                       |
-| `npm run build-storybook`      | Build the static Storybook                              |
-| `npm run typecheck`            | `tsc -b`                                                |
-| `npm run lint`                 | `oxlint`                                                |
-| `npm run format[:check]`       | `oxfmt`                                                 |
-| `npm run build:lib`            | Build `dist` with tsdown and assemble `dist/styles.css` |
-| `npm run pack:check`           | `publint` on the packed tarball (run `build:lib` first) |
-| `npm pack`                     | Build (via `prepack`) and pack the tarball              |
-| `npx storybook tools test run` | Story tests                                             |
+| Script                         | Purpose                                                                |
+| ------------------------------ | ---------------------------------------------------------------------- |
+| `npm run storybook`            | Storybook dev server on port 6006                                      |
+| `npm run build-storybook`      | Build the static Storybook                                             |
+| `npm run typecheck`            | `tsc -b`                                                               |
+| `npm run lint`                 | `oxlint`                                                               |
+| `npm run format[:check]`       | `oxfmt`                                                                |
+| `npm run build:lib`            | Build `dist` with tsdown and assemble `dist/styles.css`                |
+| `npm run pack:check`           | `publint` on the packed tarball (run `build:lib` first)                |
+| `npm pack`                     | Build `dist`, the Storybook and `dist/docs` (via `prepack`), then pack |
+| `npx storybook tools test run` | Story tests                                                            |
 
 `tsc` is TypeScript 7 (`@typescript/native`). Tools that `require("typescript")` (Storybook docgen, tsdown dts) get TypeScript 6 via the `typescript` alias.
 

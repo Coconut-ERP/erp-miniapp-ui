@@ -12,6 +12,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 > included). There is no separate 0.4.1 feature set — treat that tag as 0.5.0 and prefer the
 > `v0.5.0` release.
 
+## [1.0.0-rc.1] - 2026-12-09
+
+### Added
+
+- Docs for AI agents in `dist/docs` (`llms.txt` plus one page per component), and an `AGENTS.md` block to paste in the README.
+
 ## [1.0.0-rc.0] - 2026-12-09
 
 Rewrite of the library on Base UI and the current shadcn components. **No API compatibility with 0.x**: apps on `@erp/miniapp-ui` keep working on their pinned tarball and must migrate their imports to move to 1.0.
