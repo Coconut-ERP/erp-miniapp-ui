@@ -1,1 +1,0 @@
-import{a as e,n as t}from"./rolldown-runtime-Dxh6kD9_.js";import{z as n}from"./iframe-DaeI-I_N.js";function r(){return i.useContext(a)??o}var i,a,o;function s(){return(s=t((()=>{i=e(n(),1),a=i.createContext(void 0),o={disableStyleElements:!1}})))()}export{r as n,s as t};
