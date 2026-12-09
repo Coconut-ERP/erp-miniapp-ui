@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "semi": false,
+  "printWidth": 80,
+  "sortPackageJson": false,
+  "sortTailwindcss": {
+    "stylesheet": "./src/storybook.css",
+    "functions": ["cn", "cva"]
+  },
+  "ignorePatterns": ["dist/**", "storybook-static/**", "package-lock.json"],
+  "trailingComma": "es5"
+}

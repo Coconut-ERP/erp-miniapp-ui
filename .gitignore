@@ -1,55 +1,35 @@
-# Dependencies
-node_modules/
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
 
-# Build outputs
-dist/
-*.tgz
-storybook-static/
-
-# Next.js (docs-site)
-docs-site/.next/
-docs-site/out/
-
-# TypeScript
-*.tsbuildinfo
+node_modules
+dist
+dist-ssr
+*.local
 
 # Env / secrets
 .env
 .env.*
 !.env.example
 
-# Logs & debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-*.log
-
-# OS / editor
+# Editor directories and files
 .DS_Store
-Thumbs.db
-Desktop.ini
-.idea/
 .vscode/*
 !.vscode/extensions.json
-!.vscode/settings.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
 
-# Test / coverage
-coverage/
-.nyc_output/
+*storybook.log
+storybook-static
 
-# Misc
-*.local
-.turbo/
-.cache/
-
-# Subagent-driven-development workspace (scratch, not shipped)
-.superpowers/
-
-# Local git worktrees (isolated feature checkouts)
-.worktrees/
-
-# Local dev-tooling scratch (browser preview launch config) — but .claude/skills/ is a
-# real deliverable (symlinked into .agent/skills/, see ADR-002), keep that tracked
-.claude/*
-!.claude/skills/
+.ai

@@ -1,0 +1,61 @@
+import { create } from "storybook/theming"
+
+// Hex copied from src/styles.css (:root and .dark); the manager cannot read CSS variables, keep in sync by hand.
+const shared = {
+  brandTitle: "MCP UI",
+  fontBase: '"Inter Variable", Inter, sans-serif',
+  appBorderRadius: 8,
+  inputBorderRadius: 8,
+} as const
+
+export const lightTheme = create({
+  ...shared,
+  base: "light",
+  colorPrimary: "#0540bb",
+  colorSecondary: "#0540bb",
+  appBg: "#f5f6f7",
+  appContentBg: "#ffffff",
+  appPreviewBg: "#ffffff",
+  appHoverBg: "#f1f2f3",
+  appBorderColor: "#e1e2e5",
+  textColor: "#01060d",
+  textInverseColor: "#ffffff",
+  textMutedColor: "#626576",
+  barBg: "#ffffff",
+  barTextColor: "#626576",
+  barHoverColor: "#0540bb",
+  barSelectedColor: "#0540bb",
+  buttonBg: "#f1f2f3",
+  buttonBorder: "#e1e2e5",
+  booleanBg: "#f1f2f3",
+  booleanSelectedBg: "#ffffff",
+  inputBg: "#ffffff",
+  inputBorder: "#e1e2e5",
+  inputTextColor: "#01060d",
+})
+
+export const darkTheme = create({
+  ...shared,
+  base: "dark",
+  colorPrimary: "#0061e3",
+  colorSecondary: "#0061e3",
+  appBg: "#121212",
+  appContentBg: "#1c1c1c",
+  appPreviewBg: "#1c1c1c",
+  appHoverBg: "#252627",
+  appBorderColor: "#41414a",
+  textColor: "#ffffff",
+  textInverseColor: "#01060d",
+  textMutedColor: "#bdbdc7",
+  barBg: "#1c1c1c",
+  barTextColor: "#bdbdc7",
+  barHoverColor: "#0061e3",
+  barSelectedColor: "#0061e3",
+  buttonBg: "#252627",
+  buttonBorder: "#41414a",
+  booleanBg: "#252627",
+  booleanSelectedBg: "#1c1c1c",
+  inputBg: "#252627",
+  inputBorder: "#41414a",
+  inputTextColor: "#ffffff",
+})

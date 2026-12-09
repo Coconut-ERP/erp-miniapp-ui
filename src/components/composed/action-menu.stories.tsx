@@ -1,0 +1,275 @@
+import preview from "../../../.storybook/preview"
+import { useState } from "react"
+import { expect, fn, screen, waitFor } from "storybook/test"
+import {
+  CopyIcon,
+  EllipsisIcon,
+  LogOutIcon,
+  PencilIcon,
+  SettingsIcon,
+  TrashIcon,
+  UserIcon,
+} from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { ActionMenu } from "./action-menu"
+import type { MenuActionEntry } from "./shared"
+
+/**
+ * ActionMenu renders a DropdownMenu from an `items` list. Every menu entry type is one object:
+ * actions (`item`, the default, with `icon`, `shortcut`, `destructive` and `onSelect`), `checkbox`,
+ * `radio-group`, `separator`, `label`, `group` and `submenu`. The same `items` work in
+ * [ContextActionMenu](?path=/docs/composed-contextactionmenu--docs) and
+ * [MenubarView](?path=/docs/composed-menubarview--docs).
+ * Use when the actions come from data or follow the usual layout; for custom layouts use
+ * [DropdownMenu](?path=/docs/ui-dropdown-menu--docs).
+ *
+ * @summary a dropdown menu of actions built from an items list
+ */
+const meta = preview.meta({
+  title: "Composed/ActionMenu",
+  component: ActionMenu,
+})
+
+export default meta
+
+/**
+ * An account menu: a group with a heading, icons and shortcut hints, and a disabled action. Picking an
+ * action calls its `onSelect` and closes the menu.
+ *
+ * @summary for a set of actions behind one button
+ */
+export const Default = meta.story({
+  name: "Default",
+  args: {
+    trigger: <Button variant="outline">My account</Button>,
+    items: [
+      {
+        type: "group",
+        heading: "Signed in as Ada",
+        items: [
+          {
+            label: "Profile",
+            icon: <UserIcon />,
+            shortcut: "⇧⌘P",
+            onSelect: fn(),
+          },
+          {
+            label: "Settings",
+            icon: <SettingsIcon />,
+            shortcut: "⌘,",
+            disabled: true,
+          },
+        ],
+      },
+      { type: "separator" },
+      { label: "Log out", icon: <LogOutIcon /> },
+    ],
+    className: "w-52",
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "My account" }))
+    const item = await screen.findByRole("menuitem", { name: /Profile/ })
+    await waitFor(() => expect(item).toBeVisible())
+    await expect(
+      screen.getByRole("menuitem", { name: /Settings/ })
+    ).toHaveAttribute("aria-disabled", "true")
+    await userEvent.click(item)
+    const group = args.items[0] as { items: readonly MenuActionEntry[] }
+    await expect(group.items[0].onSelect).toHaveBeenCalledOnce()
+    await waitFor(() =>
+      expect(screen.queryByRole("menu")).not.toBeInTheDocument()
+    )
+  },
+})
+
+/**
+ * `checkbox` entries toggle a setting and `radio-group` entries pick one option; both keep the menu
+ * open and report through their callbacks, so the parent holds the state.
+ *
+ * @summary for view options such as visible panels and sort order
+ */
+export const CheckboxAndRadio = meta.story({
+  name: "Checkbox And Radio",
+  args: {
+    trigger: <Button variant="outline">View</Button>,
+    items: [],
+    className: "w-48",
+  },
+  render: function CheckboxAndRadioRender(args) {
+    const [statusBar, setStatusBar] = useState(true)
+    const [sort, setSort] = useState("updated")
+    return (
+      <ActionMenu
+        {...args}
+        items={[
+          {
+            type: "group",
+            heading: "Panels",
+            items: [
+              {
+                type: "checkbox",
+                label: "Status bar",
+                checked: statusBar,
+                onCheckedChange: setStatusBar,
+              },
+            ],
+          },
+          { type: "separator" },
+          {
+            type: "group",
+            heading: "Sort by",
+            items: [
+              {
+                type: "radio-group",
+                value: sort,
+                onValueChange: setSort,
+                items: [
+                  { value: "name", label: "Name" },
+                  { value: "updated", label: "Last updated" },
+                ],
+              },
+            ],
+          },
+        ]}
+      />
+    )
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "View" }))
+    const statusBar = await screen.findByRole("menuitemcheckbox", {
+      name: "Status bar",
+    })
+    await waitFor(() => expect(statusBar).toBeVisible())
+    await expect(statusBar).toHaveAttribute("aria-checked", "true")
+    await userEvent.click(statusBar)
+    await waitFor(() =>
+      expect(statusBar).toHaveAttribute("aria-checked", "false")
+    )
+    await userEvent.click(screen.getByRole("menuitemradio", { name: "Name" }))
+    await waitFor(() =>
+      expect(
+        screen.getByRole("menuitemradio", { name: "Name" })
+      ).toHaveAttribute("aria-checked", "true")
+    )
+  },
+})
+
+/**
+ * A `submenu` entry groups secondary actions in a nested menu to keep the top level short.
+ *
+ * @summary to tuck secondary actions into a nested menu
+ */
+export const Submenu = meta.story({
+  name: "Submenu",
+  args: {
+    trigger: <Button variant="outline">Share</Button>,
+    items: [
+      { label: "Copy link", icon: <CopyIcon /> },
+      {
+        type: "submenu",
+        label: "Send to",
+        items: [{ label: "Email", onSelect: fn() }, { label: "Slack" }],
+      },
+    ],
+    className: "w-44",
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Share" }))
+    const sendTo = await screen.findByRole("menuitem", { name: "Send to" })
+    await waitFor(() => expect(sendTo).toBeVisible())
+    await userEvent.click(sendTo)
+    const email = await screen.findByRole("menuitem", { name: "Email" })
+    await waitFor(() => expect(email).toBeVisible())
+    // a pointer click right after opening races the submenu animation (pointer-events: none); use the keyboard
+    await userEvent.keyboard("{ArrowRight}")
+    await waitFor(() => expect(email).toHaveFocus())
+    await userEvent.keyboard("{Enter}")
+    const submenu = args.items[1] as { items: readonly MenuActionEntry[] }
+    await expect(submenu.items[0].onSelect).toHaveBeenCalledOnce()
+  },
+})
+
+/**
+ * A row's "more actions" menu. Mark delete and other irreversible actions `destructive`, last and
+ * after a separator; confirm them with [ConfirmDialog](?path=/docs/composed-confirmdialog--docs).
+ *
+ * @summary for a row's more-actions button with a delete action
+ */
+export const Destructive = meta.story({
+  name: "Destructive",
+  args: {
+    trigger: (
+      <Button variant="ghost" size="icon" aria-label="More actions">
+        <EllipsisIcon />
+      </Button>
+    ),
+    items: [
+      { label: "Rename", icon: <PencilIcon /> },
+      { label: "Duplicate", icon: <CopyIcon /> },
+      { type: "separator" },
+      {
+        label: "Delete",
+        icon: <TrashIcon />,
+        destructive: true,
+        onSelect: fn(),
+      },
+    ],
+    align: "end",
+    className: "w-40",
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "More actions" }))
+    const item = await screen.findByRole("menuitem", { name: "Delete" })
+    await waitFor(() => expect(item).toBeVisible())
+    await expect(item).toHaveAttribute("data-variant", "destructive")
+    await userEvent.click(item)
+    await expect(
+      (args.items[3] as MenuActionEntry).onSelect
+    ).toHaveBeenCalledOnce()
+  },
+})
+
+/**
+ * The parent owns the open state through `open` and `onOpenChange`, such as to close the menu from
+ * outside.
+ *
+ * @summary when the parent owns the open state
+ */
+export const Controlled = meta.story({
+  name: "Controlled",
+  args: {
+    trigger: <Button variant="outline">My account</Button>,
+    items: [
+      { label: "Profile", icon: <UserIcon /> },
+      { label: "Log out", icon: <LogOutIcon /> },
+    ],
+    onOpenChange: fn(),
+  },
+  render: function ControlledRender(args) {
+    const [open, setOpen] = useState(false)
+    return (
+      <div className="flex flex-col items-start gap-2">
+        <ActionMenu
+          {...args}
+          open={open}
+          onOpenChange={(next) => {
+            setOpen(next)
+            args.onOpenChange?.(next)
+          }}
+        />
+        <p className="text-sm text-muted-foreground">Open: {String(open)}</p>
+      </div>
+    )
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "My account" }))
+    await waitFor(() =>
+      expect(canvas.getByText("Open: true")).toBeInTheDocument()
+    )
+    await expect(args.onOpenChange).toHaveBeenCalledWith(true)
+    await userEvent.keyboard("{Escape}")
+    await waitFor(() =>
+      expect(canvas.getByText("Open: false")).toBeInTheDocument()
+    )
+  },
+})

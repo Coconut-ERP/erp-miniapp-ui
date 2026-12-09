@@ -1,105 +1,102 @@
-# `@erp/miniapp-ui`
+# erp-miniapp-ui
 
-Design system and UI library for ERP mini apps.
+React 19 components built on Base UI and Tailwind v4, shadcn-style, with per-component subpath imports (`erp-miniapp-ui/button`) and charts on Recharts.
+Composed components (`erp-miniapp-ui/composed/<name>`) sit on top of these primitives and take data props such as `items` instead of markup.
 
-> Status: **v0.5.0** — foundations, components, patterns, charts, date picker, docs-site.  
-> See [ROADMAP.md](./ROADMAP.md) / [CHANGELOG.md](./CHANGELOG.md).
+Storybook: https://coconut-erp.github.io/erp-miniapp-ui/main/
 
-## Install
+Internal library (UNLICENSED).
 
-Published as a GitHub Release tarball (not on npm):
+## Using the library
 
-```bash
-npm install https://github.com/Coconut-ERP/erp-miniapp-ui/releases/download/v0.5.0/erp-miniapp-ui-0.5.0.tgz
+### Install
+
+The package is not on a registry: each version is a tarball attached to its GitHub Release.
+
+```sh
+npm i https://github.com/Coconut-ERP/erp-miniapp-ui/releases/download/vX.Y.Z/erp-miniapp-ui-X.Y.Z.tgz
 ```
 
-Local development (working on this library itself):
+Then the peers:
 
-```bash
-npm install
-npm run storybook   # http://localhost:6006 — live component preview + docs
-npm run build
-npm pack
-# then in your mini app:
-# npm install ../path/to/erp-miniapp-ui-0.5.0.tgz
+```sh
+# required
+npm install react react-dom @base-ui/react class-variance-authority cn lucide-react tailwindcss tw-animate-css
+# optional, only for the components that use them
+npm install recharts               # chart, charts/*
+npm install shiki                  # lib/highlighter, hooks/use-highlighted-code
+npm install react-day-picker       # calendar
+npm install embla-carousel-react   # carousel
+npm install cmdk                   # command, composed/command-menu
+npm install input-otp              # input-otp
+npm install react-resizable-panels # resizable
+npm install @shadcn/react          # message-scroller, questionnaire, composed/questionnaire-form
+npm install react-hook-form        # composed/form-field
 ```
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for the full workflow and [docs/adr/](./docs/adr/) for why the architecture looks the way it does.
+### CSS setup (Tailwind v4)
 
-## Peer requirements
-
-- React 19+
-- Tailwind CSS v4 in the consuming mini app
-
-## Quick start
-
-```tsx
-import "@erp/miniapp-ui/styles.css";
-import { Button } from "@erp/miniapp-ui";
-import { cn } from "@erp/miniapp-ui/cn"; // server-safe; also re-exported from main (client)
-
-export function Actions() {
-  return (
-    <div className={cn("flex gap-2")}>
-      <Button>Save</Button>
-      <Button variant="outline">Cancel</Button>
-    </div>
-  );
-}
-```
-
-> **Next.js App Router:** UI components ship with `"use client"`. Import `cn` from `@erp/miniapp-ui/cn` when calling it from a Server Component.
-
-### Tailwind v4 consumer CSS
+The package ships Tailwind class names, not compiled CSS. In your app's main CSS file:
 
 ```css
 @import "tailwindcss";
-@import "@erp/miniapp-ui/styles.css";
-/* Scan library classes so utilities used inside the package are generated */
-@source "../node_modules/@erp/miniapp-ui/dist";
+@import "tw-animate-css";
+@import "erp-miniapp-ui/styles.css";
+@source "../node_modules/erp-miniapp-ui/dist";
 ```
 
-Adjust the `@source` path if your CSS file lives elsewhere.
+- Adjust the `@source` path so it points from this CSS file to `node_modules/erp-miniapp-ui/dist`. To ship only the classes you use, list component files instead, e.g. `@source "../node_modules/erp-miniapp-ui/dist/components/ui/button.js";` (components that use other components need those files listed too).
+- `styles.css` already includes `shadcn/tailwind.css`; don't import it again.
+- `styles.css` sets `--font-sans` to `"Inter Variable"`: load that font yourself (e.g. `@fontsource-variable/inter`) or override `--font-sans`. It also adds `@layer base` rules for `*`, `html` and `body` that apply to your whole app.
 
-## For AI agents
+### Import
 
-- `llms.txt` (shipped in this package) is a one-file overview of every component and doc
-  page — read it first.
-- `dist/index.d.ts` carries JSDoc for every exported component (Purpose / A11y / Do-Don't) —
-  readable with zero network access, e.g. via editor hover or `cat
-  node_modules/@erp/miniapp-ui/dist/index.d.ts`.
-- `docs/foundations/` and `docs/patterns/` (shipped as `.mdx`) ship inside this package for
-  the same zero-network reason — these are the library's own docs.
-- If this org has hosted a live Storybook instance for `@erp/miniapp-ui`, its `/mcp` endpoint
-  gives richer, always-current querying (props, live examples, tests) — add it to your
-  agent's MCP config. Ask your team for the URL; none is hard-coded here.
+There is no root barrel: import each component from its own subpath.
 
-## Design tokens
+```tsx
+import { Button } from "erp-miniapp-ui/button"
+import { BarChart } from "erp-miniapp-ui/charts/bar-chart"
+import { SelectField } from "erp-miniapp-ui/composed/select-field"
+import { useIsMobile } from "erp-miniapp-ui/hooks/use-mobile"
+import { cn } from "erp-miniapp-ui/lib/utils"
+```
 
-CSS variables are defined on `:root` (oklch). Mapped into Tailwind via `@theme inline` inside `styles.css`. Documented in Phase 2 (`docs/foundations/`).
+Client components keep their `"use client"` directive, so they work in React Server Component apps.
 
-Default visual language follows **Dreams ERP** component anatomy (spacing, radius, sidebar, controls). Theme default is **light**; use `html.dark` for dark surfaces. Matching dark mode alone is not enough — sizes and structure must match the template.
+### Component docs for your agents (Storybook)
 
-## Scripts
+The published Storybook (`"storybook".url` in package.json) serves a components manifest with props, usage examples and `erp-miniapp-ui/<component>` import paths. If your app has Storybook 11, add a ref in `.storybook/main.ts` (`npx storybook tools docs` and the agent skills read `refs` only):
 
-| Command | Purpose |
-| --- | --- |
-| `npm run typecheck` | `tsc --noEmit` |
-| `npm run build` | ESM + CJS + d.ts + copy CSS + regenerate `llms.txt` |
-| `npm pack` / `npm run pack:check` | Produce / dry-run the installable `.tgz` |
-| `npm run storybook` | Dev server with live component preview + docs + `/mcp` endpoint |
-| `npm run build-storybook` | Static Storybook build (no `/mcp` — dev-server only) |
+```ts
+refs: {
+  "erp-miniapp-ui": { title: "Mozyfin UI", url: "https://coconut-erp.github.io/erp-miniapp-ui/main/" },
+},
+```
 
-## Project docs
+```sh
+npx storybook tools docs list
+npx storybook tools docs show --id ui-button --storybookId erp-miniapp-ui
+```
 
-| File | Purpose |
-| --- | --- |
-| [ROADMAP.md](./ROADMAP.md) | Phases, DoD, review criteria |
-| [TODO.md](./TODO.md) | Living task board |
-| [CHANGELOG.md](./CHANGELOG.md) | Semver history |
-| [PROJECT_STRUCTURE.md](./PROJECT_STRUCTURE.md) | Folder map |
-| [CONTRIBUTING.md](./CONTRIBUTING.md) | Contribution rules |
+## Development
 
-## License
+| Script                         | Purpose                                                 |
+| ------------------------------ | ------------------------------------------------------- |
+| `npm run storybook`            | Storybook dev server on port 6006                       |
+| `npm run build-storybook`      | Build the static Storybook                              |
+| `npm run typecheck`            | `tsc -b`                                                |
+| `npm run lint`                 | `oxlint`                                                |
+| `npm run format[:check]`       | `oxfmt`                                                 |
+| `npm run build:lib`            | Build `dist` with tsdown and assemble `dist/styles.css` |
+| `npm run check:pack`           | `publint` and `attw` on the packed tarball              |
+| `npx storybook tools test run` | Story tests                                             |
 
-UNLICENSED — internal ERP use.
+`tsc` is TypeScript 7 (`@typescript/native`). Tools that `require("typescript")` (Storybook docgen, tsdown dts) get TypeScript 6 via the `typescript` alias.
+
+### Releasing
+
+1. `npm version X.Y.Z` on a clean working tree (bumps `package.json` and `package-lock.json`, commits, and creates the `vX.Y.Z` tag).
+2. `git push --follow-tags`.
+3. The Release workflow runs CI, checks the tag matches `package.json`, and creates a GitHub Release with `erp-miniapp-ui-X.Y.Z.tgz` attached (tags containing `-` are marked prerelease).
+
+Storybook deploys to gh-pages on every push to `main` (`/main/`) and `release/*` (`/<name>/`).

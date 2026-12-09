@@ -1,16 +1,42 @@
 # Changelog
 
-All notable changes to `@erp/miniapp-ui` are documented here.
+All notable changes to `erp-miniapp-ui` (named `@erp/miniapp-ui` before 1.0) are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-> **Note on `v0.4.1`.** The `v0.4.1` tag was cut by mistake *after* `0.5.0`: it only lowered
+> **Note on `v0.4.1`.** The `v0.4.1` tag was cut by mistake _after_ `0.5.0`: it only lowered
 > `package.json` back to `0.4.1` and shipped the full 0.5.0 source (collapsible `AppSidebar`
 > included). There is no separate 0.4.1 feature set — treat that tag as 0.5.0 and prefer the
 > `v0.5.0` release.
+
+## [1.0.0-rc.0] - 2026-12-09
+
+Rewrite of the library on Base UI and the current shadcn components. **No API compatibility with 0.x**: apps on `@erp/miniapp-ui` keep working on their pinned tarball and must migrate their imports to move to 1.0.
+
+### Breaking
+
+- Package renamed `@erp/miniapp-ui` → `erp-miniapp-ui`.
+- ESM only (no CJS) and no root barrel: import each module from its subpath — `erp-miniapp-ui/<name>`, `erp-miniapp-ui/composed/<name>`, `erp-miniapp-ui/charts/<name>`, `erp-miniapp-ui/hooks/<name>`, `erp-miniapp-ui/lib/<name>`. `erp-miniapp-ui/cn` is now `erp-miniapp-ui/lib/utils`.
+- `erp-miniapp-ui/styles.css` keeps its name but is rebuilt on the shadcn theme and now includes `shadcn/tailwind.css`. The app must also `@import "tw-animate-css"` (0.x shipped its own animation utilities) and load the `Inter Variable` font or override `--font-sans`. `@import "tailwindcss"` and `@source` on the package's `dist` stay as before (see README).
+- Primitives move from Radix (`radix-ui`) to Base UI (`@base-ui/react`); component props follow Base UI and the current shadcn API.
+- Dependencies are now peers: required `react`, `react-dom`, `@base-ui/react`, `class-variance-authority`, `cn`, `lucide-react`, `tailwindcss`, `tw-animate-css`; optional `recharts`, `shiki`, `react-day-picker` (v10), `embla-carousel-react`, `cmdk`, `input-otp`, `react-resizable-panels`, `@shadcn/react`, `react-hook-form`. `@tanstack/react-table` is no longer used.
+
+### Added
+
+- `ui/`: `attachment`, `bubble`, `button-group`, `carousel`, `chart`, `code-block`, `combobox`, `command`, `context-menu`, `direction`, `input-group`, `input-otp`, `item`, `kbd`, `marker`, `menubar`, `message`, `message-scroller`, `native-select`, `navigation-menu`, `questionnaire`, `resizable`, `toast`, `trace`.
+- `composed/`, components that take data props (`items`) instead of markup: `accordion-view`, `action-menu`, `breadcrumb-nav`, `combobox-field`, `command-menu`, `confirm-dialog`, `context-action-menu`, `form-field`, `menubar-view`, `multi-select`, `page-nav`, `questionnaire-form`, `radio-group-field`, `select-field`, `tabs-view`, `toggle-group-view`.
+- `charts/`: `area-chart`, `pie-chart`, `radar-chart`, `radial-chart`; `bar-chart` and `line-chart` rewritten on `ui/chart`.
+- `hooks/use-highlighted-code` and `lib/highlighter` (Shiki).
+
+### Removed
+
+- `patterns/`: `AppSidebar`, `Combobox`, `ConfirmDialog`, `DataTable`, `DatePicker` (and the range, month, year and week pickers), `Layout`, `SearchField`, `SortableList`, the state components. Use `composed/` or build them from `ui/`.
+- `Toaster` (Sonner) → `toast`. `DonutChart` → `charts/pie-chart`.
+- 0.10.x behaviour not carried over: Vietnamese `Calendar` default locale and Monday week start (pass `locale`), `Table` `division` / `density` / `stickyHeader` / `stickyFooter` / `stickyHorizontalScrollbar`, `Combobox` list virtualization, thin global scrollbars, and the 0.10.3 motion tokens.
+- The Next.js docs site, `llms.txt` and the docs shipped in the package; component docs are in Storybook.
 
 ## [0.10.4] - 2026-11-12
 

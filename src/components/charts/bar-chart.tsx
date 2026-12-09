@@ -1,103 +1,157 @@
-import { cn } from "../../lib/utils";
+"use client"
 
-export type BarChartSeries = {
-  /** Legend label */
-  name?: string;
-  data: readonly number[];
-  /** Tailwind fill classes, e.g. `bg-primary` */
-  className?: string;
-};
+import * as Recharts from "recharts"
+import {
+  ChartContainer,
+  ChartLegend,
+  ChartLegendContent,
+} from "@/components/ui/chart"
+import { cn } from "@/lib/utils"
+import {
+  formatPercentTick,
+  renderTooltip,
+  renderValueLabels,
+  seriesKeys,
+  type CartesianChartProps,
+} from "./shared"
 
-export type BarChartProps = {
-  categories: readonly string[];
-  series: readonly BarChartSeries[];
-  /** Plot area height in px (default 160) */
-  height?: number;
-  /** Highlight one category index (single-series dashboards) */
-  highlightIndex?: number;
-  highlightClassName?: string;
-  showLegend?: boolean;
-  className?: string;
-  /** Shared bar thickness classes */
-  barClassName?: string;
-  "aria-label"?: string;
-};
+export type BarChartProps = Omit<
+  CartesianChartProps,
+  "showXAxis" | "showYAxis"
+> & {
+  /** Show the screen x-axis. Default: shown for `vertical` (categories), hidden for `horizontal` (values). */
+  showXAxis?: boolean
+  /** Show the screen y-axis. Default: hidden for `vertical` (values), shown for `horizontal` (categories). */
+  showYAxis?: boolean
+  /** `normal` stacks series on top of each other; `percent` stacks them to fill 100%. */
+  stackMode?: "none" | "normal" | "percent"
+  /** `vertical` bars grow up from the x-axis; `horizontal` bars grow right, with the categories on the y-axis. */
+  orientation?: "vertical" | "horizontal"
+  /** Corner radius of the bars in px; stacked bars round only the two outer ends of the stack. */
+  radius?: number
+  /** Print each bar's value at its end (inside the segment when stacked), formatted with `valueFormatter`. */
+  showValueLabels?: boolean
+}
 
-/**
- * Lightweight CSS/div-based bar chart for dashboards — one or more series
- * (grouped bars) across shared `categories`, no charting dependency.
- *
- * A11y: rendered with `role="img"` and `aria-label`; each bar also carries a
- * native `title` tooltip.
- *
- * Don't: use for large datasets or interactive tooltips/zoom — this is a
- * simple presentational chart, not a full charting library.
- */
+/** Bar chart from plain props: one bar per `config` series and category, themed with the chart tokens. */
 export function BarChart({
-  categories,
-  series,
-  height = 160,
-  highlightIndex,
-  highlightClassName = "bg-orange-500",
+  data,
+  config,
+  categoryKey,
+  stackMode = "none",
+  orientation = "vertical",
+  radius = 4,
+  showValueLabels = false,
+  showGrid = true,
+  showXAxis,
+  showYAxis,
+  showTooltip = true,
   showLegend = false,
+  tooltipIndicator = "dot",
+  categoryFormatter,
+  valueFormatter,
   className,
-  barClassName = "w-2 rounded-t-sm sm:w-2.5",
-  "aria-label": ariaLabel = "Bar chart",
+  children,
+  title,
+  desc,
 }: BarChartProps) {
-  const max = Math.max(
-    1,
-    ...series.flatMap((s) => s.data.map((v) => (Number.isFinite(v) ? v : 0))),
-  );
+  const series = seriesKeys(config, categoryKey)
+  const stacked = stackMode !== "none"
+  const horizontal = orientation === "horizontal"
+  // Defaults follow the data role: category axis shown, value axis hidden.
+  const xAxisShown = showXAxis ?? !horizontal
+  const yAxisShown = showYAxis ?? horizontal
+  const formatCategory = categoryFormatter
+    ? (value: unknown) => categoryFormatter(String(value))
+    : undefined
+  const formatValue =
+    stackMode === "percent" ? formatPercentTick : valueFormatter
+  // Recharts layout names the direction of the category axis, the opposite of the bars' direction.
+  const categoryAxis = {
+    type: "category" as const,
+    dataKey: categoryKey,
+    tickFormatter: formatCategory,
+  }
+  const valueAxis = { type: "number" as const, tickFormatter: formatValue }
+  const axisStyle = { tickLine: false, axisLine: false, tickMargin: 8 }
+
+  // [top-left, top-right, bottom-right, bottom-left]; the stack's base and its far end get the rounded corners.
+  const r = radius
+  const barRadius = (
+    index: number
+  ): number | [number, number, number, number] => {
+    if (!stacked || series.length === 1) return r
+    const isLast = index === series.length - 1
+    if (index !== 0 && !isLast) return 0
+    if (horizontal) return isLast ? [0, r, r, 0] : [r, 0, 0, r]
+    return isLast ? [r, r, 0, 0] : [0, 0, r, r]
+  }
 
   return (
-    <div data-slot="bar-chart" className={cn("w-full", className)}>
-      {showLegend && series.some((s) => s.name) ? (
-        <div className="mb-4 flex flex-wrap gap-4 text-xs text-muted-foreground">
-          {series.map((s) =>
-            s.name ? (
-              <span key={s.name} className="inline-flex items-center gap-1.5">
-                <span className={cn("size-2 rounded-full", s.className ?? "bg-primary")} />
-                {s.name}
-              </span>
-            ) : null,
-          )}
-        </div>
-      ) : null}
-
-      <div
-        role="img"
-        aria-label={ariaLabel}
-        className="flex items-end gap-2 sm:gap-3"
-        style={{ height }}
+    <ChartContainer config={config} className={cn("h-64 w-full", className)}>
+      <Recharts.BarChart
+        title={title}
+        desc={desc}
+        data={data}
+        layout={horizontal ? "vertical" : "horizontal"}
+        margin={
+          showValueLabels && !stacked
+            ? horizontal
+              ? { right: 40 }
+              : { top: 20 }
+            : undefined
+        }
+        stackOffset={stackMode === "percent" ? "expand" : undefined}
       >
-        {categories.map((category, index) => (
-          <div key={`${category}-${index}`} className="flex min-w-0 flex-1 flex-col items-center gap-2">
-            <div
-              className="flex w-full items-end justify-center gap-0.5"
-              style={{ height: height - 28 }}
-            >
-              {series.map((s, seriesIndex) => {
-                const value = s.data[index] ?? 0;
-                const pct = Math.max(0, Math.min(100, (value / max) * 100));
-                const isHighlight =
-                  highlightIndex === index && series.length === 1 && Boolean(highlightClassName);
-                return (
-                  <div
-                    key={`${s.name ?? seriesIndex}-${index}`}
-                    title={`${category}: ${value}`}
-                    className={cn(
-                      barClassName,
-                      isHighlight ? highlightClassName : (s.className ?? "bg-primary"),
-                    )}
-                    style={{ height: `${pct}%` }}
-                  />
-                );
+        {showGrid && (
+          <Recharts.CartesianGrid
+            vertical={horizontal}
+            horizontal={!horizontal}
+          />
+        )}
+        <Recharts.XAxis
+          hide={!xAxisShown}
+          {...axisStyle}
+          {...(horizontal ? valueAxis : categoryAxis)}
+        />
+        <Recharts.YAxis
+          hide={!yAxisShown}
+          {...axisStyle}
+          {...(horizontal ? categoryAxis : valueAxis)}
+        />
+        {showTooltip &&
+          renderTooltip({
+            config,
+            categoryKey,
+            tooltipIndicator,
+            categoryFormatter,
+            valueFormatter,
+          })}
+        {series.map((key, index) => (
+          <Recharts.Bar
+            key={key}
+            dataKey={key}
+            fill={`var(--color-${key})`}
+            radius={barRadius(index)}
+            stackId={stacked ? "a" : undefined}
+          >
+            {showValueLabels &&
+              renderValueLabels({
+                dataKey: key,
+                valueFormatter,
+                position: stacked ? "inside" : horizontal ? "right" : "top",
+                // Inside a colored segment: a background halo keeps the text readable on any chart token.
+                className: stacked
+                  ? "fill-foreground stroke-background stroke-3 [paint-order:stroke]"
+                  : "fill-foreground",
               })}
-            </div>
-            <span className="truncate text-[11px] text-muted-foreground">{category}</span>
-          </div>
+          </Recharts.Bar>
         ))}
-      </div>
-    </div>
-  );
+        {showLegend && (
+          <ChartLegend itemSorter={null} content={<ChartLegendContent />} />
+        )}
+        {children}
+      </Recharts.BarChart>
+    </ChartContainer>
+  )
 }
