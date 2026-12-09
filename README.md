@@ -3,7 +3,7 @@
 React 19 components built on Base UI and Tailwind v4, shadcn-style, with per-component subpath imports (`erp-miniapp-ui/button`) and charts on Recharts.
 Composed components (`erp-miniapp-ui/composed/<name>`) sit on top of these primitives and take data props such as `items` instead of markup.
 
-Storybook: https://coconut-erp.github.io/erp-miniapp-ui/main/
+Storybook: https://coconut-erp.github.io/erp-miniapp-ui
 
 Internal library (UNLICENSED).
 
@@ -69,7 +69,7 @@ The published Storybook (`"storybook".url` in package.json) serves a components 
 
 ```ts
 refs: {
-  "erp-miniapp-ui": { title: "Mozyfin UI", url: "https://coconut-erp.github.io/erp-miniapp-ui/main/" },
+  "erp-miniapp-ui": { title: "Mozyfin UI", url: "https://coconut-erp.github.io/erp-miniapp-ui" },
 },
 ```
 

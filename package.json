@@ -13,9 +13,9 @@
   "bugs": {
     "url": "https://github.com/Coconut-ERP/erp-miniapp-ui/issues"
   },
-  "homepage": "https://coconut-erp.github.io/erp-miniapp-ui/main/",
+  "homepage": "https://coconut-erp.github.io/erp-miniapp-ui",
   "storybook": {
-    "url": "https://coconut-erp.github.io/erp-miniapp-ui/main/"
+    "url": "https://coconut-erp.github.io/erp-miniapp-ui"
   },
   "sideEffects": [
     "**/*.css"

@@ -3,9 +3,8 @@ name: Deploy Storybook
 # Each branch publishes its static Storybook into its own folder of the gh-pages
 # branch, leaving the other folders alone:
 #
-#   main         → /main/
+#   main         → /        (keeps the release folders)
 #   release/0.x  → /0.x/
-#   /            → redirects to /main/
 #
 # Repo Settings ▸ Pages ▸ Deploy from a branch ▸ gh-pages / (root).
 # This file must exist on every branch that should publish.
@@ -42,7 +41,6 @@ jobs:
 
       - name: Publish to gh-pages
         run: |
-          dir="${GITHUB_REF_NAME#release/}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
@@ -53,16 +51,17 @@ jobs:
           fi
 
           cd pages
-          rm -rf "$dir"
-          cp -R ../storybook-static "$dir"
+          if [ "$GITHUB_REF_NAME" = main ]; then
+            dir=.
+            # main owns the root: clear it except .git and the release/<n>.x folders
+            find . -mindepth 1 -maxdepth 1 ! -name .git ! -name '*.x' -exec rm -rf {} +
+          else
+            dir="${GITHUB_REF_NAME#release/}"
+            rm -rf "$dir"
+            mkdir "$dir"
+          fi
+          cp -R ../storybook-static/. "$dir/"
           touch .nojekyll
-          [ -f index.html ] || cat > index.html <<'EOF'
-          <!doctype html>
-          <meta charset="utf-8">
-          <meta http-equiv="refresh" content="0; url=main/">
-          <link rel="canonical" href="main/">
-          <a href="main/">Storybook</a>
-          EOF
 
           git add -A
           if git diff --cached --quiet; then
