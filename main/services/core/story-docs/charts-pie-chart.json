@@ -1,0 +1,302 @@
+{
+  "components": {
+    "charts-pie-chart": {
+      "id": "charts-pie-chart",
+      "name": "PieChart",
+      "path": "./src/components/charts/pie-chart.stories.tsx",
+      "import": "import { PieChart } from 'erp-miniapp-ui/charts/pie-chart';",
+      "stories": {
+        "charts-pie-chart--default": {
+          "id": "charts-pie-chart--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <PieChart\n    data={[\n      { browser: \"chrome\", visitors: 275 },\n      { browser: \"safari\", visitors: 200 },\n      { browser: \"firefox\", visitors: 187 },\n      { browser: \"edge\", visitors: 173 },\n      { browser: \"other\", visitors: 90 },\n    ]}\n    config={{\n      chrome: { label: \"Chrome\", color: \"var(--chart-1)\" },\n      safari: { label: \"Safari\", color: \"var(--chart-2)\" },\n      firefox: { label: \"Firefox\", color: \"var(--chart-3)\" },\n      edge: { label: \"Edge\", color: \"var(--chart-4)\" },\n      other: { label: \"Other\", color: \"var(--chart-5)\" },\n    }}\n    categoryKey=\"browser\"\n    valueKey=\"visitors\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <PieChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { browser: \"chrome\", visitors: 275 },\n      { browser: \"safari\", visitors: 200 },\n      { browser: \"firefox\", visitors: 187 },\n      { browser: \"edge\", visitors: 173 },\n      { browser: \"other\", visitors: 90 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{\n      chrome: { label: \"Chrome\", color: \"var(--chart-1)\" },\n      safari: { label: \"Safari\", color: \"var(--chart-2)\" },\n      firefox: { label: \"Firefox\", color: \"var(--chart-3)\" },\n      edge: { label: \"Edge\", color: \"var(--chart-4)\" },\n      other: { label: \"Other\", color: \"var(--chart-5)\" },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"browser\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "valueKey",
+              "text": "\n    valueKey=\"visitors\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "valueKey"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Show how a whole splits into a few parts.",
+          "summary": "one slice per row"
+        },
+        "charts-pie-chart--donut": {
+          "id": "charts-pie-chart--donut",
+          "name": "Donut",
+          "snippet": "const Donut = () => (\n  <PieChart\n    data={[\n      { browser: \"chrome\", visitors: 275 },\n      { browser: \"safari\", visitors: 200 },\n      { browser: \"firefox\", visitors: 187 },\n      { browser: \"edge\", visitors: 173 },\n      { browser: \"other\", visitors: 90 },\n    ]}\n    config={{\n      chrome: { label: \"Chrome\", color: \"var(--chart-1)\" },\n      safari: { label: \"Safari\", color: \"var(--chart-2)\" },\n      firefox: { label: \"Firefox\", color: \"var(--chart-3)\" },\n      edge: { label: \"Edge\", color: \"var(--chart-4)\" },\n      other: { label: \"Other\", color: \"var(--chart-5)\" },\n    }}\n    categoryKey=\"browser\"\n    valueKey=\"visitors\"\n    donut\n  />\n);",
+          "template": [
+            "const Donut = () => (\n  <PieChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { browser: \"chrome\", visitors: 275 },\n      { browser: \"safari\", visitors: 200 },\n      { browser: \"firefox\", visitors: 187 },\n      { browser: \"edge\", visitors: 173 },\n      { browser: \"other\", visitors: 90 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{\n      chrome: { label: \"Chrome\", color: \"var(--chart-1)\" },\n      safari: { label: \"Safari\", color: \"var(--chart-2)\" },\n      firefox: { label: \"Firefox\", color: \"var(--chart-3)\" },\n      edge: { label: \"Edge\", color: \"var(--chart-4)\" },\n      other: { label: \"Other\", color: \"var(--chart-5)\" },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"browser\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "valueKey",
+              "text": "\n    valueKey=\"visitors\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "donut",
+              "text": "\n    donut",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "valueKey",
+                "donut"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A ring instead of a full pie; easier to compare slice lengths and leaves room in the middle.",
+          "summary": "pie with a hole in the middle"
+        },
+        "charts-pie-chart--donut-with-center-value": {
+          "id": "charts-pie-chart--donut-with-center-value",
+          "name": "Donut With Center Value",
+          "snippet": "const DonutWithCenterValue = () => (\n  <PieChart\n    data={[\n      { browser: \"chrome\", visitors: 275 },\n      { browser: \"safari\", visitors: 200 },\n      { browser: \"firefox\", visitors: 187 },\n      { browser: \"edge\", visitors: 173 },\n      { browser: \"other\", visitors: 90 },\n    ]}\n    config={{\n      chrome: { label: \"Chrome\", color: \"var(--chart-1)\" },\n      safari: { label: \"Safari\", color: \"var(--chart-2)\" },\n      firefox: { label: \"Firefox\", color: \"var(--chart-3)\" },\n      edge: { label: \"Edge\", color: \"var(--chart-4)\" },\n      other: { label: \"Other\", color: \"var(--chart-5)\" },\n    }}\n    categoryKey=\"browser\"\n    valueKey=\"visitors\"\n    donut\n    centerValue={925}\n    centerLabel=\"Visitors\"\n  />\n);",
+          "template": [
+            "const DonutWithCenterValue = () => (\n  <PieChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { browser: \"chrome\", visitors: 275 },\n      { browser: \"safari\", visitors: 200 },\n      { browser: \"firefox\", visitors: 187 },\n      { browser: \"edge\", visitors: 173 },\n      { browser: \"other\", visitors: 90 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{\n      chrome: { label: \"Chrome\", color: \"var(--chart-1)\" },\n      safari: { label: \"Safari\", color: \"var(--chart-2)\" },\n      firefox: { label: \"Firefox\", color: \"var(--chart-3)\" },\n      edge: { label: \"Edge\", color: \"var(--chart-4)\" },\n      other: { label: \"Other\", color: \"var(--chart-5)\" },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"browser\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "valueKey",
+              "text": "\n    valueKey=\"visitors\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "donut",
+              "text": "\n    donut",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "centerValue",
+              "text": "\n    centerValue={925}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "centerLabel",
+              "text": "\n    centerLabel=\"Visitors\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "valueKey",
+                "donut",
+                "centerValue",
+                "centerLabel"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Put the total (or any key figure) in the donut hole with a caption under it.",
+          "summary": "donut with a total and caption in the middle"
+        },
+        "charts-pie-chart--value-labels": {
+          "id": "charts-pie-chart--value-labels",
+          "name": "Value Labels",
+          "snippet": "const ValueLabels = () => (\n  <PieChart\n    data={[\n      { browser: \"chrome\", visitors: 275 },\n      { browser: \"safari\", visitors: 200 },\n      { browser: \"firefox\", visitors: 187 },\n      { browser: \"edge\", visitors: 173 },\n      { browser: \"other\", visitors: 90 },\n    ]}\n    config={{\n      chrome: { label: \"Chrome\", color: \"var(--chart-1)\" },\n      safari: { label: \"Safari\", color: \"var(--chart-2)\" },\n      firefox: { label: \"Firefox\", color: \"var(--chart-3)\" },\n      edge: { label: \"Edge\", color: \"var(--chart-4)\" },\n      other: { label: \"Other\", color: \"var(--chart-5)\" },\n    }}\n    categoryKey=\"browser\"\n    valueKey=\"visitors\"\n    showValueLabels\n    valueFormatter={(value) => `${value}`}\n  />\n);",
+          "template": [
+            "const ValueLabels = () => (\n  <PieChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { browser: \"chrome\", visitors: 275 },\n      { browser: \"safari\", visitors: 200 },\n      { browser: \"firefox\", visitors: 187 },\n      { browser: \"edge\", visitors: 173 },\n      { browser: \"other\", visitors: 90 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{\n      chrome: { label: \"Chrome\", color: \"var(--chart-1)\" },\n      safari: { label: \"Safari\", color: \"var(--chart-2)\" },\n      firefox: { label: \"Firefox\", color: \"var(--chart-3)\" },\n      edge: { label: \"Edge\", color: \"var(--chart-4)\" },\n      other: { label: \"Other\", color: \"var(--chart-5)\" },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"browser\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "valueKey",
+              "text": "\n    valueKey=\"visitors\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showValueLabels",
+              "text": "\n    showValueLabels",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "valueFormatter",
+              "text": "\n    valueFormatter={(value) => `${value}`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "valueKey",
+                "showValueLabels",
+                "valueFormatter"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Print each slice's value next to it when exact numbers matter; `valueFormatter` formats them.",
+          "summary": "values printed outside each slice"
+        },
+        "charts-pie-chart--legend": {
+          "id": "charts-pie-chart--legend",
+          "name": "Legend",
+          "snippet": "const Legend = () => (\n  <PieChart\n    data={[\n      { browser: \"chrome\", visitors: 275 },\n      { browser: \"safari\", visitors: 200 },\n      { browser: \"firefox\", visitors: 187 },\n      { browser: \"edge\", visitors: 173 },\n      { browser: \"other\", visitors: 90 },\n    ]}\n    config={{\n      chrome: { label: \"Chrome\", color: \"var(--chart-1)\" },\n      safari: { label: \"Safari\", color: \"var(--chart-2)\" },\n      firefox: { label: \"Firefox\", color: \"var(--chart-3)\" },\n      edge: { label: \"Edge\", color: \"var(--chart-4)\" },\n      other: { label: \"Other\", color: \"var(--chart-5)\" },\n    }}\n    categoryKey=\"browser\"\n    valueKey=\"visitors\"\n    showLegend\n  />\n);",
+          "template": [
+            "const Legend = () => (\n  <PieChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { browser: \"chrome\", visitors: 275 },\n      { browser: \"safari\", visitors: 200 },\n      { browser: \"firefox\", visitors: 187 },\n      { browser: \"edge\", visitors: 173 },\n      { browser: \"other\", visitors: 90 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{\n      chrome: { label: \"Chrome\", color: \"var(--chart-1)\" },\n      safari: { label: \"Safari\", color: \"var(--chart-2)\" },\n      firefox: { label: \"Firefox\", color: \"var(--chart-3)\" },\n      edge: { label: \"Edge\", color: \"var(--chart-4)\" },\n      other: { label: \"Other\", color: \"var(--chart-5)\" },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"browser\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "valueKey",
+              "text": "\n    valueKey=\"visitors\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showLegend",
+              "text": "\n    showLegend",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "valueKey",
+                "showLegend"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Name the slices in a legend below the chart.",
+          "summary": "pie with a legend of the categories"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

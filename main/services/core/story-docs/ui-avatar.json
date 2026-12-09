@@ -1,0 +1,85 @@
+{
+  "components": {
+    "ui-avatar": {
+      "id": "ui-avatar",
+      "name": "Avatar",
+      "path": "./src/components/ui/avatar.stories.tsx",
+      "import": "import { Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from 'erp-miniapp-ui/avatar';\nimport { CheckIcon } from 'lucide-react';",
+      "stories": {
+        "ui-avatar--default": {
+          "id": "ui-avatar--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Avatar>\n  <AvatarImage src=\"/favicon.svg\" alt=\"Ada Lovelace\" />\n  <AvatarFallback>AL</AvatarFallback>\n</Avatar>;",
+          "template": [
+            "const Default = () => <Avatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <AvatarImage src=\"/favicon.svg\" alt=\"Ada Lovelace\" />\n  <AvatarFallback>AL</AvatarFallback>\n</Avatar>;"
+          ],
+          "description": "A user's picture, with initials shown until it loads.",
+          "summary": "to show who a user is, with initials while the picture loads"
+        },
+        "ui-avatar--fallback": {
+          "id": "ui-avatar--fallback",
+          "name": "Fallback",
+          "snippet": "const Fallback = () => <Avatar>\n  <AvatarFallback>GH</AvatarFallback>\n</Avatar>;",
+          "template": [
+            "const Fallback = () => <Avatar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <AvatarFallback>GH</AvatarFallback>\n</Avatar>;"
+          ],
+          "description": "Users without a picture, or a picture that failed to load, show their initials.",
+          "summary": "for users without a picture or when the picture fails to load"
+        },
+        "ui-avatar--group": {
+          "id": "ui-avatar--group",
+          "name": "Group",
+          "snippet": "const Group = () => (\n  <AvatarGroup>\n    <Avatar>\n      <AvatarFallback>AL</AvatarFallback>\n    </Avatar>\n    <Avatar>\n      <AvatarFallback>GH</AvatarFallback>\n    </Avatar>\n    <Avatar>\n      <AvatarFallback>AT</AvatarFallback>\n    </Avatar>\n    <AvatarGroupCount>+4</AvatarGroupCount>\n  </AvatarGroup>\n);",
+          "template": [
+            "const Group = () => (\n  <AvatarGroup>\n    <Avatar>\n      <AvatarFallback>AL</AvatarFallback>\n    </Avatar>\n    <Avatar>\n      <AvatarFallback>GH</AvatarFallback>\n    </Avatar>\n    <Avatar>\n      <AvatarFallback>AT</AvatarFallback>\n    </Avatar>\n    <AvatarGroupCount>+4</AvatarGroupCount>\n  </AvatarGroup>\n);"
+          ],
+          "description": "The members of a project or thread, with a count for the rest.",
+          "summary": "to show the members of a project or thread in little space"
+        },
+        "ui-avatar--sizes": {
+          "id": "ui-avatar--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n  <div className=\"flex items-center gap-3\">\n    <Avatar size=\"sm\">\n      <AvatarFallback>AL</AvatarFallback>\n    </Avatar>\n    <Avatar size=\"default\">\n      <AvatarFallback>AL</AvatarFallback>\n    </Avatar>\n    <Avatar size=\"lg\">\n      <AvatarFallback>AL</AvatarFallback>\n    </Avatar>\n  </div>\n);",
+          "template": [
+            "const Sizes = () => (\n  <div className=\"flex items-center gap-3\">\n    <Avatar size=\"sm\">\n      <AvatarFallback>AL</AvatarFallback>\n    </Avatar>\n    <Avatar size=\"default\">\n      <AvatarFallback>AL</AvatarFallback>\n    </Avatar>\n    <Avatar size=\"lg\">\n      <AvatarFallback>AL</AvatarFallback>\n    </Avatar>\n  </div>\n);"
+          ],
+          "description": "`sm` for dense lists and comments, `lg` for profile headers.",
+          "summary": "to fit the context: sm in lists and comments, lg in profile headers"
+        },
+        "ui-avatar--with-badge": {
+          "id": "ui-avatar--with-badge",
+          "name": "With Badge",
+          "snippet": "const WithBadge = () => (\n  <Avatar size=\"lg\">\n    <AvatarFallback>AL</AvatarFallback>\n    <AvatarBadge>\n      <CheckIcon />\n    </AvatarBadge>\n  </Avatar>\n);",
+          "template": [
+            "const WithBadge = () => (\n  <Avatar size=\"lg\">\n    <AvatarFallback>AL</AvatarFallback>\n    <AvatarBadge>\n      <CheckIcon />\n    </AvatarBadge>\n  </Avatar>\n);"
+          ],
+          "description": "Presence or verification on the avatar corner. The badge is visual only, so state it in text too.",
+          "summary": "to show presence or verification on a user's picture"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

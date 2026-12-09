@@ -1,0 +1,259 @@
+{
+  "components": {
+    "composed-tabsview": {
+      "id": "composed-tabsview",
+      "path": "./src/components/composed/tabs-view.stories.tsx",
+      "name": "TabsView",
+      "description": "TabsView renders Tabs from an `items` list, so each tab and its panel are declared once. Give an\nitem `content` for its panel; when no item has `content` only the tab list renders, for tabs that\nswitch state or a URL param while the page renders the view itself.\nUse when the tabs come from data; for custom layouts use [Tabs](?path=/docs/ui-tabs--docs).",
+      "summary": "tabs built from an items list, with or without panels",
+      "jsDocTags": {
+        "summary": [
+          "tabs built from an items list, with or without panels"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "TabsView",
+        "exportName": "TabsView",
+        "filePath": "src/components/composed/tabs-view.tsx",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "readonly TabsViewItem<string>[]",
+              "element": {
+                "name": "TabsViewItem<string>"
+              }
+            },
+            "description": "Tabs, rendered in this order.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabsViewProps",
+              "fileName": "src/components/composed/tabs-view.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/tabs-view.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Active tab. Use when controlled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabsViewProps",
+              "fileName": "src/components/composed/tabs-view.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/tabs-view.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Tab active on first render. Use when uncontrolled; defaults to the first enabled item.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabsViewProps",
+              "fileName": "src/components/composed/tabs-view.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/tabs-view.tsx"
+              }
+            ]
+          },
+          "onValueChange": {
+            "name": "onValueChange",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "Called with the new value when the user switches tab.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabsViewProps",
+              "fileName": "src/components/composed/tabs-view.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/tabs-view.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "\"line\" | \"default\" | null | undefined"
+            },
+            "description": "Look of the tab list: a filled bar (`default`) or an underline (`line`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabsViewProps",
+              "fileName": "src/components/composed/tabs-view.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/tabs-view.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Classes for the root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabsViewProps",
+              "fileName": "src/components/composed/tabs-view.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/tabs-view.tsx"
+              }
+            ]
+          },
+          "listClassName": {
+            "name": "listClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Classes for the tab list.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabsViewProps",
+              "fileName": "src/components/composed/tabs-view.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/tabs-view.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "Tabs, rendered in this order.",
+          "type": {
+            "required": true,
+            "raw": "readonly TabsViewItem<string>[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "TabsViewItem<string>"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly TabsViewItem<string>[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Active tab. Use when controlled.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "Tab active on first render. Use when uncontrolled; defaults to the first enabled item.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onValueChange": {
+          "name": "onValueChange",
+          "description": "Called with the new value when the user switches tab.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Look of the tab list: a filled bar (`default`) or an underline (`line`).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"line\" | \"default\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"line\" | \"default\" | null | undefined"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Classes for the root element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "listClassName": {
+          "name": "listClassName",
+          "description": "Classes for the tab list.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,746 @@
+{
+  "components": {
+    "ui-radio-group": {
+      "id": "ui-radio-group",
+      "path": "./src/components/ui/radio-group.stories.tsx",
+      "name": "RadioGroup",
+      "description": "Radio Group picks exactly one option out of a short, visible list (2 to ~5 options).\nWrap it in a `FieldSet` with a `FieldLegend` and give each `RadioGroupItem` a `FieldLabel`\n(see [Field](?path=/docs/ui-field--docs)). For many options use\n[Native Select](?path=/docs/ui-native-select--docs); for independent yes/no options use\n[Checkbox](?path=/docs/ui-checkbox--docs); for a compact segmented control use\n[Toggle Group](?path=/docs/ui-toggle-group--docs).",
+      "summary": "a single choice out of a short visible list",
+      "jsDocTags": {
+        "summary": [
+          "a single choice out of a short visible list"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "RadioGroup",
+        "exportName": "RadioGroup",
+        "filePath": "src/components/ui/radio-group.tsx",
+        "props": {
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the component should ignore user interaction.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "RadioGroupProps",
+              "fileName": "node_modules/@base-ui/react/radio-group/RadioGroup.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "RadioGroupProps",
+                "fileName": "node_modules/@base-ui/react/radio-group/RadioGroup.d.mts"
+              }
+            ]
+          },
+          "readOnly": {
+            "name": "readOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the user should be unable to select a different radio button in the group.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "RadioGroupProps",
+              "fileName": "node_modules/@base-ui/react/radio-group/RadioGroup.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "RadioGroupProps",
+                "fileName": "node_modules/@base-ui/react/radio-group/RadioGroup.d.mts"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the user must choose a value before submitting a form.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "RadioGroupProps",
+              "fileName": "node_modules/@base-ui/react/radio-group/RadioGroup.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "RadioGroupProps",
+                "fileName": "node_modules/@base-ui/react/radio-group/RadioGroup.d.mts"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the field when a form is submitted.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadioGroupProps",
+              "fileName": "node_modules/@base-ui/react/radio-group/RadioGroup.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "RadioGroupProps",
+                "fileName": "node_modules/@base-ui/react/radio-group/RadioGroup.d.mts"
+              }
+            ]
+          },
+          "form": {
+            "name": "form",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the form that owns the radio inputs.\nUseful when the radio group is rendered outside the form.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadioGroupProps",
+              "fileName": "node_modules/@base-ui/react/radio-group/RadioGroup.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "RadioGroupProps",
+                "fileName": "node_modules/@base-ui/react/radio-group/RadioGroup.d.mts"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "any"
+            },
+            "description": "The controlled value of the radio item that should be currently selected.\n\nTo render an uncontrolled radio group, use the `defaultValue` prop instead.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadioGroupProps",
+              "fileName": "node_modules/@base-ui/react/radio-group/RadioGroup.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "RadioGroupProps",
+                "fileName": "node_modules/@base-ui/react/radio-group/RadioGroup.d.mts"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "any"
+            },
+            "description": "The uncontrolled value of the radio button that should be initially selected.\n\nTo render a controlled radio group, use the `value` prop instead.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadioGroupProps",
+              "fileName": "node_modules/@base-ui/react/radio-group/RadioGroup.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "RadioGroupProps",
+                "fileName": "node_modules/@base-ui/react/radio-group/RadioGroup.d.mts"
+              }
+            ]
+          },
+          "onValueChange": {
+            "name": "onValueChange",
+            "required": false,
+            "type": {
+              "name": "(value: any, eventDetails: { reason: \"none\"; event: Event; cancel: () => void; allowPropagation: () => void; isCanceled: boolean; isPropagationAllowed: boolean; trigger: Element | undefined; }) => void"
+            },
+            "description": "Callback fired when the value changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadioGroupProps",
+              "fileName": "node_modules/@base-ui/react/radio-group/RadioGroup.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "RadioGroupProps",
+                "fileName": "node_modules/@base-ui/react/radio-group/RadioGroup.d.mts"
+              }
+            ]
+          },
+          "inputRef": {
+            "name": "inputRef",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLInputElement> | undefined"
+            },
+            "description": "A ref to access the hidden input element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadioGroupProps",
+              "fileName": "node_modules/@base-ui/react/radio-group/RadioGroup.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "RadioGroupProps",
+                "fileName": "node_modules/@base-ui/react/radio-group/RadioGroup.d.mts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string | ((state: RadioGroupState) => string | undefined) | undefined"
+            },
+            "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "render": {
+            "name": "render",
+            "required": false,
+            "type": {
+              "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, RadioGroupState> | undefined"
+            },
+            "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties | ((state: RadioGroupState) => CSSProperties | undefined) | undefined"
+            },
+            "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "RadioGroupItem": {
+          "name": "RadioGroupItem",
+          "path": "./src/components/ui/radio-group.tsx",
+          "import": "import { RadioGroupItem } from 'erp-miniapp-ui/radio-group';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "RadioGroupItem",
+            "exportName": "RadioGroupItem",
+            "filePath": "src/components/ui/radio-group.tsx",
+            "props": {
+              "value": {
+                "name": "value",
+                "required": true,
+                "type": {
+                  "name": "any"
+                },
+                "description": "The unique identifying value of the radio in a group.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RadioRootProps",
+                  "fileName": "node_modules/@base-ui/react/radio/root/RadioRoot.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "RadioRootProps",
+                    "fileName": "node_modules/@base-ui/react/radio/root/RadioRoot.d.mts"
+                  }
+                ]
+              },
+              "disabled": {
+                "name": "disabled",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component should ignore user interaction.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RadioRootProps",
+                  "fileName": "node_modules/@base-ui/react/radio/root/RadioRoot.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "RadioRootProps",
+                    "fileName": "node_modules/@base-ui/react/radio/root/RadioRoot.d.mts"
+                  }
+                ]
+              },
+              "required": {
+                "name": "required",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the user must choose a value before submitting a form.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RadioRootProps",
+                  "fileName": "node_modules/@base-ui/react/radio/root/RadioRoot.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "RadioRootProps",
+                    "fileName": "node_modules/@base-ui/react/radio/root/RadioRoot.d.mts"
+                  }
+                ]
+              },
+              "readOnly": {
+                "name": "readOnly",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the user should be unable to select the radio button.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RadioRootProps",
+                  "fileName": "node_modules/@base-ui/react/radio/root/RadioRoot.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "RadioRootProps",
+                    "fileName": "node_modules/@base-ui/react/radio/root/RadioRoot.d.mts"
+                  }
+                ]
+              },
+              "inputRef": {
+                "name": "inputRef",
+                "required": false,
+                "type": {
+                  "name": "Ref<HTMLInputElement> | undefined"
+                },
+                "description": "A ref to access the hidden input element.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RadioRootProps",
+                  "fileName": "node_modules/@base-ui/react/radio/root/RadioRoot.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "RadioRootProps",
+                    "fileName": "node_modules/@base-ui/react/radio/root/RadioRoot.d.mts"
+                  }
+                ]
+              },
+              "nativeButton": {
+                "name": "nativeButton",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `true` if the rendered element is a native button.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "NonNativeButtonProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "NonNativeButtonProps",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: RadioRootState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, RadioRootState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: RadioRootState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "value": {
+              "name": "value",
+              "description": "The unique identifying value of the radio in a group.",
+              "type": {
+                "required": true,
+                "name": "other",
+                "value": "any"
+              },
+              "table": {
+                "type": {
+                  "summary": "any"
+                }
+              }
+            },
+            "disabled": {
+              "name": "disabled",
+              "description": "Whether the component should ignore user interaction.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "required": {
+              "name": "required",
+              "description": "Whether the user must choose a value before submitting a form.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "readOnly": {
+              "name": "readOnly",
+              "description": "Whether the user should be unable to select the radio button.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "inputRef": {
+              "name": "inputRef",
+              "description": "A ref to access the hidden input element.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "Ref<HTMLInputElement> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "Ref<HTMLInputElement> | undefined"
+                }
+              }
+            },
+            "nativeButton": {
+              "name": "nativeButton",
+              "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `true` if the rendered element is a native button.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: RadioRootState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: RadioRootState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, RadioRootState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, RadioRootState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: RadioRootState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: RadioRootState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the component should ignore user interaction.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "readOnly": {
+          "name": "readOnly",
+          "description": "Whether the user should be unable to select a different radio button in the group.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Whether the user must choose a value before submitting a form.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Identifies the field when a form is submitted.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "form": {
+          "name": "form",
+          "description": "Identifies the form that owns the radio inputs.\nUseful when the radio group is rendered outside the form.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The controlled value of the radio item that should be currently selected.\n\nTo render an uncontrolled radio group, use the `defaultValue` prop instead.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "any"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The uncontrolled value of the radio button that should be initially selected.\n\nTo render a controlled radio group, use the `value` prop instead.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "any"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            }
+          }
+        },
+        "onValueChange": {
+          "name": "onValueChange",
+          "description": "Callback fired when the value changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: any, eventDetails: { reason: \"none\"; event: Event; cancel: () => void; allowPropagation: () => void; isCanceled: boolean; isPropagationAllowed: boolean; trigger: Element | undefined; }) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: any, eventDetails: { reason: \"none\"; event: Event; cancel: () => void; allowPropagation: () => void; isCanceled: boolean; isPropagationAllowed: boolean; trigger: Element | undefined; }) => void"
+            }
+          }
+        },
+        "inputRef": {
+          "name": "inputRef",
+          "description": "A ref to access the hidden input element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLInputElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLInputElement> | undefined"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | ((state: RadioGroupState) => string | undefined) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | ((state: RadioGroupState) => string | undefined) | undefined"
+            }
+          }
+        },
+        "render": {
+          "name": "render",
+          "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, RadioGroupState> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, RadioGroupState> | undefined"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties | ((state: RadioGroupState) => CSSProperties | undefined) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties | ((state: RadioGroupState) => CSSProperties | undefined) | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

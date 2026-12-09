@@ -1,0 +1,292 @@
+{
+  "components": {
+    "composed-radiogroupfield": {
+      "id": "composed-radiogroupfield",
+      "name": "RadioGroupField",
+      "path": "./src/components/composed/radio-group-field.stories.tsx",
+      "import": "import { Button } from 'erp-miniapp-ui/button';\nimport { FieldGroup } from 'erp-miniapp-ui/field';\nimport { FormField } from 'erp-miniapp-ui/composed/form-field';\nimport { RadioGroupField } from 'erp-miniapp-ui/composed/radio-group-field';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "composed-radiogroupfield--default": {
+          "id": "composed-radiogroupfield--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <RadioGroupField\n    items={[\n      { value: \"standard\", label: \"Standard\" },\n      { value: \"express\", label: \"Express\" },\n      { value: \"pickup\", label: \"Pick up in store\" },\n    ]}\n    label=\"Delivery\"\n    description=\"Express arrives the next working day.\"\n    defaultValue=\"standard\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <RadioGroupField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"standard\", label: \"Standard\" },\n      { value: \"express\", label: \"Express\" },\n      { value: \"pickup\", label: \"Pick up in store\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Delivery\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Express arrives the next working day.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"standard\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "description",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A legend above the options and help text below; clicking a label picks its option.",
+          "summary": "for one value from a short visible list"
+        },
+        "composed-radiogroupfield--controlled": {
+          "id": "composed-radiogroupfield--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = (args) => {\n  const [delivery, setDelivery] = useState<string | null>(\"standard\")\n  return (\n    <div className=\"flex flex-col gap-2\">\n      <RadioGroupField\n        items={[\n          { value: \"standard\", label: \"Standard\" },\n          { value: \"express\", label: \"Express\" },\n          { value: \"pickup\", label: \"Pick up in store\" },\n        ]} label=\"Delivery\"\n        value={delivery}\n        onValueChange={(value) => {\n          setDelivery(value)\n          args.onValueChange?.(value)\n        }}\n      />\n      <p className=\"text-sm text-muted-foreground\">Selected: {delivery}</p>\n    </div>\n  )\n};",
+          "template": [
+            "const Controlled = (args) => {\n  const [delivery, setDelivery] = useState<string | null>(\"standard\")\n  return (\n    <div className=\"flex flex-col gap-2\">\n      <RadioGroupField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n        items={[\n          { value: \"standard\", label: \"Standard\" },\n          { value: \"express\", label: \"Express\" },\n          { value: \"pickup\", label: \"Pick up in store\" },\n        ]}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Delivery\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onValueChange",
+                "items",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        value={delivery}\n        onValueChange={(value) => {\n          setDelivery(value)\n          args.onValueChange?.(value)\n        }}\n      />\n      <p className=\"text-sm text-muted-foreground\">Selected: {delivery}</p>\n    </div>\n  )\n};"
+          ],
+          "description": "The parent owns the value through `value` and `onValueChange`.",
+          "summary": "when the parent owns the selected value"
+        },
+        "composed-radiogroupfield--horizontal": {
+          "id": "composed-radiogroupfield--horizontal",
+          "name": "Horizontal",
+          "snippet": "const Horizontal = () => (\n  <RadioGroupField\n    items={[\n      { value: \"standard\", label: \"Standard\" },\n      { value: \"express\", label: \"Express\" },\n      { value: \"pickup\", label: \"Pick up in store\" },\n    ]}\n    label=\"Delivery\"\n    defaultValue=\"express\"\n    orientation=\"horizontal\"\n  />\n);",
+          "template": [
+            "const Horizontal = () => (\n  <RadioGroupField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"standard\", label: \"Standard\" },\n      { value: \"express\", label: \"Express\" },\n      { value: \"pickup\", label: \"Pick up in store\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Delivery\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"express\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "orientation",
+              "text": "\n    orientation=\"horizontal\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "defaultValue",
+                "orientation"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`orientation=\"horizontal\"` puts the options in a row, for two or three short labels.",
+          "summary": "for a few short options in a row"
+        },
+        "composed-radiogroupfield--with-descriptions": {
+          "id": "composed-radiogroupfield--with-descriptions",
+          "name": "With Descriptions",
+          "snippet": "const WithDescriptions = () => (\n  <RadioGroupField\n    items={[\n      {\n        value: \"free\",\n        label: \"Free\",\n        description: \"For personal projects, up to 3 members.\",\n      },\n      { value: \"pro\", label: \"Pro\", description: \"For teams, unlimited members.\" },\n      {\n        value: \"enterprise\",\n        label: \"Enterprise\",\n        description: \"Talk to sales first.\",\n        disabled: true,\n      },\n    ]}\n    label=\"Plan\"\n    defaultValue=\"pro\"\n    className=\"w-80\"\n  />\n);",
+          "template": [
+            "const WithDescriptions = () => (\n  <RadioGroupField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      {\n        value: \"free\",\n        label: \"Free\",\n        description: \"For personal projects, up to 3 members.\",\n      },\n      { value: \"pro\", label: \"Pro\", description: \"For teams, unlimited members.\" },\n      {\n        value: \"enterprise\",\n        label: \"Enterprise\",\n        description: \"Talk to sales first.\",\n        disabled: true,\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Plan\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"pro\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-80\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "defaultValue",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "An item `description` explains the option under its label; a `disabled` item stays visible but\ncannot be picked.",
+          "summary": "when the options need explaining, such as plans"
+        },
+        "composed-radiogroupfield--invalid": {
+          "id": "composed-radiogroupfield--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => (\n  <RadioGroupField\n    items={[\n      { value: \"standard\", label: \"Standard\" },\n      { value: \"express\", label: \"Express\" },\n      { value: \"pickup\", label: \"Pick up in store\" },\n    ]}\n    label=\"Delivery\"\n    invalid\n  />\n);",
+          "template": [
+            "const Invalid = () => (\n  <RadioGroupField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"standard\", label: \"Standard\" },\n      { value: \"express\", label: \"Express\" },\n      { value: \"pickup\", label: \"Pick up in store\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Delivery\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "invalid",
+              "text": "\n    invalid",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "invalid"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A required choice left empty: `invalid` turns the options red.",
+          "summary": "when a required choice was left empty"
+        },
+        "composed-radiogroupfield--disabled": {
+          "id": "composed-radiogroupfield--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <RadioGroupField\n    items={[\n      { value: \"standard\", label: \"Standard\" },\n      { value: \"express\", label: \"Express\" },\n      { value: \"pickup\", label: \"Pick up in store\" },\n    ]}\n    label=\"Delivery\"\n    defaultValue=\"express\"\n    disabled\n  />\n);",
+          "template": [
+            "const Disabled = () => (\n  <RadioGroupField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"standard\", label: \"Standard\" },\n      { value: \"express\", label: \"Express\" },\n      { value: \"pickup\", label: \"Pick up in store\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Delivery\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"express\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "defaultValue",
+                "disabled"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The value cannot change right now, such as while saving.",
+          "summary": "when the value cannot change right now"
+        },
+        "composed-radiogroupfield--in-form-field": {
+          "id": "composed-radiogroupfield--in-form-field",
+          "name": "In Form Field",
+          "snippet": "const InFormField = () => <DeliveryForm />;",
+          "template": [
+            "const InFormField = () => <DeliveryForm />;"
+          ],
+          "description": "Inside `FormField`, give the `label` to RadioGroupField (it becomes the legend that names the\ngroup; FormField's label would point at no input) and pass `id`, `invalid`, `describedBy`,\n`onBlur` and `ref` through; RHF and zod own the value and the error.",
+          "summary": "inside a react-hook-form form via FormField"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

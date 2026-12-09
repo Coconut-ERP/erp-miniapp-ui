@@ -1,0 +1,159 @@
+{
+  "components": {
+    "composed-accordionview": {
+      "id": "composed-accordionview",
+      "name": "AccordionView",
+      "path": "./src/components/composed/accordion-view.stories.tsx",
+      "import": "import { AccordionView } from 'erp-miniapp-ui/composed/accordion-view';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "composed-accordionview--default": {
+          "id": "composed-accordionview--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <AccordionView\n    items={[\n      {\n        value: \"refunds\",\n        label: \"Can I get a refund?\",\n        content: \"Yes, within 30 days of purchase.\",\n      },\n      {\n        value: \"seats\",\n        label: \"Can I add seats later?\",\n        content: \"Add seats any time from Billing.\",\n      },\n      {\n        value: \"sso\",\n        label: \"Do you support SSO?\",\n        content: \"On the Enterprise plan.\",\n        disabled: true,\n      },\n    ]}\n    defaultValue=\"refunds\"\n    className=\"w-80\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <AccordionView",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      {\n        value: \"refunds\",\n        label: \"Can I get a refund?\",\n        content: \"Yes, within 30 days of purchase.\",\n      },\n      {\n        value: \"seats\",\n        label: \"Can I add seats later?\",\n        content: \"Add seats any time from Billing.\",\n      },\n      {\n        value: \"sso\",\n        label: \"Do you support SSO?\",\n        content: \"On the Enterprise plan.\",\n        disabled: true,\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"refunds\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-80\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "defaultValue",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Opening a section closes the one open before; a `disabled` section cannot be opened.",
+          "summary": "for an FAQ or settings sections, one open at a time"
+        },
+        "composed-accordionview--multiple": {
+          "id": "composed-accordionview--multiple",
+          "name": "Multiple",
+          "snippet": "const Multiple = () => (\n  <AccordionView\n    items={[\n      {\n        value: \"refunds\",\n        label: \"Can I get a refund?\",\n        content: \"Yes, within 30 days of purchase.\",\n      },\n      {\n        value: \"seats\",\n        label: \"Can I add seats later?\",\n        content: \"Add seats any time from Billing.\",\n      },\n      {\n        value: \"sso\",\n        label: \"Do you support SSO?\",\n        content: \"On the Enterprise plan.\",\n        disabled: true,\n      },\n    ]}\n    multiple\n    className=\"w-80\"\n    onValueChange={fn()}\n  />\n);",
+          "template": [
+            "const Multiple = () => (\n  <AccordionView",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      {\n        value: \"refunds\",\n        label: \"Can I get a refund?\",\n        content: \"Yes, within 30 days of purchase.\",\n      },\n      {\n        value: \"seats\",\n        label: \"Can I add seats later?\",\n        content: \"Add seats any time from Billing.\",\n      },\n      {\n        value: \"sso\",\n        label: \"Do you support SSO?\",\n        content: \"On the Enterprise plan.\",\n        disabled: true,\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "multiple",
+              "text": "\n    multiple",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-80\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onValueChange",
+              "text": "\n    onValueChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "multiple",
+                "className",
+                "onValueChange"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`multiple` keeps several sections open; `value` and `onValueChange` then use a list.",
+          "summary": "for comparing several sections at once"
+        },
+        "composed-accordionview--controlled": {
+          "id": "composed-accordionview--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = (args) => {\n  const [open, setOpen] = useState<string | null>(\"seats\")\n  return (\n    <div className=\"flex flex-col gap-2\">\n      <AccordionView\n        items={[\n          {\n            value: \"refunds\",\n            label: \"Can I get a refund?\",\n            content: \"Yes, within 30 days of purchase.\",\n          },\n          {\n            value: \"seats\",\n            label: \"Can I add seats later?\",\n            content: \"Add seats any time from Billing.\",\n          },\n          {\n            value: \"sso\",\n            label: \"Do you support SSO?\",\n            content: \"On the Enterprise plan.\",\n            disabled: true,\n          },\n        ]}\n        className=\"w-80\"\n        value={open}\n        onValueChange={(value) => {\n          setOpen(value)\n          ;(\n            args.onValueChange as ((value: string | null) => void) | undefined\n          )?.(value)\n        }}\n      />\n      <p className=\"text-sm text-muted-foreground\">Open: {open ?? \"none\"}</p>\n    </div>\n  )\n};",
+          "template": [
+            "const Controlled = (args) => {\n  const [open, setOpen] = useState<string | null>(\"seats\")\n  return (\n    <div className=\"flex flex-col gap-2\">\n      <AccordionView",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n        items={[\n          {\n            value: \"refunds\",\n            label: \"Can I get a refund?\",\n            content: \"Yes, within 30 days of purchase.\",\n          },\n          {\n            value: \"seats\",\n            label: \"Can I add seats later?\",\n            content: \"Add seats any time from Billing.\",\n          },\n          {\n            value: \"sso\",\n            label: \"Do you support SSO?\",\n            content: \"On the Enterprise plan.\",\n            disabled: true,\n          },\n        ]}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n        className=\"w-80\"",
+              "space": "\n        "
+            },
+            "\n        value={open}\n        onValueChange={(value) => {\n          setOpen(value)\n          ;(\n            args.onValueChange as ((value: string | null) => void) | undefined\n          )?.(value)\n        }}\n      />\n      <p className=\"text-sm text-muted-foreground\">Open: {open ?? \"none\"}</p>\n    </div>\n  )\n};"
+          ],
+          "description": "The parent owns the open section through `value` and `onValueChange`; closing it reports `null`.",
+          "summary": "when the parent owns the open section"
+        },
+        "composed-accordionview--disabled": {
+          "id": "composed-accordionview--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <AccordionView\n    items={[\n      {\n        value: \"refunds\",\n        label: \"Can I get a refund?\",\n        content: \"Yes, within 30 days of purchase.\",\n        disabled: true,\n      },\n      {\n        value: \"seats\",\n        label: \"Can I add seats later?\",\n        content: \"Add seats any time from Billing.\",\n        disabled: true,\n      },\n    ]}\n    className=\"w-80\"\n  />\n);",
+          "template": [
+            "const Disabled = () => (\n  <AccordionView",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      {\n        value: \"refunds\",\n        label: \"Can I get a refund?\",\n        content: \"Yes, within 30 days of purchase.\",\n        disabled: true,\n      },\n      {\n        value: \"seats\",\n        label: \"Can I add seats later?\",\n        content: \"Add seats any time from Billing.\",\n        disabled: true,\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-80\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Every section is `disabled`, such as while the content loads.",
+          "summary": "when no section can be opened right now"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

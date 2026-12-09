@@ -1,0 +1,228 @@
+{
+  "components": {
+    "composed-accordionview": {
+      "id": "composed-accordionview",
+      "path": "./src/components/composed/accordion-view.stories.tsx",
+      "name": "AccordionView",
+      "description": "AccordionView renders an Accordion from an `items` list, so each heading and its content are\ndeclared once. One section is open at a time (`null` when all are closed); with `multiple` the\nvalue is a list.\nUse when the sections come from data, such as an FAQ; for custom layouts use [Accordion](?path=/docs/ui-accordion--docs).",
+      "summary": "an accordion built from an items list, single or multiple open sections",
+      "jsDocTags": {
+        "summary": [
+          "an accordion built from an items list, single or multiple open sections"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "AccordionView",
+        "exportName": "AccordionView",
+        "filePath": "src/components/composed/accordion-view.tsx",
+        "props": {
+          "multiple": {
+            "name": "multiple",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Allows several values at once; `value` is then a list.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposedSelectionProps",
+              "fileName": "src/components/composed/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/shared.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string | readonly string[] | null | undefined"
+            },
+            "description": "Selected value, `null` for none. Use when controlled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposedSelectionProps",
+              "fileName": "src/components/composed/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/shared.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string | readonly string[] | null | undefined"
+            },
+            "description": "Value selected on first render. Use when uncontrolled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposedSelectionProps",
+              "fileName": "src/components/composed/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/shared.tsx"
+              }
+            ]
+          },
+          "onValueChange": {
+            "name": "onValueChange",
+            "required": false,
+            "type": {
+              "name": "((value: string | null) => void) | ((value: string[]) => void) | undefined"
+            },
+            "description": "Called with the new value, `null` when the user clears it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposedSelectionProps",
+              "fileName": "src/components/composed/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/shared.tsx"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "readonly AccordionViewItem<string>[]",
+              "element": {
+                "name": "AccordionViewItem<string>"
+              }
+            },
+            "description": "Sections, rendered in this order.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccordionViewProps",
+              "fileName": "src/components/composed/accordion-view.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/accordion-view.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Classes for the root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccordionViewProps",
+              "fileName": "src/components/composed/accordion-view.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/accordion-view.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "multiple": {
+          "name": "multiple",
+          "description": "Allows several values at once; `value` is then a list.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Selected value, `null` for none. Use when controlled.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | readonly string[] | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | readonly string[] | null | undefined"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "Value selected on first render. Use when uncontrolled.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | readonly string[] | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | readonly string[] | null | undefined"
+            }
+          }
+        },
+        "onValueChange": {
+          "name": "onValueChange",
+          "description": "Called with the new value, `null` when the user clears it.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "((value: string | null) => void) | ((value: string[]) => void) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "((value: string | null) => void) | ((value: string[]) => void) | undefined"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "Sections, rendered in this order.",
+          "type": {
+            "required": true,
+            "raw": "readonly AccordionViewItem<string>[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "AccordionViewItem<string>"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly AccordionViewItem<string>[]"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Classes for the root element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

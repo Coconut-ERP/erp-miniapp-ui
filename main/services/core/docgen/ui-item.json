@@ -1,0 +1,415 @@
+{
+  "components": {
+    "ui-item": {
+      "id": "ui-item",
+      "path": "./src/components/ui/item.stories.tsx",
+      "name": "Item",
+      "description": "Item is one row of content: media, a title with description, and actions. Use it for lists of\npeople, files, settings or notifications; group rows with `ItemGroup`. Pass `render={<a href=\"…\" />}`\nwhen the whole row navigates. For a larger standalone section use [Card](?path=/docs/ui-card--docs);\nfor tabular data with columns use [Table](?path=/docs/ui-table--docs).",
+      "summary": "a row with media, title, description and actions, for lists",
+      "jsDocTags": {
+        "summary": [
+          "a row with media, title, description and actions, for lists"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Item",
+        "exportName": "Item",
+        "filePath": "src/components/ui/item.tsx",
+        "props": {
+          "render": {
+            "name": "render",
+            "required": false,
+            "type": {
+              "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, {}> | undefined"
+            },
+            "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+            "defaultValue": null,
+            "parent": {
+              "name": "UseRenderComponentProps",
+              "fileName": "node_modules/@base-ui/react/use-render/useRender.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@base-ui/react/use-render/useRender.d.mts"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "\"outline\" | \"default\" | \"muted\" | null | undefined"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"default\""
+            }
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "\"default\" | \"sm\" | \"xs\" | null | undefined"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"default\""
+            }
+          }
+        }
+      },
+      "subcomponents": {
+        "ItemMedia": {
+          "name": "ItemMedia",
+          "path": "./src/components/ui/item.tsx",
+          "import": "import { ItemMedia } from 'erp-miniapp-ui/item';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ItemMedia",
+            "exportName": "ItemMedia",
+            "filePath": "src/components/ui/item.tsx",
+            "props": {
+              "variant": {
+                "name": "variant",
+                "required": false,
+                "type": {
+                  "name": "\"image\" | \"icon\" | \"default\" | null | undefined"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"default\""
+                }
+              }
+            }
+          },
+          "argTypes": {
+            "variant": {
+              "name": "variant",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "\"image\" | \"icon\" | \"default\" | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "\"image\" | \"icon\" | \"default\" | null | undefined"
+                },
+                "defaultValue": {
+                  "summary": "\"default\""
+                }
+              }
+            }
+          }
+        },
+        "ItemContent": {
+          "name": "ItemContent",
+          "path": "./src/components/ui/item.tsx",
+          "import": "import { ItemContent } from 'erp-miniapp-ui/item';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ItemContent",
+            "exportName": "ItemContent",
+            "filePath": "src/components/ui/item.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "ItemTitle": {
+          "name": "ItemTitle",
+          "path": "./src/components/ui/item.tsx",
+          "import": "import { ItemTitle } from 'erp-miniapp-ui/item';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ItemTitle",
+            "exportName": "ItemTitle",
+            "filePath": "src/components/ui/item.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "ItemDescription": {
+          "name": "ItemDescription",
+          "path": "./src/components/ui/item.tsx",
+          "import": "import { ItemDescription } from 'erp-miniapp-ui/item';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ItemDescription",
+            "exportName": "ItemDescription",
+            "filePath": "src/components/ui/item.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "ItemActions": {
+          "name": "ItemActions",
+          "path": "./src/components/ui/item.tsx",
+          "import": "import { ItemActions } from 'erp-miniapp-ui/item';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ItemActions",
+            "exportName": "ItemActions",
+            "filePath": "src/components/ui/item.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "ItemHeader": {
+          "name": "ItemHeader",
+          "path": "./src/components/ui/item.tsx",
+          "import": "import { ItemHeader } from 'erp-miniapp-ui/item';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ItemHeader",
+            "exportName": "ItemHeader",
+            "filePath": "src/components/ui/item.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "ItemFooter": {
+          "name": "ItemFooter",
+          "path": "./src/components/ui/item.tsx",
+          "import": "import { ItemFooter } from 'erp-miniapp-ui/item';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ItemFooter",
+            "exportName": "ItemFooter",
+            "filePath": "src/components/ui/item.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "ItemGroup": {
+          "name": "ItemGroup",
+          "path": "./src/components/ui/item.tsx",
+          "import": "import { ItemGroup } from 'erp-miniapp-ui/item';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ItemGroup",
+            "exportName": "ItemGroup",
+            "filePath": "src/components/ui/item.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "ItemSeparator": {
+          "name": "ItemSeparator",
+          "path": "./src/components/ui/item.tsx",
+          "import": "import { ItemSeparator } from 'erp-miniapp-ui/item';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ItemSeparator",
+            "exportName": "ItemSeparator",
+            "filePath": "src/components/ui/item.tsx",
+            "props": {
+              "orientation": {
+                "name": "orientation",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"horizontal\" | \"vertical\"",
+                  "value": [
+                    {
+                      "value": "\"horizontal\""
+                    },
+                    {
+                      "value": "\"vertical\""
+                    }
+                  ]
+                },
+                "description": "The orientation of the separator.",
+                "defaultValue": {
+                  "value": "'horizontal'"
+                },
+                "parent": {
+                  "name": "SeparatorProps",
+                  "fileName": "node_modules/@base-ui/react/separator/Separator.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "SeparatorProps",
+                    "fileName": "node_modules/@base-ui/react/separator/Separator.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: SeparatorState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SeparatorState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: SeparatorState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "orientation": {
+              "name": "orientation",
+              "description": "The orientation of the separator.",
+              "type": {
+                "required": false,
+                "raw": "\"horizontal\" | \"vertical\"",
+                "name": "enum",
+                "value": [
+                  "horizontal",
+                  "vertical"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"horizontal\" | \"vertical\""
+                },
+                "defaultValue": {
+                  "summary": "'horizontal'"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: SeparatorState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: SeparatorState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SeparatorState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SeparatorState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: SeparatorState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: SeparatorState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "render": {
+          "name": "render",
+          "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, {}> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, {}> | undefined"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"outline\" | \"default\" | \"muted\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"outline\" | \"default\" | \"muted\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"default\" | \"sm\" | \"xs\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"sm\" | \"xs\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

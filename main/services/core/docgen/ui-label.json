@@ -1,0 +1,23 @@
+{
+  "components": {
+    "ui-label": {
+      "id": "ui-label",
+      "path": "./src/components/ui/label.stories.tsx",
+      "name": "Label",
+      "description": "Label names a form control. Link it with `htmlFor` to the control's `id` so clicking the\nlabel focuses the control and screen readers announce it. In full forms with descriptions\nand errors, prefer `Field` and `FieldLabel` from [Field](?path=/docs/ui-field--docs).\n\nProps: every native `<label>` attribute (plus `className`, merged with the default classes); there are no custom props.",
+      "summary": "an accessible name for a single form control",
+      "jsDocTags": {
+        "summary": [
+          "an accessible name for a single form control"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Label",
+        "exportName": "Label",
+        "filePath": "src/components/ui/label.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

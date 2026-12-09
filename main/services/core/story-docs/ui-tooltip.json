@@ -1,0 +1,109 @@
+{
+  "components": {
+    "ui-tooltip": {
+      "id": "ui-tooltip",
+      "name": "Tooltip",
+      "path": "./src/components/ui/tooltip.stories.tsx",
+      "import": "import { BoldIcon, SaveIcon } from 'lucide-react';\nimport { Button } from 'erp-miniapp-ui/button';\nimport { Kbd } from 'erp-miniapp-ui/kbd';\nimport { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from 'erp-miniapp-ui/tooltip';",
+      "stories": {
+        "ui-tooltip--default": {
+          "id": "ui-tooltip--default",
+          "name": "Default",
+          "snippet": "const Default = () => <TooltipProvider>\n  <Tooltip>\n    <TooltipTrigger\n      render={<Button variant=\"outline\" size=\"icon\" aria-label=\"Bold\" />}\n    >\n      <BoldIcon />\n    </TooltipTrigger>\n    <TooltipContent>Bold</TooltipContent>\n  </Tooltip>\n</TooltipProvider>;",
+          "template": [
+            "const Default = () => <TooltipProvider>\n  <Tooltip",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <TooltipTrigger\n      render={<Button variant=\"outline\" size=\"icon\" aria-label=\"Bold\" />}\n    >\n      <BoldIcon />\n    </TooltipTrigger>\n    <TooltipContent>Bold</TooltipContent>\n  </Tooltip>\n</TooltipProvider>;"
+          ],
+          "description": "Name an icon-only button. Moving the pointer away hides the tooltip.",
+          "summary": "to name an icon-only button"
+        },
+        "ui-tooltip--with-shortcut": {
+          "id": "ui-tooltip--with-shortcut",
+          "name": "With Shortcut",
+          "snippet": "const WithShortcut = () => <TooltipProvider>\n  <Tooltip>\n    <TooltipTrigger\n      render={<Button variant=\"outline\" size=\"icon\" aria-label=\"Save\" />}\n    >\n      <SaveIcon />\n    </TooltipTrigger>\n    <TooltipContent>\n      Save <Kbd>⌘S</Kbd>\n    </TooltipContent>\n  </Tooltip>\n</TooltipProvider>;",
+          "template": [
+            "const WithShortcut = () => <TooltipProvider>\n  <Tooltip",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <TooltipTrigger\n      render={<Button variant=\"outline\" size=\"icon\" aria-label=\"Save\" />}\n    >\n      <SaveIcon />\n    </TooltipTrigger>\n    <TooltipContent>\n      Save <Kbd>⌘S</Kbd>\n    </TooltipContent>\n  </Tooltip>\n</TooltipProvider>;"
+          ],
+          "description": "Teach the keyboard shortcut of an action next to its name with a `Kbd`.",
+          "summary": "to teach the keyboard shortcut of an action"
+        },
+        "ui-tooltip--sides": {
+          "id": "ui-tooltip--sides",
+          "name": "Sides",
+          "snippet": "const Sides = () => <TooltipProvider>\n  <div className=\"flex gap-2 p-12\">\n    <Tooltip>\n      <TooltipTrigger render={<Button variant=\"outline\" />}>\n        Top\n      </TooltipTrigger>\n      <TooltipContent side=\"top\">Shown above</TooltipContent>\n    </Tooltip>\n    <Tooltip>\n      <TooltipTrigger render={<Button variant=\"outline\" />}>\n        Right\n      </TooltipTrigger>\n      <TooltipContent side=\"right\">Shown to the right</TooltipContent>\n    </Tooltip>\n    <Tooltip>\n      <TooltipTrigger render={<Button variant=\"outline\" />}>\n        Bottom\n      </TooltipTrigger>\n      <TooltipContent side=\"bottom\">Shown below</TooltipContent>\n    </Tooltip>\n    <Tooltip>\n      <TooltipTrigger render={<Button variant=\"outline\" />}>\n        Left\n      </TooltipTrigger>\n      <TooltipContent side=\"left\">Shown to the left</TooltipContent>\n    </Tooltip>\n  </div>\n</TooltipProvider>;",
+          "template": [
+            "const Sides = () => <TooltipProvider>\n  <div className=\"flex gap-2 p-12\">\n    <Tooltip",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <TooltipTrigger render={<Button variant=\"outline\" />}>\n        Top\n      </TooltipTrigger>\n      <TooltipContent side=\"top\">Shown above</TooltipContent>\n    </Tooltip>\n    <Tooltip",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <TooltipTrigger render={<Button variant=\"outline\" />}>\n        Right\n      </TooltipTrigger>\n      <TooltipContent side=\"right\">Shown to the right</TooltipContent>\n    </Tooltip>\n    <Tooltip",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <TooltipTrigger render={<Button variant=\"outline\" />}>\n        Bottom\n      </TooltipTrigger>\n      <TooltipContent side=\"bottom\">Shown below</TooltipContent>\n    </Tooltip>\n    <Tooltip",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <TooltipTrigger render={<Button variant=\"outline\" />}>\n        Left\n      </TooltipTrigger>\n      <TooltipContent side=\"left\">Shown to the left</TooltipContent>\n    </Tooltip>\n  </div>\n</TooltipProvider>;"
+          ],
+          "description": "`side` (top by default) keeps the tooltip off nearby content, such as `right` in a vertical toolbar.",
+          "summary": "when the default position would cover nearby content"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

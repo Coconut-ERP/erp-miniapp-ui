@@ -1,0 +1,518 @@
+{
+  "components": {
+    "composed-confirmdialog": {
+      "id": "composed-confirmdialog",
+      "path": "./src/components/composed/confirm-dialog.stories.tsx",
+      "name": "ConfirmDialog",
+      "description": "ConfirmDialog renders an AlertDialog with a title, description, Cancel and Confirm. `onConfirm`\nmay return a Promise: the dialog shows a spinner, blocks its buttons and closes once it resolves,\nor stays open if it rejects. Open it with `trigger`, or own it with `open`/`onOpenChange`.\nUse when the user must confirm one action; for custom layouts use\n[AlertDialog](?path=/docs/ui-alert-dialog--docs).",
+      "summary": "a confirm or cancel dialog before an irreversible action",
+      "jsDocTags": {
+        "summary": [
+          "a confirm or cancel dialog before an irreversible action"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "ConfirmDialog",
+        "exportName": "ConfirmDialog",
+        "filePath": "src/components/composed/confirm-dialog.tsx",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Question shown as the dialog title, naming what will happen.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConfirmDialogProps",
+              "fileName": "src/components/composed/confirm-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/confirm-dialog.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Consequences of the action, shown under the title.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConfirmDialogProps",
+              "fileName": "src/components/composed/confirm-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/confirm-dialog.tsx"
+              }
+            ]
+          },
+          "confirmLabel": {
+            "name": "confirmLabel",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Text of the confirm button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConfirmDialogProps",
+              "fileName": "src/components/composed/confirm-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/confirm-dialog.tsx"
+              }
+            ]
+          },
+          "cancelLabel": {
+            "name": "cancelLabel",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Text of the cancel button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConfirmDialogProps",
+              "fileName": "src/components/composed/confirm-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/confirm-dialog.tsx"
+              }
+            ]
+          },
+          "destructive": {
+            "name": "destructive",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Makes the confirm button red, for deleting or losing data.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConfirmDialogProps",
+              "fileName": "src/components/composed/confirm-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/confirm-dialog.tsx"
+              }
+            ]
+          },
+          "confirmDisabled": {
+            "name": "confirmDisabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Blocks the confirm button, such as until a typed name matches.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConfirmDialogProps",
+              "fileName": "src/components/composed/confirm-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/confirm-dialog.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Shows a spinner on the confirm button and blocks both buttons.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConfirmDialogProps",
+              "fileName": "src/components/composed/confirm-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/confirm-dialog.tsx"
+              }
+            ]
+          },
+          "onConfirm": {
+            "name": "onConfirm",
+            "required": true,
+            "type": {
+              "name": "() => void | Promise<void>"
+            },
+            "description": "Called on confirm; a returned Promise keeps the dialog open and loading until it settles. Handle and report errors inside onConfirm; a rejection keeps the dialog open.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConfirmDialogProps",
+              "fileName": "src/components/composed/confirm-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/confirm-dialog.tsx"
+              }
+            ]
+          },
+          "trigger": {
+            "name": "trigger",
+            "required": false,
+            "type": {
+              "name": "ReactElement<unknown, string | JSXElementConstructor<any>>"
+            },
+            "description": "Element that opens the dialog, such as a `Button`. Use when uncontrolled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConfirmDialogProps",
+              "fileName": "src/components/composed/confirm-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/confirm-dialog.tsx"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the dialog is open. Use when controlled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConfirmDialogProps",
+              "fileName": "src/components/composed/confirm-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/confirm-dialog.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Called when the dialog opens or closes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConfirmDialogProps",
+              "fileName": "src/components/composed/confirm-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/confirm-dialog.tsx"
+              }
+            ]
+          },
+          "showCloseButton": {
+            "name": "showCloseButton",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Shows an X button in the top right corner that cancels.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConfirmDialogProps",
+              "fileName": "src/components/composed/confirm-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/confirm-dialog.tsx"
+              }
+            ]
+          },
+          "closeLabel": {
+            "name": "closeLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Screen-reader text of the X button.",
+            "defaultValue": {
+              "value": "\"Close\""
+            },
+            "parent": {
+              "name": "ConfirmDialogProps",
+              "fileName": "src/components/composed/confirm-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/confirm-dialog.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Extra body content between the description and the buttons.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConfirmDialogProps",
+              "fileName": "src/components/composed/confirm-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/confirm-dialog.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Classes for the dialog popup.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConfirmDialogProps",
+              "fileName": "src/components/composed/confirm-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/confirm-dialog.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "Question shown as the dialog title, naming what will happen.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "Consequences of the action, shown under the title.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "confirmLabel": {
+          "name": "confirmLabel",
+          "description": "Text of the confirm button.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "cancelLabel": {
+          "name": "cancelLabel",
+          "description": "Text of the cancel button.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "destructive": {
+          "name": "destructive",
+          "description": "Makes the confirm button red, for deleting or losing data.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "confirmDisabled": {
+          "name": "confirmDisabled",
+          "description": "Blocks the confirm button, such as until a typed name matches.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "Shows a spinner on the confirm button and blocks both buttons.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onConfirm": {
+          "name": "onConfirm",
+          "description": "Called on confirm; a returned Promise keeps the dialog open and loading until it settles. Handle and report errors inside onConfirm; a rejection keeps the dialog open.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void | Promise<void>"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void | Promise<void>"
+            }
+          }
+        },
+        "trigger": {
+          "name": "trigger",
+          "description": "Element that opens the dialog, such as a `Button`. Use when uncontrolled.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactElement<unknown, string | JSXElementConstructor<any>>"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactElement<unknown, string | JSXElementConstructor<any>>"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "Whether the dialog is open. Use when controlled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Called when the dialog opens or closes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "showCloseButton": {
+          "name": "showCloseButton",
+          "description": "Shows an X button in the top right corner that cancels.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "closeLabel": {
+          "name": "closeLabel",
+          "description": "Screen-reader text of the X button.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Close\""
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Extra body content between the description and the buttons.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Classes for the dialog popup.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

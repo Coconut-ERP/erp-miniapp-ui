@@ -1,0 +1,243 @@
+{
+  "components": {
+    "ui-badge": {
+      "id": "ui-badge",
+      "name": "Badge",
+      "path": "./src/components/ui/badge.stories.tsx",
+      "import": "import { Badge } from 'erp-miniapp-ui/badge';\nimport { BadgeCheckIcon } from 'lucide-react';",
+      "stories": {
+        "ui-badge--default": {
+          "id": "ui-badge--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Badge>New</Badge>;",
+          "template": [
+            "const Default = () => <Badge",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "New"
+            },
+            "</Badge>;"
+          ],
+          "description": "The most prominent status, such as a \"New\" or \"Beta\" tag.",
+          "summary": "for the most prominent status, such as \"New\" or \"Beta\""
+        },
+        "ui-badge--secondary": {
+          "id": "ui-badge--secondary",
+          "name": "Secondary",
+          "snippet": "const Secondary = () => <Badge variant=\"secondary\">Draft</Badge>;",
+          "template": [
+            "const Secondary = () => <Badge",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"secondary\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Draft"
+            },
+            "</Badge>;"
+          ],
+          "description": "A neutral category or metadata label that should not draw attention.",
+          "summary": "for a neutral category or metadata label that should not draw attention"
+        },
+        "ui-badge--with-icon": {
+          "id": "ui-badge--with-icon",
+          "name": "With Icon",
+          "snippet": "const WithIcon = () => <Badge variant=\"secondary\">\n  <BadgeCheckIcon data-icon=\"inline-start\" />\n  Verified\n</Badge>;",
+          "template": [
+            "const WithIcon = () => <Badge",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"secondary\">\n  <BadgeCheckIcon data-icon=\"inline-start\" />\n  Verified\n</Badge>;"
+          ],
+          "description": "An icon reinforces the meaning of a status. Mark it with `data-icon` so the padding adjusts.",
+          "summary": "when an icon makes a status quicker to recognise"
+        },
+        "ui-badge--destructive": {
+          "id": "ui-badge--destructive",
+          "name": "Destructive",
+          "snippet": "const Destructive = () => <Badge variant=\"destructive\">Failed</Badge>;",
+          "template": [
+            "const Destructive = () => <Badge",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"destructive\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Failed"
+            },
+            "</Badge>;"
+          ],
+          "description": "Errors or failed states, such as a failed payment or deployment.",
+          "summary": "for failed or error states, such as a failed payment"
+        },
+        "ui-badge--outline": {
+          "id": "ui-badge--outline",
+          "name": "Outline",
+          "snippet": "const Outline = () => <Badge variant=\"outline\">v2.4.0</Badge>;",
+          "template": [
+            "const Outline = () => <Badge",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"outline\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "v2.4.0"
+            },
+            "</Badge>;"
+          ],
+          "description": "A low-emphasis label in dense lists and tables.",
+          "summary": "for low-emphasis labels in dense lists and tables"
+        },
+        "ui-badge--ghost": {
+          "id": "ui-badge--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => <Badge variant=\"ghost\">Archived</Badge>;",
+          "template": [
+            "const Ghost = () => <Badge",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"ghost\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Archived"
+            },
+            "</Badge>;"
+          ],
+          "description": "A label without fill or border, for tags inside already busy surfaces.",
+          "summary": "for tags on surfaces that are already busy"
+        },
+        "ui-badge--as-link": {
+          "id": "ui-badge--as-link",
+          "name": "As Link",
+          "snippet": "const AsLink = () => <Badge variant=\"link\" render={<a href=\"#changelog\" />}>\n  Changelog\n</Badge>;",
+          "template": [
+            "const AsLink = () => <Badge",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "render",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"link\" render={<a href=\"#changelog\" />}>\n  Changelog\n</Badge>;"
+          ],
+          "description": "When the whole badge navigates, render it as a link so it is focusable and announced as one.",
+          "summary": "when the whole badge navigates, such as a tag that opens its filter"
+        },
+        "ui-badge--count": {
+          "id": "ui-badge--count",
+          "name": "Count",
+          "snippet": "const Count = () => <Badge className=\"tabular-nums\">\n  12\n</Badge>;",
+          "template": [
+            "const Count = () => <Badge",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"tabular-nums\">\n  12\n</Badge>;"
+          ],
+          "description": "Counts on a tab or menu item. Use tabular numbers so the width stays stable.",
+          "summary": "for counts on a tab or menu item, such as unread messages"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

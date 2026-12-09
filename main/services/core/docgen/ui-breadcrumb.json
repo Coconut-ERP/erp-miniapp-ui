@@ -1,0 +1,138 @@
+{
+  "components": {
+    "ui-breadcrumb": {
+      "id": "ui-breadcrumb",
+      "path": "./src/components/ui/breadcrumb.stories.tsx",
+      "name": "Breadcrumb",
+      "description": "Breadcrumb shows where the current page sits in a hierarchy (Home / Projects / Settings) and links to\neach parent. Put it at the top of a page in a nested section. The last entry is the current page\n(`BreadcrumbPage`), not a link. Pass `render={<RouterLink />}` to `BreadcrumbLink` for client-side\nrouting. For moving between pages of a list use [Pagination](?path=/docs/ui-pagination--docs); for the\nmain site navigation use [Navigation Menu](?path=/docs/ui-navigation-menu--docs).\n\nProps: every native `<nav>` attribute (plus `className`, merged with the default classes); there are no custom props.",
+      "summary": "the path from the root to the current page, with links to each parent",
+      "jsDocTags": {
+        "summary": [
+          "the path from the root to the current page, with links to each parent"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Breadcrumb",
+        "exportName": "Breadcrumb",
+        "filePath": "src/components/ui/breadcrumb.tsx",
+        "props": {}
+      },
+      "subcomponents": {
+        "BreadcrumbList": {
+          "name": "BreadcrumbList",
+          "path": "./src/components/ui/breadcrumb.tsx",
+          "import": "import { BreadcrumbList } from 'erp-miniapp-ui/breadcrumb';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "BreadcrumbList",
+            "exportName": "BreadcrumbList",
+            "filePath": "src/components/ui/breadcrumb.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "BreadcrumbItem": {
+          "name": "BreadcrumbItem",
+          "path": "./src/components/ui/breadcrumb.tsx",
+          "import": "import { BreadcrumbItem } from 'erp-miniapp-ui/breadcrumb';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "BreadcrumbItem",
+            "exportName": "BreadcrumbItem",
+            "filePath": "src/components/ui/breadcrumb.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "BreadcrumbLink": {
+          "name": "BreadcrumbLink",
+          "path": "./src/components/ui/breadcrumb.tsx",
+          "import": "import { BreadcrumbLink } from 'erp-miniapp-ui/breadcrumb';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "BreadcrumbLink",
+            "exportName": "BreadcrumbLink",
+            "filePath": "src/components/ui/breadcrumb.tsx",
+            "props": {
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, {}> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "UseRenderComponentProps",
+                  "fileName": "node_modules/@base-ui/react/use-render/useRender.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/use-render/useRender.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, {}> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, {}> | undefined"
+                }
+              }
+            }
+          }
+        },
+        "BreadcrumbPage": {
+          "name": "BreadcrumbPage",
+          "path": "./src/components/ui/breadcrumb.tsx",
+          "import": "import { BreadcrumbPage } from 'erp-miniapp-ui/breadcrumb';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "BreadcrumbPage",
+            "exportName": "BreadcrumbPage",
+            "filePath": "src/components/ui/breadcrumb.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "BreadcrumbSeparator": {
+          "name": "BreadcrumbSeparator",
+          "path": "./src/components/ui/breadcrumb.tsx",
+          "import": "import { BreadcrumbSeparator } from 'erp-miniapp-ui/breadcrumb';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "BreadcrumbSeparator",
+            "exportName": "BreadcrumbSeparator",
+            "filePath": "src/components/ui/breadcrumb.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "BreadcrumbEllipsis": {
+          "name": "BreadcrumbEllipsis",
+          "path": "./src/components/ui/breadcrumb.tsx",
+          "import": "import { BreadcrumbEllipsis } from 'erp-miniapp-ui/breadcrumb';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "BreadcrumbEllipsis",
+            "exportName": "BreadcrumbEllipsis",
+            "filePath": "src/components/ui/breadcrumb.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        }
+      },
+      "argTypes": {}
+    }
+  }
+}

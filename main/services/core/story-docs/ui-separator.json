@@ -1,0 +1,33 @@
+{
+  "components": {
+    "ui-separator": {
+      "id": "ui-separator",
+      "name": "Separator",
+      "path": "./src/components/ui/separator.stories.tsx",
+      "import": "import { Separator } from 'erp-miniapp-ui/separator';",
+      "stories": {
+        "ui-separator--default": {
+          "id": "ui-separator--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <div className=\"w-64\">\n    <p className=\"text-sm font-medium\">Account</p>\n    <p className=\"text-sm text-muted-foreground\">Manage your profile.</p>\n    <Separator className=\"my-4\" />\n    <p className=\"text-sm text-muted-foreground\">\n      Signed in as ada@example.com\n    </p>\n  </div>\n);",
+          "template": [
+            "const Default = () => (\n  <div className=\"w-64\">\n    <p className=\"text-sm font-medium\">Account</p>\n    <p className=\"text-sm text-muted-foreground\">Manage your profile.</p>\n    <Separator className=\"my-4\" />\n    <p className=\"text-sm text-muted-foreground\">\n      Signed in as ada@example.com\n    </p>\n  </div>\n);"
+          ],
+          "description": "Splits stacked sections, such as a header from the content below it.",
+          "summary": "to split stacked sections, such as a header from its content"
+        },
+        "ui-separator--vertical": {
+          "id": "ui-separator--vertical",
+          "name": "Vertical",
+          "snippet": "const Vertical = () => (\n  <div className=\"flex h-5 items-center gap-4 text-sm\">\n    <span>Docs</span>\n    <Separator orientation=\"vertical\" />\n    <span>Blog</span>\n    <Separator orientation=\"vertical\" />\n    <span>Changelog</span>\n  </div>\n);",
+          "template": [
+            "const Vertical = () => (\n  <div className=\"flex h-5 items-center gap-4 text-sm\">\n    <span>Docs</span>\n    <Separator orientation=\"vertical\" />\n    <span>Blog</span>\n    <Separator orientation=\"vertical\" />\n    <span>Changelog</span>\n  </div>\n);"
+          ],
+          "description": "Splits items in a row, such as links in a footer or toolbar. The row needs a height.",
+          "summary": "to split items in a row, such as toolbar groups"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

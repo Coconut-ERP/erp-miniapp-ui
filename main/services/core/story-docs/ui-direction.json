@@ -1,0 +1,97 @@
+{
+  "components": {
+    "ui-direction": {
+      "id": "ui-direction",
+      "name": "DirectionProvider",
+      "path": "./src/components/ui/direction.stories.tsx",
+      "import": "import { DirectionProvider } from 'erp-miniapp-ui/direction';\nimport { Slider } from 'erp-miniapp-ui/slider';\nimport { Tabs, TabsContent, TabsList, TabsTrigger } from 'erp-miniapp-ui/tabs';",
+      "stories": {
+        "ui-direction--default": {
+          "id": "ui-direction--default",
+          "name": "Default",
+          "snippet": "const Default = () => <DirectionProvider direction=\"rtl\">\n  <div dir=\"rtl\" lang=\"ar\" className=\"w-80\">\n    <Tabs defaultValue=\"account\">\n      <TabsList>\n        <TabsTrigger value=\"account\">الحساب</TabsTrigger>\n        <TabsTrigger value=\"password\">كلمة المرور</TabsTrigger>\n      </TabsList>\n      <TabsContent value=\"account\">غيّر اسمك وبريدك الإلكتروني.</TabsContent>\n      <TabsContent value=\"password\">غيّر كلمة المرور.</TabsContent>\n    </Tabs>\n  </div>\n</DirectionProvider>;",
+          "template": [
+            "const Default = () => <DirectionProvider",
+            {
+              "kind": "attr",
+              "arg": "direction",
+              "text": " direction=\"rtl\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "direction",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <div dir=\"rtl\" lang=\"ar\" className=\"w-80\">\n    <Tabs defaultValue=\"account\">\n      <TabsList>\n        <TabsTrigger value=\"account\">الحساب</TabsTrigger>\n        <TabsTrigger value=\"password\">كلمة المرور</TabsTrigger>\n      </TabsList>\n      <TabsContent value=\"account\">غيّر اسمك وبريدك الإلكتروني.</TabsContent>\n      <TabsContent value=\"password\">غيّر كلمة المرور.</TabsContent>\n    </Tabs>\n  </div>\n</DirectionProvider>;"
+          ],
+          "description": "The typical use: wrap an Arabic or Hebrew page. An RTL page: `direction=\"rtl\"` on the provider and `dir=\"rtl\"` on the layout. Arrow keys follow the\nreading direction, so ArrowLeft moves to the next tab.",
+          "summary": "for apps in right-to-left languages such as Arabic or Hebrew"
+        },
+        "ui-direction--right-to-left-slider": {
+          "id": "ui-direction--right-to-left-slider",
+          "name": "Right to Left Slider",
+          "snippet": "const RightToLeftSlider = () => <DirectionProvider direction=\"rtl\">\n  <div dir=\"rtl\" lang=\"he\" className=\"flex w-64 flex-col gap-2\">\n    <span id=\"direction-slider-label\">עוצמת קול</span>\n    <Slider defaultValue={[30]} aria-labelledby=\"direction-slider-label\" />\n  </div>\n</DirectionProvider>;",
+          "template": [
+            "const RightToLeftSlider = () => <DirectionProvider",
+            {
+              "kind": "attr",
+              "arg": "direction",
+              "text": " direction=\"rtl\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "direction",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <div dir=\"rtl\" lang=\"he\" className=\"flex w-64 flex-col gap-2\">\n    <span id=\"direction-slider-label\">עוצמת קול</span>\n    <Slider defaultValue={[30]} aria-labelledby=\"direction-slider-label\" />\n  </div>\n</DirectionProvider>;"
+          ],
+          "description": "A slider in RTL fills from the right, matching how the user reads the scale.",
+          "summary": "for sliders in a right-to-left layout, which fill from the right"
+        },
+        "ui-direction--left-to-right": {
+          "id": "ui-direction--left-to-right",
+          "name": "Left to Right",
+          "snippet": "const LeftToRight = () => <DirectionProvider direction=\"ltr\">\n  <div dir=\"ltr\" className=\"w-80\">\n    <Tabs defaultValue=\"account\">\n      <TabsList>\n        <TabsTrigger value=\"account\">Account</TabsTrigger>\n        <TabsTrigger value=\"password\">Password</TabsTrigger>\n      </TabsList>\n      <TabsContent value=\"account\">Change your name and email.</TabsContent>\n      <TabsContent value=\"password\">Change your password.</TabsContent>\n    </Tabs>\n  </div>\n</DirectionProvider>;",
+          "template": [
+            "const LeftToRight = () => <DirectionProvider",
+            {
+              "kind": "attr",
+              "arg": "direction",
+              "text": " direction=\"ltr\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "direction",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <div dir=\"ltr\" className=\"w-80\">\n    <Tabs defaultValue=\"account\">\n      <TabsList>\n        <TabsTrigger value=\"account\">Account</TabsTrigger>\n        <TabsTrigger value=\"password\">Password</TabsTrigger>\n      </TabsList>\n      <TabsContent value=\"account\">Change your name and email.</TabsContent>\n      <TabsContent value=\"password\">Change your password.</TabsContent>\n    </Tabs>\n  </div>\n</DirectionProvider>;"
+          ],
+          "description": "The default left-to-right direction, for comparison: ArrowRight moves to the next tab.",
+          "summary": "for left-to-right languages, the default when no provider is set"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

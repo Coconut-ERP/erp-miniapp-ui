@@ -1,0 +1,170 @@
+{
+  "components": {
+    "ui-message": {
+      "id": "ui-message",
+      "name": "Message",
+      "path": "./src/components/ui/message.stories.tsx",
+      "import": "import { Attachment, AttachmentContent, AttachmentDescription, AttachmentMedia, AttachmentTitle } from 'erp-miniapp-ui/attachment';\nimport { Avatar, AvatarFallback } from 'erp-miniapp-ui/avatar';\nimport { Bubble, BubbleContent } from 'erp-miniapp-ui/bubble';\nimport { Button } from 'erp-miniapp-ui/button';\nimport { Message, MessageAvatar, MessageContent, MessageFooter, MessageGroup, MessageHeader } from 'erp-miniapp-ui/message';\nimport { CopyIcon, FileTextIcon, RotateCcwIcon } from 'lucide-react';",
+      "stories": {
+        "ui-message--default": {
+          "id": "ui-message--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Message className=\"w-96\">\n  <MessageAvatar>\n    <Avatar>\n      <AvatarFallback>AI</AvatarFallback>\n    </Avatar>\n  </MessageAvatar>\n  <MessageContent>\n    <MessageHeader>Assistant</MessageHeader>\n    <Bubble variant=\"muted\">\n      <BubbleContent>\n        I booked the meeting room for Thursday at 10:00.\n      </BubbleContent>\n    </Bubble>\n  </MessageContent>\n</Message>;",
+          "template": [
+            "const Default = () => <Message",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"w-96\">\n  <MessageAvatar>\n    <Avatar>\n      <AvatarFallback>AI</AvatarFallback>\n    </Avatar>\n  </MessageAvatar>\n  <MessageContent>\n    <MessageHeader>Assistant</MessageHeader>\n    <Bubble variant=\"muted\">\n      <BubbleContent>\n        I booked the meeting room for Thursday at 10:00.\n      </BubbleContent>\n    </Bubble>\n  </MessageContent>\n</Message>;"
+          ],
+          "description": "A reply from another speaker: avatar on the start side, their name above the bubble.",
+          "summary": "for a reply from another speaker"
+        },
+        "ui-message--align-end": {
+          "id": "ui-message--align-end",
+          "name": "Align End",
+          "snippet": "const AlignEnd = () => <Message align=\"end\" className=\"w-96\">\n  <MessageAvatar>\n    <Avatar>\n      <AvatarFallback>JD</AvatarFallback>\n    </Avatar>\n  </MessageAvatar>\n  <MessageContent>\n    <Bubble>\n      <BubbleContent>Can you move it to Friday instead?</BubbleContent>\n    </Bubble>\n  </MessageContent>\n</Message>;",
+          "template": [
+            "const AlignEnd = () => <Message",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "align",
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " align=\"end\" className=\"w-96\">\n  <MessageAvatar>\n    <Avatar>\n      <AvatarFallback>JD</AvatarFallback>\n    </Avatar>\n  </MessageAvatar>\n  <MessageContent>\n    <Bubble>\n      <BubbleContent>Can you move it to Friday instead?</BubbleContent>\n    </Bubble>\n  </MessageContent>\n</Message>;"
+          ],
+          "description": "The current user's message. `align=\"end\"` moves the avatar and the bubbles to the end side.",
+          "summary": "for the current user's own messages"
+        },
+        "ui-message--conversation": {
+          "id": "ui-message--conversation",
+          "name": "Conversation",
+          "snippet": "const Conversation = () => <MessageGroup className=\"w-96\">\n  <Message align=\"end\">\n    <MessageContent>\n      <Bubble>\n        <BubbleContent>What's on my calendar today?</BubbleContent>\n      </Bubble>\n    </MessageContent>\n  </Message>\n  <Message>\n    <MessageAvatar>\n      <Avatar>\n        <AvatarFallback>AI</AvatarFallback>\n      </Avatar>\n    </MessageAvatar>\n    <MessageContent>\n      <Bubble variant=\"muted\">\n        <BubbleContent>\n          A design review at 11:00 and a 1:1 with Sam at 15:30.\n        </BubbleContent>\n      </Bubble>\n    </MessageContent>\n  </Message>\n  <Message align=\"end\">\n    <MessageContent>\n      <Bubble>\n        <BubbleContent>Thanks!</BubbleContent>\n      </Bubble>\n    </MessageContent>\n  </Message>\n</MessageGroup>;",
+          "template": [
+            "const Conversation = () => <MessageGroup className=\"w-96\">\n  <Message",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "align",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " align=\"end\">\n    <MessageContent>\n      <Bubble>\n        <BubbleContent>What's on my calendar today?</BubbleContent>\n      </Bubble>\n    </MessageContent>\n  </Message>\n  <Message",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <MessageAvatar>\n      <Avatar>\n        <AvatarFallback>AI</AvatarFallback>\n      </Avatar>\n    </MessageAvatar>\n    <MessageContent>\n      <Bubble variant=\"muted\">\n        <BubbleContent>\n          A design review at 11:00 and a 1:1 with Sam at 15:30.\n        </BubbleContent>\n      </Bubble>\n    </MessageContent>\n  </Message>\n  <Message",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "align",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " align=\"end\">\n    <MessageContent>\n      <Bubble>\n        <BubbleContent>Thanks!</BubbleContent>\n      </Bubble>\n    </MessageContent>\n  </Message>\n</MessageGroup>;"
+          ],
+          "description": "A short back-and-forth. `MessageGroup` spaces the turns evenly.",
+          "summary": "for a back-and-forth of several turns"
+        },
+        "ui-message--with-footer": {
+          "id": "ui-message--with-footer",
+          "name": "With Footer",
+          "snippet": "const WithFooter = () => <Message className=\"w-96\">\n  <MessageAvatar>\n    <Avatar>\n      <AvatarFallback>AI</AvatarFallback>\n    </Avatar>\n  </MessageAvatar>\n  <MessageContent>\n    <Bubble variant=\"muted\">\n      <BubbleContent>\n        The build failed on the lint step. Want me to fix the warnings?\n      </BubbleContent>\n    </Bubble>\n    <MessageFooter className=\"gap-1\">\n      <span className=\"me-1\">10:42</span>\n      <Button variant=\"ghost\" size=\"icon-xs\" aria-label=\"Copy message\">\n        <CopyIcon />\n      </Button>\n      <Button\n        variant=\"ghost\"\n        size=\"icon-xs\"\n        aria-label=\"Regenerate response\"\n      >\n        <RotateCcwIcon />\n      </Button>\n    </MessageFooter>\n  </MessageContent>\n</Message>;",
+          "template": [
+            "const WithFooter = () => <Message",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"w-96\">\n  <MessageAvatar>\n    <Avatar>\n      <AvatarFallback>AI</AvatarFallback>\n    </Avatar>\n  </MessageAvatar>\n  <MessageContent>\n    <Bubble variant=\"muted\">\n      <BubbleContent>\n        The build failed on the lint step. Want me to fix the warnings?\n      </BubbleContent>\n    </Bubble>\n    <MessageFooter className=\"gap-1\">\n      <span className=\"me-1\">10:42</span>\n      <Button variant=\"ghost\" size=\"icon-xs\" aria-label=\"Copy message\">\n        <CopyIcon />\n      </Button>\n      <Button\n        variant=\"ghost\"\n        size=\"icon-xs\"\n        aria-label=\"Regenerate response\"\n      >\n        <RotateCcwIcon />\n      </Button>\n    </MessageFooter>\n  </MessageContent>\n</Message>;"
+          ],
+          "description": "A footer for the send time or actions on the reply such as copy and retry. The avatar shifts up to\nstay level with the bubble. Icon-only actions need an `aria-label`.",
+          "summary": "for the send time or actions on a reply, such as copy and retry"
+        },
+        "ui-message--ghost-answer": {
+          "id": "ui-message--ghost-answer",
+          "name": "Ghost Answer",
+          "snippet": "const GhostAnswer = () => <Message className=\"w-96\">\n  <MessageContent>\n    <MessageHeader>Assistant</MessageHeader>\n    <Bubble variant=\"ghost\">\n      <BubbleContent>\n        The contract renews automatically on March 1 unless either party\n        gives 30 days' written notice. The price rises 4% on renewal.\n      </BubbleContent>\n    </Bubble>\n    <MessageFooter>Answered in 2.3s</MessageFooter>\n  </MessageContent>\n</Message>;",
+          "template": [
+            "const GhostAnswer = () => <Message",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"w-96\">\n  <MessageContent>\n    <MessageHeader>Assistant</MessageHeader>\n    <Bubble variant=\"ghost\">\n      <BubbleContent>\n        The contract renews automatically on March 1 unless either party\n        gives 30 days' written notice. The price rises 4% on renewal.\n      </BubbleContent>\n    </Bubble>\n    <MessageFooter>Answered in 2.3s</MessageFooter>\n  </MessageContent>\n</Message>;"
+          ],
+          "description": "An assistant answer without a bubble surface. With a ghost bubble the header and footer drop their\ninset to line up with the text.",
+          "summary": "for long assistant answers without a bubble"
+        },
+        "ui-message--with-attachment": {
+          "id": "ui-message--with-attachment",
+          "name": "With Attachment",
+          "snippet": "const WithAttachment = () => <Message align=\"end\" className=\"w-96\">\n  <MessageContent>\n    <Attachment>\n      <AttachmentMedia>\n        <FileTextIcon />\n      </AttachmentMedia>\n      <AttachmentContent>\n        <AttachmentTitle>q3-report.pdf</AttachmentTitle>\n        <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>\n      </AttachmentContent>\n    </Attachment>\n    <Bubble>\n      <BubbleContent>Summarize this for the board meeting.</BubbleContent>\n    </Bubble>\n  </MessageContent>\n</Message>;",
+          "template": [
+            "const WithAttachment = () => <Message",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "align",
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " align=\"end\" className=\"w-96\">\n  <MessageContent>\n    <Attachment>\n      <AttachmentMedia>\n        <FileTextIcon />\n      </AttachmentMedia>\n      <AttachmentContent>\n        <AttachmentTitle>q3-report.pdf</AttachmentTitle>\n        <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>\n      </AttachmentContent>\n    </Attachment>\n    <Bubble>\n      <BubbleContent>Summarize this for the board meeting.</BubbleContent>\n    </Bubble>\n  </MessageContent>\n</Message>;"
+          ],
+          "description": "A message that carries a file. The attachment sits in the content column next to the text bubble.",
+          "summary": "when a message carries a file"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

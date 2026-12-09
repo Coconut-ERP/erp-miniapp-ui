@@ -1,0 +1,402 @@
+{
+  "components": {
+    "charts-bar-chart": {
+      "id": "charts-bar-chart",
+      "name": "BarChart",
+      "path": "./src/components/charts/bar-chart.stories.tsx",
+      "import": "import { BarChart } from 'erp-miniapp-ui/charts/bar-chart';",
+      "stories": {
+        "charts-bar-chart--default": {
+          "id": "charts-bar-chart--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <BarChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{ desktop: config.desktop }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    className=\"max-w-lg\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <BarChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{ desktop: config.desktop }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"month\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryFormatter",
+              "text": "\n    categoryFormatter={(value) => value.slice(0, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "categoryFormatter",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Compare one amount across categories, such as visitors per month.",
+          "summary": "one series of vertical bars",
+          "warning": "Incomplete snippet: `config` could not be resolved statically."
+        },
+        "charts-bar-chart--multiple": {
+          "id": "charts-bar-chart--multiple",
+          "name": "Multiple",
+          "snippet": "const Multiple = () => (\n  <BarChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    className=\"max-w-lg\"\n    tooltipIndicator=\"dashed\"\n  />\n);",
+          "template": [
+            "const Multiple = () => (\n  <BarChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"month\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryFormatter",
+              "text": "\n    categoryFormatter={(value) => value.slice(0, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "tooltipIndicator",
+              "text": "\n    tooltipIndicator=\"dashed\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "categoryFormatter",
+                "className",
+                "tooltipIndicator"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Put bars of several series side by side to compare them per category.",
+          "summary": "two series grouped per category"
+        },
+        "charts-bar-chart--horizontal": {
+          "id": "charts-bar-chart--horizontal",
+          "name": "Horizontal",
+          "snippet": "const Horizontal = () => (\n  <BarChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{ desktop: config.desktop }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    className=\"max-w-lg\"\n    orientation=\"horizontal\"\n  />\n);",
+          "template": [
+            "const Horizontal = () => (\n  <BarChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{ desktop: config.desktop }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"month\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryFormatter",
+              "text": "\n    categoryFormatter={(value) => value.slice(0, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "orientation",
+              "text": "\n    orientation=\"horizontal\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "categoryFormatter",
+                "className",
+                "orientation"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Lay bars horizontally when category names are long or there are many categories; the categories move\nto the y-axis, which is shown by default while the value axis is hidden.",
+          "summary": "horizontal bars with the categories on the y-axis",
+          "warning": "Incomplete snippet: `config` could not be resolved statically."
+        },
+        "charts-bar-chart--stacked": {
+          "id": "charts-bar-chart--stacked",
+          "name": "Stacked",
+          "snippet": "const Stacked = () => (\n  <BarChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    className=\"max-w-lg\"\n    stackMode=\"normal\"\n    showLegend\n  />\n);",
+          "template": [
+            "const Stacked = () => (\n  <BarChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"month\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryFormatter",
+              "text": "\n    categoryFormatter={(value) => value.slice(0, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stackMode",
+              "text": "\n    stackMode=\"normal\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showLegend",
+              "text": "\n    showLegend",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "categoryFormatter",
+                "className",
+                "stackMode",
+                "showLegend"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Stack the series to show how parts add up to a total; the legend names each part.",
+          "summary": "series stacked into one bar per category, with a legend"
+        },
+        "charts-bar-chart--percent": {
+          "id": "charts-bar-chart--percent",
+          "name": "Percent",
+          "snippet": "const Percent = () => (\n  <BarChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    className=\"max-w-lg\"\n    stackMode=\"percent\"\n    showYAxis\n  />\n);",
+          "template": [
+            "const Percent = () => (\n  <BarChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"month\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryFormatter",
+              "text": "\n    categoryFormatter={(value) => value.slice(0, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stackMode",
+              "text": "\n    stackMode=\"percent\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showYAxis",
+              "text": "\n    showYAxis",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "categoryFormatter",
+                "className",
+                "stackMode",
+                "showYAxis"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Stack the series to fill 100% to compare their shares, not their amounts; the value axis shows percents.",
+          "summary": "stacked to 100% to compare each series' share"
+        },
+        "charts-bar-chart--value-labels": {
+          "id": "charts-bar-chart--value-labels",
+          "name": "Value Labels",
+          "snippet": "const ValueLabels = () => (\n  <BarChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{ desktop: config.desktop }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    className=\"max-w-lg\"\n    showValueLabels\n    valueFormatter={(value) => `${value} visits`}\n  />\n);",
+          "template": [
+            "const ValueLabels = () => (\n  <BarChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{ desktop: config.desktop }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"month\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryFormatter",
+              "text": "\n    categoryFormatter={(value) => value.slice(0, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showValueLabels",
+              "text": "\n    showValueLabels",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "valueFormatter",
+              "text": "\n    valueFormatter={(value) => `${value} visits`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "categoryFormatter",
+                "className",
+                "showValueLabels",
+                "valueFormatter"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Print each value at the end of its bar when exact numbers matter; `valueFormatter` formats them.",
+          "summary": "values printed above each bar",
+          "warning": "Incomplete snippet: `config` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,303 @@
+{
+  "components": {
+    "composed-pagenav": {
+      "id": "composed-pagenav",
+      "path": "./src/components/composed/page-nav.stories.tsx",
+      "name": "PageNav",
+      "description": "PageNav renders Pagination from a `page` and a `pageCount`: previous/next, the first and last\npage, `siblingCount` pages around the current one, and an ellipsis for each gap. Pages are\nbuttons that call `onPageChange`, so the parent keeps the page in state or the URL; nothing\nrenders for a single page.\nUse when a list or table loads one page at a time; for custom layouts use [Pagination](?path=/docs/ui-pagination--docs).",
+      "summary": "page buttons with previous/next and an ellipsis window",
+      "jsDocTags": {
+        "summary": [
+          "page buttons with previous/next and an ellipsis window"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "PageNav",
+        "exportName": "PageNav",
+        "filePath": "src/components/composed/page-nav.tsx",
+        "props": {
+          "page": {
+            "name": "page",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "Current page, starting at 1.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PageNavProps",
+              "fileName": "src/components/composed/page-nav.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/page-nav.tsx"
+              }
+            ]
+          },
+          "pageCount": {
+            "name": "pageCount",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "Number of pages; nothing renders when it is 1 or less.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PageNavProps",
+              "fileName": "src/components/composed/page-nav.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/page-nav.tsx"
+              }
+            ]
+          },
+          "onPageChange": {
+            "name": "onPageChange",
+            "required": true,
+            "type": {
+              "name": "(page: number) => void"
+            },
+            "description": "Called with the page the user picks.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PageNavProps",
+              "fileName": "src/components/composed/page-nav.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/page-nav.tsx"
+              }
+            ]
+          },
+          "siblingCount": {
+            "name": "siblingCount",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Pages shown on each side of the current one before an ellipsis.",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "PageNavProps",
+              "fileName": "src/components/composed/page-nav.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/page-nav.tsx"
+              }
+            ]
+          },
+          "previousLabel": {
+            "name": "previousLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Text and accessible name of the previous button.",
+            "defaultValue": {
+              "value": "\"Previous\""
+            },
+            "parent": {
+              "name": "PageNavProps",
+              "fileName": "src/components/composed/page-nav.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/page-nav.tsx"
+              }
+            ]
+          },
+          "nextLabel": {
+            "name": "nextLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Text and accessible name of the next button.",
+            "defaultValue": {
+              "value": "\"Next\""
+            },
+            "parent": {
+              "name": "PageNavProps",
+              "fileName": "src/components/composed/page-nav.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/page-nav.tsx"
+              }
+            ]
+          },
+          "pageLabel": {
+            "name": "pageLabel",
+            "required": false,
+            "type": {
+              "name": "(page: number) => string"
+            },
+            "description": "Accessible name of a page button; defaults to `Page 3`.",
+            "defaultValue": {
+              "value": "(p) => `Page ${p}`"
+            },
+            "parent": {
+              "name": "PageNavProps",
+              "fileName": "src/components/composed/page-nav.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/page-nav.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Classes for the root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PageNavProps",
+              "fileName": "src/components/composed/page-nav.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/page-nav.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "page": {
+          "name": "page",
+          "description": "Current page, starting at 1.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "pageCount": {
+          "name": "pageCount",
+          "description": "Number of pages; nothing renders when it is 1 or less.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "onPageChange": {
+          "name": "onPageChange",
+          "description": "Called with the page the user picks.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(page: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(page: number) => void"
+            }
+          }
+        },
+        "siblingCount": {
+          "name": "siblingCount",
+          "description": "Pages shown on each side of the current one before an ellipsis.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        },
+        "previousLabel": {
+          "name": "previousLabel",
+          "description": "Text and accessible name of the previous button.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Previous\""
+            }
+          }
+        },
+        "nextLabel": {
+          "name": "nextLabel",
+          "description": "Text and accessible name of the next button.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Next\""
+            }
+          }
+        },
+        "pageLabel": {
+          "name": "pageLabel",
+          "description": "Accessible name of a page button; defaults to `Page 3`.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(page: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(page: number) => string"
+            },
+            "defaultValue": {
+              "summary": "p => `Page ${ p }`"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Classes for the root element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

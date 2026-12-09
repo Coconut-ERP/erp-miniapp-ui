@@ -1,0 +1,135 @@
+{
+  "components": {
+    "composed-breadcrumbnav": {
+      "id": "composed-breadcrumbnav",
+      "name": "BreadcrumbNav",
+      "path": "./src/components/composed/breadcrumb-nav.stories.tsx",
+      "import": "import { BreadcrumbNav } from 'erp-miniapp-ui/composed/breadcrumb-nav';",
+      "stories": {
+        "composed-breadcrumbnav--default": {
+          "id": "composed-breadcrumbnav--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <BreadcrumbNav\n    items={[\n      { label: \"Home\", href: \"/\" },\n      { label: \"Projects\", href: \"/projects\" },\n      { label: \"Settings\" },\n    ]}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <BreadcrumbNav",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { label: \"Home\", href: \"/\" },\n      { label: \"Projects\", href: \"/projects\" },\n      { label: \"Settings\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Parents are links and the last item is the current page, marked `aria-current=\"page\"`.",
+          "summary": "for the path to a page in a nested section"
+        },
+        "composed-breadcrumbnav--collapsed": {
+          "id": "composed-breadcrumbnav--collapsed",
+          "name": "Collapsed",
+          "snippet": "const Collapsed = () => (\n  <BreadcrumbNav\n    items={[\n      { label: \"Home\", href: \"/\" },\n      { label: \"Workspace\", href: \"/workspace\" },\n      { label: \"Projects\", href: \"/workspace/projects\" },\n      { label: \"Billing\", href: \"/workspace/projects/billing\" },\n      { label: \"Invoices\" },\n    ]}\n    maxItems={4}\n  />\n);",
+          "template": [
+            "const Collapsed = () => (\n  <BreadcrumbNav",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { label: \"Home\", href: \"/\" },\n      { label: \"Workspace\", href: \"/workspace\" },\n      { label: \"Projects\", href: \"/workspace/projects\" },\n      { label: \"Billing\", href: \"/workspace/projects/billing\" },\n      { label: \"Invoices\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxItems",
+              "text": "\n    maxItems={4}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "maxItems"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "With more items than `maxItems`, the root and the last levels stay and the middle collapses\ninto an ellipsis that counts as one entry.",
+          "summary": "for deep paths in a narrow header"
+        },
+        "composed-breadcrumbnav--with-router-link": {
+          "id": "composed-breadcrumbnav--with-router-link",
+          "name": "With Router Link",
+          "snippet": "const WithRouterLink = () => (\n  <BreadcrumbNav\n    items={[\n      { label: \"Home\", href: \"/\" },\n      { label: \"Projects\", href: \"/projects\" },\n      { label: \"Settings\" },\n    ]}\n    renderLink={(item) => (\n      <a href={item.href} onClick={(event) => event.preventDefault()} />\n    )}\n  />\n);",
+          "template": [
+            "const WithRouterLink = () => (\n  <BreadcrumbNav",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { label: \"Home\", href: \"/\" },\n      { label: \"Projects\", href: \"/projects\" },\n      { label: \"Settings\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "renderLink",
+              "text": "\n    renderLink={(item) => (\n      <a href={item.href} onClick={(event) => event.preventDefault()} />\n    )}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "renderLink"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`renderLink` returns the link element for each parent, such as `<Link href={item.href} />` from\na router, so navigation stays client-side; it gets the label and link classes.",
+          "summary": "with Next.js or another router"
+        },
+        "composed-breadcrumbnav--parent-without-link": {
+          "id": "composed-breadcrumbnav--parent-without-link",
+          "name": "Parent Without Link",
+          "snippet": "const ParentWithoutLink = () => (\n  <BreadcrumbNav\n    items={[\n      { label: \"acme\", href: \"/acme\" },\n      { label: \"Repositories\" },\n      { label: \"web\", href: \"/acme/web\" },\n      { label: \"README.md\" },\n    ]}\n  />\n);",
+          "template": [
+            "const ParentWithoutLink = () => (\n  <BreadcrumbNav",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { label: \"acme\", href: \"/acme\" },\n      { label: \"Repositories\" },\n      { label: \"web\", href: \"/acme/web\" },\n      { label: \"README.md\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A realistic file path: a parent without `href`, such as a group with no page of its own, shows\nas plain text.",
+          "summary": "for levels that have no page"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,388 @@
+{
+  "components": {
+    "ui-toggle": {
+      "id": "ui-toggle",
+      "path": "./src/components/ui/toggle.stories.tsx",
+      "name": "Toggle",
+      "description": "Toggle is a button that stays pressed or unpressed (`aria-pressed`), such as Bold in a text\ntoolbar or Bookmark on a card. For a set of related toggles use\n[Toggle Group](?path=/docs/ui-toggle-group--docs); for a setting in a form use\n[Switch](?path=/docs/ui-switch--docs); for a one-off action use\n[Button](?path=/docs/ui-button--docs). Icon-only toggles need an `aria-label`.",
+      "summary": "a button that stays pressed or unpressed",
+      "jsDocTags": {
+        "summary": [
+          "a button that stays pressed or unpressed"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Toggle",
+        "exportName": "Toggle",
+        "filePath": "src/components/ui/toggle.tsx",
+        "props": {
+          "pressed": {
+            "name": "pressed",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the toggle button is currently pressed.\nThis is the controlled counterpart of `defaultPressed`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToggleProps",
+              "fileName": "node_modules/@base-ui/react/toggle/Toggle.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ToggleProps",
+                "fileName": "node_modules/@base-ui/react/toggle/Toggle.d.mts"
+              }
+            ]
+          },
+          "defaultPressed": {
+            "name": "defaultPressed",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the toggle button is currently pressed.\nThis is the uncontrolled counterpart of `pressed`.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ToggleProps",
+              "fileName": "node_modules/@base-ui/react/toggle/Toggle.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ToggleProps",
+                "fileName": "node_modules/@base-ui/react/toggle/Toggle.d.mts"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the component should ignore user interaction.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ToggleProps",
+              "fileName": "node_modules/@base-ui/react/toggle/Toggle.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ToggleProps",
+                "fileName": "node_modules/@base-ui/react/toggle/Toggle.d.mts"
+              }
+            ]
+          },
+          "onPressedChange": {
+            "name": "onPressedChange",
+            "required": false,
+            "type": {
+              "name": "(pressed: boolean, eventDetails: { reason: \"none\"; event: Event; cancel: () => void; allowPropagation: () => void; isCanceled: boolean; isPropagationAllowed: boolean; trigger: Element | undefined; }) => void"
+            },
+            "description": "Callback fired when the pressed state is changed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToggleProps",
+              "fileName": "node_modules/@base-ui/react/toggle/Toggle.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ToggleProps",
+                "fileName": "node_modules/@base-ui/react/toggle/Toggle.d.mts"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "A unique string that identifies the toggle when used\ninside a toggle group.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToggleProps",
+              "fileName": "node_modules/@base-ui/react/toggle/Toggle.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ToggleProps",
+                "fileName": "node_modules/@base-ui/react/toggle/Toggle.d.mts"
+              }
+            ]
+          },
+          "nativeButton": {
+            "name": "nativeButton",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `false` if the rendered element is not a button (for example, `<div>`).",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "NativeButtonProps",
+              "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NativeButtonProps",
+                "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string | ((state: ToggleState) => string | undefined) | undefined"
+            },
+            "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "render": {
+            "name": "render",
+            "required": false,
+            "type": {
+              "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ToggleState> | undefined"
+            },
+            "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties | ((state: ToggleState) => CSSProperties | undefined) | undefined"
+            },
+            "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "\"outline\" | \"default\" | null | undefined"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"default\""
+            }
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "\"default\" | \"sm\" | \"lg\" | null | undefined"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"default\""
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "pressed": {
+          "name": "pressed",
+          "description": "Whether the toggle button is currently pressed.\nThis is the controlled counterpart of `defaultPressed`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultPressed": {
+          "name": "defaultPressed",
+          "description": "Whether the toggle button is currently pressed.\nThis is the uncontrolled counterpart of `pressed`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the component should ignore user interaction.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onPressedChange": {
+          "name": "onPressedChange",
+          "description": "Callback fired when the pressed state is changed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(pressed: boolean, eventDetails: { reason: \"none\"; event: Event; cancel: () => void; allowPropagation: () => void; isCanceled: boolean; isPropagationAllowed: boolean; trigger: Element | undefined; }) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(pressed: boolean, eventDetails: { reason: \"none\"; event: Event; cancel: () => void; allowPropagation: () => void; isCanceled: boolean; isPropagationAllowed: boolean; trigger: Element | undefined; }) => void"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "A unique string that identifies the toggle when used\ninside a toggle group.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "nativeButton": {
+          "name": "nativeButton",
+          "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `false` if the rendered element is not a button (for example, `<div>`).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | ((state: ToggleState) => string | undefined) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | ((state: ToggleState) => string | undefined) | undefined"
+            }
+          }
+        },
+        "render": {
+          "name": "render",
+          "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ToggleState> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ToggleState> | undefined"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties | ((state: ToggleState) => CSSProperties | undefined) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties | ((state: ToggleState) => CSSProperties | undefined) | undefined"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"outline\" | \"default\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"outline\" | \"default\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"default\" | \"sm\" | \"lg\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"sm\" | \"lg\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

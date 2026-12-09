@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";function t(e){return{multiple:e.multiple??!1,value:n(e.value),defaultValue:n(e.defaultValue),onValueChange:e.onValueChange?t=>{let n=t;e.multiple?e.onValueChange?.(n):e.onValueChange?.(n[0]??null)}:void 0}}var n;function r(){return(r=e((()=>{n=e=>e===void 0?void 0:e===null?[]:typeof e==`string`?[e]:e})))()}export{t as n,r as t};

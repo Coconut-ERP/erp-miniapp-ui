@@ -1,0 +1,32 @@
+{
+  "components": {
+    "overview-create": {
+      "id": "overview-create",
+      "name": "PreviewExample",
+      "path": "./src/components/overview/overview.stories.tsx",
+      "import": "import { PreviewExample } from 'erp-miniapp-ui';",
+      "stories": {}
+    }
+  },
+  "nonManifestStories": {
+    "overview-create": {
+      "overview-create--default": {
+        "id": "overview-create--default",
+        "name": "Default",
+        "snippet": "const Default = () => <PreviewExample />;",
+        "template": [
+          "const Default = () => <PreviewExample",
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          " />;"
+        ]
+      }
+    }
+  }
+}

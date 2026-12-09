@@ -1,0 +1,155 @@
+{
+  "components": {
+    "ui-drawer": {
+      "id": "ui-drawer",
+      "name": "Drawer",
+      "path": "./src/components/ui/drawer.stories.tsx",
+      "import": "import { Button } from 'erp-miniapp-ui/button';\nimport { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from 'erp-miniapp-ui/drawer';",
+      "stories": {
+        "ui-drawer--default": {
+          "id": "ui-drawer--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Drawer>\n  <DrawerTrigger render={<Button variant=\"outline\" />}>\n    Move to folder\n  </DrawerTrigger>\n  <DrawerContent>\n    <DrawerHeader>\n      <DrawerTitle>Move 3 files</DrawerTitle>\n      <DrawerDescription>\n        The files keep their sharing settings.\n      </DrawerDescription>\n    </DrawerHeader>\n    <DrawerFooter className=\"pt-4\">\n      <Button>Move here</Button>\n      <DrawerClose render={<Button variant=\"outline\" />}>\n        Cancel\n      </DrawerClose>\n    </DrawerFooter>\n  </DrawerContent>\n</Drawer>;",
+          "template": [
+            "const Default = () => <Drawer",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <DrawerTrigger render={<Button variant=\"outline\" />}>\n    Move to folder\n  </DrawerTrigger>\n  <DrawerContent>\n    <DrawerHeader>\n      <DrawerTitle>Move 3 files</DrawerTitle>\n      <DrawerDescription>\n        The files keep their sharing settings.\n      </DrawerDescription>\n    </DrawerHeader>\n    <DrawerFooter className=\"pt-4\">\n      <Button>Move here</Button>\n      <DrawerClose render={<Button variant=\"outline\" />}>\n        Cancel\n      </DrawerClose>\n    </DrawerFooter>\n  </DrawerContent>\n</Drawer>;"
+          ],
+          "description": "A bottom sheet of choices on mobile. Swipe down, Escape or a `DrawerClose` dismisses it.",
+          "summary": "for a set of choices on mobile that users can swipe away"
+        },
+        "ui-drawer--with-swipe-handle": {
+          "id": "ui-drawer--with-swipe-handle",
+          "name": "With Swipe Handle",
+          "snippet": "const WithSwipeHandle = () => <Drawer showSwipeHandle>\n  <DrawerTrigger render={<Button variant=\"outline\" />}>Share</DrawerTrigger>\n  <DrawerContent>\n    <DrawerHeader>\n      <DrawerTitle>Share photo</DrawerTitle>\n      <DrawerDescription>Send a link or copy it.</DrawerDescription>\n    </DrawerHeader>\n    <DrawerFooter className=\"pt-4\">\n      <Button>Copy link</Button>\n    </DrawerFooter>\n  </DrawerContent>\n</Drawer>;",
+          "template": [
+            "const WithSwipeHandle = () => <Drawer",
+            {
+              "kind": "attr",
+              "arg": "showSwipeHandle",
+              "text": " showSwipeHandle",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "showSwipeHandle",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <DrawerTrigger render={<Button variant=\"outline\" />}>Share</DrawerTrigger>\n  <DrawerContent>\n    <DrawerHeader>\n      <DrawerTitle>Share photo</DrawerTitle>\n      <DrawerDescription>Send a link or copy it.</DrawerDescription>\n    </DrawerHeader>\n    <DrawerFooter className=\"pt-4\">\n      <Button>Copy link</Button>\n    </DrawerFooter>\n  </DrawerContent>\n</Drawer>;"
+          ],
+          "description": "`showSwipeHandle` draws a grab bar so touch users see that the panel can be swiped away.",
+          "summary": "to show touch users that the panel can be swiped away"
+        },
+        "ui-drawer--swipe-directions": {
+          "id": "ui-drawer--swipe-directions",
+          "name": "Swipe Directions",
+          "snippet": "const SwipeDirections = () => <div className=\"flex gap-2\">\n  <Drawer swipeDirection=\"up\">\n    <DrawerTrigger render={<Button variant=\"outline\" />}>Up</DrawerTrigger>\n    <DrawerContent>\n      <DrawerHeader>\n        <DrawerTitle>Top drawer</DrawerTitle>\n        <DrawerDescription>Swipe up to close.</DrawerDescription>\n      </DrawerHeader>\n      <DrawerFooter className=\"pt-4\">\n        <DrawerClose render={<Button variant=\"outline\" />}>\n          Close\n        </DrawerClose>\n      </DrawerFooter>\n    </DrawerContent>\n  </Drawer>\n  <Drawer swipeDirection=\"right\">\n    <DrawerTrigger render={<Button variant=\"outline\" />}>\n      Right\n    </DrawerTrigger>\n    <DrawerContent>\n      <DrawerHeader>\n        <DrawerTitle>Right drawer</DrawerTitle>\n        <DrawerDescription>Swipe right to close.</DrawerDescription>\n      </DrawerHeader>\n      <DrawerFooter className=\"pt-4\">\n        <DrawerClose render={<Button variant=\"outline\" />}>\n          Close\n        </DrawerClose>\n      </DrawerFooter>\n    </DrawerContent>\n  </Drawer>\n  <Drawer swipeDirection=\"down\">\n    <DrawerTrigger render={<Button variant=\"outline\" />}>\n      Down\n    </DrawerTrigger>\n    <DrawerContent>\n      <DrawerHeader>\n        <DrawerTitle>Bottom drawer</DrawerTitle>\n        <DrawerDescription>Swipe down to close.</DrawerDescription>\n      </DrawerHeader>\n      <DrawerFooter className=\"pt-4\">\n        <DrawerClose render={<Button variant=\"outline\" />}>\n          Close\n        </DrawerClose>\n      </DrawerFooter>\n    </DrawerContent>\n  </Drawer>\n  <Drawer swipeDirection=\"left\">\n    <DrawerTrigger render={<Button variant=\"outline\" />}>\n      Left\n    </DrawerTrigger>\n    <DrawerContent>\n      <DrawerHeader>\n        <DrawerTitle>Left drawer</DrawerTitle>\n        <DrawerDescription>Swipe left to close.</DrawerDescription>\n      </DrawerHeader>\n      <DrawerFooter className=\"pt-4\">\n        <DrawerClose render={<Button variant=\"outline\" />}>\n          Close\n        </DrawerClose>\n      </DrawerFooter>\n    </DrawerContent>\n  </Drawer>\n</div>;",
+          "template": [
+            "const SwipeDirections = () => <div className=\"flex gap-2\">\n  <Drawer",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "swipeDirection",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " swipeDirection=\"up\">\n    <DrawerTrigger render={<Button variant=\"outline\" />}>Up</DrawerTrigger>\n    <DrawerContent>\n      <DrawerHeader>\n        <DrawerTitle>Top drawer</DrawerTitle>\n        <DrawerDescription>Swipe up to close.</DrawerDescription>\n      </DrawerHeader>\n      <DrawerFooter className=\"pt-4\">\n        <DrawerClose render={<Button variant=\"outline\" />}>\n          Close\n        </DrawerClose>\n      </DrawerFooter>\n    </DrawerContent>\n  </Drawer>\n  <Drawer",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "swipeDirection",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " swipeDirection=\"right\">\n    <DrawerTrigger render={<Button variant=\"outline\" />}>\n      Right\n    </DrawerTrigger>\n    <DrawerContent>\n      <DrawerHeader>\n        <DrawerTitle>Right drawer</DrawerTitle>\n        <DrawerDescription>Swipe right to close.</DrawerDescription>\n      </DrawerHeader>\n      <DrawerFooter className=\"pt-4\">\n        <DrawerClose render={<Button variant=\"outline\" />}>\n          Close\n        </DrawerClose>\n      </DrawerFooter>\n    </DrawerContent>\n  </Drawer>\n  <Drawer",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "swipeDirection",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " swipeDirection=\"down\">\n    <DrawerTrigger render={<Button variant=\"outline\" />}>\n      Down\n    </DrawerTrigger>\n    <DrawerContent>\n      <DrawerHeader>\n        <DrawerTitle>Bottom drawer</DrawerTitle>\n        <DrawerDescription>Swipe down to close.</DrawerDescription>\n      </DrawerHeader>\n      <DrawerFooter className=\"pt-4\">\n        <DrawerClose render={<Button variant=\"outline\" />}>\n          Close\n        </DrawerClose>\n      </DrawerFooter>\n    </DrawerContent>\n  </Drawer>\n  <Drawer",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "swipeDirection",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " swipeDirection=\"left\">\n    <DrawerTrigger render={<Button variant=\"outline\" />}>\n      Left\n    </DrawerTrigger>\n    <DrawerContent>\n      <DrawerHeader>\n        <DrawerTitle>Left drawer</DrawerTitle>\n        <DrawerDescription>Swipe left to close.</DrawerDescription>\n      </DrawerHeader>\n      <DrawerFooter className=\"pt-4\">\n        <DrawerClose render={<Button variant=\"outline\" />}>\n          Close\n        </DrawerClose>\n      </DrawerFooter>\n    </DrawerContent>\n  </Drawer>\n</div>;"
+          ],
+          "description": "`swipeDirection` picks the edge: `left` or `right` for side menus, `up` for a top panel. The\ndrawer opens from the edge it is swiped back to.",
+          "summary": "for side menus or top panels on touch devices"
+        },
+        "ui-drawer--snap-points": {
+          "id": "ui-drawer--snap-points",
+          "name": "Snap Points",
+          "snippet": "const SnapPoints = () => <Drawer snapPoints={[0.5, 1]} showSwipeHandle>\n  <DrawerTrigger render={<Button variant=\"outline\" />}>\n    Show results\n  </DrawerTrigger>\n  <DrawerContent>\n    <DrawerHeader>\n      <DrawerTitle>12 places nearby</DrawerTitle>\n      <DrawerDescription>Drag up to see the full list.</DrawerDescription>\n    </DrawerHeader>\n    <ul className=\"grid gap-2 p-4 text-sm\">\n      <li>Blue Bottle Coffee · 0.2 km</li>\n      <li>Tartine Bakery · 0.4 km</li>\n      <li>Mission Dolores Park · 0.6 km</li>\n    </ul>\n  </DrawerContent>\n</Drawer>;",
+          "template": [
+            "const SnapPoints = () => <Drawer",
+            {
+              "kind": "attr",
+              "arg": "snapPoints",
+              "text": " snapPoints={[0.5, 1]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showSwipeHandle",
+              "text": " showSwipeHandle",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "snapPoints",
+                "showSwipeHandle",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <DrawerTrigger render={<Button variant=\"outline\" />}>\n    Show results\n  </DrawerTrigger>\n  <DrawerContent>\n    <DrawerHeader>\n      <DrawerTitle>12 places nearby</DrawerTitle>\n      <DrawerDescription>Drag up to see the full list.</DrawerDescription>\n    </DrawerHeader>\n    <ul className=\"grid gap-2 p-4 text-sm\">\n      <li>Blue Bottle Coffee · 0.2 km</li>\n      <li>Tartine Bakery · 0.4 km</li>\n      <li>Mission Dolores Park · 0.6 km</li>\n    </ul>\n  </DrawerContent>\n</Drawer>;"
+          ],
+          "description": "`snapPoints` lets a long drawer rest half open and be dragged to full height, like a map's\nresults list. Values are fractions of the viewport (0–1) or CSS lengths.",
+          "summary": "for long content that rests half open, like a map's results list"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

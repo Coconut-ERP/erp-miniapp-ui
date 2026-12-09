@@ -1,0 +1,109 @@
+{
+  "components": {
+    "ui-popover": {
+      "id": "ui-popover",
+      "name": "Popover",
+      "path": "./src/components/ui/popover.stories.tsx",
+      "import": "import { Button } from 'erp-miniapp-ui/button';\nimport { Field, FieldLabel } from 'erp-miniapp-ui/field';\nimport { Input } from 'erp-miniapp-ui/input';\nimport { Popover, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger } from 'erp-miniapp-ui/popover';",
+      "stories": {
+        "ui-popover--default": {
+          "id": "ui-popover--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Popover>\n  <PopoverTrigger render={<Button variant=\"outline\" />}>\n    Plan details\n  </PopoverTrigger>\n  <PopoverContent>\n    <PopoverHeader>\n      <PopoverTitle>Pro plan</PopoverTitle>\n      <PopoverDescription>\n        10 seats, 100 GB storage, renews on 1 March.\n      </PopoverDescription>\n    </PopoverHeader>\n  </PopoverContent>\n</Popover>;",
+          "template": [
+            "const Default = () => <Popover",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <PopoverTrigger render={<Button variant=\"outline\" />}>\n    Plan details\n  </PopoverTrigger>\n  <PopoverContent>\n    <PopoverHeader>\n      <PopoverTitle>Pro plan</PopoverTitle>\n      <PopoverDescription>\n        10 seats, 100 GB storage, renews on 1 March.\n      </PopoverDescription>\n    </PopoverHeader>\n  </PopoverContent>\n</Popover>;"
+          ],
+          "description": "Extra information next to a control, with a title and description. Escape closes it.",
+          "summary": "for extra information next to a control"
+        },
+        "ui-popover--with-form": {
+          "id": "ui-popover--with-form",
+          "name": "With Form",
+          "snippet": "const WithForm = () => <Popover>\n  <PopoverTrigger render={<Button variant=\"outline\" />}>\n    Set width\n  </PopoverTrigger>\n  <PopoverContent>\n    <PopoverHeader>\n      <PopoverTitle>Dimensions</PopoverTitle>\n      <PopoverDescription>Set the width of the layer.</PopoverDescription>\n    </PopoverHeader>\n    <Field>\n      <FieldLabel htmlFor=\"popover-form-width\">Width</FieldLabel>\n      <Input id=\"popover-form-width\" defaultValue=\"100%\" />\n    </Field>\n  </PopoverContent>\n</Popover>;",
+          "template": [
+            "const WithForm = () => <Popover",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <PopoverTrigger render={<Button variant=\"outline\" />}>\n    Set width\n  </PopoverTrigger>\n  <PopoverContent>\n    <PopoverHeader>\n      <PopoverTitle>Dimensions</PopoverTitle>\n      <PopoverDescription>Set the width of the layer.</PopoverDescription>\n    </PopoverHeader>\n    <Field>\n      <FieldLabel htmlFor=\"popover-form-width\">Width</FieldLabel>\n      <Input id=\"popover-form-width\" defaultValue=\"100%\" />\n    </Field>\n  </PopoverContent>\n</Popover>;"
+          ],
+          "description": "Edit one or two values in place without opening a modal. Label each input with `FieldLabel`.",
+          "summary": "to edit one or two values in place without a modal"
+        },
+        "ui-popover--sides": {
+          "id": "ui-popover--sides",
+          "name": "Sides",
+          "snippet": "const Sides = () => <div className=\"flex gap-2 p-16\">\n  <Popover>\n    <PopoverTrigger render={<Button variant=\"outline\" />}>\n      Top\n    </PopoverTrigger>\n    <PopoverContent side=\"top\">Opens above the trigger.</PopoverContent>\n  </Popover>\n  <Popover>\n    <PopoverTrigger render={<Button variant=\"outline\" />}>\n      Right\n    </PopoverTrigger>\n    <PopoverContent side=\"right\">\n      Opens to the right of the trigger.\n    </PopoverContent>\n  </Popover>\n  <Popover>\n    <PopoverTrigger render={<Button variant=\"outline\" />}>\n      Bottom\n    </PopoverTrigger>\n    <PopoverContent side=\"bottom\">Opens below the trigger.</PopoverContent>\n  </Popover>\n  <Popover>\n    <PopoverTrigger render={<Button variant=\"outline\" />}>\n      Left\n    </PopoverTrigger>\n    <PopoverContent side=\"left\">\n      Opens to the left of the trigger.\n    </PopoverContent>\n  </Popover>\n</div>;",
+          "template": [
+            "const Sides = () => <div className=\"flex gap-2 p-16\">\n  <Popover",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <PopoverTrigger render={<Button variant=\"outline\" />}>\n      Top\n    </PopoverTrigger>\n    <PopoverContent side=\"top\">Opens above the trigger.</PopoverContent>\n  </Popover>\n  <Popover",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <PopoverTrigger render={<Button variant=\"outline\" />}>\n      Right\n    </PopoverTrigger>\n    <PopoverContent side=\"right\">\n      Opens to the right of the trigger.\n    </PopoverContent>\n  </Popover>\n  <Popover",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <PopoverTrigger render={<Button variant=\"outline\" />}>\n      Bottom\n    </PopoverTrigger>\n    <PopoverContent side=\"bottom\">Opens below the trigger.</PopoverContent>\n  </Popover>\n  <Popover",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <PopoverTrigger render={<Button variant=\"outline\" />}>\n      Left\n    </PopoverTrigger>\n    <PopoverContent side=\"left\">\n      Opens to the left of the trigger.\n    </PopoverContent>\n  </Popover>\n</div>;"
+          ],
+          "description": "`side` (bottom by default) places the popover where it does not cover what the user is working on.\nIt flips automatically when there is no room.",
+          "summary": "when the default position would cover what users work on"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

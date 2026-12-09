@@ -1,0 +1,321 @@
+{
+  "components": {
+    "composed-multiselect": {
+      "id": "composed-multiselect",
+      "name": "MultiSelect",
+      "path": "./src/components/composed/multi-select.stories.tsx",
+      "import": "import { Button } from 'erp-miniapp-ui/button';\nimport { FieldGroup } from 'erp-miniapp-ui/field';\nimport { FormField } from 'erp-miniapp-ui/composed/form-field';\nimport { MultiSelect } from 'erp-miniapp-ui/composed/multi-select';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "composed-multiselect--default": {
+          "id": "composed-multiselect--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <MultiSelect\n    items={[\n      { value: \"bug\", label: \"Bug\" },\n      { value: \"feature\", label: \"Feature\" },\n      { value: \"docs\", label: \"Docs\" },\n      { value: \"question\", label: \"Question\" },\n      { value: \"wontfix\", label: \"Won't fix\", disabled: true },\n    ]}\n    label=\"Labels\"\n    description=\"Pick all that apply.\"\n    placeholder=\"Add label\"\n    className=\"w-80\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <MultiSelect",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"bug\", label: \"Bug\" },\n      { value: \"feature\", label: \"Feature\" },\n      { value: \"docs\", label: \"Docs\" },\n      { value: \"question\", label: \"Question\" },\n      { value: \"wontfix\", label: \"Won't fix\", disabled: true },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Labels\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Pick all that apply.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Add label\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-80\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "description",
+                "placeholder",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A labelled multi-select with help text; typing narrows the list and each pick adds a chip.",
+          "summary": "for several values from a list"
+        },
+        "composed-multiselect--controlled": {
+          "id": "composed-multiselect--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = (args) => {\n  const [selected, setSelected] = useState<string[]>([\"bug\"])\n  return (\n    <div className=\"flex flex-col gap-2\">\n      <MultiSelect\n        items={[\n          { value: \"bug\", label: \"Bug\" },\n          { value: \"feature\", label: \"Feature\" },\n          { value: \"docs\", label: \"Docs\" },\n          { value: \"question\", label: \"Question\" },\n          { value: \"wontfix\", label: \"Won't fix\", disabled: true },\n        ]} label=\"Labels\" className=\"w-80\"\n        value={selected}\n        onValueChange={(value) => {\n          setSelected(value)\n          args.onValueChange?.(value)\n        }}\n      />\n      <p className=\"text-sm text-muted-foreground\">\n        Selected: {selected.join(\", \")}\n      </p>\n    </div>\n  )\n};",
+          "template": [
+            "const Controlled = (args) => {\n  const [selected, setSelected] = useState<string[]>([\"bug\"])\n  return (\n    <div className=\"flex flex-col gap-2\">\n      <MultiSelect",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n        items={[\n          { value: \"bug\", label: \"Bug\" },\n          { value: \"feature\", label: \"Feature\" },\n          { value: \"docs\", label: \"Docs\" },\n          { value: \"question\", label: \"Question\" },\n          { value: \"wontfix\", label: \"Won't fix\", disabled: true },\n        ]}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Labels\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": " className=\"w-80\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onValueChange",
+                "items",
+                "label",
+                "className"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        value={selected}\n        onValueChange={(value) => {\n          setSelected(value)\n          args.onValueChange?.(value)\n        }}\n      />\n      <p className=\"text-sm text-muted-foreground\">\n        Selected: {selected.join(\", \")}\n      </p>\n    </div>\n  )\n};"
+          ],
+          "description": "The parent owns the values through `value` and `onValueChange`; removing a chip reports the rest.",
+          "summary": "when the parent owns the selected values"
+        },
+        "composed-multiselect--invalid": {
+          "id": "composed-multiselect--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => (\n  <MultiSelect\n    items={[\n      { value: \"bug\", label: \"Bug\" },\n      { value: \"feature\", label: \"Feature\" },\n      { value: \"docs\", label: \"Docs\" },\n      { value: \"question\", label: \"Question\" },\n      { value: \"wontfix\", label: \"Won't fix\", disabled: true },\n    ]}\n    label=\"Labels\"\n    placeholder=\"Add label\"\n    invalid\n    className=\"w-80\"\n  />\n);",
+          "template": [
+            "const Invalid = () => (\n  <MultiSelect",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"bug\", label: \"Bug\" },\n      { value: \"feature\", label: \"Feature\" },\n      { value: \"docs\", label: \"Docs\" },\n      { value: \"question\", label: \"Question\" },\n      { value: \"wontfix\", label: \"Won't fix\", disabled: true },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Labels\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Add label\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "invalid",
+              "text": "\n    invalid",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-80\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "placeholder",
+                "invalid",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A required choice left empty: `invalid` turns the label and chips box red.",
+          "summary": "when a required choice was left empty"
+        },
+        "composed-multiselect--disabled": {
+          "id": "composed-multiselect--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <MultiSelect\n    items={[\n      { value: \"bug\", label: \"Bug\" },\n      { value: \"feature\", label: \"Feature\" },\n      { value: \"docs\", label: \"Docs\" },\n      { value: \"question\", label: \"Question\" },\n      { value: \"wontfix\", label: \"Won't fix\", disabled: true },\n    ]}\n    label=\"Labels\"\n    defaultValue={[\"bug\", \"docs\"]}\n    disabled\n    className=\"w-80\"\n  />\n);",
+          "template": [
+            "const Disabled = () => (\n  <MultiSelect",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"bug\", label: \"Bug\" },\n      { value: \"feature\", label: \"Feature\" },\n      { value: \"docs\", label: \"Docs\" },\n      { value: \"question\", label: \"Question\" },\n      { value: \"wontfix\", label: \"Won't fix\", disabled: true },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Labels\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={[\"bug\", \"docs\"]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-80\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "defaultValue",
+                "disabled",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The values cannot change right now, such as while saving.",
+          "summary": "when the values cannot change right now"
+        },
+        "composed-multiselect--bare": {
+          "id": "composed-multiselect--bare",
+          "name": "Bare",
+          "snippet": "const Bare = () => (\n  <MultiSelect\n    items={[\n      { value: \"bug\", label: \"Bug\" },\n      { value: \"feature\", label: \"Feature\" },\n      { value: \"docs\", label: \"Docs\" },\n      { value: \"question\", label: \"Question\" },\n      { value: \"wontfix\", label: \"Won't fix\", disabled: true },\n    ]}\n    placeholder=\"Filter by label\"\n    defaultValue={[\"question\"]}\n    className=\"w-72\"\n  />\n);",
+          "template": [
+            "const Bare = () => (\n  <MultiSelect",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"bug\", label: \"Bug\" },\n      { value: \"feature\", label: \"Feature\" },\n      { value: \"docs\", label: \"Docs\" },\n      { value: \"question\", label: \"Question\" },\n      { value: \"wontfix\", label: \"Won't fix\", disabled: true },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Filter by label\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={[\"question\"]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-72\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "placeholder",
+                "defaultValue",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Without `label` or `description` only the chips box renders, and `className` styles it, such as\na filter in a toolbar.",
+          "summary": "as a bare control without label"
+        },
+        "composed-multiselect--changing-items": {
+          "id": "composed-multiselect--changing-items",
+          "name": "Changing Items",
+          "snippet": "const ChangingItems = (args) => {\n  const [items, setItems] = useState(args.items)\n  return (\n    <div className=\"flex flex-col items-start gap-2\">\n      <MultiSelect\n        label=\"Assignees\"\n        defaultValue={[\"u1\"]}\n        className=\"w-80\"\n        items={items}\n      />\n      <Button\n        variant=\"outline\"\n        size=\"sm\"\n        onClick={() => setItems([{ value: \"u3\", label: \"Alan Turing\" }])}\n      >\n        Load other results\n      </Button>\n    </div>\n  )\n};",
+          "template": [
+            "const ChangingItems = (args) => {\n  const [items, setItems] = useState(args.items)\n  return (\n    <div className=\"flex flex-col items-start gap-2\">\n      <MultiSelect",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n        label=\"Assignees\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n        defaultValue={[\"u1\"]}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n        className=\"w-80\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "defaultValue",
+                "className"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        items={items}\n      />\n      <Button\n        variant=\"outline\"\n        size=\"sm\"\n        onClick={() => setItems([{ value: \"u3\", label: \"Alan Turing\" }])}\n      >\n        Load other results\n      </Button>\n    </div>\n  )\n};"
+          ],
+          "description": "`items` can change, such as results loaded for the typed text: a selected value that is no\nlonger in `items` keeps the label it had, so its chip does not fall back to the raw value.",
+          "summary": "when items come from a search that changes"
+        },
+        "composed-multiselect--in-form-field": {
+          "id": "composed-multiselect--in-form-field",
+          "name": "In Form Field",
+          "snippet": "const InFormField = () => <IssueForm />;",
+          "template": [
+            "const InFormField = () => <IssueForm />;"
+          ],
+          "description": "Inside `FormField`, leave `label` to FormField and pass `id`, `invalid`, `describedBy`, `onBlur`\nand `ref` through; RHF and zod own the values and the error.",
+          "summary": "inside a react-hook-form form via FormField"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,1379 @@
+{
+  "components": {
+    "ui-questionnaire": {
+      "id": "ui-questionnaire",
+      "path": "./src/components/ui/questionnaire.stories.tsx",
+      "name": "Questionnaire",
+      "description": "Questionnaire asks the user a few questions one at a time, for example when an AI assistant needs\ndetails before it can act. It is a `form`: each `QuestionnaireItem` (a fieldset with a `name`) holds a\n`QuestionnaireTitle`, optional `QuestionnaireDescription`, and either `QuestionnaireChoices` of\n`QuestionnaireChoice` (radio, or checkboxes with `multiple`) or a `QuestionnaireInput`.\n`QuestionnaireActions` holds Previous, Skip, Next and Submit, which show only when they apply;\n`QuestionnaireProgress` reads \"Question 1 of 3\". Handle `onSubmit` (call `preventDefault` and read\n`FormData`). `required` items cannot be skipped and show `QuestionnaireError`; `shortcuts` adds key\nhints. For a regular form use [Field](?path=/docs/ui-field--docs) with\n[Radio Group](?path=/docs/ui-radio-group--docs).",
+      "summary": "a step-by-step set of questions an assistant asks before it acts",
+      "jsDocTags": {
+        "summary": [
+          "a step-by-step set of questions an assistant asks before it acts"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Questionnaire",
+        "exportName": "Questionnaire",
+        "filePath": "src/components/ui/questionnaire.tsx",
+        "props": {
+          "defaultItem": {
+            "name": "defaultItem",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "QuestionnaireRootProps",
+              "fileName": "node_modules/@shadcn/react/dist/questionnaire/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@shadcn/react/dist/questionnaire/index.d.ts"
+              }
+            ]
+          },
+          "item": {
+            "name": "item",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "QuestionnaireRootProps",
+              "fileName": "node_modules/@shadcn/react/dist/questionnaire/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@shadcn/react/dist/questionnaire/index.d.ts"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": false,
+            "type": {
+              "name": "readonly QuestionnaireItemDefinition[]",
+              "element": {
+                "name": "QuestionnaireItemDefinition"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "QuestionnaireRootProps",
+              "fileName": "node_modules/@shadcn/react/dist/questionnaire/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@shadcn/react/dist/questionnaire/index.d.ts"
+              }
+            ]
+          },
+          "onItemChange": {
+            "name": "onItemChange",
+            "required": false,
+            "type": {
+              "name": "(item: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "QuestionnaireRootProps",
+              "fileName": "node_modules/@shadcn/react/dist/questionnaire/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@shadcn/react/dist/questionnaire/index.d.ts"
+              }
+            ]
+          },
+          "shortcuts": {
+            "name": "shortcuts",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"letters\" | \"numbers\"",
+              "value": [
+                {
+                  "value": "\"letters\""
+                },
+                {
+                  "value": "\"numbers\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "QuestionnaireRootProps",
+              "fileName": "node_modules/@shadcn/react/dist/questionnaire/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@shadcn/react/dist/questionnaire/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "QuestionnaireProgress": {
+          "name": "QuestionnaireProgress",
+          "path": "./src/components/ui/questionnaire.tsx",
+          "import": "import { QuestionnaireProgress } from 'erp-miniapp-ui/questionnaire';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "QuestionnaireProgress",
+            "exportName": "QuestionnaireProgress",
+            "filePath": "src/components/ui/questionnaire.tsx",
+            "props": {
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "RenderProp<QuestionnaireRootState> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "UseRenderComponentProps",
+                  "fileName": "node_modules/@shadcn/react/dist/index-DoP2hiBu.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/index-DoP2hiBu.d.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "render": {
+              "name": "render",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderProp<QuestionnaireRootState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderProp<QuestionnaireRootState> | undefined"
+                }
+              }
+            }
+          }
+        },
+        "QuestionnaireItem": {
+          "name": "QuestionnaireItem",
+          "path": "./src/components/ui/questionnaire.tsx",
+          "import": "import { QuestionnaireItem } from 'erp-miniapp-ui/questionnaire';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "QuestionnaireItem",
+            "exportName": "QuestionnaireItem",
+            "filePath": "src/components/ui/questionnaire.tsx",
+            "props": {
+              "invalid": {
+                "name": "invalid",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "QuestionnaireItemProps",
+                  "fileName": "node_modules/@shadcn/react/dist/questionnaire/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/questionnaire/index.d.ts"
+                  }
+                ]
+              },
+              "name": {
+                "name": "name",
+                "required": true,
+                "type": {
+                  "name": "string"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "QuestionnaireItemProps",
+                  "fileName": "node_modules/@shadcn/react/dist/questionnaire/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/questionnaire/index.d.ts"
+                  }
+                ]
+              },
+              "multiple": {
+                "name": "multiple",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "QuestionnaireItemProps",
+                  "fileName": "node_modules/@shadcn/react/dist/questionnaire/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/questionnaire/index.d.ts"
+                  }
+                ]
+              },
+              "onStatusChange": {
+                "name": "onStatusChange",
+                "required": false,
+                "type": {
+                  "name": "(status: QuestionnaireItemStatus) => void"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "QuestionnaireItemProps",
+                  "fileName": "node_modules/@shadcn/react/dist/questionnaire/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/questionnaire/index.d.ts"
+                  }
+                ]
+              },
+              "required": {
+                "name": "required",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "QuestionnaireItemProps",
+                  "fileName": "node_modules/@shadcn/react/dist/questionnaire/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/questionnaire/index.d.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "invalid": {
+              "name": "invalid",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "name": {
+              "name": "name",
+              "description": "",
+              "type": {
+                "required": true,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "multiple": {
+              "name": "multiple",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "onStatusChange": {
+              "name": "onStatusChange",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(status: QuestionnaireItemStatus) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(status: QuestionnaireItemStatus) => void"
+                }
+              }
+            },
+            "required": {
+              "name": "required",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            }
+          }
+        },
+        "QuestionnaireTitle": {
+          "name": "QuestionnaireTitle",
+          "path": "./src/components/ui/questionnaire.tsx",
+          "import": "import { QuestionnaireTitle } from 'erp-miniapp-ui/questionnaire';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "QuestionnaireTitle",
+            "exportName": "QuestionnaireTitle",
+            "filePath": "src/components/ui/questionnaire.tsx",
+            "props": {
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "RenderProp<RenderState> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "UseRenderComponentProps",
+                  "fileName": "node_modules/@shadcn/react/dist/index-DoP2hiBu.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/index-DoP2hiBu.d.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "render": {
+              "name": "render",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderProp<RenderState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderProp<RenderState> | undefined"
+                }
+              }
+            }
+          }
+        },
+        "QuestionnaireDescription": {
+          "name": "QuestionnaireDescription",
+          "path": "./src/components/ui/questionnaire.tsx",
+          "import": "import { QuestionnaireDescription } from 'erp-miniapp-ui/questionnaire';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "QuestionnaireDescription",
+            "exportName": "QuestionnaireDescription",
+            "filePath": "src/components/ui/questionnaire.tsx",
+            "props": {
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "RenderProp<RenderState> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "UseRenderComponentProps",
+                  "fileName": "node_modules/@shadcn/react/dist/index-DoP2hiBu.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/index-DoP2hiBu.d.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "render": {
+              "name": "render",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderProp<RenderState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderProp<RenderState> | undefined"
+                }
+              }
+            }
+          }
+        },
+        "QuestionnaireChoices": {
+          "name": "QuestionnaireChoices",
+          "path": "./src/components/ui/questionnaire.tsx",
+          "import": "import { QuestionnaireChoices } from 'erp-miniapp-ui/questionnaire';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "QuestionnaireChoices",
+            "exportName": "QuestionnaireChoices",
+            "filePath": "src/components/ui/questionnaire.tsx",
+            "props": {
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "RenderProp<QuestionnaireChoicesState> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "UseRenderComponentProps",
+                  "fileName": "node_modules/@shadcn/react/dist/index-DoP2hiBu.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/index-DoP2hiBu.d.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "render": {
+              "name": "render",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderProp<QuestionnaireChoicesState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderProp<QuestionnaireChoicesState> | undefined"
+                }
+              }
+            }
+          }
+        },
+        "QuestionnaireChoice": {
+          "name": "QuestionnaireChoice",
+          "path": "./src/components/ui/questionnaire.tsx",
+          "import": "import { QuestionnaireChoice } from 'erp-miniapp-ui/questionnaire';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "QuestionnaireChoice",
+            "exportName": "QuestionnaireChoice",
+            "filePath": "src/components/ui/questionnaire.tsx",
+            "props": {
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "RenderProp<QuestionnaireChoiceState> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "UseRenderComponentProps",
+                  "fileName": "node_modules/@shadcn/react/dist/index-DoP2hiBu.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/index-DoP2hiBu.d.ts"
+                  }
+                ]
+              },
+              "checked": {
+                "name": "checked",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "QuestionnaireChoiceProps",
+                  "fileName": "node_modules/@shadcn/react/dist/questionnaire/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/questionnaire/index.d.ts"
+                  }
+                ]
+              },
+              "disabled": {
+                "name": "disabled",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "QuestionnaireChoiceProps",
+                  "fileName": "node_modules/@shadcn/react/dist/questionnaire/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/questionnaire/index.d.ts"
+                  }
+                ]
+              },
+              "onChange": {
+                "name": "onChange",
+                "required": false,
+                "type": {
+                  "name": "ChangeEventHandler<HTMLInputElement, Element>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "QuestionnaireChoiceProps",
+                  "fileName": "node_modules/@shadcn/react/dist/questionnaire/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/questionnaire/index.d.ts"
+                  }
+                ]
+              },
+              "value": {
+                "name": "value",
+                "required": true,
+                "type": {
+                  "name": "string"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "QuestionnaireChoiceProps",
+                  "fileName": "node_modules/@shadcn/react/dist/questionnaire/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/questionnaire/index.d.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "render": {
+              "name": "render",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderProp<QuestionnaireChoiceState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderProp<QuestionnaireChoiceState> | undefined"
+                }
+              }
+            },
+            "checked": {
+              "name": "checked",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "disabled": {
+              "name": "disabled",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "onChange": {
+              "name": "onChange",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ChangeEventHandler<HTMLInputElement, Element>"
+              },
+              "table": {
+                "type": {
+                  "summary": "ChangeEventHandler<HTMLInputElement, Element>"
+                }
+              }
+            },
+            "value": {
+              "name": "value",
+              "description": "",
+              "type": {
+                "required": true,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            }
+          }
+        },
+        "QuestionnaireChoiceDescription": {
+          "name": "QuestionnaireChoiceDescription",
+          "path": "./src/components/ui/questionnaire.tsx",
+          "import": "import { QuestionnaireChoiceDescription } from 'erp-miniapp-ui/questionnaire';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "QuestionnaireChoiceDescription",
+            "exportName": "QuestionnaireChoiceDescription",
+            "filePath": "src/components/ui/questionnaire.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "QuestionnaireInput": {
+          "name": "QuestionnaireInput",
+          "path": "./src/components/ui/questionnaire.tsx",
+          "import": "import { QuestionnaireInput } from 'erp-miniapp-ui/questionnaire';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "QuestionnaireInput",
+            "exportName": "QuestionnaireInput",
+            "filePath": "src/components/ui/questionnaire.tsx",
+            "props": {
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "RenderProp<QuestionnaireInputState> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "UseRenderComponentProps",
+                  "fileName": "node_modules/@shadcn/react/dist/index-DoP2hiBu.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/index-DoP2hiBu.d.ts"
+                  }
+                ]
+              },
+              "type": {
+                "name": "type",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"date\" | \"datetime-local\" | \"email\" | \"month\" | \"number\" | \"password\" | \"search\" | \"tel\" | \"text\" | \"time\" | \"url\" | \"week\"",
+                  "value": [
+                    {
+                      "value": "\"date\""
+                    },
+                    {
+                      "value": "\"datetime-local\""
+                    },
+                    {
+                      "value": "\"email\""
+                    },
+                    {
+                      "value": "\"month\""
+                    },
+                    {
+                      "value": "\"number\""
+                    },
+                    {
+                      "value": "\"password\""
+                    },
+                    {
+                      "value": "\"search\""
+                    },
+                    {
+                      "value": "\"tel\""
+                    },
+                    {
+                      "value": "\"text\""
+                    },
+                    {
+                      "value": "\"time\""
+                    },
+                    {
+                      "value": "\"url\""
+                    },
+                    {
+                      "value": "\"week\""
+                    }
+                  ]
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "QuestionnaireInputProps",
+                  "fileName": "node_modules/@shadcn/react/dist/questionnaire/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/questionnaire/index.d.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "render": {
+              "name": "render",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderProp<QuestionnaireInputState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderProp<QuestionnaireInputState> | undefined"
+                }
+              }
+            },
+            "type": {
+              "name": "type",
+              "description": "",
+              "type": {
+                "required": false,
+                "raw": "\"date\" | \"datetime-local\" | \"email\" | \"month\" | \"number\" | \"password\" | \"search\" | \"tel\" | \"text\" | \"time\" | \"url\" | \"week\"",
+                "name": "enum",
+                "value": [
+                  "date",
+                  "datetime-local",
+                  "email",
+                  "month",
+                  "number",
+                  "password",
+                  "search",
+                  "tel",
+                  "text",
+                  "time",
+                  "url",
+                  "week"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"date\" | \"datetime-local\" | \"email\" | \"month\" | \"number\" | \"password\" | \"search\" | \"tel\" | \"text\" | \"time\" | \"url\" | \"week\""
+                }
+              }
+            }
+          }
+        },
+        "QuestionnaireError": {
+          "name": "QuestionnaireError",
+          "path": "./src/components/ui/questionnaire.tsx",
+          "import": "import { QuestionnaireError } from 'erp-miniapp-ui/questionnaire';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "QuestionnaireError",
+            "exportName": "QuestionnaireError",
+            "filePath": "src/components/ui/questionnaire.tsx",
+            "props": {
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "RenderProp<Pick<QuestionnaireItemState, \"invalid\">> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "UseRenderComponentProps",
+                  "fileName": "node_modules/@shadcn/react/dist/index-DoP2hiBu.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/index-DoP2hiBu.d.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "render": {
+              "name": "render",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderProp<Pick<QuestionnaireItemState, \"invalid\">> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderProp<Pick<QuestionnaireItemState, \"invalid\">> | undefined"
+                }
+              }
+            }
+          }
+        },
+        "QuestionnaireActions": {
+          "name": "QuestionnaireActions",
+          "path": "./src/components/ui/questionnaire.tsx",
+          "import": "import { QuestionnaireActions } from 'erp-miniapp-ui/questionnaire';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "QuestionnaireActions",
+            "exportName": "QuestionnaireActions",
+            "filePath": "src/components/ui/questionnaire.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "QuestionnairePrevious": {
+          "name": "QuestionnairePrevious",
+          "path": "./src/components/ui/questionnaire.tsx",
+          "import": "import { QuestionnairePrevious } from 'erp-miniapp-ui/questionnaire';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "QuestionnairePrevious",
+            "exportName": "QuestionnairePrevious",
+            "filePath": "src/components/ui/questionnaire.tsx",
+            "props": {
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "RenderProp<QuestionnaireNavigationState> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "UseRenderComponentProps",
+                  "fileName": "node_modules/@shadcn/react/dist/index-DoP2hiBu.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/index-DoP2hiBu.d.ts"
+                  }
+                ]
+              },
+              "variant": {
+                "name": "variant",
+                "required": false,
+                "type": {
+                  "name": "\"outline\" | \"link\" | \"destructive\" | \"default\" | \"secondary\" | \"ghost\" | null | undefined"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"outline\""
+                }
+              },
+              "size": {
+                "name": "size",
+                "required": false,
+                "type": {
+                  "name": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"default\""
+                }
+              }
+            }
+          },
+          "argTypes": {
+            "render": {
+              "name": "render",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderProp<QuestionnaireNavigationState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderProp<QuestionnaireNavigationState> | undefined"
+                }
+              }
+            },
+            "variant": {
+              "name": "variant",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "\"outline\" | \"link\" | \"destructive\" | \"default\" | \"secondary\" | \"ghost\" | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "\"outline\" | \"link\" | \"destructive\" | \"default\" | \"secondary\" | \"ghost\" | null | undefined"
+                },
+                "defaultValue": {
+                  "summary": "\"outline\""
+                }
+              }
+            },
+            "size": {
+              "name": "size",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+                },
+                "defaultValue": {
+                  "summary": "\"default\""
+                }
+              }
+            }
+          }
+        },
+        "QuestionnaireSkip": {
+          "name": "QuestionnaireSkip",
+          "path": "./src/components/ui/questionnaire.tsx",
+          "import": "import { QuestionnaireSkip } from 'erp-miniapp-ui/questionnaire';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "QuestionnaireSkip",
+            "exportName": "QuestionnaireSkip",
+            "filePath": "src/components/ui/questionnaire.tsx",
+            "props": {
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "RenderProp<QuestionnaireNavigationState> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "UseRenderComponentProps",
+                  "fileName": "node_modules/@shadcn/react/dist/index-DoP2hiBu.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/index-DoP2hiBu.d.ts"
+                  }
+                ]
+              },
+              "variant": {
+                "name": "variant",
+                "required": false,
+                "type": {
+                  "name": "\"outline\" | \"link\" | \"destructive\" | \"default\" | \"secondary\" | \"ghost\" | null | undefined"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"outline\""
+                }
+              },
+              "size": {
+                "name": "size",
+                "required": false,
+                "type": {
+                  "name": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"default\""
+                }
+              }
+            }
+          },
+          "argTypes": {
+            "render": {
+              "name": "render",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderProp<QuestionnaireNavigationState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderProp<QuestionnaireNavigationState> | undefined"
+                }
+              }
+            },
+            "variant": {
+              "name": "variant",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "\"outline\" | \"link\" | \"destructive\" | \"default\" | \"secondary\" | \"ghost\" | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "\"outline\" | \"link\" | \"destructive\" | \"default\" | \"secondary\" | \"ghost\" | null | undefined"
+                },
+                "defaultValue": {
+                  "summary": "\"outline\""
+                }
+              }
+            },
+            "size": {
+              "name": "size",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+                },
+                "defaultValue": {
+                  "summary": "\"default\""
+                }
+              }
+            }
+          }
+        },
+        "QuestionnaireNext": {
+          "name": "QuestionnaireNext",
+          "path": "./src/components/ui/questionnaire.tsx",
+          "import": "import { QuestionnaireNext } from 'erp-miniapp-ui/questionnaire';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "QuestionnaireNext",
+            "exportName": "QuestionnaireNext",
+            "filePath": "src/components/ui/questionnaire.tsx",
+            "props": {
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "RenderProp<QuestionnaireNavigationState> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "UseRenderComponentProps",
+                  "fileName": "node_modules/@shadcn/react/dist/index-DoP2hiBu.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/index-DoP2hiBu.d.ts"
+                  }
+                ]
+              },
+              "variant": {
+                "name": "variant",
+                "required": false,
+                "type": {
+                  "name": "\"outline\" | \"link\" | \"destructive\" | \"default\" | \"secondary\" | \"ghost\" | null | undefined"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"default\""
+                }
+              },
+              "size": {
+                "name": "size",
+                "required": false,
+                "type": {
+                  "name": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"default\""
+                }
+              }
+            }
+          },
+          "argTypes": {
+            "render": {
+              "name": "render",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderProp<QuestionnaireNavigationState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderProp<QuestionnaireNavigationState> | undefined"
+                }
+              }
+            },
+            "variant": {
+              "name": "variant",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "\"outline\" | \"link\" | \"destructive\" | \"default\" | \"secondary\" | \"ghost\" | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "\"outline\" | \"link\" | \"destructive\" | \"default\" | \"secondary\" | \"ghost\" | null | undefined"
+                },
+                "defaultValue": {
+                  "summary": "\"default\""
+                }
+              }
+            },
+            "size": {
+              "name": "size",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+                },
+                "defaultValue": {
+                  "summary": "\"default\""
+                }
+              }
+            }
+          }
+        },
+        "QuestionnaireSubmit": {
+          "name": "QuestionnaireSubmit",
+          "path": "./src/components/ui/questionnaire.tsx",
+          "import": "import { QuestionnaireSubmit } from 'erp-miniapp-ui/questionnaire';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "QuestionnaireSubmit",
+            "exportName": "QuestionnaireSubmit",
+            "filePath": "src/components/ui/questionnaire.tsx",
+            "props": {
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "RenderProp<QuestionnaireNavigationState> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "UseRenderComponentProps",
+                  "fileName": "node_modules/@shadcn/react/dist/index-DoP2hiBu.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/index-DoP2hiBu.d.ts"
+                  }
+                ]
+              },
+              "variant": {
+                "name": "variant",
+                "required": false,
+                "type": {
+                  "name": "\"outline\" | \"link\" | \"destructive\" | \"default\" | \"secondary\" | \"ghost\" | null | undefined"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"default\""
+                }
+              },
+              "size": {
+                "name": "size",
+                "required": false,
+                "type": {
+                  "name": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"default\""
+                }
+              }
+            }
+          },
+          "argTypes": {
+            "render": {
+              "name": "render",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderProp<QuestionnaireNavigationState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderProp<QuestionnaireNavigationState> | undefined"
+                }
+              }
+            },
+            "variant": {
+              "name": "variant",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "\"outline\" | \"link\" | \"destructive\" | \"default\" | \"secondary\" | \"ghost\" | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "\"outline\" | \"link\" | \"destructive\" | \"default\" | \"secondary\" | \"ghost\" | null | undefined"
+                },
+                "defaultValue": {
+                  "summary": "\"default\""
+                }
+              }
+            },
+            "size": {
+              "name": "size",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+                },
+                "defaultValue": {
+                  "summary": "\"default\""
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "defaultItem": {
+          "name": "defaultItem",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "item": {
+          "name": "item",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "readonly QuestionnaireItemDefinition[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "QuestionnaireItemDefinition"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly QuestionnaireItemDefinition[]"
+            }
+          }
+        },
+        "onItemChange": {
+          "name": "onItemChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(item: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: string) => void"
+            }
+          }
+        },
+        "shortcuts": {
+          "name": "shortcuts",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"letters\" | \"numbers\"",
+            "name": "enum",
+            "value": [
+              "letters",
+              "numbers"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"letters\" | \"numbers\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

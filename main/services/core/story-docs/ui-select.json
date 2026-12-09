@@ -1,0 +1,102 @@
+{
+  "components": {
+    "ui-select": {
+      "id": "ui-select",
+      "name": "Select",
+      "path": "./src/components/ui/select.stories.tsx",
+      "import": "import { Field, FieldError, FieldLabel } from 'erp-miniapp-ui/field';\nimport { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from 'erp-miniapp-ui/select';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "ui-select--default": {
+          "id": "ui-select--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Field className=\"w-64\">\n  <FieldLabel htmlFor=\"select-default-role\">Role</FieldLabel>\n  <Select\n    onValueChange={fn()}\n    items={[\n      { value: \"viewer\", label: \"Viewer\" },\n      { value: \"editor\", label: \"Editor\" },\n      { value: \"admin\", label: \"Admin\" },\n    ]}\n  >\n    <SelectTrigger id=\"select-default-role\" className=\"w-full\">\n      <SelectValue placeholder=\"Select a role\" />\n    </SelectTrigger>\n    <SelectContent>\n      <SelectItem value=\"viewer\">Viewer</SelectItem>\n      <SelectItem value=\"editor\">Editor</SelectItem>\n      <SelectItem value=\"admin\">Admin</SelectItem>\n    </SelectContent>\n  </Select>\n</Field>;",
+          "template": [
+            "const Default = () => <Field className=\"w-64\">\n  <FieldLabel htmlFor=\"select-default-role\">Role</FieldLabel>\n  <Select",
+            {
+              "kind": "attr",
+              "arg": "onValueChange",
+              "text": "\n    onValueChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "onValueChange",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n    items={[\n      { value: \"viewer\", label: \"Viewer\" },\n      { value: \"editor\", label: \"Editor\" },\n      { value: \"admin\", label: \"Admin\" },\n    ]}\n  >\n    <SelectTrigger id=\"select-default-role\" className=\"w-full\">\n      <SelectValue placeholder=\"Select a role\" />\n    </SelectTrigger>\n    <SelectContent>\n      <SelectItem value=\"viewer\">Viewer</SelectItem>\n      <SelectItem value=\"editor\">Editor</SelectItem>\n      <SelectItem value=\"admin\">Admin</SelectItem>\n    </SelectContent>\n  </Select>\n</Field>;"
+          ],
+          "description": "One value from a short list, such as a role in a form. Label the trigger with `FieldLabel`.",
+          "summary": "for one value from a short list in a styled form"
+        },
+        "ui-select--with-groups": {
+          "id": "ui-select--with-groups",
+          "name": "With Groups",
+          "snippet": "const WithGroups = () => (\n  <Field className=\"w-64\">\n    <FieldLabel htmlFor=\"select-groups-timezone\">Time zone</FieldLabel>\n    <Select\n      defaultValue=\"europe-berlin\"\n      items={{\n        \"europe-london\": \"London\",\n        \"europe-berlin\": \"Berlin\",\n        \"america-new-york\": \"New York\",\n        \"america-los-angeles\": \"Los Angeles\",\n      }}\n    >\n      <SelectTrigger id=\"select-groups-timezone\" className=\"w-full\">\n        <SelectValue />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectGroup>\n          <SelectLabel>Europe</SelectLabel>\n          <SelectItem value=\"europe-london\">London</SelectItem>\n          <SelectItem value=\"europe-berlin\">Berlin</SelectItem>\n        </SelectGroup>\n        <SelectSeparator />\n        <SelectGroup>\n          <SelectLabel>America</SelectLabel>\n          <SelectItem value=\"america-new-york\">New York</SelectItem>\n          <SelectItem value=\"america-los-angeles\">Los Angeles</SelectItem>\n        </SelectGroup>\n      </SelectContent>\n    </Select>\n  </Field>\n);",
+          "template": [
+            "const WithGroups = () => (\n  <Field className=\"w-64\">\n    <FieldLabel htmlFor=\"select-groups-timezone\">Time zone</FieldLabel>\n    <Select\n      defaultValue=\"europe-berlin\"\n      items={{\n        \"europe-london\": \"London\",\n        \"europe-berlin\": \"Berlin\",\n        \"america-new-york\": \"New York\",\n        \"america-los-angeles\": \"Los Angeles\",\n      }}\n    >\n      <SelectTrigger id=\"select-groups-timezone\" className=\"w-full\">\n        <SelectValue />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectGroup>\n          <SelectLabel>Europe</SelectLabel>\n          <SelectItem value=\"europe-london\">London</SelectItem>\n          <SelectItem value=\"europe-berlin\">Berlin</SelectItem>\n        </SelectGroup>\n        <SelectSeparator />\n        <SelectGroup>\n          <SelectLabel>America</SelectLabel>\n          <SelectItem value=\"america-new-york\">New York</SelectItem>\n          <SelectItem value=\"america-los-angeles\">Los Angeles</SelectItem>\n        </SelectGroup>\n      </SelectContent>\n    </Select>\n  </Field>\n);"
+          ],
+          "description": "Long lists read faster in groups, such as time zones by region. `SelectLabel` names each\n`SelectGroup`, `SelectSeparator` divides them.",
+          "summary": "when a long list falls into groups, such as time zones by region"
+        },
+        "ui-select--multiple": {
+          "id": "ui-select--multiple",
+          "name": "Multiple",
+          "snippet": "const Multiple = () => (\n  <Field className=\"w-64\">\n    <FieldLabel htmlFor=\"select-multiple-channels\">Notify me by</FieldLabel>\n    <Select\n      multiple\n      defaultValue={[\"email\"]}\n      items={{ email: \"Email\", sms: \"SMS\", push: \"Push\" }}\n    >\n      <SelectTrigger id=\"select-multiple-channels\" className=\"w-full\">\n        <SelectValue />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"email\">Email</SelectItem>\n        <SelectItem value=\"sms\">SMS</SelectItem>\n        <SelectItem value=\"push\">Push</SelectItem>\n      </SelectContent>\n    </Select>\n  </Field>\n);",
+          "template": [
+            "const Multiple = () => (\n  <Field className=\"w-64\">\n    <FieldLabel htmlFor=\"select-multiple-channels\">Notify me by</FieldLabel>\n    <Select\n      multiple\n      defaultValue={[\"email\"]}\n      items={{ email: \"Email\", sms: \"SMS\", push: \"Push\" }}\n    >\n      <SelectTrigger id=\"select-multiple-channels\" className=\"w-full\">\n        <SelectValue />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"email\">Email</SelectItem>\n        <SelectItem value=\"sms\">SMS</SelectItem>\n        <SelectItem value=\"push\">Push</SelectItem>\n      </SelectContent>\n    </Select>\n  </Field>\n);"
+          ],
+          "description": "Pick several values, such as notification channels. The trigger lists the chosen labels.",
+          "summary": "to pick several values, such as notification channels"
+        },
+        "ui-select--sizes": {
+          "id": "ui-select--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n  <div className=\"flex items-center gap-2\">\n    <Select\n      defaultValue=\"week\"\n      items={{ day: \"Today\", week: \"This week\", month: \"This month\" }}\n    >\n      <SelectTrigger size=\"sm\" aria-label=\"Period, small\">\n        <SelectValue />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"day\">Today</SelectItem>\n        <SelectItem value=\"week\">This week</SelectItem>\n        <SelectItem value=\"month\">This month</SelectItem>\n      </SelectContent>\n    </Select>\n    <Select\n      defaultValue=\"week\"\n      items={{ day: \"Today\", week: \"This week\", month: \"This month\" }}\n    >\n      <SelectTrigger size=\"default\" aria-label=\"Period, default\">\n        <SelectValue />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"day\">Today</SelectItem>\n        <SelectItem value=\"week\">This week</SelectItem>\n        <SelectItem value=\"month\">This month</SelectItem>\n      </SelectContent>\n    </Select>\n  </div>\n);",
+          "template": [
+            "const Sizes = () => (\n  <div className=\"flex items-center gap-2\">\n    <Select\n      defaultValue=\"week\"\n      items={{ day: \"Today\", week: \"This week\", month: \"This month\" }}\n    >\n      <SelectTrigger size=\"sm\" aria-label=\"Period, small\">\n        <SelectValue />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"day\">Today</SelectItem>\n        <SelectItem value=\"week\">This week</SelectItem>\n        <SelectItem value=\"month\">This month</SelectItem>\n      </SelectContent>\n    </Select>\n    <Select\n      defaultValue=\"week\"\n      items={{ day: \"Today\", week: \"This week\", month: \"This month\" }}\n    >\n      <SelectTrigger size=\"default\" aria-label=\"Period, default\">\n        <SelectValue />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"day\">Today</SelectItem>\n        <SelectItem value=\"week\">This week</SelectItem>\n        <SelectItem value=\"month\">This month</SelectItem>\n      </SelectContent>\n    </Select>\n  </div>\n);"
+          ],
+          "description": "`size=\"sm\"` on the trigger fits toolbars, filters and table headers; `default` is for forms.",
+          "summary": "to match the density: sm in toolbars, filters and table headers"
+        },
+        "ui-select--disabled-item": {
+          "id": "ui-select--disabled-item",
+          "name": "Disabled Item",
+          "snippet": "const DisabledItem = () => (\n  <Field className=\"w-64\">\n    <FieldLabel htmlFor=\"select-disabled-item-plan\">Plan</FieldLabel>\n    <Select\n      defaultValue=\"free\"\n      items={{ free: \"Free\", pro: \"Pro\", enterprise: \"Enterprise\" }}\n    >\n      <SelectTrigger id=\"select-disabled-item-plan\" className=\"w-full\">\n        <SelectValue />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"free\">Free</SelectItem>\n        <SelectItem value=\"pro\">Pro</SelectItem>\n        <SelectItem value=\"enterprise\" disabled>\n          Enterprise\n        </SelectItem>\n      </SelectContent>\n    </Select>\n  </Field>\n);",
+          "template": [
+            "const DisabledItem = () => (\n  <Field className=\"w-64\">\n    <FieldLabel htmlFor=\"select-disabled-item-plan\">Plan</FieldLabel>\n    <Select\n      defaultValue=\"free\"\n      items={{ free: \"Free\", pro: \"Pro\", enterprise: \"Enterprise\" }}\n    >\n      <SelectTrigger id=\"select-disabled-item-plan\" className=\"w-full\">\n        <SelectValue />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"free\">Free</SelectItem>\n        <SelectItem value=\"pro\">Pro</SelectItem>\n        <SelectItem value=\"enterprise\" disabled>\n          Enterprise\n        </SelectItem>\n      </SelectContent>\n    </Select>\n  </Field>\n);"
+          ],
+          "description": "An option that exists but cannot be chosen right now, such as a plan the account cannot use.",
+          "summary": "when an option exists but cannot be chosen, such as a locked plan"
+        },
+        "ui-select--disabled": {
+          "id": "ui-select--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Field className=\"w-64\" data-disabled>\n    <FieldLabel htmlFor=\"select-disabled-role\">Role</FieldLabel>\n    <Select\n      disabled\n      defaultValue=\"viewer\"\n      items={{ viewer: \"Viewer\", editor: \"Editor\" }}\n    >\n      <SelectTrigger id=\"select-disabled-role\" className=\"w-full\">\n        <SelectValue />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"viewer\">Viewer</SelectItem>\n        <SelectItem value=\"editor\">Editor</SelectItem>\n      </SelectContent>\n    </Select>\n  </Field>\n);",
+          "template": [
+            "const Disabled = () => (\n  <Field className=\"w-64\" data-disabled>\n    <FieldLabel htmlFor=\"select-disabled-role\">Role</FieldLabel>\n    <Select\n      disabled\n      defaultValue=\"viewer\"\n      items={{ viewer: \"Viewer\", editor: \"Editor\" }}\n    >\n      <SelectTrigger id=\"select-disabled-role\" className=\"w-full\">\n        <SelectValue />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"viewer\">Viewer</SelectItem>\n        <SelectItem value=\"editor\">Editor</SelectItem>\n      </SelectContent>\n    </Select>\n  </Field>\n);"
+          ],
+          "description": "The value cannot change right now, for example while the form is saving.",
+          "summary": "when the value cannot change right now, such as while saving"
+        },
+        "ui-select--invalid": {
+          "id": "ui-select--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => (\n  <Field className=\"w-64\" data-invalid>\n    <FieldLabel htmlFor=\"select-invalid-country\">Country</FieldLabel>\n    <Select items={{ de: \"Germany\", fr: \"France\", vn: \"Vietnam\" }}>\n      <SelectTrigger\n        id=\"select-invalid-country\"\n        className=\"w-full\"\n        aria-invalid\n      >\n        <SelectValue placeholder=\"Select a country\" />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"de\">Germany</SelectItem>\n        <SelectItem value=\"fr\">France</SelectItem>\n        <SelectItem value=\"vn\">Vietnam</SelectItem>\n      </SelectContent>\n    </Select>\n    <FieldError>Choose a country.</FieldError>\n  </Field>\n);",
+          "template": [
+            "const Invalid = () => (\n  <Field className=\"w-64\" data-invalid>\n    <FieldLabel htmlFor=\"select-invalid-country\">Country</FieldLabel>\n    <Select items={{ de: \"Germany\", fr: \"France\", vn: \"Vietnam\" }}>\n      <SelectTrigger\n        id=\"select-invalid-country\"\n        className=\"w-full\"\n        aria-invalid\n      >\n        <SelectValue placeholder=\"Select a country\" />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"de\">Germany</SelectItem>\n        <SelectItem value=\"fr\">France</SelectItem>\n        <SelectItem value=\"vn\">Vietnam</SelectItem>\n      </SelectContent>\n    </Select>\n    <FieldError>Choose a country.</FieldError>\n  </Field>\n);"
+          ],
+          "description": "A required choice was left empty. Set `aria-invalid` on the trigger and explain with `FieldError`.",
+          "summary": "when a required choice was left empty"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

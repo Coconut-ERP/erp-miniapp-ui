@@ -1,0 +1,97 @@
+{
+  "components": {
+    "ui-toast": {
+      "id": "ui-toast",
+      "name": "Toaster",
+      "path": "./src/components/ui/toast.stories.tsx",
+      "import": "import { Button } from 'erp-miniapp-ui/button';\nimport { Toaster } from 'erp-miniapp-ui/toast';",
+      "stories": {
+        "ui-toast--default": {
+          "id": "ui-toast--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Toaster>\n  <Button\n    variant=\"outline\"\n    onClick={() =>\n      toast.add({\n        title: \"Event created\",\n        description: \"Monday, 3 March at 9:00\",\n      })\n    }\n  >\n    Create event\n  </Button>\n</Toaster>;",
+          "template": [
+            "const Default = () => <Toaster",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Button\n    variant=\"outline\"\n    onClick={() =>\n      toast.add({\n        title: \"Event created\",\n        description: \"Monday, 3 March at 9:00\",\n      })\n    }\n  >\n    Create event\n  </Button>\n</Toaster>;"
+          ],
+          "description": "Confirm that an action finished. Keep the title short; add a description only for detail.",
+          "summary": "to confirm that an action finished"
+        },
+        "ui-toast--types": {
+          "id": "ui-toast--types",
+          "name": "Types",
+          "snippet": "const Types = () => <Toaster>\n  <div className=\"flex flex-wrap gap-2\">\n    <Button\n      variant=\"outline\"\n      onClick={() => toast.add({ title: \"Changes saved\", type: \"success\" })}\n    >\n      Success\n    </Button>\n    <Button\n      variant=\"outline\"\n      onClick={() =>\n        toast.add({ title: \"New version available\", type: \"info\" })\n      }\n    >\n      Info\n    </Button>\n    <Button\n      variant=\"outline\"\n      onClick={() =>\n        toast.add({ title: \"Storage almost full\", type: \"warning\" })\n      }\n    >\n      Warning\n    </Button>\n    <Button\n      variant=\"outline\"\n      onClick={() => toast.add({ title: \"Upload failed\", type: \"error\" })}\n    >\n      Error\n    </Button>\n    <Button\n      variant=\"outline\"\n      onClick={() => toast.add({ title: \"Uploading…\", type: \"loading\" })}\n    >\n      Loading\n    </Button>\n  </div>\n</Toaster>;",
+          "template": [
+            "const Types = () => <Toaster",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <div className=\"flex flex-wrap gap-2\">\n    <Button\n      variant=\"outline\"\n      onClick={() => toast.add({ title: \"Changes saved\", type: \"success\" })}\n    >\n      Success\n    </Button>\n    <Button\n      variant=\"outline\"\n      onClick={() =>\n        toast.add({ title: \"New version available\", type: \"info\" })\n      }\n    >\n      Info\n    </Button>\n    <Button\n      variant=\"outline\"\n      onClick={() =>\n        toast.add({ title: \"Storage almost full\", type: \"warning\" })\n      }\n    >\n      Warning\n    </Button>\n    <Button\n      variant=\"outline\"\n      onClick={() => toast.add({ title: \"Upload failed\", type: \"error\" })}\n    >\n      Error\n    </Button>\n    <Button\n      variant=\"outline\"\n      onClick={() => toast.add({ title: \"Uploading…\", type: \"loading\" })}\n    >\n      Loading\n    </Button>\n  </div>\n</Toaster>;"
+          ],
+          "description": "`type` adds a matching icon so the outcome reads at a glance: success, info, warning, error, loading.",
+          "summary": "to make the outcome of an action readable at a glance"
+        },
+        "ui-toast--with-action": {
+          "id": "ui-toast--with-action",
+          "name": "With Action",
+          "snippet": "const WithAction = () => <Toaster>\n  <Button\n    variant=\"outline\"\n    onClick={() => {\n      const id = toast.add({\n        title: \"Message archived\",\n        actionProps: { children: \"Undo\", onClick: () => toast.close(id) },\n      })\n    }}\n  >\n    Archive\n  </Button>\n</Toaster>;",
+          "template": [
+            "const WithAction = () => <Toaster",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Button\n    variant=\"outline\"\n    onClick={() => {\n      const id = toast.add({\n        title: \"Message archived\",\n        actionProps: { children: \"Undo\", onClick: () => toast.close(id) },\n      })\n    }}\n  >\n    Archive\n  </Button>\n</Toaster>;"
+          ],
+          "description": "Offer one quick follow-up, such as Undo, through `actionProps`. Close the toast from the action with\n`toast.close(id)`. The action must also be reachable elsewhere, because the toast disappears on its own.",
+          "summary": "to offer one quick follow-up, such as Undo"
+        },
+        "ui-toast--promise-toast": {
+          "id": "ui-toast--promise-toast",
+          "name": "Promise",
+          "snippet": "const PromiseToast = () => <Toaster>\n  <Button\n    variant=\"outline\"\n    onClick={() =>\n      toast.promise(new Promise((resolve) => setTimeout(resolve, 500)), {\n        loading: { title: \"Publishing…\" },\n        success: { title: \"Post published\" },\n        error: { title: \"Could not publish\" },\n      })\n    }\n  >\n    Publish\n  </Button>\n</Toaster>;",
+          "template": [
+            "const PromiseToast = () => <Toaster",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Button\n    variant=\"outline\"\n    onClick={() =>\n      toast.promise(new Promise((resolve) => setTimeout(resolve, 500)), {\n        loading: { title: \"Publishing…\" },\n        success: { title: \"Post published\" },\n        error: { title: \"Could not publish\" },\n      })\n    }\n  >\n    Publish\n  </Button>\n</Toaster>;"
+          ],
+          "description": "`toast.promise()` shows a loading toast while a request runs, then swaps it for success or error.\nPass `{ title }` objects: a plain string becomes the description and leaves the toast unnamed.",
+          "summary": "to follow a request from loading to success or error"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

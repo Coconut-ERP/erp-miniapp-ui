@@ -1,0 +1,110 @@
+{
+  "components": {
+    "ui-accordion": {
+      "id": "ui-accordion",
+      "name": "Accordion",
+      "path": "./src/components/ui/accordion.stories.tsx",
+      "import": "import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from 'erp-miniapp-ui/accordion';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "ui-accordion--default": {
+          "id": "ui-accordion--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Accordion onValueChange={fn()} className=\"w-80\">\n  <AccordionItem value=\"refunds\">\n    <AccordionTrigger>Can I get a refund?</AccordionTrigger>\n    <AccordionContent>Yes, within 30 days of purchase.</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value=\"seats\">\n    <AccordionTrigger>Can I add more seats?</AccordionTrigger>\n    <AccordionContent>\n      Add seats any time from the billing page.\n    </AccordionContent>\n  </AccordionItem>\n</Accordion>;",
+          "template": [
+            "const Default = () => <Accordion",
+            {
+              "kind": "attr",
+              "arg": "onValueChange",
+              "text": " onValueChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "onValueChange",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"w-80\">\n  <AccordionItem value=\"refunds\">\n    <AccordionTrigger>Can I get a refund?</AccordionTrigger>\n    <AccordionContent>Yes, within 30 days of purchase.</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value=\"seats\">\n    <AccordionTrigger>Can I add more seats?</AccordionTrigger>\n    <AccordionContent>\n      Add seats any time from the billing page.\n    </AccordionContent>\n  </AccordionItem>\n</Accordion>;"
+          ],
+          "description": "An FAQ where opening one answer closes the other. `onValueChange` reports the open items.",
+          "summary": "for FAQs where reading one answer at a time keeps the page short"
+        },
+        "ui-accordion--multiple": {
+          "id": "ui-accordion--multiple",
+          "name": "Multiple",
+          "snippet": "const Multiple = () => <Accordion multiple className=\"w-80\">\n  <AccordionItem value=\"shipping\">\n    <AccordionTrigger>Shipping</AccordionTrigger>\n    <AccordionContent>Ships in 2–3 business days.</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value=\"returns\">\n    <AccordionTrigger>Returns</AccordionTrigger>\n    <AccordionContent>Free returns within 30 days.</AccordionContent>\n  </AccordionItem>\n</Accordion>;",
+          "template": [
+            "const Multiple = () => <Accordion",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "multiple",
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " multiple className=\"w-80\">\n  <AccordionItem value=\"shipping\">\n    <AccordionTrigger>Shipping</AccordionTrigger>\n    <AccordionContent>Ships in 2–3 business days.</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value=\"returns\">\n    <AccordionTrigger>Returns</AccordionTrigger>\n    <AccordionContent>Free returns within 30 days.</AccordionContent>\n  </AccordionItem>\n</Accordion>;"
+          ],
+          "description": "`multiple` lets users keep several sections open, for comparing answers or filling several form groups.",
+          "summary": "when users compare answers or fill several sections side by side"
+        },
+        "ui-accordion--default-open": {
+          "id": "ui-accordion--default-open",
+          "name": "Default Open",
+          "snippet": "const DefaultOpen = () => <Accordion defaultValue={[\"plan\"]} className=\"w-80\">\n  <AccordionItem value=\"plan\">\n    <AccordionTrigger>Which plan am I on?</AccordionTrigger>\n    <AccordionContent>You are on the Pro plan.</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value=\"cancel\">\n    <AccordionTrigger>How do I cancel?</AccordionTrigger>\n    <AccordionContent>Cancel from the billing page.</AccordionContent>\n  </AccordionItem>\n</Accordion>;",
+          "template": [
+            "const DefaultOpen = () => <Accordion",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " defaultValue={[\"plan\"]} className=\"w-80\">\n  <AccordionItem value=\"plan\">\n    <AccordionTrigger>Which plan am I on?</AccordionTrigger>\n    <AccordionContent>You are on the Pro plan.</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value=\"cancel\">\n    <AccordionTrigger>How do I cancel?</AccordionTrigger>\n    <AccordionContent>Cancel from the billing page.</AccordionContent>\n  </AccordionItem>\n</Accordion>;"
+          ],
+          "description": "Open the most relevant section on load with `defaultValue`, such as the answer the user came for.",
+          "summary": "when one section is what most users came for, such as the top question"
+        },
+        "ui-accordion--disabled": {
+          "id": "ui-accordion--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Accordion className=\"w-80\">\n  <AccordionItem value=\"general\">\n    <AccordionTrigger>General</AccordionTrigger>\n    <AccordionContent>Name, language and time zone.</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value=\"sso\" disabled>\n    <AccordionTrigger>Single sign-on</AccordionTrigger>\n    <AccordionContent>Available on the Enterprise plan.</AccordionContent>\n  </AccordionItem>\n</Accordion>;",
+          "template": [
+            "const Disabled = () => <Accordion",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"w-80\">\n  <AccordionItem value=\"general\">\n    <AccordionTrigger>General</AccordionTrigger>\n    <AccordionContent>Name, language and time zone.</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value=\"sso\" disabled>\n    <AccordionTrigger>Single sign-on</AccordionTrigger>\n    <AccordionContent>Available on the Enterprise plan.</AccordionContent>\n  </AccordionItem>\n</Accordion>;"
+          ],
+          "description": "Keep a section that does not apply visible but `disabled`, such as options of a plan the user lacks.",
+          "summary": "when a section does not apply, such as options locked by plan or role"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

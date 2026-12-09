@@ -1,0 +1,116 @@
+{
+  "components": {
+    "ui-table": {
+      "id": "ui-table",
+      "path": "./src/components/ui/table.stories.tsx",
+      "name": "Table",
+      "description": "Table shows records in rows and columns so users can compare values, such as invoices or orders.\nIt is a styled native `<table>` that scrolls horizontally when it does not fit. Sorting, filtering\nand paging are up to you; add [Pagination](?path=/docs/ui-pagination--docs) below long tables.\nFor a list of rows without columns use [Item](?path=/docs/ui-item--docs).\n\nProps: every native `<table>` attribute (plus `className`, merged with the default classes); there are no custom props.",
+      "summary": "rows and columns of records to compare values",
+      "jsDocTags": {
+        "summary": [
+          "rows and columns of records to compare values"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Table",
+        "exportName": "Table",
+        "filePath": "src/components/ui/table.tsx",
+        "props": {}
+      },
+      "subcomponents": {
+        "TableHeader": {
+          "name": "TableHeader",
+          "path": "./src/components/ui/table.tsx",
+          "import": "import { TableHeader } from 'erp-miniapp-ui/table';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "TableHeader",
+            "exportName": "TableHeader",
+            "filePath": "src/components/ui/table.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "TableBody": {
+          "name": "TableBody",
+          "path": "./src/components/ui/table.tsx",
+          "import": "import { TableBody } from 'erp-miniapp-ui/table';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "TableBody",
+            "exportName": "TableBody",
+            "filePath": "src/components/ui/table.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "TableFooter": {
+          "name": "TableFooter",
+          "path": "./src/components/ui/table.tsx",
+          "import": "import { TableFooter } from 'erp-miniapp-ui/table';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "TableFooter",
+            "exportName": "TableFooter",
+            "filePath": "src/components/ui/table.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "TableRow": {
+          "name": "TableRow",
+          "path": "./src/components/ui/table.tsx",
+          "import": "import { TableRow } from 'erp-miniapp-ui/table';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "TableRow",
+            "exportName": "TableRow",
+            "filePath": "src/components/ui/table.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "TableHead": {
+          "name": "TableHead",
+          "path": "./src/components/ui/table.tsx",
+          "import": "import { TableHead } from 'erp-miniapp-ui/table';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "TableHead",
+            "exportName": "TableHead",
+            "filePath": "src/components/ui/table.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "TableCell": {
+          "name": "TableCell",
+          "path": "./src/components/ui/table.tsx",
+          "import": "import { TableCell } from 'erp-miniapp-ui/table';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "TableCell",
+            "exportName": "TableCell",
+            "filePath": "src/components/ui/table.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "TableCaption": {
+          "name": "TableCaption",
+          "path": "./src/components/ui/table.tsx",
+          "import": "import { TableCaption } from 'erp-miniapp-ui/table';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "TableCaption",
+            "exportName": "TableCaption",
+            "filePath": "src/components/ui/table.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        }
+      },
+      "argTypes": {}
+    }
+  }
+}

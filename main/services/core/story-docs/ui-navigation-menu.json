@@ -1,0 +1,79 @@
+{
+  "components": {
+    "ui-navigation-menu": {
+      "id": "ui-navigation-menu",
+      "name": "NavigationMenu",
+      "path": "./src/components/ui/navigation-menu.stories.tsx",
+      "import": "import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from 'erp-miniapp-ui/navigation-menu';",
+      "stories": {
+        "ui-navigation-menu--default": {
+          "id": "ui-navigation-menu--default",
+          "name": "Default",
+          "snippet": "const Default = () => <NavigationMenu aria-label=\"Main\">\n  <NavigationMenuList>\n    <NavigationMenuItem>\n      <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>\n      <NavigationMenuContent>\n        <ul className=\"grid w-80 gap-1\">\n          <li>\n            <NavigationMenuLink\n              href=\"#\"\n              className=\"flex-col items-start gap-0.5\"\n            >\n              <span className=\"font-medium\">Introduction</span>\n              <span className=\"text-muted-foreground\">\n                What the library is and how it works.\n              </span>\n            </NavigationMenuLink>\n          </li>\n          <li>\n            <NavigationMenuLink\n              href=\"#\"\n              className=\"flex-col items-start gap-0.5\"\n            >\n              <span className=\"font-medium\">Installation</span>\n              <span className=\"text-muted-foreground\">\n                Add the components to your project.\n              </span>\n            </NavigationMenuLink>\n          </li>\n        </ul>\n      </NavigationMenuContent>\n    </NavigationMenuItem>\n    <NavigationMenuItem>\n      <NavigationMenuLink href=\"#\" className={navigationMenuTriggerStyle()}>\n        Docs\n      </NavigationMenuLink>\n    </NavigationMenuItem>\n  </NavigationMenuList>\n</NavigationMenu>;",
+          "template": [
+            "const Default = () => <NavigationMenu",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " aria-label=\"Main\">\n  <NavigationMenuList>\n    <NavigationMenuItem>\n      <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>\n      <NavigationMenuContent>\n        <ul className=\"grid w-80 gap-1\">\n          <li>\n            <NavigationMenuLink\n              href=\"#\"\n              className=\"flex-col items-start gap-0.5\"\n            >\n              <span className=\"font-medium\">Introduction</span>\n              <span className=\"text-muted-foreground\">\n                What the library is and how it works.\n              </span>\n            </NavigationMenuLink>\n          </li>\n          <li>\n            <NavigationMenuLink\n              href=\"#\"\n              className=\"flex-col items-start gap-0.5\"\n            >\n              <span className=\"font-medium\">Installation</span>\n              <span className=\"text-muted-foreground\">\n                Add the components to your project.\n              </span>\n            </NavigationMenuLink>\n          </li>\n        </ul>\n      </NavigationMenuContent>\n    </NavigationMenuItem>\n    <NavigationMenuItem>\n      <NavigationMenuLink href=\"#\" className={navigationMenuTriggerStyle()}>\n        Docs\n      </NavigationMenuLink>\n    </NavigationMenuItem>\n  </NavigationMenuList>\n</NavigationMenu>;"
+          ],
+          "description": "A trigger that opens a panel of grouped links, each with a short description, so users find the right\npage before they leave the current one.",
+          "summary": "for site sections whose pages need a description to choose from"
+        },
+        "ui-navigation-menu--links": {
+          "id": "ui-navigation-menu--links",
+          "name": "Links",
+          "snippet": "const Links = () => <NavigationMenu aria-label=\"Main\">\n  <NavigationMenuList>\n    <NavigationMenuItem>\n      <NavigationMenuLink href=\"#\" className={navigationMenuTriggerStyle()}>\n        Pricing\n      </NavigationMenuLink>\n    </NavigationMenuItem>\n    <NavigationMenuItem>\n      <NavigationMenuLink href=\"#\" className={navigationMenuTriggerStyle()}>\n        Blog\n      </NavigationMenuLink>\n    </NavigationMenuItem>\n    <NavigationMenuItem>\n      <NavigationMenuLink href=\"#\" className={navigationMenuTriggerStyle()}>\n        Contact\n      </NavigationMenuLink>\n    </NavigationMenuItem>\n  </NavigationMenuList>\n</NavigationMenu>;",
+          "template": [
+            "const Links = () => <NavigationMenu",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " aria-label=\"Main\">\n  <NavigationMenuList>\n    <NavigationMenuItem>\n      <NavigationMenuLink href=\"#\" className={navigationMenuTriggerStyle()}>\n        Pricing\n      </NavigationMenuLink>\n    </NavigationMenuItem>\n    <NavigationMenuItem>\n      <NavigationMenuLink href=\"#\" className={navigationMenuTriggerStyle()}>\n        Blog\n      </NavigationMenuLink>\n    </NavigationMenuItem>\n    <NavigationMenuItem>\n      <NavigationMenuLink href=\"#\" className={navigationMenuTriggerStyle()}>\n        Contact\n      </NavigationMenuLink>\n    </NavigationMenuItem>\n  </NavigationMenuList>\n</NavigationMenu>;"
+          ],
+          "description": "Top-level pages without a panel. Style the link with `navigationMenuTriggerStyle()` so it matches\nthe triggers.",
+          "summary": "for top-level pages that need no panel"
+        },
+        "ui-navigation-menu--active-link": {
+          "id": "ui-navigation-menu--active-link",
+          "name": "Active Link",
+          "snippet": "const ActiveLink = () => <NavigationMenu aria-label=\"Main\">\n  <NavigationMenuList>\n    <NavigationMenuItem>\n      <NavigationMenuLink\n        href=\"#\"\n        active\n        className={navigationMenuTriggerStyle()}\n      >\n        Home\n      </NavigationMenuLink>\n    </NavigationMenuItem>\n    <NavigationMenuItem>\n      <NavigationMenuLink href=\"#\" className={navigationMenuTriggerStyle()}>\n        Pricing\n      </NavigationMenuLink>\n    </NavigationMenuItem>\n  </NavigationMenuList>\n</NavigationMenu>;",
+          "template": [
+            "const ActiveLink = () => <NavigationMenu",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " aria-label=\"Main\">\n  <NavigationMenuList>\n    <NavigationMenuItem>\n      <NavigationMenuLink\n        href=\"#\"\n        active\n        className={navigationMenuTriggerStyle()}\n      >\n        Home\n      </NavigationMenuLink>\n    </NavigationMenuItem>\n    <NavigationMenuItem>\n      <NavigationMenuLink href=\"#\" className={navigationMenuTriggerStyle()}>\n        Pricing\n      </NavigationMenuLink>\n    </NavigationMenuItem>\n  </NavigationMenuList>\n</NavigationMenu>;"
+          ],
+          "description": "Mark the link of the current page with `active` so users see where they are; it sets\n`aria-current=\"page\"`.",
+          "summary": "to show users which page they are on"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

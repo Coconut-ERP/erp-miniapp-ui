@@ -1,0 +1,1324 @@
+{
+  "components": {
+    "ui-sheet": {
+      "id": "ui-sheet",
+      "path": "./src/components/ui/sheet.stories.tsx",
+      "name": "Sheet",
+      "description": "Sheet is a modal panel that slides in from a screen edge (`side`: right by default, left, top, bottom).\nUse it for secondary content that needs more room than a [Dialog](?path=/docs/ui-dialog--docs) but should\nkeep the page in view: filters, settings, a record's details, mobile navigation. For a touch panel the user\ncan swipe away use [Drawer](?path=/docs/ui-drawer--docs). Always give it a `SheetTitle`.",
+      "summary": "a modal side panel for settings, filters or details",
+      "jsDocTags": {
+        "summary": [
+          "a modal side panel for settings, filters or details"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Sheet",
+        "exportName": "Sheet",
+        "filePath": "src/components/ui/sheet.tsx",
+        "props": {
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the dialog is currently open.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogRootProps",
+              "fileName": "node_modules/@base-ui/react/dialog/root/DialogRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DialogRootProps",
+                "fileName": "node_modules/@base-ui/react/dialog/root/DialogRoot.d.mts"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the dialog is initially open.\n\nTo render a controlled dialog, use the `open` prop instead.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DialogRootProps",
+              "fileName": "node_modules/@base-ui/react/dialog/root/DialogRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DialogRootProps",
+                "fileName": "node_modules/@base-ui/react/dialog/root/DialogRoot.d.mts"
+              }
+            ]
+          },
+          "modal": {
+            "name": "modal",
+            "required": false,
+            "type": {
+              "name": "boolean | \"trap-focus\" | undefined"
+            },
+            "description": "Determines if the dialog enters a modal state when open.\n- `true`: user interaction is limited to just the dialog: focus is trapped, document page scroll is locked, and pointer interactions on outside elements are disabled.\n- `false`: user interaction with the rest of the document is allowed.\n- `'trap-focus'`: focus is trapped inside the dialog, but document page scroll is not locked and pointer interactions outside of it remain enabled.\n\nWhen `modal` is `true` or `'trap-focus'`, render `<Dialog.Close>` inside `<Dialog.Popup>` so\ntouch screen readers can escape the popup.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "DialogRootProps",
+              "fileName": "node_modules/@base-ui/react/dialog/root/DialogRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DialogRootProps",
+                "fileName": "node_modules/@base-ui/react/dialog/root/DialogRoot.d.mts"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean, eventDetails: DialogRootChangeEventDetails) => void"
+            },
+            "description": "Event handler called when the dialog is opened or closed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogRootProps",
+              "fileName": "node_modules/@base-ui/react/dialog/root/DialogRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DialogRootProps",
+                "fileName": "node_modules/@base-ui/react/dialog/root/DialogRoot.d.mts"
+              }
+            ]
+          },
+          "onOpenChangeComplete": {
+            "name": "onOpenChangeComplete",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Event handler called after any animations complete when the dialog is opened or closed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogRootProps",
+              "fileName": "node_modules/@base-ui/react/dialog/root/DialogRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DialogRootProps",
+                "fileName": "node_modules/@base-ui/react/dialog/root/DialogRoot.d.mts"
+              }
+            ]
+          },
+          "disablePointerDismissal": {
+            "name": "disablePointerDismissal",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to prevent the dialog from closing on outside presses.\nFor non-modal dialogs, this also prevents the dialog from closing when focus moves outside of it.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DialogRootProps",
+              "fileName": "node_modules/@base-ui/react/dialog/root/DialogRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DialogRootProps",
+                "fileName": "node_modules/@base-ui/react/dialog/root/DialogRoot.d.mts"
+              }
+            ]
+          },
+          "actionsRef": {
+            "name": "actionsRef",
+            "required": false,
+            "type": {
+              "name": "RefObject<DialogRootActions | null>"
+            },
+            "description": "A ref to imperative actions.\n- `unmount`: Ends the closing phase of the dialog after an externally controlled closing animation finishes.\nCall `preventUnmountOnClose()` in `onOpenChange` first, otherwise the dialog completes closing on its own.\nWhether it leaves the DOM is decided by `keepMounted` on the portal.\n- `close`: Closes the dialog imperatively when called.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogRootProps",
+              "fileName": "node_modules/@base-ui/react/dialog/root/DialogRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DialogRootProps",
+                "fileName": "node_modules/@base-ui/react/dialog/root/DialogRoot.d.mts"
+              }
+            ]
+          },
+          "handle": {
+            "name": "handle",
+            "required": false,
+            "type": {
+              "name": "DialogHandle<unknown>"
+            },
+            "description": "A handle to associate the dialog with a trigger.\nIf specified, allows external triggers to control the dialog's open state.\nCan be created with the Dialog.createHandle() method.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogRootProps",
+              "fileName": "node_modules/@base-ui/react/dialog/root/DialogRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DialogRootProps",
+                "fileName": "node_modules/@base-ui/react/dialog/root/DialogRoot.d.mts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode | PayloadChildRenderFunction<unknown>"
+            },
+            "description": "The content of the dialog.\nThis can be a regular React node or a render function that receives the `payload` of the active trigger.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogRootProps",
+              "fileName": "node_modules/@base-ui/react/dialog/root/DialogRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DialogRootProps",
+                "fileName": "node_modules/@base-ui/react/dialog/root/DialogRoot.d.mts"
+              }
+            ]
+          },
+          "triggerId": {
+            "name": "triggerId",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "ID of the trigger that the dialog is associated with.\nThis is useful in conjunction with the `open` prop to create a controlled dialog.\nThere's no need to specify this prop when the dialog is uncontrolled (that is, when the `open` prop is not set).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogRootProps",
+              "fileName": "node_modules/@base-ui/react/dialog/root/DialogRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DialogRootProps",
+                "fileName": "node_modules/@base-ui/react/dialog/root/DialogRoot.d.mts"
+              }
+            ]
+          },
+          "defaultTriggerId": {
+            "name": "defaultTriggerId",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "ID of the trigger that the dialog is associated with.\nThis is useful in conjunction with the `defaultOpen` prop to create an initially open dialog.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogRootProps",
+              "fileName": "node_modules/@base-ui/react/dialog/root/DialogRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DialogRootProps",
+                "fileName": "node_modules/@base-ui/react/dialog/root/DialogRoot.d.mts"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "SheetTrigger": {
+          "name": "SheetTrigger",
+          "path": "./src/components/ui/sheet.tsx",
+          "import": "import { SheetTrigger } from 'erp-miniapp-ui/sheet';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "SheetTrigger",
+            "exportName": "SheetTrigger",
+            "filePath": "src/components/ui/sheet.tsx",
+            "props": {
+              "handle": {
+                "name": "handle",
+                "required": false,
+                "type": {
+                  "name": "DialogHandle<unknown>"
+                },
+                "description": "A handle to associate the trigger with a dialog.\nCan be created with the Dialog.createHandle() method.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DialogTriggerProps",
+                  "fileName": "node_modules/@base-ui/react/dialog/trigger/DialogTrigger.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "DialogTriggerProps",
+                    "fileName": "node_modules/@base-ui/react/dialog/trigger/DialogTrigger.d.mts"
+                  }
+                ]
+              },
+              "payload": {
+                "name": "payload",
+                "required": false,
+                "type": {
+                  "name": "unknown"
+                },
+                "description": "A payload to pass to the dialog when it is opened.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DialogTriggerProps",
+                  "fileName": "node_modules/@base-ui/react/dialog/trigger/DialogTrigger.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "DialogTriggerProps",
+                    "fileName": "node_modules/@base-ui/react/dialog/trigger/DialogTrigger.d.mts"
+                  }
+                ]
+              },
+              "id": {
+                "name": "id",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "ID of the trigger. In addition to being forwarded to the rendered element,\nit is also used to specify the active trigger for the dialog in controlled mode (with the DialogRoot `triggerId` prop).",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DialogTriggerProps",
+                  "fileName": "node_modules/@base-ui/react/dialog/trigger/DialogTrigger.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "DialogTriggerProps",
+                    "fileName": "node_modules/@base-ui/react/dialog/trigger/DialogTrigger.d.mts"
+                  }
+                ]
+              },
+              "nativeButton": {
+                "name": "nativeButton",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `false` if the rendered element is not a button (for example, `<div>`).",
+                "defaultValue": {
+                  "value": "true"
+                },
+                "parent": {
+                  "name": "NativeButtonProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "NativeButtonProps",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: DialogTriggerState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, DialogTriggerState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: DialogTriggerState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "handle": {
+              "name": "handle",
+              "description": "A handle to associate the trigger with a dialog.\nCan be created with the Dialog.createHandle() method.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "DialogHandle<unknown>"
+              },
+              "table": {
+                "type": {
+                  "summary": "DialogHandle<unknown>"
+                }
+              }
+            },
+            "payload": {
+              "name": "payload",
+              "description": "A payload to pass to the dialog when it is opened.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "unknown"
+              },
+              "table": {
+                "type": {
+                  "summary": "unknown"
+                }
+              }
+            },
+            "id": {
+              "name": "id",
+              "description": "ID of the trigger. In addition to being forwarded to the rendered element,\nit is also used to specify the active trigger for the dialog in controlled mode (with the DialogRoot `triggerId` prop).",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "nativeButton": {
+              "name": "nativeButton",
+              "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `false` if the rendered element is not a button (for example, `<div>`).",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "true"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: DialogTriggerState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: DialogTriggerState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, DialogTriggerState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, DialogTriggerState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: DialogTriggerState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: DialogTriggerState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "SheetContent": {
+          "name": "SheetContent",
+          "path": "./src/components/ui/sheet.tsx",
+          "import": "import { SheetContent } from 'erp-miniapp-ui/sheet';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "SheetContent",
+            "exportName": "SheetContent",
+            "filePath": "src/components/ui/sheet.tsx",
+            "props": {
+              "initialFocus": {
+                "name": "initialFocus",
+                "required": false,
+                "type": {
+                  "name": "boolean | RefObject<HTMLElement | null> | ((openType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+                },
+                "description": "Determines the element to focus when the dialog is opened.\nBy default, focus moves to the first tabbable element inside the popup, except when the dialog\nis opened by touch — then the popup itself is focused to avoid opening the virtual keyboard.\n\n- `false`: Do not move focus.\n- `true`: Move focus based on the default behavior (first tabbable element or popup).\n- `RefObject`: Move focus to the ref element.\n- `function`: Called with the interaction type (`mouse`, `touch`, `pen`, or `keyboard`).\n  Return an element to focus, `true` to use the default behavior, `null` to fall back to the default behavior, or `false`/`undefined` to do nothing.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DialogPopupProps",
+                  "fileName": "node_modules/@base-ui/react/dialog/popup/DialogPopup.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "DialogPopupProps",
+                    "fileName": "node_modules/@base-ui/react/dialog/popup/DialogPopup.d.mts"
+                  }
+                ]
+              },
+              "finalFocus": {
+                "name": "finalFocus",
+                "required": false,
+                "type": {
+                  "name": "boolean | RefObject<HTMLElement | null> | ((closeType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+                },
+                "description": "Determines the element to focus when the dialog is closed.\n\n- `false`: Do not move focus.\n- `true`: Move focus based on the default behavior (trigger or previously focused element).\n- `RefObject`: Move focus to the ref element.\n- `function`: Called with the interaction type (`mouse`, `touch`, `pen`, or `keyboard`).\n  Return an element to focus, `true` to use the default behavior, `null` to fall back to the default behavior, or `false`/`undefined` to do nothing.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DialogPopupProps",
+                  "fileName": "node_modules/@base-ui/react/dialog/popup/DialogPopup.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "DialogPopupProps",
+                    "fileName": "node_modules/@base-ui/react/dialog/popup/DialogPopup.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: DialogPopupState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, DialogPopupState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: DialogPopupState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "side": {
+                "name": "side",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+                  "value": [
+                    {
+                      "value": "\"top\""
+                    },
+                    {
+                      "value": "\"right\""
+                    },
+                    {
+                      "value": "\"bottom\""
+                    },
+                    {
+                      "value": "\"left\""
+                    }
+                  ]
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"right\""
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/sheet.tsx"
+                  }
+                ]
+              },
+              "showCloseButton": {
+                "name": "showCloseButton",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "true"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/sheet.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "initialFocus": {
+              "name": "initialFocus",
+              "description": "Determines the element to focus when the dialog is opened.\nBy default, focus moves to the first tabbable element inside the popup, except when the dialog\nis opened by touch — then the popup itself is focused to avoid opening the virtual keyboard.\n\n- `false`: Do not move focus.\n- `true`: Move focus based on the default behavior (first tabbable element or popup).\n- `RefObject`: Move focus to the ref element.\n- `function`: Called with the interaction type (`mouse`, `touch`, `pen`, or `keyboard`).\n  Return an element to focus, `true` to use the default behavior, `null` to fall back to the default behavior, or `false`/`undefined` to do nothing.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "boolean | RefObject<HTMLElement | null> | ((openType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean | RefObject<HTMLElement | null> | ((openType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+                }
+              }
+            },
+            "finalFocus": {
+              "name": "finalFocus",
+              "description": "Determines the element to focus when the dialog is closed.\n\n- `false`: Do not move focus.\n- `true`: Move focus based on the default behavior (trigger or previously focused element).\n- `RefObject`: Move focus to the ref element.\n- `function`: Called with the interaction type (`mouse`, `touch`, `pen`, or `keyboard`).\n  Return an element to focus, `true` to use the default behavior, `null` to fall back to the default behavior, or `false`/`undefined` to do nothing.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "boolean | RefObject<HTMLElement | null> | ((closeType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean | RefObject<HTMLElement | null> | ((closeType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: DialogPopupState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: DialogPopupState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, DialogPopupState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, DialogPopupState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: DialogPopupState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: DialogPopupState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            },
+            "side": {
+              "name": "side",
+              "description": "",
+              "type": {
+                "required": false,
+                "raw": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+                "name": "enum",
+                "value": [
+                  "top",
+                  "right",
+                  "bottom",
+                  "left"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"top\" | \"right\" | \"bottom\" | \"left\""
+                },
+                "defaultValue": {
+                  "summary": "\"right\""
+                }
+              }
+            },
+            "showCloseButton": {
+              "name": "showCloseButton",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "true"
+                }
+              }
+            }
+          }
+        },
+        "SheetHeader": {
+          "name": "SheetHeader",
+          "path": "./src/components/ui/sheet.tsx",
+          "import": "import { SheetHeader } from 'erp-miniapp-ui/sheet';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "SheetHeader",
+            "exportName": "SheetHeader",
+            "filePath": "src/components/ui/sheet.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "SheetTitle": {
+          "name": "SheetTitle",
+          "path": "./src/components/ui/sheet.tsx",
+          "import": "import { SheetTitle } from 'erp-miniapp-ui/sheet';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "SheetTitle",
+            "exportName": "SheetTitle",
+            "filePath": "src/components/ui/sheet.tsx",
+            "props": {
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: DialogTitleState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, DialogTitleState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: DialogTitleState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: DialogTitleState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: DialogTitleState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, DialogTitleState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, DialogTitleState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: DialogTitleState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: DialogTitleState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "SheetDescription": {
+          "name": "SheetDescription",
+          "path": "./src/components/ui/sheet.tsx",
+          "import": "import { SheetDescription } from 'erp-miniapp-ui/sheet';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "SheetDescription",
+            "exportName": "SheetDescription",
+            "filePath": "src/components/ui/sheet.tsx",
+            "props": {
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: DialogDescriptionState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, DialogDescriptionState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: DialogDescriptionState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: DialogDescriptionState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: DialogDescriptionState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, DialogDescriptionState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, DialogDescriptionState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: DialogDescriptionState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: DialogDescriptionState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "SheetFooter": {
+          "name": "SheetFooter",
+          "path": "./src/components/ui/sheet.tsx",
+          "import": "import { SheetFooter } from 'erp-miniapp-ui/sheet';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "SheetFooter",
+            "exportName": "SheetFooter",
+            "filePath": "src/components/ui/sheet.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "SheetClose": {
+          "name": "SheetClose",
+          "path": "./src/components/ui/sheet.tsx",
+          "import": "import { SheetClose } from 'erp-miniapp-ui/sheet';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "SheetClose",
+            "exportName": "SheetClose",
+            "filePath": "src/components/ui/sheet.tsx",
+            "props": {
+              "nativeButton": {
+                "name": "nativeButton",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `false` if the rendered element is not a button (for example, `<div>`).",
+                "defaultValue": {
+                  "value": "true"
+                },
+                "parent": {
+                  "name": "NativeButtonProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "NativeButtonProps",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: DialogCloseState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, DialogCloseState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: DialogCloseState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "nativeButton": {
+              "name": "nativeButton",
+              "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `false` if the rendered element is not a button (for example, `<div>`).",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "true"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: DialogCloseState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: DialogCloseState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, DialogCloseState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, DialogCloseState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: DialogCloseState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: DialogCloseState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "open": {
+          "name": "open",
+          "description": "Whether the dialog is currently open.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Whether the dialog is initially open.\n\nTo render a controlled dialog, use the `open` prop instead.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "modal": {
+          "name": "modal",
+          "description": "Determines if the dialog enters a modal state when open.\n- `true`: user interaction is limited to just the dialog: focus is trapped, document page scroll is locked, and pointer interactions on outside elements are disabled.\n- `false`: user interaction with the rest of the document is allowed.\n- `'trap-focus'`: focus is trapped inside the dialog, but document page scroll is not locked and pointer interactions outside of it remain enabled.\n\nWhen `modal` is `true` or `'trap-focus'`, render `<Dialog.Close>` inside `<Dialog.Popup>` so\ntouch screen readers can escape the popup.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | \"trap-focus\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | \"trap-focus\" | undefined"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Event handler called when the dialog is opened or closed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean, eventDetails: DialogRootChangeEventDetails) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean, eventDetails: DialogRootChangeEventDetails) => void"
+            }
+          }
+        },
+        "onOpenChangeComplete": {
+          "name": "onOpenChangeComplete",
+          "description": "Event handler called after any animations complete when the dialog is opened or closed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "disablePointerDismissal": {
+          "name": "disablePointerDismissal",
+          "description": "Whether to prevent the dialog from closing on outside presses.\nFor non-modal dialogs, this also prevents the dialog from closing when focus moves outside of it.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "actionsRef": {
+          "name": "actionsRef",
+          "description": "A ref to imperative actions.\n- `unmount`: Ends the closing phase of the dialog after an externally controlled closing animation finishes.\nCall `preventUnmountOnClose()` in `onOpenChange` first, otherwise the dialog completes closing on its own.\nWhether it leaves the DOM is decided by `keepMounted` on the portal.\n- `close`: Closes the dialog imperatively when called.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RefObject<DialogRootActions | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "RefObject<DialogRootActions | null>"
+            }
+          }
+        },
+        "handle": {
+          "name": "handle",
+          "description": "A handle to associate the dialog with a trigger.\nIf specified, allows external triggers to control the dialog's open state.\nCan be created with the Dialog.createHandle() method.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DialogHandle<unknown>"
+          },
+          "table": {
+            "type": {
+              "summary": "DialogHandle<unknown>"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The content of the dialog.\nThis can be a regular React node or a render function that receives the `payload` of the active trigger.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode | PayloadChildRenderFunction<unknown>"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode | PayloadChildRenderFunction<unknown>"
+            }
+          }
+        },
+        "triggerId": {
+          "name": "triggerId",
+          "description": "ID of the trigger that the dialog is associated with.\nThis is useful in conjunction with the `open` prop to create a controlled dialog.\nThere's no need to specify this prop when the dialog is uncontrolled (that is, when the `open` prop is not set).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "defaultTriggerId": {
+          "name": "defaultTriggerId",
+          "description": "ID of the trigger that the dialog is associated with.\nThis is useful in conjunction with the `defaultOpen` prop to create an initially open dialog.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

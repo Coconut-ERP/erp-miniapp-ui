@@ -1,0 +1,312 @@
+{
+  "components": {
+    "ui-bubble": {
+      "id": "ui-bubble",
+      "name": "Bubble",
+      "path": "./src/components/ui/bubble.stories.tsx",
+      "import": "import { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from 'erp-miniapp-ui/bubble';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "ui-bubble--default": {
+          "id": "ui-bubble--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Bubble align=\"end\">\n  <BubbleContent>\n    Can you summarize the Q3 report in three bullet points?\n  </BubbleContent>\n</Bubble>;",
+          "template": [
+            "const Default = () => <Bubble",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "align",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " align=\"end\">\n  <BubbleContent>\n    Can you summarize the Q3 report in three bullet points?\n  </BubbleContent>\n</Bubble>;"
+          ],
+          "description": "The message the current user sent. The primary color marks it as theirs; pair with `align=\"end\"`\ninside a conversation.",
+          "summary": "for messages the current user sent"
+        },
+        "ui-bubble--conversation": {
+          "id": "ui-bubble--conversation",
+          "name": "Conversation",
+          "snippet": "const Conversation = () => <div className=\"flex w-96 flex-col gap-3\">\n  <Bubble align=\"end\">\n    <BubbleContent>What's the weather in Lisbon tomorrow?</BubbleContent>\n  </Bubble>\n  <Bubble variant=\"muted\">\n    <BubbleContent>\n      Sunny with a high of 24°C and a light breeze from the north-west.\n    </BubbleContent>\n  </Bubble>\n</div>;",
+          "template": [
+            "const Conversation = () => <div className=\"flex w-96 flex-col gap-3\">\n  <Bubble",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "align",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " align=\"end\">\n    <BubbleContent>What's the weather in Lisbon tomorrow?</BubbleContent>\n  </Bubble>\n  <Bubble",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"muted\">\n    <BubbleContent>\n      Sunny with a high of 24°C and a light breeze from the north-west.\n    </BubbleContent>\n  </Bubble>\n</div>;"
+          ],
+          "description": "A two-sided conversation: the user's bubbles on the end side, the assistant's on the start side in a\nquieter color so the two speakers are easy to tell apart.",
+          "summary": "for a chat where users must tell the two speakers apart at a glance"
+        },
+        "ui-bubble--group": {
+          "id": "ui-bubble--group",
+          "name": "Group",
+          "snippet": "const Group = () => <BubbleGroup className=\"w-96\">\n  <Bubble variant=\"muted\">\n    <BubbleContent>I found three flights that match.</BubbleContent>\n  </Bubble>\n  <Bubble variant=\"muted\">\n    <BubbleContent>\n      The cheapest leaves at 07:15 and costs €84.\n    </BubbleContent>\n  </Bubble>\n  <Bubble variant=\"muted\">\n    <BubbleContent>Want me to hold a seat?</BubbleContent>\n  </Bubble>\n</BubbleGroup>;",
+          "template": [
+            "const Group = () => <BubbleGroup className=\"w-96\">\n  <Bubble",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"muted\">\n    <BubbleContent>I found three flights that match.</BubbleContent>\n  </Bubble>\n  <Bubble",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"muted\">\n    <BubbleContent>\n      The cheapest leaves at 07:15 and costs €84.\n    </BubbleContent>\n  </Bubble>\n  <Bubble",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"muted\">\n    <BubbleContent>Want me to hold a seat?</BubbleContent>\n  </Bubble>\n</BubbleGroup>;"
+          ],
+          "description": "Several messages sent in a row by the same speaker. `BubbleGroup` keeps them close together so they\nread as one turn.",
+          "summary": "when one speaker sends several messages in a row"
+        },
+        "ui-bubble--secondary": {
+          "id": "ui-bubble--secondary",
+          "name": "Secondary",
+          "snippet": "const Secondary = () => <Bubble variant=\"secondary\">\n  <BubbleContent>\n    Sure, I'll send the invite for Thursday at 10.\n  </BubbleContent>\n</Bubble>;",
+          "template": [
+            "const Secondary = () => <Bubble",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"secondary\">\n  <BubbleContent>\n    Sure, I'll send the invite for Thursday at 10.\n  </BubbleContent>\n</Bubble>;"
+          ],
+          "description": "A neutral filled bubble for the other speaker when the primary color is taken by the user.",
+          "summary": "for the other speaker when the primary color belongs to the user"
+        },
+        "ui-bubble--muted": {
+          "id": "ui-bubble--muted",
+          "name": "Muted",
+          "snippet": "const Muted = () => <Bubble variant=\"muted\">\n  <BubbleContent>\n    Here's a draft reply you can edit before sending.\n  </BubbleContent>\n</Bubble>;",
+          "template": [
+            "const Muted = () => <Bubble",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"muted\">\n  <BubbleContent>\n    Here's a draft reply you can edit before sending.\n  </BubbleContent>\n</Bubble>;"
+          ],
+          "description": "The quietest filled bubble, the usual choice for assistant replies.",
+          "summary": "for assistant replies, the usual quiet choice"
+        },
+        "ui-bubble--tinted": {
+          "id": "ui-bubble--tinted",
+          "name": "Tinted",
+          "snippet": "const Tinted = () => <Bubble variant=\"tinted\" align=\"end\">\n  <BubbleContent>Let's go with the second option.</BubbleContent>\n</Bubble>;",
+          "template": [
+            "const Tinted = () => <Bubble",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "align",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"tinted\" align=\"end\">\n  <BubbleContent>Let's go with the second option.</BubbleContent>\n</Bubble>;"
+          ],
+          "description": "A light tint of the primary color: ties the bubble to the brand without the weight of a solid fill.",
+          "summary": "to tie a bubble to the brand without the weight of a solid fill"
+        },
+        "ui-bubble--outline": {
+          "id": "ui-bubble--outline",
+          "name": "Outline",
+          "snippet": "const Outline = () => <Bubble variant=\"outline\">\n  <BubbleContent>I've attached the signed contract below.</BubbleContent>\n</Bubble>;",
+          "template": [
+            "const Outline = () => <Bubble",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"outline\">\n  <BubbleContent>I've attached the signed contract below.</BubbleContent>\n</Bubble>;"
+          ],
+          "description": "A bordered bubble for chats on a colored or busy background, where a fill would blend in.",
+          "summary": "for chats on a colored or busy background where a fill would blend in"
+        },
+        "ui-bubble--ghost": {
+          "id": "ui-bubble--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => <Bubble variant=\"ghost\" className=\"w-96\">\n  <BubbleContent>\n    Revenue grew 12% quarter over quarter, driven mostly by the new\n    enterprise plan. Churn held steady at 2.1%, and the support backlog fell\n    by a third after the help-center relaunch.\n  </BubbleContent>\n</Bubble>;",
+          "template": [
+            "const Ghost = () => <Bubble",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"ghost\" className=\"w-96\">\n  <BubbleContent>\n    Revenue grew 12% quarter over quarter, driven mostly by the new\n    enterprise plan. Churn held steady at 2.1%, and the support backlog fell\n    by a third after the help-center relaunch.\n  </BubbleContent>\n</Bubble>;"
+          ],
+          "description": "No surface and full width: long assistant answers that read like a document rather than a chat\nmessage.",
+          "summary": "for long assistant answers that read like a document"
+        },
+        "ui-bubble--destructive": {
+          "id": "ui-bubble--destructive",
+          "name": "Destructive",
+          "snippet": "const Destructive = () => <Bubble variant=\"destructive\">\n  <BubbleContent>\n    Something went wrong while generating a response. Try again.\n  </BubbleContent>\n</Bubble>;",
+          "template": [
+            "const Destructive = () => <Bubble",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"destructive\">\n  <BubbleContent>\n    Something went wrong while generating a response. Try again.\n  </BubbleContent>\n</Bubble>;"
+          ],
+          "description": "A message that failed: the assistant hit an error or the user's message could not be sent.",
+          "summary": "when a message failed to send or the assistant hit an error"
+        },
+        "ui-bubble--with-reactions": {
+          "id": "ui-bubble--with-reactions",
+          "name": "With Reactions",
+          "snippet": "const WithReactions = () => <div className=\"flex w-96 flex-col gap-10 py-4\">\n  <Bubble variant=\"muted\">\n    <BubbleContent>\n      The deploy finished, all checks are green.\n    </BubbleContent>\n    <BubbleReactions>🎉 2</BubbleReactions>\n  </Bubble>\n  <Bubble align=\"end\">\n    <BubbleContent>Great, merging now.</BubbleContent>\n    <BubbleReactions side=\"top\" align=\"start\">\n      👍\n    </BubbleReactions>\n  </Bubble>\n</div>;",
+          "template": [
+            "const WithReactions = () => <div className=\"flex w-96 flex-col gap-10 py-4\">\n  <Bubble",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"muted\">\n    <BubbleContent>\n      The deploy finished, all checks are green.\n    </BubbleContent>\n    <BubbleReactions>🎉 2</BubbleReactions>\n  </Bubble>\n  <Bubble",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "align",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " align=\"end\">\n    <BubbleContent>Great, merging now.</BubbleContent>\n    <BubbleReactions side=\"top\" align=\"start\">\n      👍\n    </BubbleReactions>\n  </Bubble>\n</div>;"
+          ],
+          "description": "Emoji reactions pinned to the bubble edge. `side` and `align` move them to any corner.",
+          "summary": "when users react to a message with emoji"
+        },
+        "ui-bubble--clickable": {
+          "id": "ui-bubble--clickable",
+          "name": "Clickable",
+          "snippet": "const Clickable = () => <Bubble onClick={fn()} variant=\"outline\">\n  <BubbleContent render={<button type=\"button\" />} onClick={onClick}>\n    Draft a follow-up email to the client\n  </BubbleContent>\n</Bubble>;",
+          "template": [
+            "const Clickable = () => <Bubble",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "onClick",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"outline\">\n  <BubbleContent render={<button type=\"button\" />} onClick={onClick}>\n    Draft a follow-up email to the client\n  </BubbleContent>\n</Bubble>;"
+          ],
+          "description": "A bubble the user can act on, such as a suggested prompt. `render={<button />}` makes the surface\nfocusable and adds a hover color.",
+          "summary": "for suggested prompts the user can send with one click"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

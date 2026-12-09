@@ -1,0 +1,59 @@
+{
+  "components": {
+    "ui-calendar": {
+      "id": "ui-calendar",
+      "path": "./src/components/ui/calendar.stories.tsx",
+      "name": "Calendar",
+      "description": "Calendar shows a month grid to pick a date, several dates, or a date range (react-day-picker\nstyled for this library). Set `mode` (`single`, `multiple`, `range`), keep the value in state with\n`selected` / `onSelect`, and block days with `disabled`. Open it in a [Popover](?path=/docs/ui-popover--docs) for a date-picker\nfield. For a typed date such as a birthday, a plain [Input](?path=/docs/ui-input--docs) is faster.",
+      "summary": "a month grid to pick a date, several dates or a date range",
+      "jsDocTags": {
+        "summary": [
+          "a month grid to pick a date, several dates or a date range"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Calendar",
+        "exportName": "Calendar",
+        "filePath": "src/components/ui/calendar.tsx",
+        "props": {
+          "buttonVariant": {
+            "name": "buttonVariant",
+            "required": false,
+            "type": {
+              "name": "\"outline\" | \"link\" | \"destructive\" | \"default\" | \"secondary\" | \"ghost\" | null | undefined"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"ghost\""
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/ui/calendar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "buttonVariant": {
+          "name": "buttonVariant",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"outline\" | \"link\" | \"destructive\" | \"default\" | \"secondary\" | \"ghost\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"outline\" | \"link\" | \"destructive\" | \"default\" | \"secondary\" | \"ghost\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"ghost\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

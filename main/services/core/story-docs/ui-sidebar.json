@@ -1,0 +1,294 @@
+{
+  "components": {
+    "ui-sidebar": {
+      "id": "ui-sidebar",
+      "name": "Sidebar",
+      "path": "./src/components/ui/sidebar.stories.tsx",
+      "import": "import { HomeIcon, InboxIcon, MoreHorizontalIcon, PlusIcon, SettingsIcon } from 'lucide-react';\nimport { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupAction, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInput, SidebarInset, SidebarMenu, SidebarMenuAction, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarMenuSkeleton, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, SidebarProvider, SidebarRail, SidebarSeparator, SidebarTrigger } from 'erp-miniapp-ui/sidebar';",
+      "stories": {
+        "ui-sidebar--default": {
+          "id": "ui-sidebar--default",
+          "name": "Default",
+          "snippet": "const Default = () => <SidebarProvider>\n  <Sidebar>\n    <SidebarHeader>\n      <span className=\"px-2 font-semibold\">Acme Inc</span>\n    </SidebarHeader>\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarGroupLabel>Application</SidebarGroupLabel>\n        <SidebarGroupContent>\n          <SidebarMenu>\n            <SidebarMenuItem>\n              <SidebarMenuButton isActive render={<a href=\"#home\" />}>\n                <HomeIcon />\n                <span>Home</span>\n              </SidebarMenuButton>\n            </SidebarMenuItem>\n            <SidebarMenuItem>\n              <SidebarMenuButton render={<a href=\"#inbox\" />}>\n                <InboxIcon />\n                <span>Inbox</span>\n              </SidebarMenuButton>\n            </SidebarMenuItem>\n            <SidebarMenuItem>\n              <SidebarMenuButton render={<a href=\"#settings\" />}>\n                <SettingsIcon />\n                <span>Settings</span>\n              </SidebarMenuButton>\n            </SidebarMenuItem>\n          </SidebarMenu>\n        </SidebarGroupContent>\n      </SidebarGroup>\n    </SidebarContent>\n  </Sidebar>\n  <SidebarInset>\n    <header className=\"flex h-12 items-center gap-2 border-b px-4\">\n      <SidebarTrigger />\n      <h1 className=\"text-sm font-medium\">Home</h1>\n    </header>\n    <div className=\"p-4 text-sm\">Page content</div>\n  </SidebarInset>\n</SidebarProvider>;",
+          "template": [
+            "const Default = () => <SidebarProvider>\n  <Sidebar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <SidebarHeader>\n      <span className=\"px-2 font-semibold\">Acme Inc</span>\n    </SidebarHeader>\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarGroupLabel>Application</SidebarGroupLabel>\n        <SidebarGroupContent>\n          <SidebarMenu>\n            <SidebarMenuItem>\n              <SidebarMenuButton isActive render={<a href=\"#home\" />}>\n                <HomeIcon />\n                <span>Home</span>\n              </SidebarMenuButton>\n            </SidebarMenuItem>\n            <SidebarMenuItem>\n              <SidebarMenuButton render={<a href=\"#inbox\" />}>\n                <InboxIcon />\n                <span>Inbox</span>\n              </SidebarMenuButton>\n            </SidebarMenuItem>\n            <SidebarMenuItem>\n              <SidebarMenuButton render={<a href=\"#settings\" />}>\n                <SettingsIcon />\n                <span>Settings</span>\n              </SidebarMenuButton>\n            </SidebarMenuItem>\n          </SidebarMenu>\n        </SidebarGroupContent>\n      </SidebarGroup>\n    </SidebarContent>\n  </Sidebar>\n  <SidebarInset>\n    <header className=\"flex h-12 items-center gap-2 border-b px-4\">\n      <SidebarTrigger />\n      <h1 className=\"text-sm font-medium\">Home</h1>\n    </header>\n    <div className=\"p-4 text-sm\">Page content</div>\n  </SidebarInset>\n</SidebarProvider>;"
+          ],
+          "description": "The standard app shell: grouped links, the current page marked with `isActive`, and a trigger in\nthe page header that slides the sidebar off screen.",
+          "summary": "for the main navigation of an app"
+        },
+        "ui-sidebar--collapsible-icon": {
+          "id": "ui-sidebar--collapsible-icon",
+          "name": "Collapsible Icon",
+          "snippet": "const CollapsibleIcon = () => <SidebarProvider defaultOpen={false}>\n  <Sidebar collapsible=\"icon\">\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton\n              isActive\n              tooltip=\"Home\"\n              render={<a href=\"#home\" />}\n            >\n              <HomeIcon />\n              <span>Home</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n          <SidebarMenuItem>\n            <SidebarMenuButton tooltip=\"Inbox\" render={<a href=\"#inbox\" />}>\n              <InboxIcon />\n              <span>Inbox</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      </SidebarGroup>\n    </SidebarContent>\n    <SidebarRail />\n  </Sidebar>\n  <SidebarInset>\n    <header className=\"flex h-12 items-center gap-2 border-b px-4\">\n      <SidebarTrigger />\n    </header>\n  </SidebarInset>\n</SidebarProvider>;",
+          "template": [
+            "const CollapsibleIcon = () => <SidebarProvider defaultOpen={false}>\n  <Sidebar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "collapsible",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " collapsible=\"icon\">\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton\n              isActive\n              tooltip=\"Home\"\n              render={<a href=\"#home\" />}\n            >\n              <HomeIcon />\n              <span>Home</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n          <SidebarMenuItem>\n            <SidebarMenuButton tooltip=\"Inbox\" render={<a href=\"#inbox\" />}>\n              <InboxIcon />\n              <span>Inbox</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      </SidebarGroup>\n    </SidebarContent>\n    <SidebarRail />\n  </Sidebar>\n  <SidebarInset>\n    <header className=\"flex h-12 items-center gap-2 border-b px-4\">\n      <SidebarTrigger />\n    </header>\n  </SidebarInset>\n</SidebarProvider>;"
+          ],
+          "description": "`collapsible=\"icon\"` shrinks to an icon rail instead of hiding; `tooltip` names each icon while\ncollapsed. `defaultOpen={false}` on the provider starts it collapsed.",
+          "summary": "when users want more room but quick access to every section"
+        },
+        "ui-sidebar--floating": {
+          "id": "ui-sidebar--floating",
+          "name": "Floating",
+          "snippet": "const Floating = () => <SidebarProvider>\n  <Sidebar variant=\"floating\">\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton isActive render={<a href=\"#home\" />}>\n              <HomeIcon />\n              <span>Home</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n          <SidebarMenuItem>\n            <SidebarMenuButton render={<a href=\"#inbox\" />}>\n              <InboxIcon />\n              <span>Inbox</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      </SidebarGroup>\n    </SidebarContent>\n  </Sidebar>\n  <SidebarInset>\n    <div className=\"p-4 text-sm\">Page content</div>\n  </SidebarInset>\n</SidebarProvider>;",
+          "template": [
+            "const Floating = () => <SidebarProvider>\n  <Sidebar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"floating\">\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton isActive render={<a href=\"#home\" />}>\n              <HomeIcon />\n              <span>Home</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n          <SidebarMenuItem>\n            <SidebarMenuButton render={<a href=\"#inbox\" />}>\n              <InboxIcon />\n              <span>Inbox</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      </SidebarGroup>\n    </SidebarContent>\n  </Sidebar>\n  <SidebarInset>\n    <div className=\"p-4 text-sm\">Page content</div>\n  </SidebarInset>\n</SidebarProvider>;"
+          ],
+          "description": "`variant=\"floating\"` detaches the sidebar into a rounded panel, for lighter, card-like layouts.",
+          "summary": "for lighter, card-like app layouts"
+        },
+        "ui-sidebar--inset": {
+          "id": "ui-sidebar--inset",
+          "name": "Inset",
+          "snippet": "const Inset = () => <SidebarProvider>\n  <Sidebar variant=\"inset\">\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton isActive render={<a href=\"#home\" />}>\n              <HomeIcon />\n              <span>Home</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n          <SidebarMenuItem>\n            <SidebarMenuButton render={<a href=\"#inbox\" />}>\n              <InboxIcon />\n              <span>Inbox</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      </SidebarGroup>\n    </SidebarContent>\n  </Sidebar>\n  <SidebarInset>\n    <div className=\"p-4 text-sm\">Page content</div>\n  </SidebarInset>\n</SidebarProvider>;",
+          "template": [
+            "const Inset = () => <SidebarProvider>\n  <Sidebar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"inset\">\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton isActive render={<a href=\"#home\" />}>\n              <HomeIcon />\n              <span>Home</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n          <SidebarMenuItem>\n            <SidebarMenuButton render={<a href=\"#inbox\" />}>\n              <InboxIcon />\n              <span>Inbox</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      </SidebarGroup>\n    </SidebarContent>\n  </Sidebar>\n  <SidebarInset>\n    <div className=\"p-4 text-sm\">Page content</div>\n  </SidebarInset>\n</SidebarProvider>;"
+          ],
+          "description": "`variant=\"inset\"` frames the page content as a raised card next to the sidebar.",
+          "summary": "to frame the page content as a card beside the navigation"
+        },
+        "ui-sidebar--right": {
+          "id": "ui-sidebar--right",
+          "name": "Right",
+          "snippet": "const Right = () => <SidebarProvider>\n  <SidebarInset>\n    <div className=\"p-4 text-sm\">Page content</div>\n  </SidebarInset>\n  <Sidebar side=\"right\">\n    <SidebarHeader>\n      <span className=\"px-2 font-semibold\">Details</span>\n    </SidebarHeader>\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarGroupContent className=\"px-2\">\n          Created on 2 March 2026 by Olivia Martin.\n        </SidebarGroupContent>\n      </SidebarGroup>\n    </SidebarContent>\n  </Sidebar>\n</SidebarProvider>;",
+          "template": [
+            "const Right = () => <SidebarProvider>\n  <SidebarInset>\n    <div className=\"p-4 text-sm\">Page content</div>\n  </SidebarInset>\n  <Sidebar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "side",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " side=\"right\">\n    <SidebarHeader>\n      <span className=\"px-2 font-semibold\">Details</span>\n    </SidebarHeader>\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarGroupContent className=\"px-2\">\n          Created on 2 March 2026 by Olivia Martin.\n        </SidebarGroupContent>\n      </SidebarGroup>\n    </SidebarContent>\n  </Sidebar>\n</SidebarProvider>;"
+          ],
+          "description": "`side=\"right\"` places the sidebar on the right, such as a details or chat panel.",
+          "summary": "for a details or chat panel on the right edge"
+        },
+        "ui-sidebar--non-collapsible": {
+          "id": "ui-sidebar--non-collapsible",
+          "name": "Non-collapsible",
+          "snippet": "const NonCollapsible = () => <SidebarProvider className=\"min-h-0\">\n  <Sidebar collapsible=\"none\" className=\"h-80 border-r\">\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarGroupLabel>Settings</SidebarGroupLabel>\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton isActive render={<a href=\"#profile\" />}>\n              <span>Profile</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n          <SidebarMenuItem>\n            <SidebarMenuButton render={<a href=\"#billing\" />}>\n              <span>Billing</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      </SidebarGroup>\n    </SidebarContent>\n  </Sidebar>\n</SidebarProvider>;",
+          "template": [
+            "const NonCollapsible = () => <SidebarProvider className=\"min-h-0\">\n  <Sidebar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "collapsible",
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " collapsible=\"none\" className=\"h-80 border-r\">\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarGroupLabel>Settings</SidebarGroupLabel>\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton isActive render={<a href=\"#profile\" />}>\n              <span>Profile</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n          <SidebarMenuItem>\n            <SidebarMenuButton render={<a href=\"#billing\" />}>\n              <span>Billing</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      </SidebarGroup>\n    </SidebarContent>\n  </Sidebar>\n</SidebarProvider>;"
+          ],
+          "description": "`collapsible=\"none\"` renders a static column that cannot be hidden, for settings pages or embeds.",
+          "summary": "for settings pages or embeds where navigation must stay visible"
+        },
+        "ui-sidebar--with-submenu": {
+          "id": "ui-sidebar--with-submenu",
+          "name": "With Submenu",
+          "snippet": "const WithSubmenu = () => <SidebarProvider>\n  <Sidebar>\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton render={<a href=\"#docs\" />}>\n              <span>Documentation</span>\n            </SidebarMenuButton>\n            <SidebarMenuSub>\n              <SidebarMenuSubItem>\n                <SidebarMenuSubButton isActive href=\"#installation\">\n                  <span>Installation</span>\n                </SidebarMenuSubButton>\n              </SidebarMenuSubItem>\n              <SidebarMenuSubItem>\n                <SidebarMenuSubButton href=\"#theming\">\n                  <span>Theming</span>\n                </SidebarMenuSubButton>\n              </SidebarMenuSubItem>\n            </SidebarMenuSub>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      </SidebarGroup>\n    </SidebarContent>\n  </Sidebar>\n  <SidebarInset>\n    <div className=\"p-4 text-sm\">Page content</div>\n  </SidebarInset>\n</SidebarProvider>;",
+          "template": [
+            "const WithSubmenu = () => <SidebarProvider>\n  <Sidebar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton render={<a href=\"#docs\" />}>\n              <span>Documentation</span>\n            </SidebarMenuButton>\n            <SidebarMenuSub>\n              <SidebarMenuSubItem>\n                <SidebarMenuSubButton isActive href=\"#installation\">\n                  <span>Installation</span>\n                </SidebarMenuSubButton>\n              </SidebarMenuSubItem>\n              <SidebarMenuSubItem>\n                <SidebarMenuSubButton href=\"#theming\">\n                  <span>Theming</span>\n                </SidebarMenuSubButton>\n              </SidebarMenuSubItem>\n            </SidebarMenuSub>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      </SidebarGroup>\n    </SidebarContent>\n  </Sidebar>\n  <SidebarInset>\n    <div className=\"p-4 text-sm\">Page content</div>\n  </SidebarInset>\n</SidebarProvider>;"
+          ],
+          "description": "A two-level tree: `SidebarMenuSub` nests the pages of a section under its parent link.",
+          "summary": "when sections have pages of their own"
+        },
+        "ui-sidebar--with-badges": {
+          "id": "ui-sidebar--with-badges",
+          "name": "With Badges",
+          "snippet": "const WithBadges = () => <SidebarProvider>\n  <Sidebar>\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarGroupLabel>Projects</SidebarGroupLabel>\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton render={<a href=\"#inbox\" />}>\n              <InboxIcon />\n              <span>Inbox</span>\n            </SidebarMenuButton>\n            <SidebarMenuBadge>24</SidebarMenuBadge>\n          </SidebarMenuItem>\n          <SidebarMenuItem>\n            <SidebarMenuButton render={<a href=\"#website\" />}>\n              <HomeIcon />\n              <span>Website</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      </SidebarGroup>\n    </SidebarContent>\n  </Sidebar>\n  <SidebarInset>\n    <div className=\"p-4 text-sm\">Page content</div>\n  </SidebarInset>\n</SidebarProvider>;",
+          "template": [
+            "const WithBadges = () => <SidebarProvider>\n  <Sidebar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarGroupLabel>Projects</SidebarGroupLabel>\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton render={<a href=\"#inbox\" />}>\n              <InboxIcon />\n              <span>Inbox</span>\n            </SidebarMenuButton>\n            <SidebarMenuBadge>24</SidebarMenuBadge>\n          </SidebarMenuItem>\n          <SidebarMenuItem>\n            <SidebarMenuButton render={<a href=\"#website\" />}>\n              <HomeIcon />\n              <span>Website</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      </SidebarGroup>\n    </SidebarContent>\n  </Sidebar>\n  <SidebarInset>\n    <div className=\"p-4 text-sm\">Page content</div>\n  </SidebarInset>\n</SidebarProvider>;"
+          ],
+          "description": "`SidebarMenuBadge` shows a count beside an item, such as unread messages, so users see where\nnew work waits without opening each page.",
+          "summary": "to show unread or pending counts next to a navigation item"
+        },
+        "ui-sidebar--with-item-actions": {
+          "id": "ui-sidebar--with-item-actions",
+          "name": "With Item Actions",
+          "snippet": "const WithItemActions = () => <SidebarProvider>\n  <Sidebar>\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarGroupLabel>Projects</SidebarGroupLabel>\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton render={<a href=\"#inbox\" />}>\n              <InboxIcon />\n              <span>Inbox</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n          <SidebarMenuItem>\n            <SidebarMenuButton render={<a href=\"#website\" />}>\n              <HomeIcon />\n              <span>Website</span>\n            </SidebarMenuButton>\n            <SidebarMenuAction showOnHover aria-label=\"More for Website\">\n              <MoreHorizontalIcon />\n            </SidebarMenuAction>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      </SidebarGroup>\n    </SidebarContent>\n  </Sidebar>\n  <SidebarInset>\n    <div className=\"p-4 text-sm\">Page content</div>\n  </SidebarInset>\n</SidebarProvider>;",
+          "template": [
+            "const WithItemActions = () => <SidebarProvider>\n  <Sidebar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarGroupLabel>Projects</SidebarGroupLabel>\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton render={<a href=\"#inbox\" />}>\n              <InboxIcon />\n              <span>Inbox</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n          <SidebarMenuItem>\n            <SidebarMenuButton render={<a href=\"#website\" />}>\n              <HomeIcon />\n              <span>Website</span>\n            </SidebarMenuButton>\n            <SidebarMenuAction showOnHover aria-label=\"More for Website\">\n              <MoreHorizontalIcon />\n            </SidebarMenuAction>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      </SidebarGroup>\n    </SidebarContent>\n  </Sidebar>\n  <SidebarInset>\n    <div className=\"p-4 text-sm\">Page content</div>\n  </SidebarInset>\n</SidebarProvider>;"
+          ],
+          "description": "`SidebarMenuAction` adds a menu button to one item (rename, share, delete) without leaving the\nlist; `showOnHover` keeps the column calm until the pointer reaches the item.",
+          "summary": "to act on one project or page (rename, share, delete) from the navigation"
+        },
+        "ui-sidebar--with-group-action": {
+          "id": "ui-sidebar--with-group-action",
+          "name": "With Group Action",
+          "snippet": "const WithGroupAction = () => <SidebarProvider>\n  <Sidebar>\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarGroupLabel>Projects</SidebarGroupLabel>\n        <SidebarGroupAction aria-label=\"Add project\">\n          <PlusIcon />\n        </SidebarGroupAction>\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton render={<a href=\"#inbox\" />}>\n              <InboxIcon />\n              <span>Inbox</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n          <SidebarMenuItem>\n            <SidebarMenuButton render={<a href=\"#website\" />}>\n              <HomeIcon />\n              <span>Website</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      </SidebarGroup>\n    </SidebarContent>\n  </Sidebar>\n  <SidebarInset>\n    <div className=\"p-4 text-sm\">Page content</div>\n  </SidebarInset>\n</SidebarProvider>;",
+          "template": [
+            "const WithGroupAction = () => <SidebarProvider>\n  <Sidebar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarGroupLabel>Projects</SidebarGroupLabel>\n        <SidebarGroupAction aria-label=\"Add project\">\n          <PlusIcon />\n        </SidebarGroupAction>\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton render={<a href=\"#inbox\" />}>\n              <InboxIcon />\n              <span>Inbox</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n          <SidebarMenuItem>\n            <SidebarMenuButton render={<a href=\"#website\" />}>\n              <HomeIcon />\n              <span>Website</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      </SidebarGroup>\n    </SidebarContent>\n  </Sidebar>\n  <SidebarInset>\n    <div className=\"p-4 text-sm\">Page content</div>\n  </SidebarInset>\n</SidebarProvider>;"
+          ],
+          "description": "`SidebarGroupAction` puts an add button in the group label, so users create a project where\nthe list of projects lives.",
+          "summary": "to let users add an entry, such as a new project, to a group"
+        },
+        "ui-sidebar--with-search": {
+          "id": "ui-sidebar--with-search",
+          "name": "With Search",
+          "snippet": "const WithSearch = () => <SidebarProvider>\n  <Sidebar>\n    <SidebarHeader>\n      <SidebarInput aria-label=\"Search projects\" placeholder=\"Search…\" />\n    </SidebarHeader>\n    <SidebarSeparator />\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarGroupLabel>Projects</SidebarGroupLabel>\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton render={<a href=\"#inbox\" />}>\n              <InboxIcon />\n              <span>Inbox</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n          <SidebarMenuItem>\n            <SidebarMenuButton render={<a href=\"#website\" />}>\n              <HomeIcon />\n              <span>Website</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      </SidebarGroup>\n    </SidebarContent>\n  </Sidebar>\n  <SidebarInset>\n    <div className=\"p-4 text-sm\">Page content</div>\n  </SidebarInset>\n</SidebarProvider>;",
+          "template": [
+            "const WithSearch = () => <SidebarProvider>\n  <Sidebar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <SidebarHeader>\n      <SidebarInput aria-label=\"Search projects\" placeholder=\"Search…\" />\n    </SidebarHeader>\n    <SidebarSeparator />\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarGroupLabel>Projects</SidebarGroupLabel>\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton render={<a href=\"#inbox\" />}>\n              <InboxIcon />\n              <span>Inbox</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n          <SidebarMenuItem>\n            <SidebarMenuButton render={<a href=\"#website\" />}>\n              <HomeIcon />\n              <span>Website</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      </SidebarGroup>\n    </SidebarContent>\n  </Sidebar>\n  <SidebarInset>\n    <div className=\"p-4 text-sm\">Page content</div>\n  </SidebarInset>\n</SidebarProvider>;"
+          ],
+          "description": "`SidebarInput` in the header filters a long list of pages or projects; a `SidebarSeparator`\nsets it apart from the links.",
+          "summary": "to filter a long list of pages or projects in the sidebar"
+        },
+        "ui-sidebar--loading": {
+          "id": "ui-sidebar--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => <SidebarProvider>\n  <Sidebar>\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarGroupLabel>Projects</SidebarGroupLabel>\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuSkeleton showIcon />\n          </SidebarMenuItem>\n          <SidebarMenuItem>\n            <SidebarMenuSkeleton showIcon />\n          </SidebarMenuItem>\n          <SidebarMenuItem>\n            <SidebarMenuSkeleton showIcon />\n          </SidebarMenuItem>\n        </SidebarMenu>\n      </SidebarGroup>\n    </SidebarContent>\n  </Sidebar>\n  <SidebarInset>\n    <div className=\"p-4 text-sm\">Page content</div>\n  </SidebarInset>\n</SidebarProvider>;",
+          "template": [
+            "const Loading = () => <SidebarProvider>\n  <Sidebar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarGroupLabel>Projects</SidebarGroupLabel>\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuSkeleton showIcon />\n          </SidebarMenuItem>\n          <SidebarMenuItem>\n            <SidebarMenuSkeleton showIcon />\n          </SidebarMenuItem>\n          <SidebarMenuItem>\n            <SidebarMenuSkeleton showIcon />\n          </SidebarMenuItem>\n        </SidebarMenu>\n      </SidebarGroup>\n    </SidebarContent>\n  </Sidebar>\n  <SidebarInset>\n    <div className=\"p-4 text-sm\">Page content</div>\n  </SidebarInset>\n</SidebarProvider>;"
+          ],
+          "description": "While menu items load, show `SidebarMenuSkeleton` rows in their place.",
+          "summary": "while the navigation items load"
+        },
+        "ui-sidebar--mobile": {
+          "id": "ui-sidebar--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => <SidebarProvider>\n  <Sidebar className=\"shadow-xl\" aria-label=\"Main navigation\">\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton isActive render={<a href=\"#home\" />}>\n              <HomeIcon />\n              <span>Home</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n          <SidebarMenuItem>\n            <SidebarMenuButton render={<a href=\"#inbox\" />}>\n              <InboxIcon />\n              <span>Inbox</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      </SidebarGroup>\n    </SidebarContent>\n  </Sidebar>\n  <SidebarInset>\n    <header className=\"flex h-12 items-center gap-2 border-b px-4\">\n      <SidebarTrigger />\n    </header>\n  </SidebarInset>\n</SidebarProvider>;",
+          "template": [
+            "const Mobile = () => <SidebarProvider>\n  <Sidebar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "aria-label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"shadow-xl\" aria-label=\"Main navigation\">\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarMenu>\n          <SidebarMenuItem>\n            <SidebarMenuButton isActive render={<a href=\"#home\" />}>\n              <HomeIcon />\n              <span>Home</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n          <SidebarMenuItem>\n            <SidebarMenuButton render={<a href=\"#inbox\" />}>\n              <InboxIcon />\n              <span>Inbox</span>\n            </SidebarMenuButton>\n          </SidebarMenuItem>\n        </SidebarMenu>\n      </SidebarGroup>\n    </SidebarContent>\n  </Sidebar>\n  <SidebarInset>\n    <header className=\"flex h-12 items-center gap-2 border-b px-4\">\n      <SidebarTrigger />\n    </header>\n  </SidebarInset>\n</SidebarProvider>;"
+          ],
+          "description": "On screens below 768px the sidebar opens as a Sheet from the trigger and closes on outside click.",
+          "summary": "for small screens, where the sidebar opens as a sheet"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

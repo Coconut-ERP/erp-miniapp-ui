@@ -1,0 +1,3916 @@
+{
+  "components": {
+    "ui-chart": {
+      "id": "ui-chart",
+      "path": "./src/components/ui/chart.stories.tsx",
+      "name": "ChartContainer",
+      "description": "Chart themes [Recharts](https://recharts.org) charts with the design tokens. Describe each series in\na `ChartConfig` (label and `color`, or `theme` with light/dark colors) and wrap any Recharts chart\nin `ChartContainer config={…}`; it exposes each key as `var(--color-<key>)` for fills and strokes.\nAdd `ChartTooltip`/`ChartTooltipContent` and `ChartLegend`/`ChartLegendContent` for themed tooltips\nand legends. Give the container a height or `aspect-*` class. For exact numbers that users read\none by one, use [Table](?path=/docs/ui-table--docs) instead.",
+      "summary": "Recharts charts themed with tokens via ChartContainer and ChartConfig",
+      "jsDocTags": {
+        "summary": [
+          "Recharts charts themed with tokens via ChartContainer and ChartConfig"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "ChartContainer",
+        "exportName": "ChartContainer",
+        "filePath": "src/components/ui/chart.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DOMAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DOMAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/ui/chart.tsx"
+              }
+            ]
+          },
+          "config": {
+            "name": "config",
+            "required": true,
+            "type": {
+              "name": "ChartConfig"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/ui/chart.tsx"
+              }
+            ]
+          },
+          "initialDimension": {
+            "name": "initialDimension",
+            "required": false,
+            "type": {
+              "name": "{ width: number; height: number; }"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "{ width: 320, height: 200 } as const"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/ui/chart.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "ChartTooltip": {
+          "name": "ChartTooltip",
+          "path": "./src/components/ui/chart.tsx",
+          "import": "import { ChartTooltip } from 'erp-miniapp-ui/chart';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ChartTooltip",
+            "exportName": "ChartTooltip",
+            "filePath": "src/components/ui/chart.tsx",
+            "props": {
+              "separator": {
+                "name": "separator",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "The separator between name and value.",
+                "defaultValue": {
+                  "value": "' : '"
+                },
+                "parent": {
+                  "name": "Props",
+                  "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "Props",
+                    "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                  },
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "wrapperClassName": {
+                "name": "wrapperClassName",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "Props",
+                  "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "Props",
+                    "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                  }
+                ]
+              },
+              "labelClassName": {
+                "name": "labelClassName",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "Props",
+                  "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "Props",
+                    "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                  }
+                ]
+              },
+              "formatter": {
+                "name": "formatter",
+                "required": false,
+                "type": {
+                  "name": "Formatter<ValueType, NameType> & ((value: ValueType, name: NameType, item: TooltipPayloadEntry, index: number, payload: TooltipPayload) => ReactNode | [...])"
+                },
+                "description": "Function to customize the value in the tooltip.\nIf you return an array, the first entry will be the formatted \"value\", and the second entry will be the formatted \"name\"",
+                "defaultValue": null,
+                "parent": {
+                  "name": "Props",
+                  "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "Props",
+                    "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                  },
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "contentStyle": {
+                "name": "contentStyle",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties"
+                },
+                "description": "The style of tooltip content which is a dom element.",
+                "defaultValue": {
+                  "value": "{}"
+                },
+                "parent": {
+                  "name": "Props",
+                  "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "Props",
+                    "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                  },
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "itemStyle": {
+                "name": "itemStyle",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties"
+                },
+                "description": "The style of default tooltip content item which is a li element.",
+                "defaultValue": {
+                  "value": "{}"
+                },
+                "parent": {
+                  "name": "Props",
+                  "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "Props",
+                    "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                  },
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "labelStyle": {
+                "name": "labelStyle",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties"
+                },
+                "description": "The style of default tooltip label which is a p element.",
+                "defaultValue": {
+                  "value": "{}"
+                },
+                "parent": {
+                  "name": "Props",
+                  "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "Props",
+                    "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                  },
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "labelFormatter": {
+                "name": "labelFormatter",
+                "required": false,
+                "type": {
+                  "name": "((label: ReactNode, payload: readonly Payload<ValueType, NameType>[]) => ReactNode) & ((label: any, payload: TooltipPayload) => ReactNode)"
+                },
+                "description": "The formatter function of label in tooltip.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "Props",
+                  "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "Props",
+                    "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                  },
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "itemSorter": {
+                "name": "itemSorter",
+                "required": false,
+                "type": {
+                  "name": "(TooltipItemSorter<ValueType, NameType> & TooltipItemSorter) | undefined"
+                },
+                "description": "Sorts tooltip items.\nDefaults to 'name' which means it sorts alphabetically by graphical item `name` property.",
+                "defaultValue": {
+                  "value": "name"
+                },
+                "parent": {
+                  "name": "Props",
+                  "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "Props",
+                    "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                  },
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "active": {
+                "name": "active",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "If true, then Tooltip is always displayed, once an activeIndex is set by mouse over, or programmatically.\nIf false, then Tooltip is never displayed.\nIf undefined, Recharts will control when the Tooltip displays. This includes mouse and keyboard controls.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "allowEscapeViewBox": {
+                "name": "allowEscapeViewBox",
+                "required": false,
+                "type": {
+                  "name": "AllowInDimension"
+                },
+                "description": "This option allows the tooltip to extend beyond the viewBox of the chart itself.",
+                "defaultValue": {
+                  "value": "{\"x\":false,\"y\":false}"
+                },
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "animationDuration": {
+                "name": "animationDuration",
+                "required": false,
+                "type": {
+                  "name": "number"
+                },
+                "description": "Specifies the duration of animation, the unit of this option is ms.",
+                "defaultValue": {
+                  "value": "400"
+                },
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "animationEasing": {
+                "name": "animationEasing",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"ease\" | \"ease-in\" | \"ease-out\" | \"ease-in-out\" | \"linear\"",
+                  "value": [
+                    {
+                      "value": "\"ease\""
+                    },
+                    {
+                      "value": "\"ease-in\""
+                    },
+                    {
+                      "value": "\"ease-out\""
+                    },
+                    {
+                      "value": "\"ease-in-out\""
+                    },
+                    {
+                      "value": "\"linear\""
+                    }
+                  ]
+                },
+                "description": "The type of easing function.",
+                "defaultValue": {
+                  "value": "ease"
+                },
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "axisId": {
+                "name": "axisId",
+                "required": false,
+                "type": {
+                  "name": "AxisId | undefined"
+                },
+                "description": "Tooltip always attaches itself to the \"Tooltip\" axis. Which axis is it? Depends on the layout:\n- horizontal layout -> X axis\n- vertical layout -> Y axis\n- radial layout -> radial axis\n- centric layout -> angle axis\n\nTooltip will use the default axis for the layout, unless you specify an axisId.",
+                "defaultValue": {
+                  "value": "0"
+                },
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "content": {
+                "name": "content",
+                "required": false,
+                "type": {
+                  "name": "ContentType<ValueType, NameType> | undefined"
+                },
+                "description": "Renders the content of the tooltip.\n\nThis should return HTML elements, not SVG elements.\n\n- If not set, the {@link DefaultTooltipContent } component is used.\n- If set to a React element, this element will be cloned and extra props will be passed in.\n- If set to a function, the function will be called and should return HTML elements.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "cursor": {
+                "name": "cursor",
+                "required": false,
+                "type": {
+                  "name": "CursorDefinition | undefined"
+                },
+                "description": "If set false, no cursor will be drawn when tooltip is active.\nIf set a object, the option is the configuration of cursor.\nIf set a React element, the option is the custom react element of drawing cursor.",
+                "defaultValue": {
+                  "value": "true"
+                },
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "defaultIndex": {
+                "name": "defaultIndex",
+                "required": false,
+                "type": {
+                  "name": "number | TooltipIndex | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "filterNull": {
+                "name": "filterNull",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "When an item of the payload has value null or undefined, this item won't be displayed.",
+                "defaultValue": {
+                  "value": "true"
+                },
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "includeHidden": {
+                "name": "includeHidden",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "If true, the tooltip will display information about hidden series.\nDefaults to false.\nInteracting with the hide property of Area, Bar, Line, Scatter.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "isAnimationActive": {
+                "name": "isAnimationActive",
+                "required": false,
+                "type": {
+                  "name": "boolean | \"auto\" | undefined"
+                },
+                "description": "If set false, animation of tooltip will be disabled.\nIf set \"auto\", the animation will be disabled in SSR and will respect the user's prefers-reduced-motion system preference for accessibility.",
+                "defaultValue": {
+                  "value": "auto"
+                },
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "offset": {
+                "name": "offset",
+                "required": false,
+                "type": {
+                  "name": "number | Coordinate | undefined"
+                },
+                "description": "The offset size between the position of tooltip and the mouse cursor position.\nWhen a number is provided, the same offset is applied to both x and y axes.\n\nWhen a Coordinate object is provided, you can specify different offsets for each axis (x and y as numbers)",
+                "defaultValue": {
+                  "value": "10"
+                },
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "payloadUniqBy": {
+                "name": "payloadUniqBy",
+                "required": false,
+                "type": {
+                  "name": "UniqueOption<TooltipPayloadEntry> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "portal": {
+                "name": "portal",
+                "required": false,
+                "type": {
+                  "name": "HTMLElement | null | undefined"
+                },
+                "description": "If portal is defined, then Tooltip will use this element as a target\nfor rendering using React Portal: https://react.dev/reference/react-dom/createPortal\n\nIf this is undefined then Tooltip renders inside the recharts-wrapper element.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "position": {
+                "name": "position",
+                "required": false,
+                "type": {
+                  "name": "Partial<Coordinate>"
+                },
+                "description": "If this field is set, the tooltip will be displayed at the specified position\nregardless of the mouse position.\n\nYou can set a single field (x or y) and let the other field be calculated automatically based\non the mouse position.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "reverseDirection": {
+                "name": "reverseDirection",
+                "required": false,
+                "type": {
+                  "name": "AllowInDimension"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "{\"x\":false,\"y\":false}"
+                },
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "shared": {
+                "name": "shared",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Defines whether the tooltip is reacting to the current data point,\nor to all data points at the current axis coordinate.\n\n- `true`: tooltip will appear on top of all bars on an axis tick.\n- `false`: tooltip will appear on individual bars.\n\nDifferent chart types allow different modes, and have different defaults.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "trigger": {
+                "name": "trigger",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"hover\" | \"click\"",
+                  "value": [
+                    {
+                      "value": "\"hover\""
+                    },
+                    {
+                      "value": "\"click\""
+                    }
+                  ]
+                },
+                "description": "If `hover` then the Tooltip shows on mouse enter and hides on mouse leave.\n\nIf `click` then the Tooltip shows after clicking and stays active.",
+                "defaultValue": {
+                  "value": "hover"
+                },
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "useTranslate3d": {
+                "name": "useTranslate3d",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "wrapperStyle": {
+                "name": "wrapperStyle",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties"
+                },
+                "description": "CSS styles to be applied to the wrapper `div` element.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "separator": {
+              "name": "separator",
+              "description": "The separator between name and value.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "defaultValue": {
+                  "summary": "' : '"
+                }
+              }
+            },
+            "wrapperClassName": {
+              "name": "wrapperClassName",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "labelClassName": {
+              "name": "labelClassName",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "formatter": {
+              "name": "formatter",
+              "description": "Function to customize the value in the tooltip.\nIf you return an array, the first entry will be the formatted \"value\", and the second entry will be the formatted \"name\"",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "Formatter<ValueType, NameType> & ((value: ValueType, name: NameType, item: TooltipPayloadEntry, index: number, payload: TooltipPayload) => ReactNode | [...])"
+              },
+              "table": {
+                "type": {
+                  "summary": "Formatter<ValueType, NameType> & ((value: ValueType, name: NameType, item: TooltipPayloadEntry, index: number, payload: TooltipPayload) => ReactNode | [...])"
+                }
+              }
+            },
+            "contentStyle": {
+              "name": "contentStyle",
+              "description": "The style of tooltip content which is a dom element.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties"
+                },
+                "defaultValue": {
+                  "summary": "{  }"
+                }
+              }
+            },
+            "itemStyle": {
+              "name": "itemStyle",
+              "description": "The style of default tooltip content item which is a li element.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties"
+                },
+                "defaultValue": {
+                  "summary": "{  }"
+                }
+              }
+            },
+            "labelStyle": {
+              "name": "labelStyle",
+              "description": "The style of default tooltip label which is a p element.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties"
+                },
+                "defaultValue": {
+                  "summary": "{  }"
+                }
+              }
+            },
+            "labelFormatter": {
+              "name": "labelFormatter",
+              "description": "The formatter function of label in tooltip.",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "((label: ReactNode, payload: readonly Payload<ValueType, NameType>[]) => ReactNode) & ((label: any, payload: TooltipPayload) => ReactNode)"
+              },
+              "table": {
+                "type": {
+                  "summary": "((label: ReactNode, payload: readonly Payload<ValueType, NameType>[]) => ReactNode) & ((label: any, payload: TooltipPayload) => ReactNode)"
+                }
+              }
+            },
+            "itemSorter": {
+              "name": "itemSorter",
+              "description": "Sorts tooltip items.\nDefaults to 'name' which means it sorts alphabetically by graphical item `name` property.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "(TooltipItemSorter<ValueType, NameType> & TooltipItemSorter) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "(TooltipItemSorter<ValueType, NameType> & TooltipItemSorter) | undefined"
+                },
+                "defaultValue": {
+                  "summary": "name"
+                }
+              }
+            },
+            "active": {
+              "name": "active",
+              "description": "If true, then Tooltip is always displayed, once an activeIndex is set by mouse over, or programmatically.\nIf false, then Tooltip is never displayed.\nIf undefined, Recharts will control when the Tooltip displays. This includes mouse and keyboard controls.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "allowEscapeViewBox": {
+              "name": "allowEscapeViewBox",
+              "description": "This option allows the tooltip to extend beyond the viewBox of the chart itself.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "AllowInDimension"
+              },
+              "table": {
+                "type": {
+                  "summary": "AllowInDimension"
+                },
+                "defaultValue": {
+                  "summary": "{ 'x': false, 'y': false }"
+                }
+              }
+            },
+            "animationDuration": {
+              "name": "animationDuration",
+              "description": "Specifies the duration of animation, the unit of this option is ms.",
+              "type": {
+                "required": false,
+                "name": "number"
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "defaultValue": {
+                  "summary": "400"
+                }
+              }
+            },
+            "animationEasing": {
+              "name": "animationEasing",
+              "description": "The type of easing function.",
+              "type": {
+                "required": false,
+                "raw": "\"ease\" | \"ease-in\" | \"ease-out\" | \"ease-in-out\" | \"linear\"",
+                "name": "enum",
+                "value": [
+                  "ease",
+                  "ease-in",
+                  "ease-out",
+                  "ease-in-out",
+                  "linear"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"ease\" | \"ease-in\" | \"ease-out\" | \"ease-in-out\" | \"linear\""
+                },
+                "defaultValue": {
+                  "summary": "ease"
+                }
+              }
+            },
+            "axisId": {
+              "name": "axisId",
+              "description": "Tooltip always attaches itself to the \"Tooltip\" axis. Which axis is it? Depends on the layout:\n- horizontal layout -> X axis\n- vertical layout -> Y axis\n- radial layout -> radial axis\n- centric layout -> angle axis\n\nTooltip will use the default axis for the layout, unless you specify an axisId.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "AxisId | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "AxisId | undefined"
+                },
+                "defaultValue": {
+                  "summary": "0"
+                }
+              }
+            },
+            "content": {
+              "name": "content",
+              "description": "Renders the content of the tooltip.\n\nThis should return HTML elements, not SVG elements.\n\n- If not set, the {@link DefaultTooltipContent } component is used.\n- If set to a React element, this element will be cloned and extra props will be passed in.\n- If set to a function, the function will be called and should return HTML elements.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ContentType<ValueType, NameType> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ContentType<ValueType, NameType> | undefined"
+                }
+              }
+            },
+            "cursor": {
+              "name": "cursor",
+              "description": "If set false, no cursor will be drawn when tooltip is active.\nIf set a object, the option is the configuration of cursor.\nIf set a React element, the option is the custom react element of drawing cursor.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CursorDefinition | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CursorDefinition | undefined"
+                },
+                "defaultValue": {
+                  "summary": "true"
+                }
+              }
+            },
+            "defaultIndex": {
+              "name": "defaultIndex",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "number | TooltipIndex | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "number | TooltipIndex | undefined"
+                }
+              }
+            },
+            "filterNull": {
+              "name": "filterNull",
+              "description": "When an item of the payload has value null or undefined, this item won't be displayed.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "true"
+                }
+              }
+            },
+            "includeHidden": {
+              "name": "includeHidden",
+              "description": "If true, the tooltip will display information about hidden series.\nDefaults to false.\nInteracting with the hide property of Area, Bar, Line, Scatter.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "isAnimationActive": {
+              "name": "isAnimationActive",
+              "description": "If set false, animation of tooltip will be disabled.\nIf set \"auto\", the animation will be disabled in SSR and will respect the user's prefers-reduced-motion system preference for accessibility.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "boolean | \"auto\" | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean | \"auto\" | undefined"
+                },
+                "defaultValue": {
+                  "summary": "auto"
+                }
+              }
+            },
+            "offset": {
+              "name": "offset",
+              "description": "The offset size between the position of tooltip and the mouse cursor position.\nWhen a number is provided, the same offset is applied to both x and y axes.\n\nWhen a Coordinate object is provided, you can specify different offsets for each axis (x and y as numbers)",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "number | Coordinate | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "number | Coordinate | undefined"
+                },
+                "defaultValue": {
+                  "summary": "10"
+                }
+              }
+            },
+            "payloadUniqBy": {
+              "name": "payloadUniqBy",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "UniqueOption<TooltipPayloadEntry> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "UniqueOption<TooltipPayloadEntry> | undefined"
+                }
+              }
+            },
+            "portal": {
+              "name": "portal",
+              "description": "If portal is defined, then Tooltip will use this element as a target\nfor rendering using React Portal: https://react.dev/reference/react-dom/createPortal\n\nIf this is undefined then Tooltip renders inside the recharts-wrapper element.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "HTMLElement | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "HTMLElement | null | undefined"
+                }
+              }
+            },
+            "position": {
+              "name": "position",
+              "description": "If this field is set, the tooltip will be displayed at the specified position\nregardless of the mouse position.\n\nYou can set a single field (x or y) and let the other field be calculated automatically based\non the mouse position.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "Partial<Coordinate>"
+              },
+              "table": {
+                "type": {
+                  "summary": "Partial<Coordinate>"
+                }
+              }
+            },
+            "reverseDirection": {
+              "name": "reverseDirection",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "AllowInDimension"
+              },
+              "table": {
+                "type": {
+                  "summary": "AllowInDimension"
+                },
+                "defaultValue": {
+                  "summary": "{ 'x': false, 'y': false }"
+                }
+              }
+            },
+            "shared": {
+              "name": "shared",
+              "description": "Defines whether the tooltip is reacting to the current data point,\nor to all data points at the current axis coordinate.\n\n- `true`: tooltip will appear on top of all bars on an axis tick.\n- `false`: tooltip will appear on individual bars.\n\nDifferent chart types allow different modes, and have different defaults.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "trigger": {
+              "name": "trigger",
+              "description": "If `hover` then the Tooltip shows on mouse enter and hides on mouse leave.\n\nIf `click` then the Tooltip shows after clicking and stays active.",
+              "type": {
+                "required": false,
+                "raw": "\"hover\" | \"click\"",
+                "name": "enum",
+                "value": [
+                  "hover",
+                  "click"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"hover\" | \"click\""
+                },
+                "defaultValue": {
+                  "summary": "hover"
+                }
+              }
+            },
+            "useTranslate3d": {
+              "name": "useTranslate3d",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "wrapperStyle": {
+              "name": "wrapperStyle",
+              "description": "CSS styles to be applied to the wrapper `div` element.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties"
+                }
+              }
+            }
+          }
+        },
+        "ChartTooltipContent": {
+          "name": "ChartTooltipContent",
+          "path": "./src/components/ui/chart.tsx",
+          "import": "import { ChartTooltipContent } from 'erp-miniapp-ui/chart';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ChartTooltipContent",
+            "exportName": "ChartTooltipContent",
+            "filePath": "src/components/ui/chart.tsx",
+            "props": {
+              "separator": {
+                "name": "separator",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "The separator between name and value.",
+                "defaultValue": {
+                  "value": "' : '"
+                },
+                "parent": {
+                  "name": "Props",
+                  "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "Props",
+                    "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                  },
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  },
+                  {
+                    "name": "Props",
+                    "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                  }
+                ]
+              },
+              "wrapperClassName": {
+                "name": "wrapperClassName",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "Props",
+                  "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "Props",
+                    "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                  },
+                  {
+                    "name": "Props",
+                    "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                  }
+                ]
+              },
+              "labelClassName": {
+                "name": "labelClassName",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "Props",
+                  "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "Props",
+                    "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                  },
+                  {
+                    "name": "Props",
+                    "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                  }
+                ]
+              },
+              "formatter": {
+                "name": "formatter",
+                "required": false,
+                "type": {
+                  "name": "Formatter<ValueType, NameType> & ((value: ValueType, name: NameType, item: TooltipPayloadEntry, index: number, payload: TooltipPayload) => ReactNode | [...]) & Formatter<...>"
+                },
+                "description": "Function to customize the value in the tooltip.\nIf you return an array, the first entry will be the formatted \"value\", and the second entry will be the formatted \"name\"",
+                "defaultValue": null,
+                "parent": {
+                  "name": "Props",
+                  "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "Props",
+                    "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                  },
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  },
+                  {
+                    "name": "Props",
+                    "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                  }
+                ]
+              },
+              "contentStyle": {
+                "name": "contentStyle",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties"
+                },
+                "description": "The style of tooltip content which is a dom element.",
+                "defaultValue": {
+                  "value": "{}"
+                },
+                "parent": {
+                  "name": "Props",
+                  "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "Props",
+                    "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                  },
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  },
+                  {
+                    "name": "Props",
+                    "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                  }
+                ]
+              },
+              "itemStyle": {
+                "name": "itemStyle",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties"
+                },
+                "description": "The style of default tooltip content item which is a li element.",
+                "defaultValue": {
+                  "value": "{}"
+                },
+                "parent": {
+                  "name": "Props",
+                  "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "Props",
+                    "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                  },
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  },
+                  {
+                    "name": "Props",
+                    "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                  }
+                ]
+              },
+              "labelStyle": {
+                "name": "labelStyle",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties"
+                },
+                "description": "The style of default tooltip label which is a p element.",
+                "defaultValue": {
+                  "value": "{}"
+                },
+                "parent": {
+                  "name": "Props",
+                  "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "Props",
+                    "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                  },
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  },
+                  {
+                    "name": "Props",
+                    "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                  }
+                ]
+              },
+              "labelFormatter": {
+                "name": "labelFormatter",
+                "required": false,
+                "type": {
+                  "name": "((label: ReactNode, payload: readonly Payload<ValueType, NameType>[]) => ReactNode) & ((label: any, payload: TooltipPayload) => ReactNode) & ((label: ReactNode, payload: readonly Payload<...>[]) => ReactNode)"
+                },
+                "description": "The formatter function of label in tooltip.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "Props",
+                  "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "Props",
+                    "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                  },
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  },
+                  {
+                    "name": "Props",
+                    "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                  }
+                ]
+              },
+              "label": {
+                "name": "label",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "Props",
+                  "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "Props",
+                    "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                  }
+                ]
+              },
+              "payload": {
+                "name": "payload",
+                "required": false,
+                "type": {
+                  "name": "readonly Payload<ValueType, TooltipNameType>[]",
+                  "element": {
+                    "name": "Payload<ValueType, TooltipNameType>"
+                  }
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "Props",
+                  "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "Props",
+                    "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                  }
+                ]
+              },
+              "itemSorter": {
+                "name": "itemSorter",
+                "required": false,
+                "type": {
+                  "name": "(TooltipItemSorter<ValueType, NameType> & (TooltipItemSorter & TooltipItemSorter<ValueType, TooltipNameType>)) | undefined"
+                },
+                "description": "Sorts tooltip items.\nDefaults to 'name' which means it sorts alphabetically by graphical item `name` property.",
+                "defaultValue": {
+                  "value": "name"
+                },
+                "parent": {
+                  "name": "Props",
+                  "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "Props",
+                    "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                  },
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  },
+                  {
+                    "name": "Props",
+                    "fileName": "node_modules/recharts/types/component/DefaultTooltipContent.d.ts"
+                  }
+                ]
+              },
+              "active": {
+                "name": "active",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "If true, then Tooltip is always displayed, once an activeIndex is set by mouse over, or programmatically.\nIf false, then Tooltip is never displayed.\nIf undefined, Recharts will control when the Tooltip displays. This includes mouse and keyboard controls.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "allowEscapeViewBox": {
+                "name": "allowEscapeViewBox",
+                "required": false,
+                "type": {
+                  "name": "AllowInDimension"
+                },
+                "description": "This option allows the tooltip to extend beyond the viewBox of the chart itself.",
+                "defaultValue": {
+                  "value": "{\"x\":false,\"y\":false}"
+                },
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "animationDuration": {
+                "name": "animationDuration",
+                "required": false,
+                "type": {
+                  "name": "number"
+                },
+                "description": "Specifies the duration of animation, the unit of this option is ms.",
+                "defaultValue": {
+                  "value": "400"
+                },
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "animationEasing": {
+                "name": "animationEasing",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"ease\" | \"ease-in\" | \"ease-out\" | \"ease-in-out\" | \"linear\"",
+                  "value": [
+                    {
+                      "value": "\"ease\""
+                    },
+                    {
+                      "value": "\"ease-in\""
+                    },
+                    {
+                      "value": "\"ease-out\""
+                    },
+                    {
+                      "value": "\"ease-in-out\""
+                    },
+                    {
+                      "value": "\"linear\""
+                    }
+                  ]
+                },
+                "description": "The type of easing function.",
+                "defaultValue": {
+                  "value": "ease"
+                },
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "axisId": {
+                "name": "axisId",
+                "required": false,
+                "type": {
+                  "name": "AxisId | undefined"
+                },
+                "description": "Tooltip always attaches itself to the \"Tooltip\" axis. Which axis is it? Depends on the layout:\n- horizontal layout -> X axis\n- vertical layout -> Y axis\n- radial layout -> radial axis\n- centric layout -> angle axis\n\nTooltip will use the default axis for the layout, unless you specify an axisId.",
+                "defaultValue": {
+                  "value": "0"
+                },
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "content": {
+                "name": "content",
+                "required": false,
+                "type": {
+                  "name": "(ContentType<ValueType, NameType> & string) | undefined"
+                },
+                "description": "Renders the content of the tooltip.\n\nThis should return HTML elements, not SVG elements.\n\n- If not set, the {@link DefaultTooltipContent } component is used.\n- If set to a React element, this element will be cloned and extra props will be passed in.\n- If set to a function, the function will be called and should return HTML elements.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  },
+                  {
+                    "name": "HTMLAttributes",
+                    "fileName": "node_modules/@types/react/index.d.ts"
+                  }
+                ]
+              },
+              "cursor": {
+                "name": "cursor",
+                "required": false,
+                "type": {
+                  "name": "CursorDefinition | undefined"
+                },
+                "description": "If set false, no cursor will be drawn when tooltip is active.\nIf set a object, the option is the configuration of cursor.\nIf set a React element, the option is the custom react element of drawing cursor.",
+                "defaultValue": {
+                  "value": "true"
+                },
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "defaultIndex": {
+                "name": "defaultIndex",
+                "required": false,
+                "type": {
+                  "name": "number | TooltipIndex | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "filterNull": {
+                "name": "filterNull",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "When an item of the payload has value null or undefined, this item won't be displayed.",
+                "defaultValue": {
+                  "value": "true"
+                },
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "includeHidden": {
+                "name": "includeHidden",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "If true, the tooltip will display information about hidden series.\nDefaults to false.\nInteracting with the hide property of Area, Bar, Line, Scatter.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "isAnimationActive": {
+                "name": "isAnimationActive",
+                "required": false,
+                "type": {
+                  "name": "boolean | \"auto\" | undefined"
+                },
+                "description": "If set false, animation of tooltip will be disabled.\nIf set \"auto\", the animation will be disabled in SSR and will respect the user's prefers-reduced-motion system preference for accessibility.",
+                "defaultValue": {
+                  "value": "auto"
+                },
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "offset": {
+                "name": "offset",
+                "required": false,
+                "type": {
+                  "name": "number | Coordinate | undefined"
+                },
+                "description": "The offset size between the position of tooltip and the mouse cursor position.\nWhen a number is provided, the same offset is applied to both x and y axes.\n\nWhen a Coordinate object is provided, you can specify different offsets for each axis (x and y as numbers)",
+                "defaultValue": {
+                  "value": "10"
+                },
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "payloadUniqBy": {
+                "name": "payloadUniqBy",
+                "required": false,
+                "type": {
+                  "name": "UniqueOption<TooltipPayloadEntry> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "portal": {
+                "name": "portal",
+                "required": false,
+                "type": {
+                  "name": "HTMLElement | null | undefined"
+                },
+                "description": "If portal is defined, then Tooltip will use this element as a target\nfor rendering using React Portal: https://react.dev/reference/react-dom/createPortal\n\nIf this is undefined then Tooltip renders inside the recharts-wrapper element.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "position": {
+                "name": "position",
+                "required": false,
+                "type": {
+                  "name": "Partial<Coordinate>"
+                },
+                "description": "If this field is set, the tooltip will be displayed at the specified position\nregardless of the mouse position.\n\nYou can set a single field (x or y) and let the other field be calculated automatically based\non the mouse position.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "reverseDirection": {
+                "name": "reverseDirection",
+                "required": false,
+                "type": {
+                  "name": "AllowInDimension"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "{\"x\":false,\"y\":false}"
+                },
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "shared": {
+                "name": "shared",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Defines whether the tooltip is reacting to the current data point,\nor to all data points at the current axis coordinate.\n\n- `true`: tooltip will appear on top of all bars on an axis tick.\n- `false`: tooltip will appear on individual bars.\n\nDifferent chart types allow different modes, and have different defaults.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "trigger": {
+                "name": "trigger",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"hover\" | \"click\"",
+                  "value": [
+                    {
+                      "value": "\"hover\""
+                    },
+                    {
+                      "value": "\"click\""
+                    }
+                  ]
+                },
+                "description": "If `hover` then the Tooltip shows on mouse enter and hides on mouse leave.\n\nIf `click` then the Tooltip shows after clicking and stays active.",
+                "defaultValue": {
+                  "value": "hover"
+                },
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "useTranslate3d": {
+                "name": "useTranslate3d",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "wrapperStyle": {
+                "name": "wrapperStyle",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties"
+                },
+                "description": "CSS styles to be applied to the wrapper `div` element.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TooltipProps",
+                  "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Tooltip.d.ts"
+                  }
+                ]
+              },
+              "hideLabel": {
+                "name": "hideLabel",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/chart.tsx"
+                  }
+                ]
+              },
+              "hideIndicator": {
+                "name": "hideIndicator",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/chart.tsx"
+                  }
+                ]
+              },
+              "indicator": {
+                "name": "indicator",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"line\" | \"dot\" | \"dashed\"",
+                  "value": [
+                    {
+                      "value": "\"line\""
+                    },
+                    {
+                      "value": "\"dot\""
+                    },
+                    {
+                      "value": "\"dashed\""
+                    }
+                  ]
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"dot\""
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/chart.tsx"
+                  }
+                ]
+              },
+              "nameKey": {
+                "name": "nameKey",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "",
+                "defaultValue": null,
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/chart.tsx"
+                  }
+                ]
+              },
+              "labelKey": {
+                "name": "labelKey",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "",
+                "defaultValue": null,
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/chart.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "separator": {
+              "name": "separator",
+              "description": "The separator between name and value.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "defaultValue": {
+                  "summary": "' : '"
+                }
+              }
+            },
+            "wrapperClassName": {
+              "name": "wrapperClassName",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "labelClassName": {
+              "name": "labelClassName",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "formatter": {
+              "name": "formatter",
+              "description": "Function to customize the value in the tooltip.\nIf you return an array, the first entry will be the formatted \"value\", and the second entry will be the formatted \"name\"",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "Formatter<ValueType, NameType> & ((value: ValueType, name: NameType, item: TooltipPayloadEntry, index: number, payload: TooltipPayload) => ReactNode | [...]) & Formatter<...>"
+              },
+              "table": {
+                "type": {
+                  "summary": "Formatter<ValueType, NameType> & ((value: ValueType, name: NameType, item: TooltipPayloadEntry, index: number, payload: TooltipPayload) => ReactNode | [...]) & Formatter<...>"
+                }
+              }
+            },
+            "contentStyle": {
+              "name": "contentStyle",
+              "description": "The style of tooltip content which is a dom element.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties"
+                },
+                "defaultValue": {
+                  "summary": "{  }"
+                }
+              }
+            },
+            "itemStyle": {
+              "name": "itemStyle",
+              "description": "The style of default tooltip content item which is a li element.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties"
+                },
+                "defaultValue": {
+                  "summary": "{  }"
+                }
+              }
+            },
+            "labelStyle": {
+              "name": "labelStyle",
+              "description": "The style of default tooltip label which is a p element.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties"
+                },
+                "defaultValue": {
+                  "summary": "{  }"
+                }
+              }
+            },
+            "labelFormatter": {
+              "name": "labelFormatter",
+              "description": "The formatter function of label in tooltip.",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "((label: ReactNode, payload: readonly Payload<ValueType, NameType>[]) => ReactNode) & ((label: any, payload: TooltipPayload) => ReactNode) & ((label: ReactNode, payload: readonly Payload<...>[]) => ReactNode)"
+              },
+              "table": {
+                "type": {
+                  "summary": "((label: ReactNode, payload: readonly Payload<ValueType, NameType>[]) => ReactNode) & ((label: any, payload: TooltipPayload) => ReactNode) & ((label: ReactNode, payload: readonly Payload<...>[]) => ReactNode)"
+                }
+              }
+            },
+            "label": {
+              "name": "label",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "payload": {
+              "name": "payload",
+              "description": "",
+              "type": {
+                "required": false,
+                "raw": "readonly Payload<ValueType, TooltipNameType>[]",
+                "name": "array",
+                "value": {
+                  "name": "other",
+                  "value": "Payload<ValueType, TooltipNameType>"
+                }
+              },
+              "table": {
+                "type": {
+                  "summary": "readonly Payload<ValueType, TooltipNameType>[]"
+                }
+              }
+            },
+            "itemSorter": {
+              "name": "itemSorter",
+              "description": "Sorts tooltip items.\nDefaults to 'name' which means it sorts alphabetically by graphical item `name` property.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "(TooltipItemSorter<ValueType, NameType> & (TooltipItemSorter & TooltipItemSorter<ValueType, TooltipNameType>)) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "(TooltipItemSorter<ValueType, NameType> & (TooltipItemSorter & TooltipItemSorter<ValueType, TooltipNameType>)) | undefined"
+                },
+                "defaultValue": {
+                  "summary": "name"
+                }
+              }
+            },
+            "active": {
+              "name": "active",
+              "description": "If true, then Tooltip is always displayed, once an activeIndex is set by mouse over, or programmatically.\nIf false, then Tooltip is never displayed.\nIf undefined, Recharts will control when the Tooltip displays. This includes mouse and keyboard controls.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "allowEscapeViewBox": {
+              "name": "allowEscapeViewBox",
+              "description": "This option allows the tooltip to extend beyond the viewBox of the chart itself.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "AllowInDimension"
+              },
+              "table": {
+                "type": {
+                  "summary": "AllowInDimension"
+                },
+                "defaultValue": {
+                  "summary": "{ 'x': false, 'y': false }"
+                }
+              }
+            },
+            "animationDuration": {
+              "name": "animationDuration",
+              "description": "Specifies the duration of animation, the unit of this option is ms.",
+              "type": {
+                "required": false,
+                "name": "number"
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "defaultValue": {
+                  "summary": "400"
+                }
+              }
+            },
+            "animationEasing": {
+              "name": "animationEasing",
+              "description": "The type of easing function.",
+              "type": {
+                "required": false,
+                "raw": "\"ease\" | \"ease-in\" | \"ease-out\" | \"ease-in-out\" | \"linear\"",
+                "name": "enum",
+                "value": [
+                  "ease",
+                  "ease-in",
+                  "ease-out",
+                  "ease-in-out",
+                  "linear"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"ease\" | \"ease-in\" | \"ease-out\" | \"ease-in-out\" | \"linear\""
+                },
+                "defaultValue": {
+                  "summary": "ease"
+                }
+              }
+            },
+            "axisId": {
+              "name": "axisId",
+              "description": "Tooltip always attaches itself to the \"Tooltip\" axis. Which axis is it? Depends on the layout:\n- horizontal layout -> X axis\n- vertical layout -> Y axis\n- radial layout -> radial axis\n- centric layout -> angle axis\n\nTooltip will use the default axis for the layout, unless you specify an axisId.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "AxisId | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "AxisId | undefined"
+                },
+                "defaultValue": {
+                  "summary": "0"
+                }
+              }
+            },
+            "content": {
+              "name": "content",
+              "description": "Renders the content of the tooltip.\n\nThis should return HTML elements, not SVG elements.\n\n- If not set, the {@link DefaultTooltipContent } component is used.\n- If set to a React element, this element will be cloned and extra props will be passed in.\n- If set to a function, the function will be called and should return HTML elements.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "(ContentType<ValueType, NameType> & string) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "(ContentType<ValueType, NameType> & string) | undefined"
+                }
+              }
+            },
+            "cursor": {
+              "name": "cursor",
+              "description": "If set false, no cursor will be drawn when tooltip is active.\nIf set a object, the option is the configuration of cursor.\nIf set a React element, the option is the custom react element of drawing cursor.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CursorDefinition | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CursorDefinition | undefined"
+                },
+                "defaultValue": {
+                  "summary": "true"
+                }
+              }
+            },
+            "defaultIndex": {
+              "name": "defaultIndex",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "number | TooltipIndex | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "number | TooltipIndex | undefined"
+                }
+              }
+            },
+            "filterNull": {
+              "name": "filterNull",
+              "description": "When an item of the payload has value null or undefined, this item won't be displayed.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "true"
+                }
+              }
+            },
+            "includeHidden": {
+              "name": "includeHidden",
+              "description": "If true, the tooltip will display information about hidden series.\nDefaults to false.\nInteracting with the hide property of Area, Bar, Line, Scatter.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "isAnimationActive": {
+              "name": "isAnimationActive",
+              "description": "If set false, animation of tooltip will be disabled.\nIf set \"auto\", the animation will be disabled in SSR and will respect the user's prefers-reduced-motion system preference for accessibility.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "boolean | \"auto\" | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean | \"auto\" | undefined"
+                },
+                "defaultValue": {
+                  "summary": "auto"
+                }
+              }
+            },
+            "offset": {
+              "name": "offset",
+              "description": "The offset size between the position of tooltip and the mouse cursor position.\nWhen a number is provided, the same offset is applied to both x and y axes.\n\nWhen a Coordinate object is provided, you can specify different offsets for each axis (x and y as numbers)",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "number | Coordinate | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "number | Coordinate | undefined"
+                },
+                "defaultValue": {
+                  "summary": "10"
+                }
+              }
+            },
+            "payloadUniqBy": {
+              "name": "payloadUniqBy",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "UniqueOption<TooltipPayloadEntry> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "UniqueOption<TooltipPayloadEntry> | undefined"
+                }
+              }
+            },
+            "portal": {
+              "name": "portal",
+              "description": "If portal is defined, then Tooltip will use this element as a target\nfor rendering using React Portal: https://react.dev/reference/react-dom/createPortal\n\nIf this is undefined then Tooltip renders inside the recharts-wrapper element.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "HTMLElement | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "HTMLElement | null | undefined"
+                }
+              }
+            },
+            "position": {
+              "name": "position",
+              "description": "If this field is set, the tooltip will be displayed at the specified position\nregardless of the mouse position.\n\nYou can set a single field (x or y) and let the other field be calculated automatically based\non the mouse position.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "Partial<Coordinate>"
+              },
+              "table": {
+                "type": {
+                  "summary": "Partial<Coordinate>"
+                }
+              }
+            },
+            "reverseDirection": {
+              "name": "reverseDirection",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "AllowInDimension"
+              },
+              "table": {
+                "type": {
+                  "summary": "AllowInDimension"
+                },
+                "defaultValue": {
+                  "summary": "{ 'x': false, 'y': false }"
+                }
+              }
+            },
+            "shared": {
+              "name": "shared",
+              "description": "Defines whether the tooltip is reacting to the current data point,\nor to all data points at the current axis coordinate.\n\n- `true`: tooltip will appear on top of all bars on an axis tick.\n- `false`: tooltip will appear on individual bars.\n\nDifferent chart types allow different modes, and have different defaults.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "trigger": {
+              "name": "trigger",
+              "description": "If `hover` then the Tooltip shows on mouse enter and hides on mouse leave.\n\nIf `click` then the Tooltip shows after clicking and stays active.",
+              "type": {
+                "required": false,
+                "raw": "\"hover\" | \"click\"",
+                "name": "enum",
+                "value": [
+                  "hover",
+                  "click"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"hover\" | \"click\""
+                },
+                "defaultValue": {
+                  "summary": "hover"
+                }
+              }
+            },
+            "useTranslate3d": {
+              "name": "useTranslate3d",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "wrapperStyle": {
+              "name": "wrapperStyle",
+              "description": "CSS styles to be applied to the wrapper `div` element.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties"
+                }
+              }
+            },
+            "hideLabel": {
+              "name": "hideLabel",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "hideIndicator": {
+              "name": "hideIndicator",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "indicator": {
+              "name": "indicator",
+              "description": "",
+              "type": {
+                "required": false,
+                "raw": "\"line\" | \"dot\" | \"dashed\"",
+                "name": "enum",
+                "value": [
+                  "line",
+                  "dot",
+                  "dashed"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"line\" | \"dot\" | \"dashed\""
+                },
+                "defaultValue": {
+                  "summary": "\"dot\""
+                }
+              }
+            },
+            "nameKey": {
+              "name": "nameKey",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "labelKey": {
+              "name": "labelKey",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            }
+          }
+        },
+        "ChartLegend": {
+          "name": "ChartLegend",
+          "path": "./src/components/ui/chart.tsx",
+          "import": "import { ChartLegend } from 'erp-miniapp-ui/chart';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ChartLegend",
+            "exportName": "ChartLegend",
+            "filePath": "src/components/ui/chart.tsx",
+            "props": {
+              "iconSize": {
+                "name": "iconSize",
+                "required": false,
+                "type": {
+                  "name": "number"
+                },
+                "description": "The size of icon in each legend item.",
+                "defaultValue": {
+                  "value": "14"
+                },
+                "parent": {
+                  "name": "DefaultLegendContentProps",
+                  "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "DefaultLegendContentProps",
+                    "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                  }
+                ]
+              },
+              "iconType": {
+                "name": "iconType",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"circle\" | \"cross\" | \"diamond\" | \"line\" | \"plainline\" | \"rect\" | \"square\" | \"star\" | \"triangle\" | \"wye\" | \"none\"",
+                  "value": [
+                    {
+                      "value": "\"circle\""
+                    },
+                    {
+                      "value": "\"cross\""
+                    },
+                    {
+                      "value": "\"diamond\""
+                    },
+                    {
+                      "value": "\"line\""
+                    },
+                    {
+                      "value": "\"plainline\""
+                    },
+                    {
+                      "value": "\"rect\""
+                    },
+                    {
+                      "value": "\"square\""
+                    },
+                    {
+                      "value": "\"star\""
+                    },
+                    {
+                      "value": "\"triangle\""
+                    },
+                    {
+                      "value": "\"wye\""
+                    },
+                    {
+                      "value": "\"none\""
+                    }
+                  ]
+                },
+                "description": "The type of icon in each legend item.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DefaultLegendContentProps",
+                  "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "DefaultLegendContentProps",
+                    "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                  }
+                ]
+              },
+              "layout": {
+                "name": "layout",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"horizontal\" | \"vertical\"",
+                  "value": [
+                    {
+                      "value": "\"horizontal\""
+                    },
+                    {
+                      "value": "\"vertical\""
+                    }
+                  ]
+                },
+                "description": "The layout of legend items inside the legend container.",
+                "defaultValue": {
+                  "value": "horizontal"
+                },
+                "parent": {
+                  "name": "DefaultLegendContentProps",
+                  "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "DefaultLegendContentProps",
+                    "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                  }
+                ]
+              },
+              "align": {
+                "name": "align",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"center\" | \"left\" | \"right\"",
+                  "value": [
+                    {
+                      "value": "\"center\""
+                    },
+                    {
+                      "value": "\"left\""
+                    },
+                    {
+                      "value": "\"right\""
+                    }
+                  ]
+                },
+                "description": "Horizontal alignment of the whole Legend container:\n\n- `left`: shows the Legend to the left of the chart, and chart width reduces automatically to make space for it.\n- `right` shows the Legend to the right of the chart, and chart width reduces automatically.\n- `center` shows the Legend in the middle of chart, and chart width remains unchanged.\n\nThe exact behavior changes depending on 'verticalAlign' prop.",
+                "defaultValue": {
+                  "value": "center"
+                },
+                "parent": {
+                  "name": "DefaultLegendContentProps",
+                  "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "DefaultLegendContentProps",
+                    "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                  }
+                ]
+              },
+              "inactiveColor": {
+                "name": "inactiveColor",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "The color of the icon when the item is inactive.",
+                "defaultValue": {
+                  "value": "#ccc"
+                },
+                "parent": {
+                  "name": "DefaultLegendContentProps",
+                  "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "DefaultLegendContentProps",
+                    "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                  }
+                ]
+              },
+              "formatter": {
+                "name": "formatter",
+                "required": false,
+                "type": {
+                  "name": "Formatter"
+                },
+                "description": "Function to customize how content is serialized before rendering.\n\nThis should return HTML elements, or strings.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DefaultLegendContentProps",
+                  "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "DefaultLegendContentProps",
+                    "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                  }
+                ]
+              },
+              "onMouseEnter": {
+                "name": "onMouseEnter",
+                "required": false,
+                "type": {
+                  "name": "(data: LegendPayload, index: number, event: MouseEvent<HTMLElement, MouseEvent>) => void"
+                },
+                "description": "The customized event handler of mouseenter on the items in this group",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DefaultLegendContentProps",
+                  "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "DefaultLegendContentProps",
+                    "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                  }
+                ]
+              },
+              "onMouseLeave": {
+                "name": "onMouseLeave",
+                "required": false,
+                "type": {
+                  "name": "(data: LegendPayload, index: number, event: MouseEvent<HTMLElement, MouseEvent>) => void"
+                },
+                "description": "The customized event handler of mouseleave on the items in this group",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DefaultLegendContentProps",
+                  "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "DefaultLegendContentProps",
+                    "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                  }
+                ]
+              },
+              "onClick": {
+                "name": "onClick",
+                "required": false,
+                "type": {
+                  "name": "(data: LegendPayload, index: number, event: MouseEvent<HTMLElement, MouseEvent>) => void"
+                },
+                "description": "The customized event handler of click on the items in this group",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DefaultLegendContentProps",
+                  "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "DefaultLegendContentProps",
+                    "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                  }
+                ]
+              },
+              "labelStyle": {
+                "name": "labelStyle",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties"
+                },
+                "description": "The style of each text label which is a span element.",
+                "defaultValue": {
+                  "value": "{}"
+                },
+                "parent": {
+                  "name": "DefaultLegendContentProps",
+                  "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "DefaultLegendContentProps",
+                    "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                  }
+                ]
+              },
+              "content": {
+                "name": "content",
+                "required": false,
+                "type": {
+                  "name": "ContentType | undefined"
+                },
+                "description": "Renders the content of the legend.\n\nThis should return HTML elements, not SVG elements.\n\n- If not set, the {@link DefaultLegendContent } component is used.\n- If set to a React element, this element will be cloned and extra props will be passed in.\n- If set to a function, the function will be called and should return HTML elements.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "Props",
+                  "fileName": "node_modules/recharts/types/component/Legend.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Legend.d.ts"
+                  }
+                ]
+              },
+              "wrapperStyle": {
+                "name": "wrapperStyle",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties"
+                },
+                "description": "CSS styles to be applied to the wrapper `div` element.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "Props",
+                  "fileName": "node_modules/recharts/types/component/Legend.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Legend.d.ts"
+                  }
+                ]
+              },
+              "payloadUniqBy": {
+                "name": "payloadUniqBy",
+                "required": false,
+                "type": {
+                  "name": "UniqueOption<LegendPayload> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "Props",
+                  "fileName": "node_modules/recharts/types/component/Legend.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Legend.d.ts"
+                  }
+                ]
+              },
+              "onBBoxUpdate": {
+                "name": "onBBoxUpdate",
+                "required": false,
+                "type": {
+                  "name": "(box: ElementOffset | null) => void"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "Props",
+                  "fileName": "node_modules/recharts/types/component/Legend.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Legend.d.ts"
+                  }
+                ]
+              },
+              "portal": {
+                "name": "portal",
+                "required": false,
+                "type": {
+                  "name": "HTMLElement | null | undefined"
+                },
+                "description": "If portal is defined, then Legend will use this element as a target\nfor rendering using React Portal.\n\nIf this is undefined then Legend renders inside the recharts-wrapper element.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "Props",
+                  "fileName": "node_modules/recharts/types/component/Legend.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Legend.d.ts"
+                  }
+                ]
+              },
+              "itemSorter": {
+                "name": "itemSorter",
+                "required": false,
+                "type": {
+                  "name": "LegendItemSorter | null | undefined"
+                },
+                "description": "Sorts Legend items. Defaults to `value` which means it will sort alphabetically\nby the label.\n\nIf `null` is provided then the payload is not sorted. Be aware that without sort,\nthe order of items may change between renders!",
+                "defaultValue": {
+                  "value": "value"
+                },
+                "parent": {
+                  "name": "Props",
+                  "fileName": "node_modules/recharts/types/component/Legend.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Legend.d.ts"
+                  }
+                ]
+              },
+              "verticalAlign": {
+                "name": "verticalAlign",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"top\" | \"bottom\" | \"middle\"",
+                  "value": [
+                    {
+                      "value": "\"top\""
+                    },
+                    {
+                      "value": "\"bottom\""
+                    },
+                    {
+                      "value": "\"middle\""
+                    }
+                  ]
+                },
+                "description": "The alignment of the whole Legend container:\n\n- `bottom`: shows the Legend below chart, and chart height reduces automatically to make space for it.\n- `top`: shows the Legend above chart, and chart height reduces automatically.\n- `middle`:  shows the Legend in the middle of chart, covering other content, and chart height remains unchanged.\nThe exact behavior changes depending on `align` prop.",
+                "defaultValue": {
+                  "value": "bottom"
+                },
+                "parent": {
+                  "name": "Props",
+                  "fileName": "node_modules/recharts/types/component/Legend.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/component/Legend.d.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "iconSize": {
+              "name": "iconSize",
+              "description": "The size of icon in each legend item.",
+              "type": {
+                "required": false,
+                "name": "number"
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "defaultValue": {
+                  "summary": "14"
+                }
+              }
+            },
+            "iconType": {
+              "name": "iconType",
+              "description": "The type of icon in each legend item.",
+              "type": {
+                "required": false,
+                "raw": "\"circle\" | \"cross\" | \"diamond\" | \"line\" | \"plainline\" | \"rect\" | \"square\" | \"star\" | \"triangle\" | \"wye\" | \"none\"",
+                "name": "enum",
+                "value": [
+                  "circle",
+                  "cross",
+                  "diamond",
+                  "line",
+                  "plainline",
+                  "rect",
+                  "square",
+                  "star",
+                  "triangle",
+                  "wye",
+                  "none"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"circle\" | \"cross\" | \"diamond\" | \"line\" | \"plainline\" | \"rect\" | \"square\" | \"star\" | \"triangle\" | \"wye\" | \"none\""
+                }
+              }
+            },
+            "layout": {
+              "name": "layout",
+              "description": "The layout of legend items inside the legend container.",
+              "type": {
+                "required": false,
+                "raw": "\"horizontal\" | \"vertical\"",
+                "name": "enum",
+                "value": [
+                  "horizontal",
+                  "vertical"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"horizontal\" | \"vertical\""
+                },
+                "defaultValue": {
+                  "summary": "horizontal"
+                }
+              }
+            },
+            "align": {
+              "name": "align",
+              "description": "Horizontal alignment of the whole Legend container:\n\n- `left`: shows the Legend to the left of the chart, and chart width reduces automatically to make space for it.\n- `right` shows the Legend to the right of the chart, and chart width reduces automatically.\n- `center` shows the Legend in the middle of chart, and chart width remains unchanged.\n\nThe exact behavior changes depending on 'verticalAlign' prop.",
+              "type": {
+                "required": false,
+                "raw": "\"center\" | \"left\" | \"right\"",
+                "name": "enum",
+                "value": [
+                  "center",
+                  "left",
+                  "right"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"center\" | \"left\" | \"right\""
+                },
+                "defaultValue": {
+                  "summary": "center"
+                }
+              }
+            },
+            "inactiveColor": {
+              "name": "inactiveColor",
+              "description": "The color of the icon when the item is inactive.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "defaultValue": {
+                  "summary": "#ccc"
+                }
+              }
+            },
+            "formatter": {
+              "name": "formatter",
+              "description": "Function to customize how content is serialized before rendering.\n\nThis should return HTML elements, or strings.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "Formatter"
+              },
+              "table": {
+                "type": {
+                  "summary": "Formatter"
+                }
+              }
+            },
+            "onMouseEnter": {
+              "name": "onMouseEnter",
+              "description": "The customized event handler of mouseenter on the items in this group",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(data: LegendPayload, index: number, event: MouseEvent<HTMLElement, MouseEvent>) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(data: LegendPayload, index: number, event: MouseEvent<HTMLElement, MouseEvent>) => void"
+                }
+              }
+            },
+            "onMouseLeave": {
+              "name": "onMouseLeave",
+              "description": "The customized event handler of mouseleave on the items in this group",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(data: LegendPayload, index: number, event: MouseEvent<HTMLElement, MouseEvent>) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(data: LegendPayload, index: number, event: MouseEvent<HTMLElement, MouseEvent>) => void"
+                }
+              }
+            },
+            "onClick": {
+              "name": "onClick",
+              "description": "The customized event handler of click on the items in this group",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(data: LegendPayload, index: number, event: MouseEvent<HTMLElement, MouseEvent>) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(data: LegendPayload, index: number, event: MouseEvent<HTMLElement, MouseEvent>) => void"
+                }
+              }
+            },
+            "labelStyle": {
+              "name": "labelStyle",
+              "description": "The style of each text label which is a span element.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties"
+                },
+                "defaultValue": {
+                  "summary": "{  }"
+                }
+              }
+            },
+            "content": {
+              "name": "content",
+              "description": "Renders the content of the legend.\n\nThis should return HTML elements, not SVG elements.\n\n- If not set, the {@link DefaultLegendContent } component is used.\n- If set to a React element, this element will be cloned and extra props will be passed in.\n- If set to a function, the function will be called and should return HTML elements.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ContentType | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ContentType | undefined"
+                }
+              }
+            },
+            "wrapperStyle": {
+              "name": "wrapperStyle",
+              "description": "CSS styles to be applied to the wrapper `div` element.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties"
+                }
+              }
+            },
+            "payloadUniqBy": {
+              "name": "payloadUniqBy",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "UniqueOption<LegendPayload> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "UniqueOption<LegendPayload> | undefined"
+                }
+              }
+            },
+            "onBBoxUpdate": {
+              "name": "onBBoxUpdate",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(box: ElementOffset | null) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(box: ElementOffset | null) => void"
+                }
+              }
+            },
+            "portal": {
+              "name": "portal",
+              "description": "If portal is defined, then Legend will use this element as a target\nfor rendering using React Portal.\n\nIf this is undefined then Legend renders inside the recharts-wrapper element.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "HTMLElement | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "HTMLElement | null | undefined"
+                }
+              }
+            },
+            "itemSorter": {
+              "name": "itemSorter",
+              "description": "Sorts Legend items. Defaults to `value` which means it will sort alphabetically\nby the label.\n\nIf `null` is provided then the payload is not sorted. Be aware that without sort,\nthe order of items may change between renders!",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "LegendItemSorter | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "LegendItemSorter | null | undefined"
+                },
+                "defaultValue": {
+                  "summary": "value"
+                }
+              }
+            },
+            "verticalAlign": {
+              "name": "verticalAlign",
+              "description": "The alignment of the whole Legend container:\n\n- `bottom`: shows the Legend below chart, and chart height reduces automatically to make space for it.\n- `top`: shows the Legend above chart, and chart height reduces automatically.\n- `middle`:  shows the Legend in the middle of chart, covering other content, and chart height remains unchanged.\nThe exact behavior changes depending on `align` prop.",
+              "type": {
+                "required": false,
+                "raw": "\"top\" | \"bottom\" | \"middle\"",
+                "name": "enum",
+                "value": [
+                  "top",
+                  "bottom",
+                  "middle"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"top\" | \"bottom\" | \"middle\""
+                },
+                "defaultValue": {
+                  "summary": "bottom"
+                }
+              }
+            }
+          }
+        },
+        "ChartLegendContent": {
+          "name": "ChartLegendContent",
+          "path": "./src/components/ui/chart.tsx",
+          "import": "import { ChartLegendContent } from 'erp-miniapp-ui/chart';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ChartLegendContent",
+            "exportName": "ChartLegendContent",
+            "filePath": "src/components/ui/chart.tsx",
+            "props": {
+              "hideIcon": {
+                "name": "hideIcon",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/chart.tsx"
+                  }
+                ]
+              },
+              "nameKey": {
+                "name": "nameKey",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "",
+                "defaultValue": null,
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/chart.tsx"
+                  }
+                ]
+              },
+              "iconSize": {
+                "name": "iconSize",
+                "required": false,
+                "type": {
+                  "name": "number"
+                },
+                "description": "The size of icon in each legend item.",
+                "defaultValue": {
+                  "value": "14"
+                },
+                "parent": {
+                  "name": "DefaultLegendContentProps",
+                  "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "DefaultLegendContentProps",
+                    "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                  }
+                ]
+              },
+              "iconType": {
+                "name": "iconType",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"circle\" | \"cross\" | \"diamond\" | \"line\" | \"plainline\" | \"rect\" | \"square\" | \"star\" | \"triangle\" | \"wye\" | \"none\"",
+                  "value": [
+                    {
+                      "value": "\"circle\""
+                    },
+                    {
+                      "value": "\"cross\""
+                    },
+                    {
+                      "value": "\"diamond\""
+                    },
+                    {
+                      "value": "\"line\""
+                    },
+                    {
+                      "value": "\"plainline\""
+                    },
+                    {
+                      "value": "\"rect\""
+                    },
+                    {
+                      "value": "\"square\""
+                    },
+                    {
+                      "value": "\"star\""
+                    },
+                    {
+                      "value": "\"triangle\""
+                    },
+                    {
+                      "value": "\"wye\""
+                    },
+                    {
+                      "value": "\"none\""
+                    }
+                  ]
+                },
+                "description": "The type of icon in each legend item.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DefaultLegendContentProps",
+                  "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "DefaultLegendContentProps",
+                    "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                  }
+                ]
+              },
+              "layout": {
+                "name": "layout",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"horizontal\" | \"vertical\"",
+                  "value": [
+                    {
+                      "value": "\"horizontal\""
+                    },
+                    {
+                      "value": "\"vertical\""
+                    }
+                  ]
+                },
+                "description": "The layout of legend items inside the legend container.",
+                "defaultValue": {
+                  "value": "horizontal"
+                },
+                "parent": {
+                  "name": "DefaultLegendContentProps",
+                  "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "DefaultLegendContentProps",
+                    "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                  }
+                ]
+              },
+              "align": {
+                "name": "align",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"center\" | \"left\" | \"right\"",
+                  "value": [
+                    {
+                      "value": "\"center\""
+                    },
+                    {
+                      "value": "\"left\""
+                    },
+                    {
+                      "value": "\"right\""
+                    }
+                  ]
+                },
+                "description": "Horizontal alignment of the whole Legend container:\n\n- `left`: shows the Legend to the left of the chart, and chart width reduces automatically to make space for it.\n- `right` shows the Legend to the right of the chart, and chart width reduces automatically.\n- `center` shows the Legend in the middle of chart, and chart width remains unchanged.\n\nThe exact behavior changes depending on 'verticalAlign' prop.",
+                "defaultValue": {
+                  "value": "center"
+                },
+                "parent": {
+                  "name": "DefaultLegendContentProps",
+                  "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "DefaultLegendContentProps",
+                    "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                  }
+                ]
+              },
+              "verticalAlign": {
+                "name": "verticalAlign",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"top\" | \"bottom\" | \"middle\"",
+                  "value": [
+                    {
+                      "value": "\"top\""
+                    },
+                    {
+                      "value": "\"bottom\""
+                    },
+                    {
+                      "value": "\"middle\""
+                    }
+                  ]
+                },
+                "description": "Vertical alignment of the whole Legend container:\n\n- `bottom`: shows the Legend below chart, and chart height reduces automatically to make space for it.\n- `top`: shows the Legend above chart, and chart height reduces automatically.\n- `middle`:  shows the Legend in the middle of chart, covering other content, and chart height remains unchanged.\nThe exact behavior changes depending on `align` prop.",
+                "defaultValue": {
+                  "value": "\"bottom\""
+                },
+                "parent": {
+                  "name": "DefaultLegendContentProps",
+                  "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "DefaultLegendContentProps",
+                    "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                  }
+                ]
+              },
+              "inactiveColor": {
+                "name": "inactiveColor",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "The color of the icon when the item is inactive.",
+                "defaultValue": {
+                  "value": "#ccc"
+                },
+                "parent": {
+                  "name": "DefaultLegendContentProps",
+                  "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "DefaultLegendContentProps",
+                    "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                  }
+                ]
+              },
+              "formatter": {
+                "name": "formatter",
+                "required": false,
+                "type": {
+                  "name": "Formatter"
+                },
+                "description": "Function to customize how content is serialized before rendering.\n\nThis should return HTML elements, or strings.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DefaultLegendContentProps",
+                  "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "DefaultLegendContentProps",
+                    "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                  }
+                ]
+              },
+              "payload": {
+                "name": "payload",
+                "required": false,
+                "type": {
+                  "name": "readonly LegendPayload[]",
+                  "element": {
+                    "name": "LegendPayload"
+                  }
+                },
+                "description": "DefaultLegendContent.payload is omitted from Legend props.\nA custom payload can be passed here if desired, or it can be passed from the Legend \"content\" callback.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DefaultLegendContentProps",
+                  "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "DefaultLegendContentProps",
+                    "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                  }
+                ]
+              },
+              "labelStyle": {
+                "name": "labelStyle",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties"
+                },
+                "description": "The style of each text label which is a span element.",
+                "defaultValue": {
+                  "value": "{}"
+                },
+                "parent": {
+                  "name": "DefaultLegendContentProps",
+                  "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "DefaultLegendContentProps",
+                    "fileName": "node_modules/recharts/types/component/DefaultLegendContent.d.ts"
+                  }
+                ]
+              },
+              "onPointerEnterCapture": {
+                "name": "onPointerEnterCapture",
+                "required": false,
+                "type": {
+                  "name": "AdaptChildPointerEventHandler<any, ReactElement<unknown, string | JSXElementConstructor<any>>>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DOMAttributesAdaptChildEvent",
+                  "fileName": "node_modules/recharts/types/util/types.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/util/types.d.ts"
+                  }
+                ]
+              },
+              "onPointerLeaveCapture": {
+                "name": "onPointerLeaveCapture",
+                "required": false,
+                "type": {
+                  "name": "AdaptChildPointerEventHandler<any, ReactElement<unknown, string | JSXElementConstructor<any>>>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DOMAttributesAdaptChildEvent",
+                  "fileName": "node_modules/recharts/types/util/types.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/recharts/types/util/types.d.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "hideIcon": {
+              "name": "hideIcon",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "nameKey": {
+              "name": "nameKey",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "iconSize": {
+              "name": "iconSize",
+              "description": "The size of icon in each legend item.",
+              "type": {
+                "required": false,
+                "name": "number"
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "defaultValue": {
+                  "summary": "14"
+                }
+              }
+            },
+            "iconType": {
+              "name": "iconType",
+              "description": "The type of icon in each legend item.",
+              "type": {
+                "required": false,
+                "raw": "\"circle\" | \"cross\" | \"diamond\" | \"line\" | \"plainline\" | \"rect\" | \"square\" | \"star\" | \"triangle\" | \"wye\" | \"none\"",
+                "name": "enum",
+                "value": [
+                  "circle",
+                  "cross",
+                  "diamond",
+                  "line",
+                  "plainline",
+                  "rect",
+                  "square",
+                  "star",
+                  "triangle",
+                  "wye",
+                  "none"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"circle\" | \"cross\" | \"diamond\" | \"line\" | \"plainline\" | \"rect\" | \"square\" | \"star\" | \"triangle\" | \"wye\" | \"none\""
+                }
+              }
+            },
+            "layout": {
+              "name": "layout",
+              "description": "The layout of legend items inside the legend container.",
+              "type": {
+                "required": false,
+                "raw": "\"horizontal\" | \"vertical\"",
+                "name": "enum",
+                "value": [
+                  "horizontal",
+                  "vertical"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"horizontal\" | \"vertical\""
+                },
+                "defaultValue": {
+                  "summary": "horizontal"
+                }
+              }
+            },
+            "align": {
+              "name": "align",
+              "description": "Horizontal alignment of the whole Legend container:\n\n- `left`: shows the Legend to the left of the chart, and chart width reduces automatically to make space for it.\n- `right` shows the Legend to the right of the chart, and chart width reduces automatically.\n- `center` shows the Legend in the middle of chart, and chart width remains unchanged.\n\nThe exact behavior changes depending on 'verticalAlign' prop.",
+              "type": {
+                "required": false,
+                "raw": "\"center\" | \"left\" | \"right\"",
+                "name": "enum",
+                "value": [
+                  "center",
+                  "left",
+                  "right"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"center\" | \"left\" | \"right\""
+                },
+                "defaultValue": {
+                  "summary": "center"
+                }
+              }
+            },
+            "verticalAlign": {
+              "name": "verticalAlign",
+              "description": "Vertical alignment of the whole Legend container:\n\n- `bottom`: shows the Legend below chart, and chart height reduces automatically to make space for it.\n- `top`: shows the Legend above chart, and chart height reduces automatically.\n- `middle`:  shows the Legend in the middle of chart, covering other content, and chart height remains unchanged.\nThe exact behavior changes depending on `align` prop.",
+              "type": {
+                "required": false,
+                "raw": "\"top\" | \"bottom\" | \"middle\"",
+                "name": "enum",
+                "value": [
+                  "top",
+                  "bottom",
+                  "middle"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"top\" | \"bottom\" | \"middle\""
+                },
+                "defaultValue": {
+                  "summary": "\"bottom\""
+                }
+              }
+            },
+            "inactiveColor": {
+              "name": "inactiveColor",
+              "description": "The color of the icon when the item is inactive.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "defaultValue": {
+                  "summary": "#ccc"
+                }
+              }
+            },
+            "formatter": {
+              "name": "formatter",
+              "description": "Function to customize how content is serialized before rendering.\n\nThis should return HTML elements, or strings.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "Formatter"
+              },
+              "table": {
+                "type": {
+                  "summary": "Formatter"
+                }
+              }
+            },
+            "payload": {
+              "name": "payload",
+              "description": "DefaultLegendContent.payload is omitted from Legend props.\nA custom payload can be passed here if desired, or it can be passed from the Legend \"content\" callback.",
+              "type": {
+                "required": false,
+                "raw": "readonly LegendPayload[]",
+                "name": "array",
+                "value": {
+                  "name": "other",
+                  "value": "LegendPayload"
+                }
+              },
+              "table": {
+                "type": {
+                  "summary": "readonly LegendPayload[]"
+                }
+              }
+            },
+            "labelStyle": {
+              "name": "labelStyle",
+              "description": "The style of each text label which is a span element.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties"
+                },
+                "defaultValue": {
+                  "summary": "{  }"
+                }
+              }
+            },
+            "onPointerEnterCapture": {
+              "name": "onPointerEnterCapture",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "AdaptChildPointerEventHandler<any, ReactElement<unknown, string | JSXElementConstructor<any>>>"
+              },
+              "table": {
+                "type": {
+                  "summary": "AdaptChildPointerEventHandler<any, ReactElement<unknown, string | JSXElementConstructor<any>>>"
+                }
+              }
+            },
+            "onPointerLeaveCapture": {
+              "name": "onPointerLeaveCapture",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "AdaptChildPointerEventHandler<any, ReactElement<unknown, string | JSXElementConstructor<any>>>"
+              },
+              "table": {
+                "type": {
+                  "summary": "AdaptChildPointerEventHandler<any, ReactElement<unknown, string | JSXElementConstructor<any>>>"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "config": {
+          "name": "config",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ChartConfig"
+          },
+          "table": {
+            "type": {
+              "summary": "ChartConfig"
+            }
+          }
+        },
+        "initialDimension": {
+          "name": "initialDimension",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ width: number; height: number; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ width: number; height: number; }"
+            },
+            "defaultValue": {
+              "summary": "{ width: 320, height: 200 } as const"
+            }
+          }
+        }
+      }
+    }
+  }
+}

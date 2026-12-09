@@ -1,0 +1,23 @@
+{
+  "components": {
+    "ui-skeleton": {
+      "id": "ui-skeleton",
+      "path": "./src/components/ui/skeleton.stories.tsx",
+      "name": "Skeleton",
+      "description": "Skeleton is a pulsing placeholder in the shape of content that is still loading, so the\nlayout does not jump when it arrives. Size it with classes. For a short action in progress\nuse [Spinner](?path=/docs/ui-spinner--docs); for known progress use\n[Progress](?path=/docs/ui-progress--docs).\n\nProps: every native `<div>` attribute (plus `className`, merged with the default classes); there are no custom props.",
+      "summary": "a placeholder in the shape of content that is loading",
+      "jsDocTags": {
+        "summary": [
+          "a placeholder in the shape of content that is loading"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Skeleton",
+        "exportName": "Skeleton",
+        "filePath": "src/components/ui/skeleton.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

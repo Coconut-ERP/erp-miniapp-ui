@@ -1,0 +1,57 @@
+{
+  "components": {
+    "ui-scroll-area": {
+      "id": "ui-scroll-area",
+      "name": "ScrollArea",
+      "path": "./src/components/ui/scroll-area.stories.tsx",
+      "import": "import { ScrollArea, ScrollBar } from 'erp-miniapp-ui/scroll-area';\nimport { Separator } from 'erp-miniapp-ui/separator';",
+      "stories": {
+        "ui-scroll-area--default": {
+          "id": "ui-scroll-area--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ScrollArea className=\"h-72 w-48 rounded-md border\">\n  <div className=\"p-4\">\n    <h4 className=\"mb-4 text-sm leading-none font-medium\">Tags</h4>\n    <div className=\"text-sm\">v1.2.0-beta.50</div>\n    <Separator className=\"my-2\" />\n    <div className=\"text-sm\">v1.2.0-beta.49</div>\n    <Separator className=\"my-2\" />\n    <div className=\"text-sm\">v1.2.0-beta.48</div>\n    <Separator className=\"my-2\" />\n    <div className=\"text-sm\">v1.2.0-beta.47</div>\n    <Separator className=\"my-2\" />\n    <div className=\"text-sm\">v1.2.0-beta.46</div>\n    <Separator className=\"my-2\" />\n    <div className=\"text-sm\">v1.2.0-beta.45</div>\n    <Separator className=\"my-2\" />\n    <div className=\"text-sm\">v1.2.0-beta.44</div>\n    <Separator className=\"my-2\" />\n    <div className=\"text-sm\">v1.2.0-beta.43</div>\n    <Separator className=\"my-2\" />\n    <div className=\"text-sm\">v1.2.0-beta.42</div>\n    <Separator className=\"my-2\" />\n    <div className=\"text-sm\">v1.2.0-beta.41</div>\n    <Separator className=\"my-2\" />\n    <div className=\"text-sm\">v1.2.0-beta.40</div>\n    <Separator className=\"my-2\" />\n    <div className=\"text-sm\">v1.2.0-beta.39</div>\n  </div>\n</ScrollArea>;",
+          "template": [
+            "const Default = () => <ScrollArea",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"h-72 w-48 rounded-md border\">\n  <div className=\"p-4\">\n    <h4 className=\"mb-4 text-sm leading-none font-medium\">Tags</h4>\n    <div className=\"text-sm\">v1.2.0-beta.50</div>\n    <Separator className=\"my-2\" />\n    <div className=\"text-sm\">v1.2.0-beta.49</div>\n    <Separator className=\"my-2\" />\n    <div className=\"text-sm\">v1.2.0-beta.48</div>\n    <Separator className=\"my-2\" />\n    <div className=\"text-sm\">v1.2.0-beta.47</div>\n    <Separator className=\"my-2\" />\n    <div className=\"text-sm\">v1.2.0-beta.46</div>\n    <Separator className=\"my-2\" />\n    <div className=\"text-sm\">v1.2.0-beta.45</div>\n    <Separator className=\"my-2\" />\n    <div className=\"text-sm\">v1.2.0-beta.44</div>\n    <Separator className=\"my-2\" />\n    <div className=\"text-sm\">v1.2.0-beta.43</div>\n    <Separator className=\"my-2\" />\n    <div className=\"text-sm\">v1.2.0-beta.42</div>\n    <Separator className=\"my-2\" />\n    <div className=\"text-sm\">v1.2.0-beta.41</div>\n    <Separator className=\"my-2\" />\n    <div className=\"text-sm\">v1.2.0-beta.40</div>\n    <Separator className=\"my-2\" />\n    <div className=\"text-sm\">v1.2.0-beta.39</div>\n  </div>\n</ScrollArea>;"
+          ],
+          "description": "A long list in a panel of fixed height, such as tags or a log.",
+          "summary": "for a long list in a panel of fixed height"
+        },
+        "ui-scroll-area--horizontal": {
+          "id": "ui-scroll-area--horizontal",
+          "name": "Horizontal",
+          "snippet": "const Horizontal = () => <ScrollArea className=\"w-96 rounded-md border whitespace-nowrap\">\n  <div className=\"flex w-max gap-4 p-4\">\n    <div className=\"flex h-32 w-40 items-center justify-center rounded-md bg-muted\">\n      Ornella\n    </div>\n    <div className=\"flex h-32 w-40 items-center justify-center rounded-md bg-muted\">\n      Tom\n    </div>\n    <div className=\"flex h-32 w-40 items-center justify-center rounded-md bg-muted\">\n      Vladimir\n    </div>\n    <div className=\"flex h-32 w-40 items-center justify-center rounded-md bg-muted\">\n      Lukas\n    </div>\n  </div>\n  <ScrollBar orientation=\"horizontal\" />\n</ScrollArea>;",
+          "template": [
+            "const Horizontal = () => <ScrollArea",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"w-96 rounded-md border whitespace-nowrap\">\n  <div className=\"flex w-max gap-4 p-4\">\n    <div className=\"flex h-32 w-40 items-center justify-center rounded-md bg-muted\">\n      Ornella\n    </div>\n    <div className=\"flex h-32 w-40 items-center justify-center rounded-md bg-muted\">\n      Tom\n    </div>\n    <div className=\"flex h-32 w-40 items-center justify-center rounded-md bg-muted\">\n      Vladimir\n    </div>\n    <div className=\"flex h-32 w-40 items-center justify-center rounded-md bg-muted\">\n      Lukas\n    </div>\n  </div>\n  <ScrollBar orientation=\"horizontal\" />\n</ScrollArea>;"
+          ],
+          "description": "A row wider than its container, such as a gallery. Add the horizontal `ScrollBar`.",
+          "summary": "for a row wider than its container, such as a gallery"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

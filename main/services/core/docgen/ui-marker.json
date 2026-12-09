@@ -1,0 +1,114 @@
+{
+  "components": {
+    "ui-marker": {
+      "id": "ui-marker",
+      "path": "./src/components/ui/marker.stories.tsx",
+      "name": "Marker",
+      "description": "Marker is a muted inline note or divider label inside a feed or list: a date between chat\nmessages, \"Edited\", \"Earlier\", or \"or\" between sign-in options. Put the text in `MarkerContent`\nand an optional icon in `MarkerIcon` (hidden from screen readers). For a plain line use\n[Separator](?path=/docs/ui-separator--docs); for a message that needs attention use [Alert](?path=/docs/ui-alert--docs).",
+      "summary": "a muted note or labelled divider inside a feed or list",
+      "jsDocTags": {
+        "summary": [
+          "a muted note or labelled divider inside a feed or list"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Marker",
+        "exportName": "Marker",
+        "filePath": "src/components/ui/marker.tsx",
+        "props": {
+          "render": {
+            "name": "render",
+            "required": false,
+            "type": {
+              "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, {}> | undefined"
+            },
+            "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+            "defaultValue": null,
+            "parent": {
+              "name": "UseRenderComponentProps",
+              "fileName": "node_modules/@base-ui/react/use-render/useRender.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@base-ui/react/use-render/useRender.d.mts"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "\"separator\" | \"default\" | \"border\" | null | undefined"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"default\""
+            }
+          }
+        }
+      },
+      "subcomponents": {
+        "MarkerIcon": {
+          "name": "MarkerIcon",
+          "path": "./src/components/ui/marker.tsx",
+          "import": "import { MarkerIcon } from 'erp-miniapp-ui/marker';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "MarkerIcon",
+            "exportName": "MarkerIcon",
+            "filePath": "src/components/ui/marker.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "MarkerContent": {
+          "name": "MarkerContent",
+          "path": "./src/components/ui/marker.tsx",
+          "import": "import { MarkerContent } from 'erp-miniapp-ui/marker';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "MarkerContent",
+            "exportName": "MarkerContent",
+            "filePath": "src/components/ui/marker.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        }
+      },
+      "argTypes": {
+        "render": {
+          "name": "render",
+          "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, {}> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, {}> | undefined"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"separator\" | \"default\" | \"border\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"separator\" | \"default\" | \"border\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

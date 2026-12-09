@@ -1,5 +1,0 @@
-import{n as e}from"./rolldown-runtime-DkW27tQK.js";import{t}from"./jsx-runtime-DeHZSEgm.js";import{i as n,r}from"./react-BH_1_7GR.js";import{a as i,o as a}from"./blocks-BgenbRM4.js";function o(e){let t={code:`code`,h1:`h1`,h2:`h2`,p:`p`,...n(),...e.components};return(0,c.jsxs)(c.Fragment,{children:[(0,c.jsx)(i,{title:`Patterns/Not Found`}),`
-`,(0,c.jsx)(t.h1,{id:`not-found`,children:`Not found`}),`
-`,(0,c.jsx)(t.h2,{id:`strategy`,children:`Strategy`}),`
-`,(0,c.jsxs)(t.p,{children:[(0,c.jsx)(t.code,{children:`NotFoundState`}),` for missing ids / deep links.`]}),`
-`,(0,c.jsx)(t.p,{children:`Link back to the parent list.`})]})}function s(e={}){let{wrapper:t}={...n(),...e.components};return t?(0,c.jsx)(t,{...e,children:(0,c.jsx)(o,{...e})}):o(e)}var c;function l(){return(l=e((()=>{c=t(),r(),a()})))()}l();export{s as default};

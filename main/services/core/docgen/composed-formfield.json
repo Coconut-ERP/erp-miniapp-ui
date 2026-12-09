@@ -1,0 +1,222 @@
+{
+  "components": {
+    "composed-formfield": {
+      "id": "composed-formfield",
+      "path": "./src/components/composed/form-field.stories.tsx",
+      "name": "FormField",
+      "description": "FormField connects one react-hook-form field to the Field layout: it links the label to the\ncontrol with a generated id, shows the help text, and shows the validation error from RHF in\n`FieldError`. Render the control with `render={({ field, id, invalid, describedBy }) => ...}`.\nUse when a form is managed by react-hook-form; for custom layouts use [Field](?path=/docs/ui-field--docs).",
+      "summary": "a react-hook-form field with label, help text and validation error",
+      "jsDocTags": {
+        "summary": [
+          "a react-hook-form field with label, help text and validation error"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "FormField",
+        "exportName": "FormField",
+        "filePath": "src/components/composed/form-field.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Label shown above the control and linked to it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposedFieldProps",
+              "fileName": "src/components/composed/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/shared.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Help text shown below the control.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposedFieldProps",
+              "fileName": "src/components/composed/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/shared.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Classes for the root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposedFieldProps",
+              "fileName": "src/components/composed/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/shared.tsx"
+              }
+            ]
+          },
+          "control": {
+            "name": "control",
+            "required": true,
+            "type": {
+              "name": "Control<{ email: string; }, any, { email: string; }>"
+            },
+            "description": "`control` from `useForm`; types `name` against the form values.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/components/composed/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/form-field.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": true,
+            "type": {
+              "name": "\"email\""
+            },
+            "description": "Path of the form value this field edits.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/components/composed/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/form-field.tsx"
+              }
+            ]
+          },
+          "render": {
+            "name": "render",
+            "required": true,
+            "type": {
+              "name": "(props: FormFieldRenderProps<{ email: string; }, \"email\">) => ReactNode"
+            },
+            "description": "Renders the control with the RHF field props, the id to link the label and the invalid state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/components/composed/form-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/form-field.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Label shown above the control and linked to it.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "Help text shown below the control.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Classes for the root element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "control": {
+          "name": "control",
+          "description": "`control` from `useForm`; types `name` against the form values.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "Control<{ email: string; }, any, { email: string; }>"
+          },
+          "table": {
+            "type": {
+              "summary": "Control<{ email: string; }, any, { email: string; }>"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Path of the form value this field edits.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "\"email\""
+          },
+          "table": {
+            "type": {
+              "summary": "\"email\""
+            }
+          }
+        },
+        "render": {
+          "name": "render",
+          "description": "Renders the control with the RHF field props, the id to link the label and the invalid state.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(props: FormFieldRenderProps<{ email: string; }, \"email\">) => ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "(props: FormFieldRenderProps<{ email: string; }, \"email\">) => ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

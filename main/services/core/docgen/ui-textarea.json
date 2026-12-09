@@ -1,0 +1,23 @@
+{
+  "components": {
+    "ui-textarea": {
+      "id": "ui-textarea",
+      "path": "./src/components/ui/textarea.stories.tsx",
+      "name": "Textarea",
+      "description": "Textarea is a multi-line text control for comments, messages and descriptions. It grows with\nits content (`field-sizing-content`). Label it with [Field](?path=/docs/ui-field--docs).\nFor a single line use [Input](?path=/docs/ui-input--docs); for a send button or toolbar inside\nthe box use `InputGroupTextarea` from [Input Group](?path=/docs/ui-input-group--docs).\n\nProps: every native `<textarea>` attribute (plus `className`, merged with the default classes); there are no custom props.",
+      "summary": "a multi-line text control that grows with its content",
+      "jsDocTags": {
+        "summary": [
+          "a multi-line text control that grows with its content"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Textarea",
+        "exportName": "Textarea",
+        "filePath": "src/components/ui/textarea.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

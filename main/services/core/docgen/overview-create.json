@@ -1,0 +1,17 @@
+{
+  "components": {
+    "overview-create": {
+      "id": "overview-create",
+      "path": "./src/components/overview/overview.stories.tsx",
+      "name": "PreviewExample",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PreviewExample",
+        "exportName": "default",
+        "filePath": "src/components/overview/preview.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

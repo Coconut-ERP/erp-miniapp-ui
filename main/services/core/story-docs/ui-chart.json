@@ -1,0 +1,216 @@
+{
+  "components": {
+    "ui-chart": {
+      "id": "ui-chart",
+      "name": "ChartContainer",
+      "path": "./src/components/ui/chart.stories.tsx",
+      "import": "import {\n  Area,\n  AreaChart,\n  Bar,\n  BarChart,\n  CartesianGrid,\n  Line,\n  LineChart,\n  Pie,\n  PieChart,\n  PolarAngleAxis,\n  PolarGrid,\n  Radar,\n  RadarChart,\n  XAxis,\n} from 'recharts';\nimport { ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent } from 'erp-miniapp-ui/chart';",
+      "stories": {
+        "ui-chart--default": {
+          "id": "ui-chart--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ChartContainer\n  config={{\n    desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n    mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n  }}\n  className=\"h-64 w-full max-w-lg\"\n>\n  <BarChart\n    accessibilityLayer\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n  >\n    <CartesianGrid vertical={false} />\n    <XAxis\n      dataKey=\"month\"\n      tickLine={false}\n      axisLine={false}\n      tickFormatter={(value) => value.slice(0, 3)}\n    />\n    <ChartTooltip content={<ChartTooltipContent />} />\n    <Bar dataKey=\"desktop\" fill=\"var(--color-desktop)\" radius={4} />\n    <Bar dataKey=\"mobile\" fill=\"var(--color-mobile)\" radius={4} />\n  </BarChart>\n</ChartContainer>;",
+          "template": [
+            "const Default = () => <ChartContainer",
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n  config={{\n    desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n    mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n  }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "config",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n  className=\"h-64 w-full max-w-lg\"\n>\n  <BarChart\n    accessibilityLayer\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n  >\n    <CartesianGrid vertical={false} />\n    <XAxis\n      dataKey=\"month\"\n      tickLine={false}\n      axisLine={false}\n      tickFormatter={(value) => value.slice(0, 3)}\n    />\n    <ChartTooltip content={<ChartTooltipContent />} />\n    <Bar dataKey=\"desktop\" fill=\"var(--color-desktop)\" radius={4} />\n    <Bar dataKey=\"mobile\" fill=\"var(--color-mobile)\" radius={4} />\n  </BarChart>\n</ChartContainer>;"
+          ],
+          "description": "Compare amounts across categories, such as visitors per month on two devices.",
+          "summary": "to compare amounts across categories; the default is a grouped bar chart"
+        },
+        "ui-chart--line-story": {
+          "id": "ui-chart--line-story",
+          "name": "Line",
+          "snippet": "const LineStory = () => <ChartContainer\n  config={{\n    users: { label: \"Active users\", color: \"var(--chart-1)\" },\n  }}\n  className=\"h-64 w-full max-w-lg\"\n>\n  <LineChart\n    accessibilityLayer\n    data={[\n      { day: \"Mon\", users: 1240 },\n      { day: \"Tue\", users: 1380 },\n      { day: \"Wed\", users: 1310 },\n      { day: \"Thu\", users: 1520 },\n      { day: \"Fri\", users: 1610 },\n      { day: \"Sat\", users: 990 },\n      { day: \"Sun\", users: 870 },\n    ]}\n    margin={{ left: 12, right: 12 }}\n  >\n    <CartesianGrid vertical={false} />\n    <XAxis dataKey=\"day\" tickLine={false} axisLine={false} />\n    <ChartTooltip content={<ChartTooltipContent hideLabel />} />\n    <Line\n      dataKey=\"users\"\n      type=\"monotone\"\n      stroke=\"var(--color-users)\"\n      strokeWidth={2}\n      dot={false}\n    />\n  </LineChart>\n</ChartContainer>;",
+          "template": [
+            "const LineStory = () => <ChartContainer",
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n  config={{\n    users: { label: \"Active users\", color: \"var(--chart-1)\" },\n  }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "config",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n  className=\"h-64 w-full max-w-lg\"\n>\n  <LineChart\n    accessibilityLayer\n    data={[\n      { day: \"Mon\", users: 1240 },\n      { day: \"Tue\", users: 1380 },\n      { day: \"Wed\", users: 1310 },\n      { day: \"Thu\", users: 1520 },\n      { day: \"Fri\", users: 1610 },\n      { day: \"Sat\", users: 990 },\n      { day: \"Sun\", users: 870 },\n    ]}\n    margin={{ left: 12, right: 12 }}\n  >\n    <CartesianGrid vertical={false} />\n    <XAxis dataKey=\"day\" tickLine={false} axisLine={false} />\n    <ChartTooltip content={<ChartTooltipContent hideLabel />} />\n    <Line\n      dataKey=\"users\"\n      type=\"monotone\"\n      stroke=\"var(--color-users)\"\n      strokeWidth={2}\n      dot={false}\n    />\n  </LineChart>\n</ChartContainer>;"
+          ],
+          "description": "Show a trend over time, such as daily active users.",
+          "summary": "to show a trend over time, such as daily active users"
+        },
+        "ui-chart--area-story": {
+          "id": "ui-chart--area-story",
+          "name": "Area",
+          "snippet": "const AreaStory = () => <ChartContainer\n  config={{\n    organic: { label: \"Organic\", color: \"var(--chart-1)\" },\n    paid: { label: \"Paid\", color: \"var(--chart-2)\" },\n  }}\n  className=\"h-64 w-full max-w-lg\"\n>\n  <AreaChart\n    accessibilityLayer\n    data={[\n      { month: \"Jan\", organic: 420, paid: 180 },\n      { month: \"Feb\", organic: 460, paid: 210 },\n      { month: \"Mar\", organic: 510, paid: 260 },\n      { month: \"Apr\", organic: 490, paid: 300 },\n      { month: \"May\", organic: 580, paid: 280 },\n      { month: \"Jun\", organic: 640, paid: 320 },\n    ]}\n    margin={{ left: 12, right: 12 }}\n  >\n    <CartesianGrid vertical={false} />\n    <XAxis dataKey=\"month\" tickLine={false} axisLine={false} />\n    <ChartTooltip content={<ChartTooltipContent indicator=\"dot\" />} />\n    <Area\n      dataKey=\"paid\"\n      type=\"natural\"\n      stackId=\"a\"\n      fill=\"var(--color-paid)\"\n      fillOpacity={0.4}\n      stroke=\"var(--color-paid)\"\n    />\n    <Area\n      dataKey=\"organic\"\n      type=\"natural\"\n      stackId=\"a\"\n      fill=\"var(--color-organic)\"\n      fillOpacity={0.4}\n      stroke=\"var(--color-organic)\"\n    />\n    <ChartLegend content={<ChartLegendContent />} />\n  </AreaChart>\n</ChartContainer>;",
+          "template": [
+            "const AreaStory = () => <ChartContainer",
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n  config={{\n    organic: { label: \"Organic\", color: \"var(--chart-1)\" },\n    paid: { label: \"Paid\", color: \"var(--chart-2)\" },\n  }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "config",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n  className=\"h-64 w-full max-w-lg\"\n>\n  <AreaChart\n    accessibilityLayer\n    data={[\n      { month: \"Jan\", organic: 420, paid: 180 },\n      { month: \"Feb\", organic: 460, paid: 210 },\n      { month: \"Mar\", organic: 510, paid: 260 },\n      { month: \"Apr\", organic: 490, paid: 300 },\n      { month: \"May\", organic: 580, paid: 280 },\n      { month: \"Jun\", organic: 640, paid: 320 },\n    ]}\n    margin={{ left: 12, right: 12 }}\n  >\n    <CartesianGrid vertical={false} />\n    <XAxis dataKey=\"month\" tickLine={false} axisLine={false} />\n    <ChartTooltip content={<ChartTooltipContent indicator=\"dot\" />} />\n    <Area\n      dataKey=\"paid\"\n      type=\"natural\"\n      stackId=\"a\"\n      fill=\"var(--color-paid)\"\n      fillOpacity={0.4}\n      stroke=\"var(--color-paid)\"\n    />\n    <Area\n      dataKey=\"organic\"\n      type=\"natural\"\n      stackId=\"a\"\n      fill=\"var(--color-organic)\"\n      fillOpacity={0.4}\n      stroke=\"var(--color-organic)\"\n    />\n    <ChartLegend content={<ChartLegendContent />} />\n  </AreaChart>\n</ChartContainer>;"
+          ],
+          "description": "Show how parts add up to a total over time, with a legend to name the stacked series.",
+          "summary": "to show how parts add up to a total over time"
+        },
+        "ui-chart--pie-story": {
+          "id": "ui-chart--pie-story",
+          "name": "Pie",
+          "snippet": "const PieStory = () => <ChartContainer\n  config={{\n    visitors: { label: \"Visitors\" },\n    chrome: { label: \"Chrome\", color: \"var(--chart-1)\" },\n    safari: { label: \"Safari\", color: \"var(--chart-2)\" },\n    firefox: { label: \"Firefox\", color: \"var(--chart-3)\" },\n    other: { label: \"Other\", color: \"var(--chart-4)\" },\n  }}\n  className=\"aspect-square h-64\"\n>\n  <PieChart>\n    <ChartTooltip\n      content={<ChartTooltipContent nameKey=\"browser\" hideLabel />}\n    />\n    <Pie\n      data={[\n        { browser: \"chrome\", visitors: 275, fill: \"var(--color-chrome)\" },\n        { browser: \"safari\", visitors: 200, fill: \"var(--color-safari)\" },\n        { browser: \"firefox\", visitors: 187, fill: \"var(--color-firefox)\" },\n        { browser: \"other\", visitors: 90, fill: \"var(--color-other)\" },\n      ]}\n      dataKey=\"visitors\"\n      nameKey=\"browser\"\n      innerRadius={60}\n    />\n    <ChartLegend content={<ChartLegendContent nameKey=\"browser\" />} />\n  </PieChart>\n</ChartContainer>;",
+          "template": [
+            "const PieStory = () => <ChartContainer",
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n  config={{\n    visitors: { label: \"Visitors\" },\n    chrome: { label: \"Chrome\", color: \"var(--chart-1)\" },\n    safari: { label: \"Safari\", color: \"var(--chart-2)\" },\n    firefox: { label: \"Firefox\", color: \"var(--chart-3)\" },\n    other: { label: \"Other\", color: \"var(--chart-4)\" },\n  }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "config",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n  className=\"aspect-square h-64\"\n>\n  <PieChart>\n    <ChartTooltip\n      content={<ChartTooltipContent nameKey=\"browser\" hideLabel />}\n    />\n    <Pie\n      data={[\n        { browser: \"chrome\", visitors: 275, fill: \"var(--color-chrome)\" },\n        { browser: \"safari\", visitors: 200, fill: \"var(--color-safari)\" },\n        { browser: \"firefox\", visitors: 187, fill: \"var(--color-firefox)\" },\n        { browser: \"other\", visitors: 90, fill: \"var(--color-other)\" },\n      ]}\n      dataKey=\"visitors\"\n      nameKey=\"browser\"\n      innerRadius={60}\n    />\n    <ChartLegend content={<ChartLegendContent nameKey=\"browser\" />} />\n  </PieChart>\n</ChartContainer>;"
+          ],
+          "description": "Show shares of a whole with a few slices. Key each slice's config by the value of `nameKey` and set\n`fill` per row.",
+          "summary": "to show the shares of a whole with a few slices"
+        },
+        "ui-chart--radar-story": {
+          "id": "ui-chart--radar-story",
+          "name": "Radar",
+          "snippet": "const RadarStory = () => <ChartContainer\n  config={{\n    score: { label: \"Score\", color: \"var(--chart-1)\" },\n  }}\n  className=\"aspect-square h-64\"\n>\n  <RadarChart\n    data={[\n      { skill: \"Speed\", score: 80 },\n      { skill: \"Quality\", score: 92 },\n      { skill: \"Docs\", score: 64 },\n      { skill: \"Tests\", score: 71 },\n      { skill: \"Support\", score: 88 },\n    ]}\n  >\n    <ChartTooltip content={<ChartTooltipContent />} />\n    <PolarGrid />\n    <PolarAngleAxis dataKey=\"skill\" />\n    <Radar dataKey=\"score\" fill=\"var(--color-score)\" fillOpacity={0.6} />\n  </RadarChart>\n</ChartContainer>;",
+          "template": [
+            "const RadarStory = () => <ChartContainer",
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n  config={{\n    score: { label: \"Score\", color: \"var(--chart-1)\" },\n  }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "config",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n  className=\"aspect-square h-64\"\n>\n  <RadarChart\n    data={[\n      { skill: \"Speed\", score: 80 },\n      { skill: \"Quality\", score: 92 },\n      { skill: \"Docs\", score: 64 },\n      { skill: \"Tests\", score: 71 },\n      { skill: \"Support\", score: 88 },\n    ]}\n  >\n    <ChartTooltip content={<ChartTooltipContent />} />\n    <PolarGrid />\n    <PolarAngleAxis dataKey=\"skill\" />\n    <Radar dataKey=\"score\" fill=\"var(--color-score)\" fillOpacity={0.6} />\n  </RadarChart>\n</ChartContainer>;"
+          ],
+          "description": "Compare several metrics of one subject at a glance, such as skill scores.",
+          "summary": "to compare several metrics of one subject, such as skill scores"
+        },
+        "ui-chart--tooltip-indicator": {
+          "id": "ui-chart--tooltip-indicator",
+          "name": "Tooltip Indicator",
+          "snippet": "const TooltipIndicator = () => <ChartContainer\n  config={{\n    desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n    mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n  }}\n  className=\"h-64 w-full max-w-lg\"\n>\n  <BarChart\n    accessibilityLayer\n    data={[\n      { month: \"Jan\", desktop: 186, mobile: 80 },\n      { month: \"Feb\", desktop: 305, mobile: 200 },\n      { month: \"Mar\", desktop: 237, mobile: 120 },\n    ]}\n  >\n    <XAxis dataKey=\"month\" tickLine={false} axisLine={false} />\n    <ChartTooltip\n      defaultIndex={1}\n      content={<ChartTooltipContent indicator=\"line\" />}\n    />\n    <Bar dataKey=\"desktop\" fill=\"var(--color-desktop)\" radius={4} />\n    <Bar dataKey=\"mobile\" fill=\"var(--color-mobile)\" radius={4} />\n  </BarChart>\n</ChartContainer>;",
+          "template": [
+            "const TooltipIndicator = () => <ChartContainer",
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n  config={{\n    desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n    mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n  }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "config",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n  className=\"h-64 w-full max-w-lg\"\n>\n  <BarChart\n    accessibilityLayer\n    data={[\n      { month: \"Jan\", desktop: 186, mobile: 80 },\n      { month: \"Feb\", desktop: 305, mobile: 200 },\n      { month: \"Mar\", desktop: 237, mobile: 120 },\n    ]}\n  >\n    <XAxis dataKey=\"month\" tickLine={false} axisLine={false} />\n    <ChartTooltip\n      defaultIndex={1}\n      content={<ChartTooltipContent indicator=\"line\" />}\n    />\n    <Bar dataKey=\"desktop\" fill=\"var(--color-desktop)\" radius={4} />\n    <Bar dataKey=\"mobile\" fill=\"var(--color-mobile)\" radius={4} />\n  </BarChart>\n</ChartContainer>;"
+          ],
+          "description": "`indicator=\"line\"` or `\"dashed\"` on `ChartTooltipContent` changes the series marker; here the\ntooltip is pinned open with `defaultIndex` to show it without hovering.",
+          "summary": "to change how the tooltip marks each series"
+        },
+        "ui-chart--theme-colors": {
+          "id": "ui-chart--theme-colors",
+          "name": "Theme Colors",
+          "snippet": "const ThemeColors = () => <ChartContainer\n  config={{\n    revenue: {\n      label: \"Revenue\",\n      theme: { light: \"#2563eb\", dark: \"#60a5fa\" },\n    },\n  }}\n  className=\"h-64 w-full max-w-lg\"\n>\n  <BarChart\n    accessibilityLayer\n    data={[\n      { quarter: \"Q1\", revenue: 12000 },\n      { quarter: \"Q2\", revenue: 15500 },\n      { quarter: \"Q3\", revenue: 14200 },\n      { quarter: \"Q4\", revenue: 18900 },\n    ]}\n  >\n    <XAxis dataKey=\"quarter\" tickLine={false} axisLine={false} />\n    <Bar dataKey=\"revenue\" fill=\"var(--color-revenue)\" radius={4} />\n  </BarChart>\n</ChartContainer>;",
+          "template": [
+            "const ThemeColors = () => <ChartContainer",
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n  config={{\n    revenue: {\n      label: \"Revenue\",\n      theme: { light: \"#2563eb\", dark: \"#60a5fa\" },\n    },\n  }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "config",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n  className=\"h-64 w-full max-w-lg\"\n>\n  <BarChart\n    accessibilityLayer\n    data={[\n      { quarter: \"Q1\", revenue: 12000 },\n      { quarter: \"Q2\", revenue: 15500 },\n      { quarter: \"Q3\", revenue: 14200 },\n      { quarter: \"Q4\", revenue: 18900 },\n    ]}\n  >\n    <XAxis dataKey=\"quarter\" tickLine={false} axisLine={false} />\n    <Bar dataKey=\"revenue\" fill=\"var(--color-revenue)\" radius={4} />\n  </BarChart>\n</ChartContainer>;"
+          ],
+          "description": "`theme` instead of `color` sets a separate color for light and dark mode when a token does not fit.",
+          "summary": "when a series needs its own color in light and dark mode"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,897 @@
+{
+  "components": {
+    "ui-tabs": {
+      "id": "ui-tabs",
+      "path": "./src/components/ui/tabs.stories.tsx",
+      "name": "Tabs",
+      "description": "Tabs switch between views of related content in the same place, such as Account and Password\nsettings or Preview and Code. Only one panel shows at a time; arrow keys move between tabs. For\nnavigating to another page use [Navigation Menu](?path=/docs/ui-navigation-menu--docs); for sections a\nuser may open several at once use [Accordion](?path=/docs/ui-accordion--docs); for a value in a form\nuse [Toggle Group](?path=/docs/ui-toggle-group--docs).",
+      "summary": "switches between views of related content in one place",
+      "jsDocTags": {
+        "summary": [
+          "switches between views of related content in one place"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Tabs",
+        "exportName": "Tabs",
+        "filePath": "src/components/ui/tabs.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "any"
+            },
+            "description": "The value of the currently active `Tab`. Use when the component is controlled.\nWhen the value is `null`, no Tab will be active.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabsRootProps",
+              "fileName": "node_modules/@base-ui/react/tabs/root/TabsRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TabsRootProps",
+                "fileName": "node_modules/@base-ui/react/tabs/root/TabsRoot.d.mts"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "any"
+            },
+            "description": "The default value. Use when the component is not controlled.\nWhen the value is `null`, no Tab will be active.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "TabsRootProps",
+              "fileName": "node_modules/@base-ui/react/tabs/root/TabsRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TabsRootProps",
+                "fileName": "node_modules/@base-ui/react/tabs/root/TabsRoot.d.mts"
+              }
+            ]
+          },
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"horizontal\" | \"vertical\"",
+              "value": [
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"vertical\""
+                }
+              ]
+            },
+            "description": "The component orientation (layout flow direction).",
+            "defaultValue": {
+              "value": "\"horizontal\""
+            },
+            "parent": {
+              "name": "TabsRootProps",
+              "fileName": "node_modules/@base-ui/react/tabs/root/TabsRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TabsRootProps",
+                "fileName": "node_modules/@base-ui/react/tabs/root/TabsRoot.d.mts"
+              }
+            ]
+          },
+          "onValueChange": {
+            "name": "onValueChange",
+            "required": false,
+            "type": {
+              "name": "(value: any, eventDetails: TabsRootChangeEventDetails) => void"
+            },
+            "description": "Callback invoked when new value is being set.\n\nThe event `reason` is `'none'` for user-initiated changes, such as a click\nor keyboard navigation; `'initial'` for the first automatic selection or\nfallback in uncontrolled roots when `defaultValue` is omitted or\n`undefined`, including when the implicit initial value is disabled or\nmissing; `'disabled'` for automatic fallback when the selected tab becomes\ndisabled in uncontrolled roots; or `'missing'` for automatic fallback when\nthe selected tab is removed, or when an explicit `defaultValue` never\nmatches a mounted tab in uncontrolled roots.\n\nFor automatic changes, the selected value can be `null` when no enabled Tab\nis available as a fallback.\n\nAutomatic changes cannot be canceled; calling `eventDetails.cancel()` for\n`'initial'`, `'disabled'`, or `'missing'` has no effect.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabsRootProps",
+              "fileName": "node_modules/@base-ui/react/tabs/root/TabsRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TabsRootProps",
+                "fileName": "node_modules/@base-ui/react/tabs/root/TabsRoot.d.mts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string | ((state: TabsRootState) => string | undefined) | undefined"
+            },
+            "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "render": {
+            "name": "render",
+            "required": false,
+            "type": {
+              "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, TabsRootState> | undefined"
+            },
+            "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties | ((state: TabsRootState) => CSSProperties | undefined) | undefined"
+            },
+            "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "TabsList": {
+          "name": "TabsList",
+          "path": "./src/components/ui/tabs.tsx",
+          "import": "import { TabsList } from 'erp-miniapp-ui/tabs';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "TabsList",
+            "exportName": "TabsList",
+            "filePath": "src/components/ui/tabs.tsx",
+            "props": {
+              "activateOnFocus": {
+                "name": "activateOnFocus",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether to automatically change the active tab on arrow key focus.\nOtherwise, tabs will be activated using <kbd>Enter</kbd> or <kbd>Space</kbd> key press.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "TabsListProps",
+                  "fileName": "node_modules/@base-ui/react/tabs/list/TabsList.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TabsListProps",
+                    "fileName": "node_modules/@base-ui/react/tabs/list/TabsList.d.mts"
+                  }
+                ]
+              },
+              "loopFocus": {
+                "name": "loopFocus",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether to loop keyboard focus back to the first item\nwhen the end of the list is reached while using the arrow keys.",
+                "defaultValue": {
+                  "value": "true"
+                },
+                "parent": {
+                  "name": "TabsListProps",
+                  "fileName": "node_modules/@base-ui/react/tabs/list/TabsList.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TabsListProps",
+                    "fileName": "node_modules/@base-ui/react/tabs/list/TabsList.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: TabsListState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, TabsListState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: TabsListState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "variant": {
+                "name": "variant",
+                "required": false,
+                "type": {
+                  "name": "\"line\" | \"default\" | null | undefined"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"default\""
+                }
+              }
+            }
+          },
+          "argTypes": {
+            "activateOnFocus": {
+              "name": "activateOnFocus",
+              "description": "Whether to automatically change the active tab on arrow key focus.\nOtherwise, tabs will be activated using <kbd>Enter</kbd> or <kbd>Space</kbd> key press.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "loopFocus": {
+              "name": "loopFocus",
+              "description": "Whether to loop keyboard focus back to the first item\nwhen the end of the list is reached while using the arrow keys.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "true"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: TabsListState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: TabsListState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, TabsListState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, TabsListState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: TabsListState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: TabsListState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            },
+            "variant": {
+              "name": "variant",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "\"line\" | \"default\" | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "\"line\" | \"default\" | null | undefined"
+                },
+                "defaultValue": {
+                  "summary": "\"default\""
+                }
+              }
+            }
+          }
+        },
+        "TabsTrigger": {
+          "name": "TabsTrigger",
+          "path": "./src/components/ui/tabs.tsx",
+          "import": "import { TabsTrigger } from 'erp-miniapp-ui/tabs';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "TabsTrigger",
+            "exportName": "TabsTrigger",
+            "filePath": "src/components/ui/tabs.tsx",
+            "props": {
+              "value": {
+                "name": "value",
+                "required": true,
+                "type": {
+                  "name": "any"
+                },
+                "description": "The value of the Tab.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TabsTabProps",
+                  "fileName": "node_modules/@base-ui/react/tabs/tab/TabsTab.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TabsTabProps",
+                    "fileName": "node_modules/@base-ui/react/tabs/tab/TabsTab.d.mts"
+                  }
+                ]
+              },
+              "disabled": {
+                "name": "disabled",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the Tab is disabled.\n\nIf a first Tab on a `<Tabs.List>` is disabled, it won't initially be selected.\nInstead, the next enabled Tab will be selected.\nHowever, it does not work like this during server-side rendering, as it is not known\nduring pre-rendering which Tabs are disabled.\nTo work around it, ensure that `defaultValue` or `value` on `<Tabs.Root>` is set to an enabled Tab's value.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TabsTabProps",
+                  "fileName": "node_modules/@base-ui/react/tabs/tab/TabsTab.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TabsTabProps",
+                    "fileName": "node_modules/@base-ui/react/tabs/tab/TabsTab.d.mts"
+                  }
+                ]
+              },
+              "nativeButton": {
+                "name": "nativeButton",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `false` if the rendered element is not a button (for example, `<div>`).",
+                "defaultValue": {
+                  "value": "true"
+                },
+                "parent": {
+                  "name": "NativeButtonProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "NativeButtonProps",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: TabsTabState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, TabsTabState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: TabsTabState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "value": {
+              "name": "value",
+              "description": "The value of the Tab.",
+              "type": {
+                "required": true,
+                "name": "other",
+                "value": "any"
+              },
+              "table": {
+                "type": {
+                  "summary": "any"
+                }
+              }
+            },
+            "disabled": {
+              "name": "disabled",
+              "description": "Whether the Tab is disabled.\n\nIf a first Tab on a `<Tabs.List>` is disabled, it won't initially be selected.\nInstead, the next enabled Tab will be selected.\nHowever, it does not work like this during server-side rendering, as it is not known\nduring pre-rendering which Tabs are disabled.\nTo work around it, ensure that `defaultValue` or `value` on `<Tabs.Root>` is set to an enabled Tab's value.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "nativeButton": {
+              "name": "nativeButton",
+              "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `false` if the rendered element is not a button (for example, `<div>`).",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "true"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: TabsTabState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: TabsTabState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, TabsTabState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, TabsTabState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: TabsTabState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: TabsTabState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "TabsContent": {
+          "name": "TabsContent",
+          "path": "./src/components/ui/tabs.tsx",
+          "import": "import { TabsContent } from 'erp-miniapp-ui/tabs';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "TabsContent",
+            "exportName": "TabsContent",
+            "filePath": "src/components/ui/tabs.tsx",
+            "props": {
+              "value": {
+                "name": "value",
+                "required": true,
+                "type": {
+                  "name": "any"
+                },
+                "description": "The value of the TabPanel. It will be shown when the Tab with the corresponding value is active.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TabsPanelProps",
+                  "fileName": "node_modules/@base-ui/react/tabs/panel/TabsPanel.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TabsPanelProps",
+                    "fileName": "node_modules/@base-ui/react/tabs/panel/TabsPanel.d.mts"
+                  }
+                ]
+              },
+              "keepMounted": {
+                "name": "keepMounted",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether to keep the HTML element in the DOM while the panel is hidden.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "TabsPanelProps",
+                  "fileName": "node_modules/@base-ui/react/tabs/panel/TabsPanel.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TabsPanelProps",
+                    "fileName": "node_modules/@base-ui/react/tabs/panel/TabsPanel.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: TabsPanelState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, TabsPanelState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: TabsPanelState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "value": {
+              "name": "value",
+              "description": "The value of the TabPanel. It will be shown when the Tab with the corresponding value is active.",
+              "type": {
+                "required": true,
+                "name": "other",
+                "value": "any"
+              },
+              "table": {
+                "type": {
+                  "summary": "any"
+                }
+              }
+            },
+            "keepMounted": {
+              "name": "keepMounted",
+              "description": "Whether to keep the HTML element in the DOM while the panel is hidden.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: TabsPanelState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: TabsPanelState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, TabsPanelState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, TabsPanelState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: TabsPanelState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: TabsPanelState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "The value of the currently active `Tab`. Use when the component is controlled.\nWhen the value is `null`, no Tab will be active.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "any"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The default value. Use when the component is not controlled.\nWhen the value is `null`, no Tab will be active.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "any"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "orientation": {
+          "name": "orientation",
+          "description": "The component orientation (layout flow direction).",
+          "type": {
+            "required": false,
+            "raw": "\"horizontal\" | \"vertical\"",
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"horizontal\" | \"vertical\""
+            },
+            "defaultValue": {
+              "summary": "\"horizontal\""
+            }
+          }
+        },
+        "onValueChange": {
+          "name": "onValueChange",
+          "description": "Callback invoked when new value is being set.\n\nThe event `reason` is `'none'` for user-initiated changes, such as a click\nor keyboard navigation; `'initial'` for the first automatic selection or\nfallback in uncontrolled roots when `defaultValue` is omitted or\n`undefined`, including when the implicit initial value is disabled or\nmissing; `'disabled'` for automatic fallback when the selected tab becomes\ndisabled in uncontrolled roots; or `'missing'` for automatic fallback when\nthe selected tab is removed, or when an explicit `defaultValue` never\nmatches a mounted tab in uncontrolled roots.\n\nFor automatic changes, the selected value can be `null` when no enabled Tab\nis available as a fallback.\n\nAutomatic changes cannot be canceled; calling `eventDetails.cancel()` for\n`'initial'`, `'disabled'`, or `'missing'` has no effect.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: any, eventDetails: TabsRootChangeEventDetails) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: any, eventDetails: TabsRootChangeEventDetails) => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | ((state: TabsRootState) => string | undefined) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | ((state: TabsRootState) => string | undefined) | undefined"
+            }
+          }
+        },
+        "render": {
+          "name": "render",
+          "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, TabsRootState> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, TabsRootState> | undefined"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties | ((state: TabsRootState) => CSSProperties | undefined) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties | ((state: TabsRootState) => CSSProperties | undefined) | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

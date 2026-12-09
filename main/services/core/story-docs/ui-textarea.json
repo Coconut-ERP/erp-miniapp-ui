@@ -1,0 +1,53 @@
+{
+  "components": {
+    "ui-textarea": {
+      "id": "ui-textarea",
+      "name": "Textarea",
+      "path": "./src/components/ui/textarea.stories.tsx",
+      "import": "import { Field, FieldDescription, FieldError, FieldLabel } from 'erp-miniapp-ui/field';\nimport { Textarea } from 'erp-miniapp-ui/textarea';",
+      "stories": {
+        "ui-textarea--default": {
+          "id": "ui-textarea--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Field className=\"w-80\">\n    <FieldLabel htmlFor=\"textarea-default-comment\">Comment</FieldLabel>\n    <Textarea id=\"textarea-default-comment\" placeholder=\"Write a comment…\" />\n  </Field>\n);",
+          "template": [
+            "const Default = () => (\n  <Field className=\"w-80\">\n    <FieldLabel htmlFor=\"textarea-default-comment\">Comment</FieldLabel>\n    <Textarea id=\"textarea-default-comment\" placeholder=\"Write a comment…\" />\n  </Field>\n);"
+          ],
+          "description": "Free-form text of more than one line, such as a comment.",
+          "summary": "for free-form text of more than one line, such as a comment"
+        },
+        "ui-textarea--with-description": {
+          "id": "ui-textarea--with-description",
+          "name": "With Description",
+          "snippet": "const WithDescription = () => (\n  <Field className=\"w-80\">\n    <FieldLabel htmlFor=\"textarea-description-bio\">Bio</FieldLabel>\n    <Textarea\n      id=\"textarea-description-bio\"\n      placeholder=\"Tell us about yourself\"\n      aria-describedby=\"textarea-description-bio-help\"\n    />\n    <FieldDescription id=\"textarea-description-bio-help\">\n      Shown on your public profile. Max 160 characters.\n    </FieldDescription>\n  </Field>\n);",
+          "template": [
+            "const WithDescription = () => (\n  <Field className=\"w-80\">\n    <FieldLabel htmlFor=\"textarea-description-bio\">Bio</FieldLabel>\n    <Textarea\n      id=\"textarea-description-bio\"\n      placeholder=\"Tell us about yourself\"\n      aria-describedby=\"textarea-description-bio-help\"\n    />\n    <FieldDescription id=\"textarea-description-bio-help\">\n      Shown on your public profile. Max 160 characters.\n    </FieldDescription>\n  </Field>\n);"
+          ],
+          "description": "A description tells the user what to write and where it will appear.",
+          "summary": "to tell users what to write and where it will appear"
+        },
+        "ui-textarea--invalid": {
+          "id": "ui-textarea--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => (\n  <Field className=\"w-80\" data-invalid>\n    <FieldLabel htmlFor=\"textarea-invalid-reason\">Reason</FieldLabel>\n    <Textarea\n      id=\"textarea-invalid-reason\"\n      aria-invalid\n      aria-describedby=\"textarea-invalid-reason-error\"\n    />\n    <FieldError id=\"textarea-invalid-reason-error\">\n      Tell us why you are leaving.\n    </FieldError>\n  </Field>\n);",
+          "template": [
+            "const Invalid = () => (\n  <Field className=\"w-80\" data-invalid>\n    <FieldLabel htmlFor=\"textarea-invalid-reason\">Reason</FieldLabel>\n    <Textarea\n      id=\"textarea-invalid-reason\"\n      aria-invalid\n      aria-describedby=\"textarea-invalid-reason-error\"\n    />\n    <FieldError id=\"textarea-invalid-reason-error\">\n      Tell us why you are leaving.\n    </FieldError>\n  </Field>\n);"
+          ],
+          "description": "After validation fails, set `aria-invalid` and show the reason in a `FieldError`.",
+          "summary": "when the text fails validation and users must fix it"
+        },
+        "ui-textarea--disabled": {
+          "id": "ui-textarea--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Field className=\"w-80\" data-disabled>\n    <FieldLabel htmlFor=\"textarea-disabled-notes\">Notes</FieldLabel>\n    <Textarea\n      id=\"textarea-disabled-notes\"\n      defaultValue=\"Submitted for review.\"\n      disabled\n    />\n  </Field>\n);",
+          "template": [
+            "const Disabled = () => (\n  <Field className=\"w-80\" data-disabled>\n    <FieldLabel htmlFor=\"textarea-disabled-notes\">Notes</FieldLabel>\n    <Textarea\n      id=\"textarea-disabled-notes\"\n      defaultValue=\"Submitted for review.\"\n      disabled\n    />\n  </Field>\n);"
+          ],
+          "description": "Text that cannot be edited right now, for example while a submission is being reviewed.",
+          "summary": "when the text is locked, such as while it is being reviewed"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

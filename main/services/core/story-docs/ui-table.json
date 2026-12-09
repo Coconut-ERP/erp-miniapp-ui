@@ -1,0 +1,97 @@
+{
+  "components": {
+    "ui-table": {
+      "id": "ui-table",
+      "name": "Table",
+      "path": "./src/components/ui/table.stories.tsx",
+      "import": "import { Badge } from 'erp-miniapp-ui/badge';\nimport { Checkbox } from 'erp-miniapp-ui/checkbox';\nimport { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow } from 'erp-miniapp-ui/table';",
+      "stories": {
+        "ui-table--default": {
+          "id": "ui-table--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Table>\n  <TableCaption>Recent invoices</TableCaption>\n  <TableHeader>\n    <TableRow>\n      <TableHead>Invoice</TableHead>\n      <TableHead>Status</TableHead>\n      <TableHead>Method</TableHead>\n      <TableHead className=\"text-right\">Amount</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow>\n      <TableCell className=\"font-medium\">INV001</TableCell>\n      <TableCell>Paid</TableCell>\n      <TableCell>Credit card</TableCell>\n      <TableCell className=\"text-right\">$250.00</TableCell>\n    </TableRow>\n    <TableRow>\n      <TableCell className=\"font-medium\">INV002</TableCell>\n      <TableCell>Pending</TableCell>\n      <TableCell>PayPal</TableCell>\n      <TableCell className=\"text-right\">$150.00</TableCell>\n    </TableRow>\n    <TableRow>\n      <TableCell className=\"font-medium\">INV003</TableCell>\n      <TableCell>Unpaid</TableCell>\n      <TableCell>Bank transfer</TableCell>\n      <TableCell className=\"text-right\">$350.00</TableCell>\n    </TableRow>\n  </TableBody>\n</Table>;",
+          "template": [
+            "const Default = () => <Table",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <TableCaption>Recent invoices</TableCaption>\n  <TableHeader>\n    <TableRow>\n      <TableHead>Invoice</TableHead>\n      <TableHead>Status</TableHead>\n      <TableHead>Method</TableHead>\n      <TableHead className=\"text-right\">Amount</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow>\n      <TableCell className=\"font-medium\">INV001</TableCell>\n      <TableCell>Paid</TableCell>\n      <TableCell>Credit card</TableCell>\n      <TableCell className=\"text-right\">$250.00</TableCell>\n    </TableRow>\n    <TableRow>\n      <TableCell className=\"font-medium\">INV002</TableCell>\n      <TableCell>Pending</TableCell>\n      <TableCell>PayPal</TableCell>\n      <TableCell className=\"text-right\">$150.00</TableCell>\n    </TableRow>\n    <TableRow>\n      <TableCell className=\"font-medium\">INV003</TableCell>\n      <TableCell>Unpaid</TableCell>\n      <TableCell>Bank transfer</TableCell>\n      <TableCell className=\"text-right\">$350.00</TableCell>\n    </TableRow>\n  </TableBody>\n</Table>;"
+          ],
+          "description": "Records with a header row and a caption that names the table for screen readers.",
+          "summary": "to show records that users compare across columns"
+        },
+        "ui-table--with-footer": {
+          "id": "ui-table--with-footer",
+          "name": "With Footer",
+          "snippet": "const WithFooter = () => <Table>\n  <TableHeader>\n    <TableRow>\n      <TableHead>Item</TableHead>\n      <TableHead className=\"text-right\">Qty</TableHead>\n      <TableHead className=\"text-right\">Price</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow>\n      <TableCell>Pro plan (monthly)</TableCell>\n      <TableCell className=\"text-right\">3</TableCell>\n      <TableCell className=\"text-right\">$60.00</TableCell>\n    </TableRow>\n    <TableRow>\n      <TableCell>Extra storage 100 GB</TableCell>\n      <TableCell className=\"text-right\">1</TableCell>\n      <TableCell className=\"text-right\">$5.00</TableCell>\n    </TableRow>\n  </TableBody>\n  <TableFooter>\n    <TableRow>\n      <TableCell colSpan={2}>Total</TableCell>\n      <TableCell className=\"text-right\">$65.00</TableCell>\n    </TableRow>\n  </TableFooter>\n</Table>;",
+          "template": [
+            "const WithFooter = () => <Table",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <TableHeader>\n    <TableRow>\n      <TableHead>Item</TableHead>\n      <TableHead className=\"text-right\">Qty</TableHead>\n      <TableHead className=\"text-right\">Price</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow>\n      <TableCell>Pro plan (monthly)</TableCell>\n      <TableCell className=\"text-right\">3</TableCell>\n      <TableCell className=\"text-right\">$60.00</TableCell>\n    </TableRow>\n    <TableRow>\n      <TableCell>Extra storage 100 GB</TableCell>\n      <TableCell className=\"text-right\">1</TableCell>\n      <TableCell className=\"text-right\">$5.00</TableCell>\n    </TableRow>\n  </TableBody>\n  <TableFooter>\n    <TableRow>\n      <TableCell colSpan={2}>Total</TableCell>\n      <TableCell className=\"text-right\">$65.00</TableCell>\n    </TableRow>\n  </TableFooter>\n</Table>;"
+          ],
+          "description": "`TableFooter` holds totals or summaries under the body.",
+          "summary": "when the data needs totals or a summary row"
+        },
+        "ui-table--selectable-rows": {
+          "id": "ui-table--selectable-rows",
+          "name": "Selectable Rows",
+          "snippet": "const SelectableRows = () => <Table>\n  <TableHeader>\n    <TableRow>\n      <TableHead>\n        <Checkbox aria-label=\"Select all\" />\n      </TableHead>\n      <TableHead>Email</TableHead>\n      <TableHead>Status</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow data-state=\"selected\">\n      <TableCell>\n        <Checkbox aria-label=\"Select ken@example.com\" defaultChecked />\n      </TableCell>\n      <TableCell>ken@example.com</TableCell>\n      <TableCell>\n        <Badge variant=\"secondary\">Active</Badge>\n      </TableCell>\n    </TableRow>\n    <TableRow>\n      <TableCell>\n        <Checkbox aria-label=\"Select abe@example.com\" />\n      </TableCell>\n      <TableCell>abe@example.com</TableCell>\n      <TableCell>\n        <Badge variant=\"outline\">Invited</Badge>\n      </TableCell>\n    </TableRow>\n  </TableBody>\n</Table>;",
+          "template": [
+            "const SelectableRows = () => <Table",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <TableHeader>\n    <TableRow>\n      <TableHead>\n        <Checkbox aria-label=\"Select all\" />\n      </TableHead>\n      <TableHead>Email</TableHead>\n      <TableHead>Status</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow data-state=\"selected\">\n      <TableCell>\n        <Checkbox aria-label=\"Select ken@example.com\" defaultChecked />\n      </TableCell>\n      <TableCell>ken@example.com</TableCell>\n      <TableCell>\n        <Badge variant=\"secondary\">Active</Badge>\n      </TableCell>\n    </TableRow>\n    <TableRow>\n      <TableCell>\n        <Checkbox aria-label=\"Select abe@example.com\" />\n      </TableCell>\n      <TableCell>abe@example.com</TableCell>\n      <TableCell>\n        <Badge variant=\"outline\">Invited</Badge>\n      </TableCell>\n    </TableRow>\n  </TableBody>\n</Table>;"
+          ],
+          "description": "Rows the user picked for a bulk action. Set `data-state=\"selected\"` on the row to highlight it.",
+          "summary": "when users pick rows for a bulk action"
+        },
+        "ui-table--empty-state": {
+          "id": "ui-table--empty-state",
+          "name": "Empty",
+          "snippet": "const EmptyState = () => <Table>\n  <TableHeader>\n    <TableRow>\n      <TableHead>Invoice</TableHead>\n      <TableHead>Status</TableHead>\n      <TableHead className=\"text-right\">Amount</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow>\n      <TableCell\n        colSpan={3}\n        className=\"h-24 text-center text-muted-foreground\"\n      >\n        No invoices yet.\n      </TableCell>\n    </TableRow>\n  </TableBody>\n</Table>;",
+          "template": [
+            "const EmptyState = () => <Table",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <TableHeader>\n    <TableRow>\n      <TableHead>Invoice</TableHead>\n      <TableHead>Status</TableHead>\n      <TableHead className=\"text-right\">Amount</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow>\n      <TableCell\n        colSpan={3}\n        className=\"h-24 text-center text-muted-foreground\"\n      >\n        No invoices yet.\n      </TableCell>\n    </TableRow>\n  </TableBody>\n</Table>;"
+          ],
+          "description": "A query returned no rows: keep the header and say so in one full-width cell.",
+          "summary": "when a query returned no rows"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,1263 @@
+{
+  "components": {
+    "ui-navigation-menu": {
+      "id": "ui-navigation-menu",
+      "path": "./src/components/ui/navigation-menu.stories.tsx",
+      "name": "NavigationMenu",
+      "description": "Navigation Menu is the main site navigation of a marketing or docs site: top-level links, and triggers\nthat open a panel of grouped links on hover or click. Every entry is a link (`href`) to another page.\nFor actions on the current page use [Dropdown Menu](?path=/docs/ui-dropdown-menu--docs); for an app\ncommand bar use [Menubar](?path=/docs/ui-menubar--docs); for the path to the current page use\n[Breadcrumb](?path=/docs/ui-breadcrumb--docs).",
+      "summary": "the main site navigation with link panels",
+      "jsDocTags": {
+        "summary": [
+          "the main site navigation with link panels"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "NavigationMenu",
+        "exportName": "NavigationMenu",
+        "filePath": "src/components/ui/navigation-menu.tsx",
+        "props": {
+          "actionsRef": {
+            "name": "actionsRef",
+            "required": false,
+            "type": {
+              "name": "RefObject<NavigationMenuRootActions | null>"
+            },
+            "description": "A ref to imperative actions.\n- `unmount`: Ends the closing phase of the navigation menu popup after an externally controlled closing animation finishes.\nCall `preventUnmountOnClose()` in `onValueChange` first, otherwise the navigation menu popup completes closing on its own.\nWhether it leaves the DOM is decided by `keepMounted` on the portal.\n- `close`: Closes the navigation menu imperatively when called.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavigationMenuRootProps",
+              "fileName": "node_modules/@base-ui/react/navigation-menu/root/NavigationMenuRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NavigationMenuRootProps",
+                "fileName": "node_modules/@base-ui/react/navigation-menu/root/NavigationMenuRoot.d.mts"
+              }
+            ]
+          },
+          "onOpenChangeComplete": {
+            "name": "onOpenChangeComplete",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Event handler called after any animations complete when the navigation menu is closed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavigationMenuRootProps",
+              "fileName": "node_modules/@base-ui/react/navigation-menu/root/NavigationMenuRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NavigationMenuRootProps",
+                "fileName": "node_modules/@base-ui/react/navigation-menu/root/NavigationMenuRoot.d.mts"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "any"
+            },
+            "description": "The controlled value of the navigation menu item that should be currently open.\nWhen non-nullish, the menu will be open. When nullish, the menu will be closed.\n\nTo render an uncontrolled navigation menu, use the `defaultValue` prop instead.",
+            "defaultValue": {
+              "value": "null"
+            },
+            "parent": {
+              "name": "NavigationMenuRootProps",
+              "fileName": "node_modules/@base-ui/react/navigation-menu/root/NavigationMenuRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NavigationMenuRootProps",
+                "fileName": "node_modules/@base-ui/react/navigation-menu/root/NavigationMenuRoot.d.mts"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "any"
+            },
+            "description": "The uncontrolled value of the item that should be initially selected.\n\nTo render a controlled navigation menu, use the `value` prop instead.",
+            "defaultValue": {
+              "value": "null"
+            },
+            "parent": {
+              "name": "NavigationMenuRootProps",
+              "fileName": "node_modules/@base-ui/react/navigation-menu/root/NavigationMenuRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NavigationMenuRootProps",
+                "fileName": "node_modules/@base-ui/react/navigation-menu/root/NavigationMenuRoot.d.mts"
+              }
+            ]
+          },
+          "onValueChange": {
+            "name": "onValueChange",
+            "required": false,
+            "type": {
+              "name": "(value: any, eventDetails: NavigationMenuRootChangeEventDetails) => void"
+            },
+            "description": "Callback fired when the value changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavigationMenuRootProps",
+              "fileName": "node_modules/@base-ui/react/navigation-menu/root/NavigationMenuRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NavigationMenuRootProps",
+                "fileName": "node_modules/@base-ui/react/navigation-menu/root/NavigationMenuRoot.d.mts"
+              }
+            ]
+          },
+          "delay": {
+            "name": "delay",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "How long to wait before opening the navigation popup. Specified in milliseconds.",
+            "defaultValue": {
+              "value": "50"
+            },
+            "parent": {
+              "name": "NavigationMenuRootProps",
+              "fileName": "node_modules/@base-ui/react/navigation-menu/root/NavigationMenuRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NavigationMenuRootProps",
+                "fileName": "node_modules/@base-ui/react/navigation-menu/root/NavigationMenuRoot.d.mts"
+              }
+            ]
+          },
+          "closeDelay": {
+            "name": "closeDelay",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "How long to wait before closing the navigation popup. Specified in milliseconds.",
+            "defaultValue": {
+              "value": "50"
+            },
+            "parent": {
+              "name": "NavigationMenuRootProps",
+              "fileName": "node_modules/@base-ui/react/navigation-menu/root/NavigationMenuRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NavigationMenuRootProps",
+                "fileName": "node_modules/@base-ui/react/navigation-menu/root/NavigationMenuRoot.d.mts"
+              }
+            ]
+          },
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"horizontal\" | \"vertical\"",
+              "value": [
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"vertical\""
+                }
+              ]
+            },
+            "description": "The orientation of the navigation menu.",
+            "defaultValue": {
+              "value": "'horizontal'"
+            },
+            "parent": {
+              "name": "NavigationMenuRootProps",
+              "fileName": "node_modules/@base-ui/react/navigation-menu/root/NavigationMenuRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NavigationMenuRootProps",
+                "fileName": "node_modules/@base-ui/react/navigation-menu/root/NavigationMenuRoot.d.mts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string | ((state: NavigationMenuRootState) => string | undefined) | undefined"
+            },
+            "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "render": {
+            "name": "render",
+            "required": false,
+            "type": {
+              "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, NavigationMenuRootState> | undefined"
+            },
+            "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties | ((state: NavigationMenuRootState) => CSSProperties | undefined) | undefined"
+            },
+            "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "align": {
+            "name": "align",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"center\" | \"end\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"center\""
+                },
+                {
+                  "value": "\"end\""
+                }
+              ]
+            },
+            "description": "How to align the popup relative to the specified side.",
+            "defaultValue": {
+              "value": "\"start\""
+            },
+            "parent": {
+              "name": "UseAnchorPositioningSharedParameters",
+              "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "UseAnchorPositioningSharedParameters",
+                "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "NavigationMenuList": {
+          "name": "NavigationMenuList",
+          "path": "./src/components/ui/navigation-menu.tsx",
+          "import": "import { NavigationMenuList } from 'erp-miniapp-ui/navigation-menu';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "NavigationMenuList",
+            "exportName": "NavigationMenuList",
+            "filePath": "src/components/ui/navigation-menu.tsx",
+            "props": {
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: NavigationMenuListState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, NavigationMenuListState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: NavigationMenuListState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: NavigationMenuListState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: NavigationMenuListState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, NavigationMenuListState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, NavigationMenuListState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: NavigationMenuListState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: NavigationMenuListState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "NavigationMenuItem": {
+          "name": "NavigationMenuItem",
+          "path": "./src/components/ui/navigation-menu.tsx",
+          "import": "import { NavigationMenuItem } from 'erp-miniapp-ui/navigation-menu';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "NavigationMenuItem",
+            "exportName": "NavigationMenuItem",
+            "filePath": "src/components/ui/navigation-menu.tsx",
+            "props": {
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: NavigationMenuItemState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, NavigationMenuItemState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: NavigationMenuItemState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "value": {
+                "name": "value",
+                "required": false,
+                "type": {
+                  "name": "any"
+                },
+                "description": "A unique value that identifies this navigation menu item.\nIf no value is provided, a unique ID will be generated automatically.\nUse when controlling the navigation menu programmatically.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "NavigationMenuItemProps",
+                  "fileName": "node_modules/@base-ui/react/navigation-menu/item/NavigationMenuItem.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "NavigationMenuItemProps",
+                    "fileName": "node_modules/@base-ui/react/navigation-menu/item/NavigationMenuItem.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: NavigationMenuItemState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: NavigationMenuItemState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, NavigationMenuItemState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, NavigationMenuItemState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: NavigationMenuItemState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: NavigationMenuItemState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            },
+            "value": {
+              "name": "value",
+              "description": "A unique value that identifies this navigation menu item.\nIf no value is provided, a unique ID will be generated automatically.\nUse when controlling the navigation menu programmatically.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "any"
+              },
+              "table": {
+                "type": {
+                  "summary": "any"
+                }
+              }
+            }
+          }
+        },
+        "NavigationMenuTrigger": {
+          "name": "NavigationMenuTrigger",
+          "path": "./src/components/ui/navigation-menu.tsx",
+          "import": "import { NavigationMenuTrigger } from 'erp-miniapp-ui/navigation-menu';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "NavigationMenuTrigger",
+            "exportName": "NavigationMenuTrigger",
+            "filePath": "src/components/ui/navigation-menu.tsx",
+            "props": {
+              "disabled": {
+                "name": "disabled",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component should ignore user interaction.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "NavigationMenuTriggerProps",
+                  "fileName": "node_modules/@base-ui/react/navigation-menu/trigger/NavigationMenuTrigger.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "NavigationMenuTriggerProps",
+                    "fileName": "node_modules/@base-ui/react/navigation-menu/trigger/NavigationMenuTrigger.d.mts"
+                  }
+                ]
+              },
+              "nativeButton": {
+                "name": "nativeButton",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `false` if the rendered element is not a button (for example, `<div>`).",
+                "defaultValue": {
+                  "value": "true"
+                },
+                "parent": {
+                  "name": "NativeButtonProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "NativeButtonProps",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: NavigationMenuTriggerState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, NavigationMenuTriggerState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: NavigationMenuTriggerState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "disabled": {
+              "name": "disabled",
+              "description": "Whether the component should ignore user interaction.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "nativeButton": {
+              "name": "nativeButton",
+              "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `false` if the rendered element is not a button (for example, `<div>`).",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "true"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: NavigationMenuTriggerState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: NavigationMenuTriggerState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, NavigationMenuTriggerState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, NavigationMenuTriggerState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: NavigationMenuTriggerState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: NavigationMenuTriggerState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "NavigationMenuContent": {
+          "name": "NavigationMenuContent",
+          "path": "./src/components/ui/navigation-menu.tsx",
+          "import": "import { NavigationMenuContent } from 'erp-miniapp-ui/navigation-menu';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "NavigationMenuContent",
+            "exportName": "NavigationMenuContent",
+            "filePath": "src/components/ui/navigation-menu.tsx",
+            "props": {
+              "keepMounted": {
+                "name": "keepMounted",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether to keep the content mounted in the DOM while the popup is closed.\nEnsures the content is present during server-side rendering for web crawlers.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "NavigationMenuContentProps",
+                  "fileName": "node_modules/@base-ui/react/navigation-menu/content/NavigationMenuContent.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "NavigationMenuContentProps",
+                    "fileName": "node_modules/@base-ui/react/navigation-menu/content/NavigationMenuContent.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: NavigationMenuContentState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, NavigationMenuContentState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: NavigationMenuContentState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "keepMounted": {
+              "name": "keepMounted",
+              "description": "Whether to keep the content mounted in the DOM while the popup is closed.\nEnsures the content is present during server-side rendering for web crawlers.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: NavigationMenuContentState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: NavigationMenuContentState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, NavigationMenuContentState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, NavigationMenuContentState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: NavigationMenuContentState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: NavigationMenuContentState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "NavigationMenuLink": {
+          "name": "NavigationMenuLink",
+          "path": "./src/components/ui/navigation-menu.tsx",
+          "import": "import { NavigationMenuLink } from 'erp-miniapp-ui/navigation-menu';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "NavigationMenuLink",
+            "exportName": "NavigationMenuLink",
+            "filePath": "src/components/ui/navigation-menu.tsx",
+            "props": {
+              "active": {
+                "name": "active",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the link is the currently active page.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "NavigationMenuLinkProps",
+                  "fileName": "node_modules/@base-ui/react/navigation-menu/link/NavigationMenuLink.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "NavigationMenuLinkProps",
+                    "fileName": "node_modules/@base-ui/react/navigation-menu/link/NavigationMenuLink.d.mts"
+                  }
+                ]
+              },
+              "closeOnClick": {
+                "name": "closeOnClick",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether to close the navigation menu when the link is clicked.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "NavigationMenuLinkProps",
+                  "fileName": "node_modules/@base-ui/react/navigation-menu/link/NavigationMenuLink.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "NavigationMenuLinkProps",
+                    "fileName": "node_modules/@base-ui/react/navigation-menu/link/NavigationMenuLink.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: NavigationMenuLinkState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<DetailedHTMLProps<AnchorHTMLAttributes<HTMLAnchorElement>, HTMLAnchorElement>, NavigationMenuLinkState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: NavigationMenuLinkState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "active": {
+              "name": "active",
+              "description": "Whether the link is the currently active page.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "closeOnClick": {
+              "name": "closeOnClick",
+              "description": "Whether to close the navigation menu when the link is clicked.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: NavigationMenuLinkState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: NavigationMenuLinkState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<DetailedHTMLProps<AnchorHTMLAttributes<HTMLAnchorElement>, HTMLAnchorElement>, NavigationMenuLinkState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<DetailedHTMLProps<AnchorHTMLAttributes<HTMLAnchorElement>, HTMLAnchorElement>, NavigationMenuLinkState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: NavigationMenuLinkState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: NavigationMenuLinkState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "actionsRef": {
+          "name": "actionsRef",
+          "description": "A ref to imperative actions.\n- `unmount`: Ends the closing phase of the navigation menu popup after an externally controlled closing animation finishes.\nCall `preventUnmountOnClose()` in `onValueChange` first, otherwise the navigation menu popup completes closing on its own.\nWhether it leaves the DOM is decided by `keepMounted` on the portal.\n- `close`: Closes the navigation menu imperatively when called.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RefObject<NavigationMenuRootActions | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "RefObject<NavigationMenuRootActions | null>"
+            }
+          }
+        },
+        "onOpenChangeComplete": {
+          "name": "onOpenChangeComplete",
+          "description": "Event handler called after any animations complete when the navigation menu is closed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The controlled value of the navigation menu item that should be currently open.\nWhen non-nullish, the menu will be open. When nullish, the menu will be closed.\n\nTo render an uncontrolled navigation menu, use the `defaultValue` prop instead.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "any"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The uncontrolled value of the item that should be initially selected.\n\nTo render a controlled navigation menu, use the `value` prop instead.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "any"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            }
+          }
+        },
+        "onValueChange": {
+          "name": "onValueChange",
+          "description": "Callback fired when the value changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: any, eventDetails: NavigationMenuRootChangeEventDetails) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: any, eventDetails: NavigationMenuRootChangeEventDetails) => void"
+            }
+          }
+        },
+        "delay": {
+          "name": "delay",
+          "description": "How long to wait before opening the navigation popup. Specified in milliseconds.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "50"
+            }
+          }
+        },
+        "closeDelay": {
+          "name": "closeDelay",
+          "description": "How long to wait before closing the navigation popup. Specified in milliseconds.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "50"
+            }
+          }
+        },
+        "orientation": {
+          "name": "orientation",
+          "description": "The orientation of the navigation menu.",
+          "type": {
+            "required": false,
+            "raw": "\"horizontal\" | \"vertical\"",
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"horizontal\" | \"vertical\""
+            },
+            "defaultValue": {
+              "summary": "'horizontal'"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | ((state: NavigationMenuRootState) => string | undefined) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | ((state: NavigationMenuRootState) => string | undefined) | undefined"
+            }
+          }
+        },
+        "render": {
+          "name": "render",
+          "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, NavigationMenuRootState> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, NavigationMenuRootState> | undefined"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties | ((state: NavigationMenuRootState) => CSSProperties | undefined) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties | ((state: NavigationMenuRootState) => CSSProperties | undefined) | undefined"
+            }
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "How to align the popup relative to the specified side.",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"center\" | \"end\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "center",
+              "end"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"center\" | \"end\""
+            },
+            "defaultValue": {
+              "summary": "\"start\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

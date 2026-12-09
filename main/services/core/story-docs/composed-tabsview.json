@@ -1,0 +1,131 @@
+{
+  "components": {
+    "composed-tabsview": {
+      "id": "composed-tabsview",
+      "name": "TabsView",
+      "path": "./src/components/composed/tabs-view.stories.tsx",
+      "import": "import { TabsView } from 'erp-miniapp-ui/composed/tabs-view';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "composed-tabsview--default": {
+          "id": "composed-tabsview--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <TabsView\n    items={[\n      {\n        value: \"account\",\n        label: \"Account\",\n        content: \"Change your name and email.\",\n      },\n      { value: \"password\", label: \"Password\", content: \"Change your password.\" },\n      {\n        value: \"billing\",\n        label: \"Billing\",\n        content: \"Plan and invoices.\",\n        disabled: true,\n      },\n    ]}\n    className=\"w-80\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <TabsView",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      {\n        value: \"account\",\n        label: \"Account\",\n        content: \"Change your name and email.\",\n      },\n      { value: \"password\", label: \"Password\", content: \"Change your password.\" },\n      {\n        value: \"billing\",\n        label: \"Billing\",\n        content: \"Plan and invoices.\",\n        disabled: true,\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-80\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Each item shows its `content` when active; the first enabled tab is active by default and a\n`disabled` item cannot be picked.",
+          "summary": "for views of related content in one place"
+        },
+        "composed-tabsview--trigger-only": {
+          "id": "composed-tabsview--trigger-only",
+          "name": "Trigger Only",
+          "snippet": "const TriggerOnly = () => (\n  <TabsView\n    items={[\n      { value: \"7d\", label: \"7 days\" },\n      { value: \"30d\", label: \"30 days\" },\n      { value: \"90d\", label: \"90 days\" },\n    ]}\n    defaultValue=\"30d\"\n    variant=\"line\"\n    onValueChange={fn()}\n  />\n);",
+          "template": [
+            "const TriggerOnly = () => (\n  <TabsView",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"7d\", label: \"7 days\" },\n      { value: \"30d\", label: \"30 days\" },\n      { value: \"90d\", label: \"90 days\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"30d\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"line\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onValueChange",
+              "text": "\n    onValueChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "defaultValue",
+                "variant",
+                "onValueChange"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Items without `content` render only the tab list, here a date-range switch above a chart the\npage renders; `variant=\"line\"` underlines the active tab.",
+          "summary": "when the tabs only switch state or a URL param"
+        },
+        "composed-tabsview--controlled": {
+          "id": "composed-tabsview--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = (args) => {\n  const [tab, setTab] = useState(\"password\")\n  return (\n    <div className=\"flex flex-col gap-2\">\n      <TabsView\n        items={[\n          {\n            value: \"account\",\n            label: \"Account\",\n            content: \"Change your name and email.\",\n          },\n          { value: \"password\", label: \"Password\", content: \"Change your password.\" },\n          {\n            value: \"billing\",\n            label: \"Billing\",\n            content: \"Plan and invoices.\",\n            disabled: true,\n          },\n        ]} className=\"w-80\"\n        value={tab}\n        onValueChange={(value) => {\n          setTab(value)\n          args.onValueChange?.(value)\n        }}\n      />\n      <p className=\"text-sm text-muted-foreground\">Active: {tab}</p>\n    </div>\n  )\n};",
+          "template": [
+            "const Controlled = (args) => {\n  const [tab, setTab] = useState(\"password\")\n  return (\n    <div className=\"flex flex-col gap-2\">\n      <TabsView",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n        items={[\n          {\n            value: \"account\",\n            label: \"Account\",\n            content: \"Change your name and email.\",\n          },\n          { value: \"password\", label: \"Password\", content: \"Change your password.\" },\n          {\n            value: \"billing\",\n            label: \"Billing\",\n            content: \"Plan and invoices.\",\n            disabled: true,\n          },\n        ]}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": " className=\"w-80\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onValueChange",
+                "items",
+                "className"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        value={tab}\n        onValueChange={(value) => {\n          setTab(value)\n          args.onValueChange?.(value)\n        }}\n      />\n      <p className=\"text-sm text-muted-foreground\">Active: {tab}</p>\n    </div>\n  )\n};"
+          ],
+          "description": "The parent owns the active tab through `value` and `onValueChange`, such as one synced to the URL.",
+          "summary": "when the parent owns the active tab"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

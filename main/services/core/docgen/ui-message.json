@@ -1,0 +1,139 @@
+{
+  "components": {
+    "ui-message": {
+      "id": "ui-message",
+      "path": "./src/components/ui/message.stories.tsx",
+      "name": "Message",
+      "description": "Message lays out one turn of a chat: `MessageAvatar` beside `MessageContent`, with an optional\n`MessageHeader` (sender name) and `MessageFooter` (time, actions). `align=\"end\"` mirrors the row for\nthe current user. Put the text in a [Bubble](?path=/docs/ui-bubble--docs) and files in an\n[Attachment](?path=/docs/ui-attachment--docs); stack turns in `MessageGroup`, and scroll a long\nconversation with [Message Scroller](?path=/docs/ui-message-scroller--docs).",
+      "summary": "the layout of one chat turn: avatar, name, bubbles and footer",
+      "jsDocTags": {
+        "summary": [
+          "the layout of one chat turn: avatar, name, bubbles and footer"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Message",
+        "exportName": "Message",
+        "filePath": "src/components/ui/message.tsx",
+        "props": {
+          "align": {
+            "name": "align",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"end\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"end\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"start\""
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/ui/message.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "MessageGroup": {
+          "name": "MessageGroup",
+          "path": "./src/components/ui/message.tsx",
+          "import": "import { MessageGroup } from 'erp-miniapp-ui/message';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "MessageGroup",
+            "exportName": "MessageGroup",
+            "filePath": "src/components/ui/message.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "MessageAvatar": {
+          "name": "MessageAvatar",
+          "path": "./src/components/ui/message.tsx",
+          "import": "import { MessageAvatar } from 'erp-miniapp-ui/message';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "MessageAvatar",
+            "exportName": "MessageAvatar",
+            "filePath": "src/components/ui/message.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "MessageContent": {
+          "name": "MessageContent",
+          "path": "./src/components/ui/message.tsx",
+          "import": "import { MessageContent } from 'erp-miniapp-ui/message';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "MessageContent",
+            "exportName": "MessageContent",
+            "filePath": "src/components/ui/message.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "MessageHeader": {
+          "name": "MessageHeader",
+          "path": "./src/components/ui/message.tsx",
+          "import": "import { MessageHeader } from 'erp-miniapp-ui/message';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "MessageHeader",
+            "exportName": "MessageHeader",
+            "filePath": "src/components/ui/message.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "MessageFooter": {
+          "name": "MessageFooter",
+          "path": "./src/components/ui/message.tsx",
+          "import": "import { MessageFooter } from 'erp-miniapp-ui/message';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "MessageFooter",
+            "exportName": "MessageFooter",
+            "filePath": "src/components/ui/message.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        }
+      },
+      "argTypes": {
+        "align": {
+          "name": "align",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"end\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "end"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"end\""
+            },
+            "defaultValue": {
+              "summary": "\"start\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "components": {
+    "composed-pagenav": {
+      "id": "composed-pagenav",
+      "name": "PageNav",
+      "path": "./src/components/composed/page-nav.stories.tsx",
+      "import": "import { PageNav } from 'erp-miniapp-ui/composed/page-nav';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "composed-pagenav--default": {
+          "id": "composed-pagenav--default",
+          "name": "Default",
+          "snippet": "const Default = () => <PageNav page={1} pageCount={5} onPageChange={fn()} />;",
+          "template": [
+            "const Default = () => <PageNav",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": " page={1}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pageCount",
+              "text": " pageCount={5}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPageChange",
+              "text": " onPageChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page",
+                "pageCount",
+                "onPageChange"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "A few pages all fit, so there is no ellipsis; previous is disabled on the first page.",
+          "summary": "for a short list of pages"
+        },
+        "composed-pagenav--many-pages": {
+          "id": "composed-pagenav--many-pages",
+          "name": "Many Pages",
+          "snippet": "const ManyPages = () => (\n  <PageNav page={10} pageCount={20} onPageChange={fn()} />\n);",
+          "template": [
+            "const ManyPages = () => (\n  <PageNav",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": " page={10}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pageCount",
+              "text": " pageCount={20}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPageChange",
+              "text": " onPageChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page",
+                "pageCount",
+                "onPageChange"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "With many pages only the first, the last and the neighbours of the current page show, with an\nellipsis for each gap; `siblingCount` sets how many neighbours.",
+          "summary": "for long lists, such as search results"
+        },
+        "composed-pagenav--last-page": {
+          "id": "composed-pagenav--last-page",
+          "name": "Last Page",
+          "snippet": "const LastPage = () => <PageNav page={20} pageCount={20} onPageChange={fn()} />;",
+          "template": [
+            "const LastPage = () => <PageNav",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": " page={20}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pageCount",
+              "text": " pageCount={20}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPageChange",
+              "text": " onPageChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page",
+                "pageCount",
+                "onPageChange"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "On the last page next is disabled and clicking it does nothing.",
+          "summary": "the end of the list"
+        },
+        "composed-pagenav--controlled": {
+          "id": "composed-pagenav--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = (args) => {\n  const [page, setPage] = useState(args.page)\n  return (\n    <div className=\"flex flex-col items-center gap-2\">\n      <PageNav\n        pageCount={12} previousLabel=\"Zurück\" nextLabel=\"Weiter\" pageLabel={(page) => `Seite ${page}`}\n        page={page}\n        onPageChange={(next) => {\n          setPage(next)\n          args.onPageChange(next)\n        }}\n      />\n      <p className=\"text-sm text-muted-foreground\">\n        Showing invoices {(page - 1) * 25 + 1}–{page * 25}\n      </p>\n    </div>\n  )\n};",
+          "template": [
+            "const Controlled = (args) => {\n  const [page, setPage] = useState(args.page)\n  return (\n    <div className=\"flex flex-col items-center gap-2\">\n      <PageNav",
+            {
+              "kind": "attr",
+              "arg": "pageCount",
+              "text": "\n        pageCount={12}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "previousLabel",
+              "text": " previousLabel=\"Zurück\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "nextLabel",
+              "text": " nextLabel=\"Weiter\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pageLabel",
+              "text": " pageLabel={(page) => `Seite ${page}`}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page",
+                "onPageChange",
+                "pageCount",
+                "previousLabel",
+                "nextLabel",
+                "pageLabel"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        page={page}\n        onPageChange={(next) => {\n          setPage(next)\n          args.onPageChange(next)\n        }}\n      />\n      <p className=\"text-sm text-muted-foreground\">\n        Showing invoices {(page - 1) * 25 + 1}–{page * 25}\n      </p>\n    </div>\n  )\n};"
+          ],
+          "description": "The parent owns `page` and updates it from `onPageChange`; `previousLabel`, `nextLabel` and\n`pageLabel` translate the buttons and their accessible names.",
+          "summary": "paging a table the parent loads"
+        },
+        "composed-pagenav--single-page": {
+          "id": "composed-pagenav--single-page",
+          "name": "Single Page",
+          "snippet": "const SinglePage = () => <PageNav page={1} pageCount={1} onPageChange={fn()} />;",
+          "template": [
+            "const SinglePage = () => <PageNav",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": " page={1}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pageCount",
+              "text": " pageCount={1}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPageChange",
+              "text": " onPageChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page",
+                "pageCount",
+                "onPageChange"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "Nothing renders for a single page.",
+          "summary": "a list that fits on one page"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {
+    "composed-pagenav": {
+      "composed-pagenav--page-window": {
+        "id": "composed-pagenav--page-window",
+        "name": "Page Window",
+        "snippet": "const PageWindow = () => <PageNav page={1} pageCount={1} onPageChange={fn()} />;",
+        "template": [
+          "const PageWindow = () => <PageNav",
+          {
+            "kind": "attr",
+            "arg": "page",
+            "text": " page={1}",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "pageCount",
+            "text": " pageCount={1}",
+            "space": " "
+          },
+          {
+            "kind": "attr",
+            "arg": "onPageChange",
+            "text": " onPageChange={fn()}",
+            "space": " "
+          },
+          {
+            "kind": "attrs",
+            "spread": true,
+            "except": [
+              "page",
+              "pageCount",
+              "onPageChange"
+            ],
+            "separator": " ",
+            "text": "",
+            "space": " "
+          },
+          " />;"
+        ]
+      }
+    }
+  }
+}

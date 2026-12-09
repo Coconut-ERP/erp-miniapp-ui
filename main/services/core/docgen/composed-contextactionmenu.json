@@ -1,0 +1,130 @@
+{
+  "components": {
+    "composed-contextactionmenu": {
+      "id": "composed-contextactionmenu",
+      "path": "./src/components/composed/context-action-menu.stories.tsx",
+      "name": "ContextActionMenu",
+      "description": "ContextActionMenu renders a ContextMenu from an `items` list, opened by right-clicking (or\nlong-pressing) the `children` area. It takes the same `items` as\n[ActionMenu](?path=/docs/composed-actionmenu--docs); every action in it must also be reachable\nanother way, such as an ActionMenu on a \"more\" button.\nUse when a file, row or canvas object needs right-click actions; for custom layouts use\n[ContextMenu](?path=/docs/ui-context-menu--docs).",
+      "summary": "a right-click menu of actions built from an items list",
+      "jsDocTags": {
+        "summary": [
+          "a right-click menu of actions built from an items list"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "ContextActionMenu",
+        "exportName": "ContextActionMenu",
+        "filePath": "src/components/composed/context-action-menu.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Area that opens the menu on right-click or long-press.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContextActionMenuProps",
+              "fileName": "src/components/composed/context-action-menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/context-action-menu.tsx"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "readonly MenuEntry[]",
+              "element": {
+                "name": "MenuEntry"
+              }
+            },
+            "description": "Entries of the menu, rendered in this order.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContextActionMenuProps",
+              "fileName": "src/components/composed/context-action-menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/context-action-menu.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Classes for the right-click area.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContextActionMenuProps",
+              "fileName": "src/components/composed/context-action-menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/context-action-menu.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Area that opens the menu on right-click or long-press.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "Entries of the menu, rendered in this order.",
+          "type": {
+            "required": true,
+            "raw": "readonly MenuEntry[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "MenuEntry"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly MenuEntry[]"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Classes for the right-click area.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

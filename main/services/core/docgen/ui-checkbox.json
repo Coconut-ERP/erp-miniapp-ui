@@ -1,0 +1,645 @@
+{
+  "components": {
+    "ui-checkbox": {
+      "id": "ui-checkbox",
+      "path": "./src/components/ui/checkbox.stories.tsx",
+      "name": "Checkbox",
+      "description": "Checkbox toggles one independent yes/no option, or one item in a list where several can be\npicked. Put it in a horizontal [Field](?path=/docs/ui-field--docs) with a `FieldLabel` after it.\nFor a setting that applies at once use [Switch](?path=/docs/ui-switch--docs); for exactly one\nchoice out of several use [Radio Group](?path=/docs/ui-radio-group--docs).",
+      "summary": "a yes/no choice or one pick in a multi-select list",
+      "jsDocTags": {
+        "summary": [
+          "a yes/no choice or one pick in a multi-select list"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Checkbox",
+        "exportName": "Checkbox",
+        "filePath": "src/components/ui/checkbox.tsx",
+        "props": {
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The id of the input element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxRootProps",
+              "fileName": "node_modules/@base-ui/react/checkbox/root/CheckboxRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxRootProps",
+                "fileName": "node_modules/@base-ui/react/checkbox/root/CheckboxRoot.d.mts"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the field when a form is submitted.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "CheckboxRootProps",
+              "fileName": "node_modules/@base-ui/react/checkbox/root/CheckboxRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxRootProps",
+                "fileName": "node_modules/@base-ui/react/checkbox/root/CheckboxRoot.d.mts"
+              }
+            ]
+          },
+          "form": {
+            "name": "form",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the form that owns the hidden input.\nUseful when the checkbox is rendered outside the form.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxRootProps",
+              "fileName": "node_modules/@base-ui/react/checkbox/root/CheckboxRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxRootProps",
+                "fileName": "node_modules/@base-ui/react/checkbox/root/CheckboxRoot.d.mts"
+              }
+            ]
+          },
+          "checked": {
+            "name": "checked",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the checkbox is currently ticked.\n\nTo render an uncontrolled checkbox, use the `defaultChecked` prop instead.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "CheckboxRootProps",
+              "fileName": "node_modules/@base-ui/react/checkbox/root/CheckboxRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxRootProps",
+                "fileName": "node_modules/@base-ui/react/checkbox/root/CheckboxRoot.d.mts"
+              }
+            ]
+          },
+          "defaultChecked": {
+            "name": "defaultChecked",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the checkbox is initially ticked.\n\nTo render a controlled checkbox, use the `checked` prop instead.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CheckboxRootProps",
+              "fileName": "node_modules/@base-ui/react/checkbox/root/CheckboxRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxRootProps",
+                "fileName": "node_modules/@base-ui/react/checkbox/root/CheckboxRoot.d.mts"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the component should ignore user interaction.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CheckboxRootProps",
+              "fileName": "node_modules/@base-ui/react/checkbox/root/CheckboxRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxRootProps",
+                "fileName": "node_modules/@base-ui/react/checkbox/root/CheckboxRoot.d.mts"
+              }
+            ]
+          },
+          "onCheckedChange": {
+            "name": "onCheckedChange",
+            "required": false,
+            "type": {
+              "name": "(checked: boolean, eventDetails: { reason: \"none\"; event: Event; cancel: () => void; allowPropagation: () => void; isCanceled: boolean; isPropagationAllowed: boolean; trigger: Element | undefined; }) => void"
+            },
+            "description": "Event handler called when the checkbox is ticked or unticked.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxRootProps",
+              "fileName": "node_modules/@base-ui/react/checkbox/root/CheckboxRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxRootProps",
+                "fileName": "node_modules/@base-ui/react/checkbox/root/CheckboxRoot.d.mts"
+              }
+            ]
+          },
+          "readOnly": {
+            "name": "readOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the user should be unable to tick or untick the checkbox.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CheckboxRootProps",
+              "fileName": "node_modules/@base-ui/react/checkbox/root/CheckboxRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxRootProps",
+                "fileName": "node_modules/@base-ui/react/checkbox/root/CheckboxRoot.d.mts"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the user must tick the checkbox before submitting a form.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CheckboxRootProps",
+              "fileName": "node_modules/@base-ui/react/checkbox/root/CheckboxRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxRootProps",
+                "fileName": "node_modules/@base-ui/react/checkbox/root/CheckboxRoot.d.mts"
+              }
+            ]
+          },
+          "indeterminate": {
+            "name": "indeterminate",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the checkbox is in a mixed state: neither ticked, nor unticked.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CheckboxRootProps",
+              "fileName": "node_modules/@base-ui/react/checkbox/root/CheckboxRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxRootProps",
+                "fileName": "node_modules/@base-ui/react/checkbox/root/CheckboxRoot.d.mts"
+              }
+            ]
+          },
+          "inputRef": {
+            "name": "inputRef",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLInputElement> | undefined"
+            },
+            "description": "A ref to access the hidden `<input>` element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxRootProps",
+              "fileName": "node_modules/@base-ui/react/checkbox/root/CheckboxRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxRootProps",
+                "fileName": "node_modules/@base-ui/react/checkbox/root/CheckboxRoot.d.mts"
+              }
+            ]
+          },
+          "parent": {
+            "name": "parent",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the checkbox controls a group of child checkboxes.\n\nMust be used in a [Checkbox Group](https://base-ui.com/react/components/checkbox-group).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CheckboxRootProps",
+              "fileName": "node_modules/@base-ui/react/checkbox/root/CheckboxRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxRootProps",
+                "fileName": "node_modules/@base-ui/react/checkbox/root/CheckboxRoot.d.mts"
+              }
+            ]
+          },
+          "uncheckedValue": {
+            "name": "uncheckedValue",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The value submitted with the form when the checkbox is unchecked.\nBy default, unchecked checkboxes do not submit any value, matching native checkbox behavior.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxRootProps",
+              "fileName": "node_modules/@base-ui/react/checkbox/root/CheckboxRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxRootProps",
+                "fileName": "node_modules/@base-ui/react/checkbox/root/CheckboxRoot.d.mts"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The checkbox's value. Identifies it within a [Checkbox Group](https://base-ui.com/react/components/checkbox-group), falling back to `name` when omitted.\nWhen submitting a form, a checked box submits `value`; with no `value`, it submits the native \"on\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxRootProps",
+              "fileName": "node_modules/@base-ui/react/checkbox/root/CheckboxRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxRootProps",
+                "fileName": "node_modules/@base-ui/react/checkbox/root/CheckboxRoot.d.mts"
+              }
+            ]
+          },
+          "nativeButton": {
+            "name": "nativeButton",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `true` if the rendered element is a native button.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "NonNativeButtonProps",
+              "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NonNativeButtonProps",
+                "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string | ((state: CheckboxRootState) => string | undefined) | undefined"
+            },
+            "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "render": {
+            "name": "render",
+            "required": false,
+            "type": {
+              "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, CheckboxRootState> | undefined"
+            },
+            "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties | ((state: CheckboxRootState) => CSSProperties | undefined) | undefined"
+            },
+            "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "id": {
+          "name": "id",
+          "description": "The id of the input element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Identifies the field when a form is submitted.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "form": {
+          "name": "form",
+          "description": "Identifies the form that owns the hidden input.\nUseful when the checkbox is rendered outside the form.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "checked": {
+          "name": "checked",
+          "description": "Whether the checkbox is currently ticked.\n\nTo render an uncontrolled checkbox, use the `defaultChecked` prop instead.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultChecked": {
+          "name": "defaultChecked",
+          "description": "Whether the checkbox is initially ticked.\n\nTo render a controlled checkbox, use the `checked` prop instead.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the component should ignore user interaction.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onCheckedChange": {
+          "name": "onCheckedChange",
+          "description": "Event handler called when the checkbox is ticked or unticked.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(checked: boolean, eventDetails: { reason: \"none\"; event: Event; cancel: () => void; allowPropagation: () => void; isCanceled: boolean; isPropagationAllowed: boolean; trigger: Element | undefined; }) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(checked: boolean, eventDetails: { reason: \"none\"; event: Event; cancel: () => void; allowPropagation: () => void; isCanceled: boolean; isPropagationAllowed: boolean; trigger: Element | undefined; }) => void"
+            }
+          }
+        },
+        "readOnly": {
+          "name": "readOnly",
+          "description": "Whether the user should be unable to tick or untick the checkbox.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Whether the user must tick the checkbox before submitting a form.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "indeterminate": {
+          "name": "indeterminate",
+          "description": "Whether the checkbox is in a mixed state: neither ticked, nor unticked.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "inputRef": {
+          "name": "inputRef",
+          "description": "A ref to access the hidden `<input>` element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLInputElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLInputElement> | undefined"
+            }
+          }
+        },
+        "parent": {
+          "name": "parent",
+          "description": "Whether the checkbox controls a group of child checkboxes.\n\nMust be used in a [Checkbox Group](https://base-ui.com/react/components/checkbox-group).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "uncheckedValue": {
+          "name": "uncheckedValue",
+          "description": "The value submitted with the form when the checkbox is unchecked.\nBy default, unchecked checkboxes do not submit any value, matching native checkbox behavior.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The checkbox's value. Identifies it within a [Checkbox Group](https://base-ui.com/react/components/checkbox-group), falling back to `name` when omitted.\nWhen submitting a form, a checked box submits `value`; with no `value`, it submits the native \"on\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "nativeButton": {
+          "name": "nativeButton",
+          "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `true` if the rendered element is a native button.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | ((state: CheckboxRootState) => string | undefined) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | ((state: CheckboxRootState) => string | undefined) | undefined"
+            }
+          }
+        },
+        "render": {
+          "name": "render",
+          "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, CheckboxRootState> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, CheckboxRootState> | undefined"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties | ((state: CheckboxRootState) => CSSProperties | undefined) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties | ((state: CheckboxRootState) => CSSProperties | undefined) | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

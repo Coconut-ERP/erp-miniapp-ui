@@ -1,0 +1,60 @@
+{
+  "components": {
+    "ui-skeleton": {
+      "id": "ui-skeleton",
+      "name": "Skeleton",
+      "path": "./src/components/ui/skeleton.stories.tsx",
+      "import": "import { Skeleton } from 'erp-miniapp-ui/skeleton';",
+      "stories": {
+        "ui-skeleton--default": {
+          "id": "ui-skeleton--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Skeleton className=\"h-4 w-48\" />;",
+          "template": [
+            "const Default = () => <Skeleton",
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": " className=\"h-4 w-48\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "A single line of text that is loading.",
+          "summary": "while a line of text loads"
+        },
+        "ui-skeleton--profile": {
+          "id": "ui-skeleton--profile",
+          "name": "Profile",
+          "snippet": "const Profile = () => (\n  <div className=\"flex items-center gap-3\">\n    <Skeleton className=\"size-10 rounded-full\" />\n    <div className=\"grid gap-2\">\n      <Skeleton className=\"h-4 w-40\" />\n      <Skeleton className=\"h-4 w-28\" />\n    </div>\n  </div>\n);",
+          "template": [
+            "const Profile = () => (\n  <div className=\"flex items-center gap-3\">\n    <Skeleton className=\"size-10 rounded-full\" />\n    <div className=\"grid gap-2\">\n      <Skeleton className=\"h-4 w-40\" />\n      <Skeleton className=\"h-4 w-28\" />\n    </div>\n  </div>\n);"
+          ],
+          "description": "A list row with avatar and two lines, as a user or comment list loads.",
+          "summary": "while a list of users or comments loads"
+        },
+        "ui-skeleton--card": {
+          "id": "ui-skeleton--card",
+          "name": "Card",
+          "snippet": "const Card = () => (\n  <div className=\"grid w-64 gap-3\">\n    <Skeleton className=\"aspect-video w-full rounded-lg\" />\n    <Skeleton className=\"h-4 w-3/4\" />\n    <Skeleton className=\"h-4 w-1/2\" />\n  </div>\n);",
+          "template": [
+            "const Card = () => (\n  <div className=\"grid w-64 gap-3\">\n    <Skeleton className=\"aspect-video w-full rounded-lg\" />\n    <Skeleton className=\"h-4 w-3/4\" />\n    <Skeleton className=\"h-4 w-1/2\" />\n  </div>\n);"
+          ],
+          "description": "A media card with image and text, as a grid of cards loads.",
+          "summary": "while a grid of media cards loads"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

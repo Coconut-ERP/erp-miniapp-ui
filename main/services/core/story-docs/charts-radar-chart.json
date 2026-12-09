@@ -1,0 +1,284 @@
+{
+  "components": {
+    "charts-radar-chart": {
+      "id": "charts-radar-chart",
+      "name": "RadarChart",
+      "path": "./src/components/charts/radar-chart.stories.tsx",
+      "import": "import { RadarChart } from 'erp-miniapp-ui/charts/radar-chart';",
+      "stories": {
+        "charts-radar-chart--default": {
+          "id": "charts-radar-chart--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <RadarChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{ desktop: config.desktop }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <RadarChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{ desktop: config.desktop }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"month\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryFormatter",
+              "text": "\n    categoryFormatter={(value) => value.slice(0, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "categoryFormatter"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Compare one series across several dimensions at a glance.",
+          "summary": "one filled series on a polygon grid",
+          "warning": "Incomplete snippet: `config` could not be resolved statically."
+        },
+        "charts-radar-chart--multiple": {
+          "id": "charts-radar-chart--multiple",
+          "name": "Multiple",
+          "snippet": "const Multiple = () => (\n  <RadarChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    showLegend\n  />\n);",
+          "template": [
+            "const Multiple = () => (\n  <RadarChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"month\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryFormatter",
+              "text": "\n    categoryFormatter={(value) => value.slice(0, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showLegend",
+              "text": "\n    showLegend",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "categoryFormatter",
+                "showLegend"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Overlay several series to compare their profiles; the legend names each one.",
+          "summary": "two series overlaid, with a legend"
+        },
+        "charts-radar-chart--dots": {
+          "id": "charts-radar-chart--dots",
+          "name": "Dots",
+          "snippet": "const Dots = () => (\n  <RadarChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{ desktop: config.desktop }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    showDots\n  />\n);",
+          "template": [
+            "const Dots = () => (\n  <RadarChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{ desktop: config.desktop }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"month\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryFormatter",
+              "text": "\n    categoryFormatter={(value) => value.slice(0, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showDots",
+              "text": "\n    showDots",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "categoryFormatter",
+                "showDots"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Mark each value with a dot so single points are easy to read.",
+          "summary": "dots on every value",
+          "warning": "Incomplete snippet: `config` could not be resolved statically."
+        },
+        "charts-radar-chart--circle-grid": {
+          "id": "charts-radar-chart--circle-grid",
+          "name": "Circle Grid",
+          "snippet": "const CircleGrid = () => (\n  <RadarChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{ desktop: config.desktop }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    gridShape=\"circle\"\n  />\n);",
+          "template": [
+            "const CircleGrid = () => (\n  <RadarChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{ desktop: config.desktop }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"month\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryFormatter",
+              "text": "\n    categoryFormatter={(value) => value.slice(0, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "gridShape",
+              "text": "\n    gridShape=\"circle\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "categoryFormatter",
+                "gridShape"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Draw the grid as circles for a softer look.",
+          "summary": "grid rings as circles",
+          "warning": "Incomplete snippet: `config` could not be resolved statically."
+        },
+        "charts-radar-chart--lines-only": {
+          "id": "charts-radar-chart--lines-only",
+          "name": "Lines Only",
+          "snippet": "const LinesOnly = () => (\n  <RadarChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    fillOpacity={0}\n  />\n);",
+          "template": [
+            "const LinesOnly = () => (\n  <RadarChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"month\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryFormatter",
+              "text": "\n    categoryFormatter={(value) => value.slice(0, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fillOpacity",
+              "text": "\n    fillOpacity={0}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "categoryFormatter",
+                "fillOpacity"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Draw outlines only, so overlapping series stay readable.",
+          "summary": "two series as outlines without fill"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

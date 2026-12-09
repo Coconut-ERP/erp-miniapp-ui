@@ -1,0 +1,698 @@
+{
+  "components": {
+    "ui-carousel": {
+      "id": "ui-carousel",
+      "path": "./src/components/ui/carousel.stories.tsx",
+      "name": "Carousel",
+      "description": "Carousel shows one or a few slides at a time from a longer set, with previous/next buttons, swipe\nand arrow keys (Embla under the hood). Use it for galleries or featured items where only a few fit.\nGive the carousel an `aria-label`, and leave room at the sides for the buttons. Pass Embla options\nin `opts` (such as `loop`), and read the API with `setApi`. For content the user must compare side\nby side, show a grid or [Table](?path=/docs/ui-table--docs) instead.",
+      "summary": "slides shown one or a few at a time with previous/next controls",
+      "jsDocTags": {
+        "summary": [
+          "slides shown one or a few at a time with previous/next controls"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Carousel",
+        "exportName": "Carousel",
+        "filePath": "src/components/ui/carousel.tsx",
+        "props": {
+          "opts": {
+            "name": "opts",
+            "required": false,
+            "type": {
+              "name": "Partial<OptionsType>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/ui/carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/ui/carousel.tsx"
+              }
+            ]
+          },
+          "plugins": {
+            "name": "plugins",
+            "required": false,
+            "type": {
+              "name": "CreatePluginType<LoosePluginType, {}>[]",
+              "element": {
+                "name": "CreatePluginType<LoosePluginType, {}>"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/ui/carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/ui/carousel.tsx"
+              }
+            ]
+          },
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"horizontal\" | \"vertical\"",
+              "value": [
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"vertical\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"horizontal\""
+            },
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/ui/carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/ui/carousel.tsx"
+              }
+            ]
+          },
+          "setApi": {
+            "name": "setApi",
+            "required": false,
+            "type": {
+              "name": "(api: EmblaCarouselType | undefined) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/ui/carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/ui/carousel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "CarouselContent": {
+          "name": "CarouselContent",
+          "path": "./src/components/ui/carousel.tsx",
+          "import": "import { CarouselContent } from 'erp-miniapp-ui/carousel';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "CarouselContent",
+            "exportName": "CarouselContent",
+            "filePath": "src/components/ui/carousel.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "CarouselItem": {
+          "name": "CarouselItem",
+          "path": "./src/components/ui/carousel.tsx",
+          "import": "import { CarouselItem } from 'erp-miniapp-ui/carousel';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "CarouselItem",
+            "exportName": "CarouselItem",
+            "filePath": "src/components/ui/carousel.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "CarouselPrevious": {
+          "name": "CarouselPrevious",
+          "path": "./src/components/ui/carousel.tsx",
+          "import": "import { CarouselPrevious } from 'erp-miniapp-ui/carousel';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "CarouselPrevious",
+            "exportName": "CarouselPrevious",
+            "filePath": "src/components/ui/carousel.tsx",
+            "props": {
+              "focusableWhenDisabled": {
+                "name": "focusableWhenDisabled",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the button should be focusable when disabled.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "ButtonProps",
+                  "fileName": "node_modules/@base-ui/react/button/Button.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "ButtonProps",
+                    "fileName": "node_modules/@base-ui/react/button/Button.d.mts"
+                  }
+                ]
+              },
+              "nativeButton": {
+                "name": "nativeButton",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `false` if the rendered element is not a button (for example, `<div>`).",
+                "defaultValue": {
+                  "value": "true"
+                },
+                "parent": {
+                  "name": "NativeButtonProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "NativeButtonProps",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: ButtonState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ButtonState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: ButtonState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "variant": {
+                "name": "variant",
+                "required": false,
+                "type": {
+                  "name": "\"outline\" | \"link\" | \"destructive\" | \"default\" | \"secondary\" | \"ghost\" | null | undefined"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"outline\""
+                }
+              },
+              "size": {
+                "name": "size",
+                "required": false,
+                "type": {
+                  "name": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"icon-sm\""
+                }
+              }
+            }
+          },
+          "argTypes": {
+            "focusableWhenDisabled": {
+              "name": "focusableWhenDisabled",
+              "description": "Whether the button should be focusable when disabled.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "nativeButton": {
+              "name": "nativeButton",
+              "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `false` if the rendered element is not a button (for example, `<div>`).",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "true"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: ButtonState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: ButtonState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ButtonState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ButtonState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: ButtonState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: ButtonState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            },
+            "variant": {
+              "name": "variant",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "\"outline\" | \"link\" | \"destructive\" | \"default\" | \"secondary\" | \"ghost\" | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "\"outline\" | \"link\" | \"destructive\" | \"default\" | \"secondary\" | \"ghost\" | null | undefined"
+                },
+                "defaultValue": {
+                  "summary": "\"outline\""
+                }
+              }
+            },
+            "size": {
+              "name": "size",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+                },
+                "defaultValue": {
+                  "summary": "\"icon-sm\""
+                }
+              }
+            }
+          }
+        },
+        "CarouselNext": {
+          "name": "CarouselNext",
+          "path": "./src/components/ui/carousel.tsx",
+          "import": "import { CarouselNext } from 'erp-miniapp-ui/carousel';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "CarouselNext",
+            "exportName": "CarouselNext",
+            "filePath": "src/components/ui/carousel.tsx",
+            "props": {
+              "focusableWhenDisabled": {
+                "name": "focusableWhenDisabled",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the button should be focusable when disabled.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "ButtonProps",
+                  "fileName": "node_modules/@base-ui/react/button/Button.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "ButtonProps",
+                    "fileName": "node_modules/@base-ui/react/button/Button.d.mts"
+                  }
+                ]
+              },
+              "nativeButton": {
+                "name": "nativeButton",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `false` if the rendered element is not a button (for example, `<div>`).",
+                "defaultValue": {
+                  "value": "true"
+                },
+                "parent": {
+                  "name": "NativeButtonProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "NativeButtonProps",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: ButtonState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ButtonState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: ButtonState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "variant": {
+                "name": "variant",
+                "required": false,
+                "type": {
+                  "name": "\"outline\" | \"link\" | \"destructive\" | \"default\" | \"secondary\" | \"ghost\" | null | undefined"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"outline\""
+                }
+              },
+              "size": {
+                "name": "size",
+                "required": false,
+                "type": {
+                  "name": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"icon-sm\""
+                }
+              }
+            }
+          },
+          "argTypes": {
+            "focusableWhenDisabled": {
+              "name": "focusableWhenDisabled",
+              "description": "Whether the button should be focusable when disabled.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "nativeButton": {
+              "name": "nativeButton",
+              "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `false` if the rendered element is not a button (for example, `<div>`).",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "true"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: ButtonState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: ButtonState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ButtonState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ButtonState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: ButtonState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: ButtonState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            },
+            "variant": {
+              "name": "variant",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "\"outline\" | \"link\" | \"destructive\" | \"default\" | \"secondary\" | \"ghost\" | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "\"outline\" | \"link\" | \"destructive\" | \"default\" | \"secondary\" | \"ghost\" | null | undefined"
+                },
+                "defaultValue": {
+                  "summary": "\"outline\""
+                }
+              }
+            },
+            "size": {
+              "name": "size",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+                },
+                "defaultValue": {
+                  "summary": "\"icon-sm\""
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "opts": {
+          "name": "opts",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<OptionsType>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<OptionsType>"
+            }
+          }
+        },
+        "plugins": {
+          "name": "plugins",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "CreatePluginType<LoosePluginType, {}>[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "CreatePluginType<LoosePluginType, {}>"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "CreatePluginType<LoosePluginType, {}>[]"
+            }
+          }
+        },
+        "orientation": {
+          "name": "orientation",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"horizontal\" | \"vertical\"",
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"horizontal\" | \"vertical\""
+            },
+            "defaultValue": {
+              "summary": "\"horizontal\""
+            }
+          }
+        },
+        "setApi": {
+          "name": "setApi",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(api: EmblaCarouselType | undefined) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(api: EmblaCarouselType | undefined) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

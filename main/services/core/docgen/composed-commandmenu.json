@@ -1,0 +1,296 @@
+{
+  "components": {
+    "composed-commandmenu": {
+      "id": "composed-commandmenu",
+      "path": "./src/components/composed/command-menu.stories.tsx",
+      "name": "CommandMenu",
+      "description": "CommandMenu renders a Command from a `groups` list: each group has an optional `heading` and\n`items` with `icon`, `shortcut`, `keywords`, `disabled` and `onSelect`. Typing filters by value,\ntext label and keywords; `emptyText` shows when nothing matches. Pass `open`/`onOpenChange` to\nshow it as a ⌘K palette in a dialog that closes after a command runs.\nUse when the commands come from data or follow the usual layout; for custom layouts use\n[Command](?path=/docs/ui-command--docs).",
+      "summary": "a searchable command list or ⌘K palette built from a groups list",
+      "jsDocTags": {
+        "summary": [
+          "a searchable command list or ⌘K palette built from a groups list"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "CommandMenu",
+        "exportName": "CommandMenu",
+        "filePath": "src/components/composed/command-menu.tsx",
+        "props": {
+          "groups": {
+            "name": "groups",
+            "required": true,
+            "type": {
+              "name": "readonly CommandMenuGroup[]",
+              "element": {
+                "name": "CommandMenuGroup"
+              }
+            },
+            "description": "Groups of commands, separated by a line.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommandMenuProps",
+              "fileName": "src/components/composed/command-menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/command-menu.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Placeholder of the search input.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommandMenuProps",
+              "fileName": "src/components/composed/command-menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/command-menu.tsx"
+              }
+            ]
+          },
+          "emptyText": {
+            "name": "emptyText",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Text shown when the search matches no command; defaults to \"No results.\".",
+            "defaultValue": {
+              "value": "\"No results.\""
+            },
+            "parent": {
+              "name": "CommandMenuProps",
+              "fileName": "src/components/composed/command-menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/command-menu.tsx"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the palette dialog is open; passing it (controlled only) turns on dialog mode, a ⌘K dialog instead of inline.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommandMenuProps",
+              "fileName": "src/components/composed/command-menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/command-menu.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Called when the dialog opens or closes, including after a command runs.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommandMenuProps",
+              "fileName": "src/components/composed/command-menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/command-menu.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name of the menu; the screen-reader title in dialog mode.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommandMenuProps",
+              "fileName": "src/components/composed/command-menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/command-menu.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Screen-reader description of the dialog.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommandMenuProps",
+              "fileName": "src/components/composed/command-menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/command-menu.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Classes for the root element (the dialog popup in dialog mode).",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommandMenuProps",
+              "fileName": "src/components/composed/command-menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/command-menu.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "groups": {
+          "name": "groups",
+          "description": "Groups of commands, separated by a line.",
+          "type": {
+            "required": true,
+            "raw": "readonly CommandMenuGroup[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "CommandMenuGroup"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly CommandMenuGroup[]"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Placeholder of the search input.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "emptyText": {
+          "name": "emptyText",
+          "description": "Text shown when the search matches no command; defaults to \"No results.\".",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "\"No results.\""
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "Whether the palette dialog is open; passing it (controlled only) turns on dialog mode, a ⌘K dialog instead of inline.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Called when the dialog opens or closes, including after a command runs.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Accessible name of the menu; the screen-reader title in dialog mode.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "Screen-reader description of the dialog.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Classes for the root element (the dialog popup in dialog mode).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

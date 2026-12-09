@@ -1,0 +1,60 @@
+{
+  "components": {
+    "ui-kbd": {
+      "id": "ui-kbd",
+      "name": "Kbd",
+      "path": "./src/components/ui/kbd.stories.tsx",
+      "import": "import { Kbd, KbdGroup } from 'erp-miniapp-ui/kbd';",
+      "stories": {
+        "ui-kbd--default": {
+          "id": "ui-kbd--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Kbd>Esc</Kbd>;",
+          "template": [
+            "const Default = () => <Kbd",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Esc"
+            },
+            "</Kbd>;"
+          ],
+          "description": "A single key, such as in \"Press Esc to close\".",
+          "summary": "to show a single key, such as in \"Press Esc to close\""
+        },
+        "ui-kbd--shortcut": {
+          "id": "ui-kbd--shortcut",
+          "name": "Shortcut",
+          "snippet": "const Shortcut = () => (\n  <KbdGroup>\n    <Kbd>⌘</Kbd>\n    <Kbd>K</Kbd>\n  </KbdGroup>\n);",
+          "template": [
+            "const Shortcut = () => (\n  <KbdGroup>\n    <Kbd>⌘</Kbd>\n    <Kbd>K</Kbd>\n  </KbdGroup>\n);"
+          ],
+          "description": "A combination of keys, such as the shortcut that opens a command palette.",
+          "summary": "to show a key combination, such as the one that opens search"
+        },
+        "ui-kbd--in-text": {
+          "id": "ui-kbd--in-text",
+          "name": "In Text",
+          "snippet": "const InText = () => (\n  <p className=\"text-sm text-muted-foreground\">\n    Press <Kbd>Enter</Kbd> to send, <Kbd>Shift</Kbd> + <Kbd>Enter</Kbd> for a\n    new line.\n  </p>\n);",
+          "template": [
+            "const InText = () => (\n  <p className=\"text-sm text-muted-foreground\">\n    Press <Kbd>Enter</Kbd> to send, <Kbd>Shift</Kbd> + <Kbd>Enter</Kbd> for a\n    new line.\n  </p>\n);"
+          ],
+          "description": "Keys inside a sentence, such as help text below a search field.",
+          "summary": "for keys inside a sentence, such as help text"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,592 @@
+{
+  "components": {
+    "ui-code-block": {
+      "id": "ui-code-block",
+      "path": "./src/components/ui/code-block.stories.tsx",
+      "name": "CodeBlock",
+      "description": "Code Block shows code or command output in a chat answer or a docs page. `CodeBlockContent` renders\nthe `pre` (`lineNumbers`, `startLine`, `wrap`); `CodeBlockLine` marks single lines as `added`,\n`removed` or `highlighted`. Add a `CodeBlockHeader` with a `CodeBlockTitle` (file name) and\n`CodeBlockActions` with a `CodeBlockCopyButton`, and a `CodeBlockFooter` for notes such as the exit\ncode. For syntax colors pass the lines from `highlightCode` in `@/lib/highlighter` (shiki). For a\nshort inline snippet use `<code>`; for a key use [Kbd](?path=/docs/ui-kbd--docs).",
+      "summary": "code or command output with file name, copy button and line numbers",
+      "jsDocTags": {
+        "summary": [
+          "code or command output with file name, copy button and line numbers"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "CodeBlock",
+        "exportName": "CodeBlock",
+        "filePath": "src/components/ui/code-block.tsx",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "\"destructive\" | \"default\" | null | undefined"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"default\""
+            }
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"default\""
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/ui/code-block.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "CodeBlockHeader": {
+          "name": "CodeBlockHeader",
+          "path": "./src/components/ui/code-block.tsx",
+          "import": "import { CodeBlockHeader } from 'erp-miniapp-ui/code-block';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "CodeBlockHeader",
+            "exportName": "CodeBlockHeader",
+            "filePath": "src/components/ui/code-block.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "CodeBlockTitle": {
+          "name": "CodeBlockTitle",
+          "path": "./src/components/ui/code-block.tsx",
+          "import": "import { CodeBlockTitle } from 'erp-miniapp-ui/code-block';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "CodeBlockTitle",
+            "exportName": "CodeBlockTitle",
+            "filePath": "src/components/ui/code-block.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "CodeBlockActions": {
+          "name": "CodeBlockActions",
+          "path": "./src/components/ui/code-block.tsx",
+          "import": "import { CodeBlockActions } from 'erp-miniapp-ui/code-block';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "CodeBlockActions",
+            "exportName": "CodeBlockActions",
+            "filePath": "src/components/ui/code-block.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "CodeBlockCopyButton": {
+          "name": "CodeBlockCopyButton",
+          "path": "./src/components/ui/code-block.tsx",
+          "import": "import { CodeBlockCopyButton } from 'erp-miniapp-ui/code-block';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "CodeBlockCopyButton",
+            "exportName": "CodeBlockCopyButton",
+            "filePath": "src/components/ui/code-block.tsx",
+            "props": {
+              "focusableWhenDisabled": {
+                "name": "focusableWhenDisabled",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the button should be focusable when disabled.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "ButtonProps",
+                  "fileName": "node_modules/@base-ui/react/button/Button.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "ButtonProps",
+                    "fileName": "node_modules/@base-ui/react/button/Button.d.mts"
+                  }
+                ]
+              },
+              "nativeButton": {
+                "name": "nativeButton",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `false` if the rendered element is not a button (for example, `<div>`).",
+                "defaultValue": {
+                  "value": "true"
+                },
+                "parent": {
+                  "name": "NativeButtonProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "NativeButtonProps",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "value": {
+                "name": "value",
+                "required": true,
+                "type": {
+                  "name": "string | (readonly string[] & string)"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ButtonHTMLAttributes",
+                  "fileName": "node_modules/@types/react/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "ButtonHTMLAttributes",
+                    "fileName": "node_modules/@types/react/index.d.ts"
+                  },
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/code-block.tsx"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: ButtonState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ButtonState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: ButtonState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "variant": {
+                "name": "variant",
+                "required": false,
+                "type": {
+                  "name": "\"outline\" | \"link\" | \"destructive\" | \"default\" | \"secondary\" | \"ghost\" | null | undefined"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"ghost\""
+                }
+              },
+              "size": {
+                "name": "size",
+                "required": false,
+                "type": {
+                  "name": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"icon-xs\""
+                }
+              }
+            }
+          },
+          "argTypes": {
+            "focusableWhenDisabled": {
+              "name": "focusableWhenDisabled",
+              "description": "Whether the button should be focusable when disabled.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "nativeButton": {
+              "name": "nativeButton",
+              "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `false` if the rendered element is not a button (for example, `<div>`).",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "true"
+                }
+              }
+            },
+            "value": {
+              "name": "value",
+              "description": "",
+              "type": {
+                "required": true,
+                "name": "other",
+                "value": "string | (readonly string[] & string)"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | (readonly string[] & string)"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: ButtonState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: ButtonState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ButtonState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ButtonState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: ButtonState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: ButtonState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            },
+            "variant": {
+              "name": "variant",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "\"outline\" | \"link\" | \"destructive\" | \"default\" | \"secondary\" | \"ghost\" | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "\"outline\" | \"link\" | \"destructive\" | \"default\" | \"secondary\" | \"ghost\" | null | undefined"
+                },
+                "defaultValue": {
+                  "summary": "\"ghost\""
+                }
+              }
+            },
+            "size": {
+              "name": "size",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+                },
+                "defaultValue": {
+                  "summary": "\"icon-xs\""
+                }
+              }
+            }
+          }
+        },
+        "CodeBlockContent": {
+          "name": "CodeBlockContent",
+          "path": "./src/components/ui/code-block.tsx",
+          "import": "import { CodeBlockContent } from 'erp-miniapp-ui/code-block';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "CodeBlockContent",
+            "exportName": "CodeBlockContent",
+            "filePath": "src/components/ui/code-block.tsx",
+            "props": {
+              "wrap": {
+                "name": "wrap",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/code-block.tsx"
+                  }
+                ]
+              },
+              "lineNumbers": {
+                "name": "lineNumbers",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/code-block.tsx"
+                  }
+                ]
+              },
+              "startLine": {
+                "name": "startLine",
+                "required": false,
+                "type": {
+                  "name": "number"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "1"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/code-block.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "wrap": {
+              "name": "wrap",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "lineNumbers": {
+              "name": "lineNumbers",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "startLine": {
+              "name": "startLine",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "number"
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "defaultValue": {
+                  "summary": "1"
+                }
+              }
+            }
+          }
+        },
+        "CodeBlockLine": {
+          "name": "CodeBlockLine",
+          "path": "./src/components/ui/code-block.tsx",
+          "import": "import { CodeBlockLine } from 'erp-miniapp-ui/code-block';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "CodeBlockLine",
+            "exportName": "CodeBlockLine",
+            "filePath": "src/components/ui/code-block.tsx",
+            "props": {
+              "variant": {
+                "name": "variant",
+                "required": false,
+                "type": {
+                  "name": "\"default\" | \"added\" | \"removed\" | \"highlighted\" | null | undefined"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"default\""
+                }
+              }
+            }
+          },
+          "argTypes": {
+            "variant": {
+              "name": "variant",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "\"default\" | \"added\" | \"removed\" | \"highlighted\" | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "\"default\" | \"added\" | \"removed\" | \"highlighted\" | null | undefined"
+                },
+                "defaultValue": {
+                  "summary": "\"default\""
+                }
+              }
+            }
+          }
+        },
+        "CodeBlockFooter": {
+          "name": "CodeBlockFooter",
+          "path": "./src/components/ui/code-block.tsx",
+          "import": "import { CodeBlockFooter } from 'erp-miniapp-ui/code-block';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "CodeBlockFooter",
+            "exportName": "CodeBlockFooter",
+            "filePath": "src/components/ui/code-block.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"destructive\" | \"default\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"destructive\" | \"default\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

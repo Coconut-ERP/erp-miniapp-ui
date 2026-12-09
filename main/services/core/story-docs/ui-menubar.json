@@ -1,0 +1,181 @@
+{
+  "components": {
+    "ui-menubar": {
+      "id": "ui-menubar",
+      "name": "Menubar",
+      "path": "./src/components/ui/menubar.stories.tsx",
+      "import": "import { FileIcon, TrashIcon } from 'lucide-react';\nimport { Menubar, MenubarCheckboxItem, MenubarContent, MenubarGroup, MenubarItem, MenubarLabel, MenubarMenu, MenubarRadioGroup, MenubarRadioItem, MenubarSeparator, MenubarShortcut, MenubarSub, MenubarSubContent, MenubarSubTrigger, MenubarTrigger } from 'erp-miniapp-ui/menubar';",
+      "stories": {
+        "ui-menubar--default": {
+          "id": "ui-menubar--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Menubar>\n  <MenubarMenu>\n    <MenubarTrigger>File</MenubarTrigger>\n    <MenubarContent>\n      <MenubarItem>New file</MenubarItem>\n      <MenubarItem>Open…</MenubarItem>\n      <MenubarSeparator />\n      <MenubarItem>Save</MenubarItem>\n    </MenubarContent>\n  </MenubarMenu>\n  <MenubarMenu>\n    <MenubarTrigger>Edit</MenubarTrigger>\n    <MenubarContent>\n      <MenubarItem>Undo</MenubarItem>\n      <MenubarItem>Redo</MenubarItem>\n    </MenubarContent>\n  </MenubarMenu>\n</Menubar>;",
+          "template": [
+            "const Default = () => <Menubar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <MenubarMenu>\n    <MenubarTrigger>File</MenubarTrigger>\n    <MenubarContent>\n      <MenubarItem>New file</MenubarItem>\n      <MenubarItem>Open…</MenubarItem>\n      <MenubarSeparator />\n      <MenubarItem>Save</MenubarItem>\n    </MenubarContent>\n  </MenubarMenu>\n  <MenubarMenu>\n    <MenubarTrigger>Edit</MenubarTrigger>\n    <MenubarContent>\n      <MenubarItem>Undo</MenubarItem>\n      <MenubarItem>Redo</MenubarItem>\n    </MenubarContent>\n  </MenubarMenu>\n</Menubar>;"
+          ],
+          "description": "The top bar of an editor with a menu per area. Picking an item runs it and closes the menu.",
+          "summary": "for the top bar of a desktop-style editor"
+        },
+        "ui-menubar--with-shortcuts": {
+          "id": "ui-menubar--with-shortcuts",
+          "name": "With Shortcuts",
+          "snippet": "const WithShortcuts = () => <Menubar>\n  <MenubarMenu>\n    <MenubarTrigger>Edit</MenubarTrigger>\n    <MenubarContent>\n      <MenubarItem>\n        Undo\n        <MenubarShortcut>⌘Z</MenubarShortcut>\n      </MenubarItem>\n      <MenubarItem>\n        Redo\n        <MenubarShortcut>⇧⌘Z</MenubarShortcut>\n      </MenubarItem>\n      <MenubarSeparator />\n      <MenubarItem>\n        Find\n        <MenubarShortcut>⌘F</MenubarShortcut>\n      </MenubarItem>\n    </MenubarContent>\n  </MenubarMenu>\n</Menubar>;",
+          "template": [
+            "const WithShortcuts = () => <Menubar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <MenubarMenu>\n    <MenubarTrigger>Edit</MenubarTrigger>\n    <MenubarContent>\n      <MenubarItem>\n        Undo\n        <MenubarShortcut>⌘Z</MenubarShortcut>\n      </MenubarItem>\n      <MenubarItem>\n        Redo\n        <MenubarShortcut>⇧⌘Z</MenubarShortcut>\n      </MenubarItem>\n      <MenubarSeparator />\n      <MenubarItem>\n        Find\n        <MenubarShortcut>⌘F</MenubarShortcut>\n      </MenubarItem>\n    </MenubarContent>\n  </MenubarMenu>\n</Menubar>;"
+          ],
+          "description": "Show the keyboard shortcut of each command so users learn it. The shortcut is a hint only; bind the\nkeys yourself.",
+          "summary": "to teach users the keyboard shortcut of each command"
+        },
+        "ui-menubar--checkbox-items": {
+          "id": "ui-menubar--checkbox-items",
+          "name": "Checkbox Items",
+          "snippet": "const CheckboxItems = () => <Menubar>\n  <MenubarMenu>\n    <MenubarTrigger>View</MenubarTrigger>\n    <MenubarContent>\n      <MenubarCheckboxItem defaultChecked>Toolbar</MenubarCheckboxItem>\n      <MenubarCheckboxItem>Status bar</MenubarCheckboxItem>\n      <MenubarCheckboxItem>Word count</MenubarCheckboxItem>\n    </MenubarContent>\n  </MenubarMenu>\n</Menubar>;",
+          "template": [
+            "const CheckboxItems = () => <Menubar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <MenubarMenu>\n    <MenubarTrigger>View</MenubarTrigger>\n    <MenubarContent>\n      <MenubarCheckboxItem defaultChecked>Toolbar</MenubarCheckboxItem>\n      <MenubarCheckboxItem>Status bar</MenubarCheckboxItem>\n      <MenubarCheckboxItem>Word count</MenubarCheckboxItem>\n    </MenubarContent>\n  </MenubarMenu>\n</Menubar>;"
+          ],
+          "description": "Independent on/off view settings, such as which bars are shown. The menu stays open so several can be\ntoggled.",
+          "summary": "for independent on/off view settings, such as visible bars"
+        },
+        "ui-menubar--radio-items": {
+          "id": "ui-menubar--radio-items",
+          "name": "Radio Items",
+          "snippet": "const RadioItems = () => <Menubar>\n  <MenubarMenu>\n    <MenubarTrigger>Profiles</MenubarTrigger>\n    <MenubarContent>\n      <MenubarGroup>\n        <MenubarLabel>Active profile</MenubarLabel>\n        <MenubarRadioGroup defaultValue=\"work\">\n          <MenubarRadioItem value=\"personal\">Personal</MenubarRadioItem>\n          <MenubarRadioItem value=\"work\">Work</MenubarRadioItem>\n        </MenubarRadioGroup>\n      </MenubarGroup>\n    </MenubarContent>\n  </MenubarMenu>\n</Menubar>;",
+          "template": [
+            "const RadioItems = () => <Menubar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <MenubarMenu>\n    <MenubarTrigger>Profiles</MenubarTrigger>\n    <MenubarContent>\n      <MenubarGroup>\n        <MenubarLabel>Active profile</MenubarLabel>\n        <MenubarRadioGroup defaultValue=\"work\">\n          <MenubarRadioItem value=\"personal\">Personal</MenubarRadioItem>\n          <MenubarRadioItem value=\"work\">Work</MenubarRadioItem>\n        </MenubarRadioGroup>\n      </MenubarGroup>\n    </MenubarContent>\n  </MenubarMenu>\n</Menubar>;"
+          ],
+          "description": "One choice out of a few app-wide settings, such as the active profile or theme.",
+          "summary": "for one app-wide choice out of a few, such as the theme"
+        },
+        "ui-menubar--submenu": {
+          "id": "ui-menubar--submenu",
+          "name": "Submenu",
+          "snippet": "const Submenu = () => <Menubar>\n  <MenubarMenu>\n    <MenubarTrigger>File</MenubarTrigger>\n    <MenubarContent>\n      <MenubarItem>Save</MenubarItem>\n      <MenubarSub>\n        <MenubarSubTrigger>Export as</MenubarSubTrigger>\n        <MenubarSubContent>\n          <MenubarItem>PDF</MenubarItem>\n          <MenubarItem>Markdown</MenubarItem>\n        </MenubarSubContent>\n      </MenubarSub>\n    </MenubarContent>\n  </MenubarMenu>\n</Menubar>;",
+          "template": [
+            "const Submenu = () => <Menubar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <MenubarMenu>\n    <MenubarTrigger>File</MenubarTrigger>\n    <MenubarContent>\n      <MenubarItem>Save</MenubarItem>\n      <MenubarSub>\n        <MenubarSubTrigger>Export as</MenubarSubTrigger>\n        <MenubarSubContent>\n          <MenubarItem>PDF</MenubarItem>\n          <MenubarItem>Markdown</MenubarItem>\n        </MenubarSubContent>\n      </MenubarSub>\n    </MenubarContent>\n  </MenubarMenu>\n</Menubar>;"
+          ],
+          "description": "Nest related commands, such as export formats, so the top-level menu stays short.",
+          "summary": "to keep a menu short when commands belong together"
+        },
+        "ui-menubar--destructive": {
+          "id": "ui-menubar--destructive",
+          "name": "Destructive",
+          "snippet": "const Destructive = () => <Menubar>\n  <MenubarMenu>\n    <MenubarTrigger>File</MenubarTrigger>\n    <MenubarContent>\n      <MenubarItem>Rename</MenubarItem>\n      <MenubarSeparator />\n      <MenubarItem variant=\"destructive\">\n        <TrashIcon />\n        Move to trash\n      </MenubarItem>\n    </MenubarContent>\n  </MenubarMenu>\n</Menubar>;",
+          "template": [
+            "const Destructive = () => <Menubar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <MenubarMenu>\n    <MenubarTrigger>File</MenubarTrigger>\n    <MenubarContent>\n      <MenubarItem>Rename</MenubarItem>\n      <MenubarSeparator />\n      <MenubarItem variant=\"destructive\">\n        <TrashIcon />\n        Move to trash\n      </MenubarItem>\n    </MenubarContent>\n  </MenubarMenu>\n</Menubar>;"
+          ],
+          "description": "Mark delete and other irreversible commands with `variant=\"destructive\"`, last and after a separator.",
+          "summary": "for delete and other commands that cannot be undone"
+        },
+        "ui-menubar--disabled": {
+          "id": "ui-menubar--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Menubar>\n  <MenubarMenu>\n    <MenubarTrigger>Edit</MenubarTrigger>\n    <MenubarContent>\n      <MenubarItem>Undo</MenubarItem>\n      <MenubarItem disabled>Redo</MenubarItem>\n    </MenubarContent>\n  </MenubarMenu>\n</Menubar>;",
+          "template": [
+            "const Disabled = () => <Menubar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <MenubarMenu>\n    <MenubarTrigger>Edit</MenubarTrigger>\n    <MenubarContent>\n      <MenubarItem>Undo</MenubarItem>\n      <MenubarItem disabled>Redo</MenubarItem>\n    </MenubarContent>\n  </MenubarMenu>\n</Menubar>;"
+          ],
+          "description": "Keep a command that does not apply right now visible but `disabled`, such as Redo with nothing to redo.",
+          "summary": "when a command does not apply now, such as Redo with nothing to redo"
+        },
+        "ui-menubar--inset": {
+          "id": "ui-menubar--inset",
+          "name": "Inset",
+          "snippet": "const Inset = () => <Menubar>\n  <MenubarMenu>\n    <MenubarTrigger>File</MenubarTrigger>\n    <MenubarContent>\n      <MenubarGroup>\n        <MenubarLabel inset>Recent</MenubarLabel>\n        <MenubarItem>\n          <FileIcon />\n          notes.md\n        </MenubarItem>\n        <MenubarItem inset>Clear recent</MenubarItem>\n      </MenubarGroup>\n    </MenubarContent>\n  </MenubarMenu>\n</Menubar>;",
+          "template": [
+            "const Inset = () => <Menubar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <MenubarMenu>\n    <MenubarTrigger>File</MenubarTrigger>\n    <MenubarContent>\n      <MenubarGroup>\n        <MenubarLabel inset>Recent</MenubarLabel>\n        <MenubarItem>\n          <FileIcon />\n          notes.md\n        </MenubarItem>\n        <MenubarItem inset>Clear recent</MenubarItem>\n      </MenubarGroup>\n    </MenubarContent>\n  </MenubarMenu>\n</Menubar>;"
+          ],
+          "description": "`inset` indents a label or an item without an icon so it lines up with items that have a leading icon\nor a checkbox.",
+          "summary": "to line up items without an icon with items that have one"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

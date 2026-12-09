@@ -1,0 +1,359 @@
+{
+  "components": {
+    "composed-questionnaireform": {
+      "id": "composed-questionnaireform",
+      "path": "./src/components/composed/questionnaire-form.stories.tsx",
+      "name": "QuestionnaireForm",
+      "description": "QuestionnaireForm renders a Questionnaire from a `questions` list, so each question, its choices\nand the Previous/Skip/Next/Submit row are declared once. `onSubmit` receives the answers by\nquestion `name` instead of a form event. Use when the questions come from data; for custom\nlayouts or text answers use [Questionnaire](?path=/docs/ui-questionnaire--docs).",
+      "summary": "a step-by-step questionnaire built from a questions list",
+      "jsDocTags": {
+        "summary": [
+          "a step-by-step questionnaire built from a questions list"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "QuestionnaireForm",
+        "exportName": "QuestionnaireForm",
+        "filePath": "src/components/composed/questionnaire-form.tsx",
+        "props": {
+          "questions": {
+            "name": "questions",
+            "required": true,
+            "type": {
+              "name": "readonly QuestionnaireFormQuestion[]",
+              "element": {
+                "name": "QuestionnaireFormQuestion"
+              }
+            },
+            "description": "Questions, asked in this order.",
+            "defaultValue": null,
+            "parent": {
+              "name": "QuestionnaireFormProps",
+              "fileName": "src/components/composed/questionnaire-form.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/questionnaire-form.tsx"
+              }
+            ]
+          },
+          "onSubmit": {
+            "name": "onSubmit",
+            "required": false,
+            "type": {
+              "name": "(answers: QuestionnaireFormAnswers) => void"
+            },
+            "description": "Called with the answers when the user submits the last question.",
+            "defaultValue": null,
+            "parent": {
+              "name": "QuestionnaireFormProps",
+              "fileName": "src/components/composed/questionnaire-form.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/questionnaire-form.tsx"
+              }
+            ]
+          },
+          "item": {
+            "name": "item",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "`name` of the question shown. Use when controlled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "QuestionnaireFormProps",
+              "fileName": "src/components/composed/questionnaire-form.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/questionnaire-form.tsx"
+              }
+            ]
+          },
+          "defaultItem": {
+            "name": "defaultItem",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "`name` of the question shown first. Use when uncontrolled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "QuestionnaireFormProps",
+              "fileName": "src/components/composed/questionnaire-form.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/questionnaire-form.tsx"
+              }
+            ]
+          },
+          "onItemChange": {
+            "name": "onItemChange",
+            "required": false,
+            "type": {
+              "name": "(item: string) => void"
+            },
+            "description": "Called with the `name` of the question the user moves to.",
+            "defaultValue": null,
+            "parent": {
+              "name": "QuestionnaireFormProps",
+              "fileName": "src/components/composed/questionnaire-form.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/questionnaire-form.tsx"
+              }
+            ]
+          },
+          "previousLabel": {
+            "name": "previousLabel",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Text of the Previous button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "QuestionnaireFormProps",
+              "fileName": "src/components/composed/questionnaire-form.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/questionnaire-form.tsx"
+              }
+            ]
+          },
+          "skipLabel": {
+            "name": "skipLabel",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Text of the Skip button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "QuestionnaireFormProps",
+              "fileName": "src/components/composed/questionnaire-form.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/questionnaire-form.tsx"
+              }
+            ]
+          },
+          "nextLabel": {
+            "name": "nextLabel",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Text of the Next button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "QuestionnaireFormProps",
+              "fileName": "src/components/composed/questionnaire-form.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/questionnaire-form.tsx"
+              }
+            ]
+          },
+          "submitLabel": {
+            "name": "submitLabel",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Text of the Submit button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "QuestionnaireFormProps",
+              "fileName": "src/components/composed/questionnaire-form.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/questionnaire-form.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Classes for the root form.",
+            "defaultValue": null,
+            "parent": {
+              "name": "QuestionnaireFormProps",
+              "fileName": "src/components/composed/questionnaire-form.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/questionnaire-form.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "questions": {
+          "name": "questions",
+          "description": "Questions, asked in this order.",
+          "type": {
+            "required": true,
+            "raw": "readonly QuestionnaireFormQuestion[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "QuestionnaireFormQuestion"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly QuestionnaireFormQuestion[]"
+            }
+          }
+        },
+        "onSubmit": {
+          "name": "onSubmit",
+          "description": "Called with the answers when the user submits the last question.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(answers: QuestionnaireFormAnswers) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(answers: QuestionnaireFormAnswers) => void"
+            }
+          }
+        },
+        "item": {
+          "name": "item",
+          "description": "`name` of the question shown. Use when controlled.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "defaultItem": {
+          "name": "defaultItem",
+          "description": "`name` of the question shown first. Use when uncontrolled.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onItemChange": {
+          "name": "onItemChange",
+          "description": "Called with the `name` of the question the user moves to.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(item: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: string) => void"
+            }
+          }
+        },
+        "previousLabel": {
+          "name": "previousLabel",
+          "description": "Text of the Previous button.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "skipLabel": {
+          "name": "skipLabel",
+          "description": "Text of the Skip button.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "nextLabel": {
+          "name": "nextLabel",
+          "description": "Text of the Next button.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "submitLabel": {
+          "name": "submitLabel",
+          "description": "Text of the Submit button.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Classes for the root form.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

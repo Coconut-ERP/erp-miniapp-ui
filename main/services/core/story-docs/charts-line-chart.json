@@ -1,0 +1,536 @@
+{
+  "components": {
+    "charts-line-chart": {
+      "id": "charts-line-chart",
+      "name": "LineChart",
+      "path": "./src/components/charts/line-chart.stories.tsx",
+      "import": "import { LineChart } from 'erp-miniapp-ui/charts/line-chart';",
+      "stories": {
+        "charts-line-chart--default": {
+          "id": "charts-line-chart--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <LineChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{ desktop: config.desktop }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    className=\"max-w-lg\"\n    title=\"Desktop visitors per month\"\n    desc=\"Visitors peak in February and dip in April.\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <LineChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{ desktop: config.desktop }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"month\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryFormatter",
+              "text": "\n    categoryFormatter={(value) => value.slice(0, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Desktop visitors per month\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "desc",
+              "text": "\n    desc=\"Visitors peak in February and dip in April.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "categoryFormatter",
+                "className",
+                "title",
+                "desc"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Show how one value changes over time with a smooth line.",
+          "summary": "one series with a natural curve",
+          "warning": "Incomplete snippet: `config` could not be resolved statically."
+        },
+        "charts-line-chart--linear": {
+          "id": "charts-line-chart--linear",
+          "name": "Linear",
+          "snippet": "const Linear = () => (\n  <LineChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{ desktop: config.desktop }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    className=\"max-w-lg\"\n    curve=\"linear\"\n  />\n);",
+          "template": [
+            "const Linear = () => (\n  <LineChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{ desktop: config.desktop }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"month\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryFormatter",
+              "text": "\n    categoryFormatter={(value) => value.slice(0, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "curve",
+              "text": "\n    curve=\"linear\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "categoryFormatter",
+                "className",
+                "curve"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Use straight segments when points are discrete measurements and smoothing would suggest values in between.",
+          "summary": "straight lines between points",
+          "warning": "Incomplete snippet: `config` could not be resolved statically."
+        },
+        "charts-line-chart--step": {
+          "id": "charts-line-chart--step",
+          "name": "Step",
+          "snippet": "const Step = () => (\n  <LineChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{ desktop: config.desktop }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    className=\"max-w-lg\"\n    curve=\"step\"\n  />\n);",
+          "template": [
+            "const Step = () => (\n  <LineChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{ desktop: config.desktop }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"month\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryFormatter",
+              "text": "\n    categoryFormatter={(value) => value.slice(0, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "curve",
+              "text": "\n    curve=\"step\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "categoryFormatter",
+                "className",
+                "curve"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Use steps when the value holds until the next point, such as a price or plan tier.",
+          "summary": "step lines for values that hold until the next change",
+          "warning": "Incomplete snippet: `config` could not be resolved statically."
+        },
+        "charts-line-chart--multiple": {
+          "id": "charts-line-chart--multiple",
+          "name": "Multiple",
+          "snippet": "const Multiple = () => (\n  <LineChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    className=\"max-w-lg\"\n    showLegend\n  />\n);",
+          "template": [
+            "const Multiple = () => (\n  <LineChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"month\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryFormatter",
+              "text": "\n    categoryFormatter={(value) => value.slice(0, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showLegend",
+              "text": "\n    showLegend",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "categoryFormatter",
+                "className",
+                "showLegend"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Compare several series over the same categories; the legend names each line.",
+          "summary": "two series with a legend"
+        },
+        "charts-line-chart--dots": {
+          "id": "charts-line-chart--dots",
+          "name": "Dots",
+          "snippet": "const Dots = () => (\n  <LineChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{ desktop: config.desktop }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    className=\"max-w-lg\"\n    curve=\"linear\"\n    showDots\n  />\n);",
+          "template": [
+            "const Dots = () => (\n  <LineChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{ desktop: config.desktop }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"month\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryFormatter",
+              "text": "\n    categoryFormatter={(value) => value.slice(0, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "curve",
+              "text": "\n    curve=\"linear\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showDots",
+              "text": "\n    showDots",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "categoryFormatter",
+                "className",
+                "curve",
+                "showDots"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Mark each data point when readers compare single months, not only the trend.",
+          "summary": "a dot on every data point",
+          "warning": "Incomplete snippet: `config` could not be resolved statically."
+        },
+        "charts-line-chart--value-labels": {
+          "id": "charts-line-chart--value-labels",
+          "name": "Value Labels",
+          "snippet": "const ValueLabels = () => (\n  <LineChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{ desktop: config.desktop }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    className=\"max-w-lg\"\n    showValueLabels\n    valueFormatter={(value) => `${value} visits`}\n  />\n);",
+          "template": [
+            "const ValueLabels = () => (\n  <LineChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{ desktop: config.desktop }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"month\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryFormatter",
+              "text": "\n    categoryFormatter={(value) => value.slice(0, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showValueLabels",
+              "text": "\n    showValueLabels",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "valueFormatter",
+              "text": "\n    valueFormatter={(value) => `${value} visits`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "categoryFormatter",
+                "className",
+                "showValueLabels",
+                "valueFormatter"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Print each value above its point when exact numbers matter; `valueFormatter` formats them.",
+          "summary": "values printed above each point",
+          "warning": "Incomplete snippet: `config` could not be resolved statically."
+        },
+        "charts-line-chart--numeric-categories": {
+          "id": "charts-line-chart--numeric-categories",
+          "name": "Numeric Categories",
+          "snippet": "const NumericCategories = () => (\n  <LineChart\n    data={[\n      { hour: 0, desktop: 186 },\n      { hour: 6, desktop: 305 },\n      { hour: 12, desktop: 237 },\n      { hour: 18, desktop: 273 },\n    ]}\n    config={{ desktop: config.desktop }}\n    categoryKey=\"hour\"\n    categoryFormatter={undefined}\n    className=\"max-w-lg\"\n    title=\"Desktop visitors per hour\"\n  />\n);",
+          "template": [
+            "const NumericCategories = () => (\n  <LineChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { hour: 0, desktop: 186 },\n      { hour: 6, desktop: 305 },\n      { hour: 12, desktop: 237 },\n      { hour: 18, desktop: 273 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{ desktop: config.desktop }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"hour\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryFormatter",
+              "text": "\n    categoryFormatter={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Desktop visitors per hour\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "categoryFormatter",
+                "className",
+                "title"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Numbers work as categories too, such as hours, including 0; the tooltip header shows the number itself.",
+          "summary": "numeric categories (hours from 0) on the x-axis",
+          "warning": "Incomplete snippet: `config` could not be resolved statically."
+        },
+        "charts-line-chart--unlabeled-series": {
+          "id": "charts-line-chart--unlabeled-series",
+          "name": "Unlabeled Series",
+          "snippet": "const UnlabeledSeries = () => (\n  <LineChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{ desktop: { color: \"var(--chart-1)\" } }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    className=\"max-w-lg\"\n    showLegend\n  />\n);",
+          "template": [
+            "const UnlabeledSeries = () => (\n  <LineChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{ desktop: { color: \"var(--chart-1)\" } }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"month\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryFormatter",
+              "text": "\n    categoryFormatter={(value) => value.slice(0, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showLegend",
+              "text": "\n    showLegend",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "categoryFormatter",
+                "className",
+                "showLegend"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A `config` entry without `label` still gets a legend entry, named by its key.",
+          "summary": "legend falls back to the series key without a label"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

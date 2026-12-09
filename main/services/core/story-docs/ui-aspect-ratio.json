@@ -1,0 +1,43 @@
+{
+  "components": {
+    "ui-aspect-ratio": {
+      "id": "ui-aspect-ratio",
+      "name": "AspectRatio",
+      "path": "./src/components/ui/aspect-ratio.stories.tsx",
+      "import": "import { AspectRatio } from 'erp-miniapp-ui/aspect-ratio';",
+      "stories": {
+        "ui-aspect-ratio--default": {
+          "id": "ui-aspect-ratio--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <div className=\"w-80\">\n    <AspectRatio ratio={16 / 9} className=\"rounded-lg bg-muted\">\n      <img\n        src=\"/favicon.svg\"\n        alt=\"Product preview\"\n        className=\"size-full rounded-lg object-contain\"\n      />\n    </AspectRatio>\n  </div>\n);",
+          "template": [
+            "const Default = () => (\n  <div className=\"w-80\">\n    <AspectRatio ratio={16 / 9} className=\"rounded-lg bg-muted\">\n      <img\n        src=\"/favicon.svg\"\n        alt=\"Product preview\"\n        className=\"size-full rounded-lg object-contain\"\n      />\n    </AspectRatio>\n  </div>\n);"
+          ],
+          "description": "Video thumbnails and hero images, the most common widescreen ratio.",
+          "summary": "for video thumbnails and hero images in widescreen"
+        },
+        "ui-aspect-ratio--square": {
+          "id": "ui-aspect-ratio--square",
+          "name": "Square",
+          "snippet": "const Square = () => (\n  <div className=\"w-40\">\n    <AspectRatio\n      ratio={1}\n      className=\"flex items-center justify-center rounded-lg bg-muted text-sm text-muted-foreground\"\n    >\n      1:1\n    </AspectRatio>\n  </div>\n);",
+          "template": [
+            "const Square = () => (\n  <div className=\"w-40\">\n    <AspectRatio\n      ratio={1}\n      className=\"flex items-center justify-center rounded-lg bg-muted text-sm text-muted-foreground\"\n    >\n      1:1\n    </AspectRatio>\n  </div>\n);"
+          ],
+          "description": "Avatars, product tiles and grid thumbnails that must line up.",
+          "summary": "for tiles and thumbnails that must line up in a grid"
+        },
+        "ui-aspect-ratio--portrait": {
+          "id": "ui-aspect-ratio--portrait",
+          "name": "Portrait",
+          "snippet": "const Portrait = () => (\n  <div className=\"w-40\">\n    <AspectRatio\n      ratio={9 / 16}\n      className=\"flex items-center justify-center rounded-lg bg-muted text-sm text-muted-foreground\"\n    >\n      9:16\n    </AspectRatio>\n  </div>\n);",
+          "template": [
+            "const Portrait = () => (\n  <div className=\"w-40\">\n    <AspectRatio\n      ratio={9 / 16}\n      className=\"flex items-center justify-center rounded-lg bg-muted text-sm text-muted-foreground\"\n    >\n      9:16\n    </AspectRatio>\n  </div>\n);"
+          ],
+          "description": "Portrait media such as phone screenshots or story cards.",
+          "summary": "for phone screenshots and story cards"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

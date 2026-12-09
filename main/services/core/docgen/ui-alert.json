@@ -1,0 +1,89 @@
+{
+  "components": {
+    "ui-alert": {
+      "id": "ui-alert",
+      "path": "./src/components/ui/alert.stories.tsx",
+      "name": "Alert",
+      "description": "Alert is an inline, persistent message in the page flow, such as a notice above a form or a failed\npayment. It has `role=\"alert\"`, so screen readers announce it. For a brief message after an action\nuse [Toast](?path=/docs/ui-toast--docs); for a blocking confirmation use\n[Alert Dialog](?path=/docs/ui-alert-dialog--docs).",
+      "summary": "an inline message that stays in the page until resolved",
+      "jsDocTags": {
+        "summary": [
+          "an inline message that stays in the page until resolved"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Alert",
+        "exportName": "Alert",
+        "filePath": "src/components/ui/alert.tsx",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "\"destructive\" | \"default\" | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null
+          }
+        }
+      },
+      "subcomponents": {
+        "AlertTitle": {
+          "name": "AlertTitle",
+          "path": "./src/components/ui/alert.tsx",
+          "import": "import { AlertTitle } from 'erp-miniapp-ui/alert';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "AlertTitle",
+            "exportName": "AlertTitle",
+            "filePath": "src/components/ui/alert.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "AlertDescription": {
+          "name": "AlertDescription",
+          "path": "./src/components/ui/alert.tsx",
+          "import": "import { AlertDescription } from 'erp-miniapp-ui/alert';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "AlertDescription",
+            "exportName": "AlertDescription",
+            "filePath": "src/components/ui/alert.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "AlertAction": {
+          "name": "AlertAction",
+          "path": "./src/components/ui/alert.tsx",
+          "import": "import { AlertAction } from 'erp-miniapp-ui/alert';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "AlertAction",
+            "exportName": "AlertAction",
+            "filePath": "src/components/ui/alert.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"destructive\" | \"default\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"destructive\" | \"default\" | null | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

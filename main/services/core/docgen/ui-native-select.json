@@ -1,0 +1,104 @@
+{
+  "components": {
+    "ui-native-select": {
+      "id": "ui-native-select",
+      "path": "./src/components/ui/native-select.stories.tsx",
+      "name": "NativeSelect",
+      "description": "Native Select is a styled browser `<select>`: one value from a list, with the platform's own\npicker (best on mobile and in plain forms, works without JavaScript). Label it with\n[Field](?path=/docs/ui-field--docs) and `FieldLabel`. For a short list that should stay\nvisible use [Radio Group](?path=/docs/ui-radio-group--docs).\nUse [Select](?path=/docs/ui-select--docs) instead when the popup must match the app's styling or show rich items.",
+      "summary": "a styled browser select for one value from a list",
+      "jsDocTags": {
+        "summary": [
+          "a styled browser select for one value from a list"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "NativeSelect",
+        "exportName": "NativeSelect",
+        "filePath": "src/components/ui/native-select.tsx",
+        "props": {
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"default\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"default\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"default\""
+            },
+            "parent": {
+              "name": "NativeSelectProps",
+              "fileName": "src/components/ui/native-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/ui/native-select.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "NativeSelectOption": {
+          "name": "NativeSelectOption",
+          "path": "./src/components/ui/native-select.tsx",
+          "import": "import { NativeSelectOption } from 'erp-miniapp-ui/native-select';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "NativeSelectOption",
+            "exportName": "NativeSelectOption",
+            "filePath": "src/components/ui/native-select.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "NativeSelectOptGroup": {
+          "name": "NativeSelectOptGroup",
+          "path": "./src/components/ui/native-select.tsx",
+          "import": "import { NativeSelectOptGroup } from 'erp-miniapp-ui/native-select';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "NativeSelectOptGroup",
+            "exportName": "NativeSelectOptGroup",
+            "filePath": "src/components/ui/native-select.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        }
+      },
+      "argTypes": {
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"default\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "default"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"default\""
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "components": {
+    "composed-togglegroupview": {
+      "id": "composed-togglegroupview",
+      "name": "ToggleGroupView",
+      "path": "./src/components/composed/toggle-group-view.stories.tsx",
+      "import": "import {\n  AlignCenterIcon,\n  AlignLeftIcon,\n  AlignRightIcon,\n  BoldIcon,\n  ItalicIcon,\n  UnderlineIcon,\n} from 'lucide-react';\nimport { ToggleGroupView } from 'erp-miniapp-ui/composed/toggle-group-view';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "composed-togglegroupview--default": {
+          "id": "composed-togglegroupview--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <ToggleGroupView\n    items={[\n      { value: \"left\", label: \"Left\", icon: <AlignLeftIcon /> },\n      { value: \"center\", label: \"Center\", icon: <AlignCenterIcon /> },\n      { value: \"right\", label: \"Right\", icon: <AlignRightIcon /> },\n    ]}\n    defaultValue=\"left\"\n    variant=\"outline\"\n    aria-label=\"Text alignment\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <ToggleGroupView",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"left\", label: \"Left\", icon: <AlignLeftIcon /> },\n      { value: \"center\", label: \"Center\", icon: <AlignCenterIcon /> },\n      { value: \"right\", label: \"Right\", icon: <AlignRightIcon /> },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"left\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"outline\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Text alignment\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "defaultValue",
+                "variant",
+                "aria-label"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A single choice: pressing one button releases the others; `icon` shows before the label.",
+          "summary": "for a single choice in a toolbar, such as text alignment"
+        },
+        "composed-togglegroupview--multiple": {
+          "id": "composed-togglegroupview--multiple",
+          "name": "Multiple",
+          "snippet": "const Multiple = () => (\n  <ToggleGroupView\n    items={[\n      { value: \"bold\", label: \"Bold\", icon: <BoldIcon /> },\n      { value: \"italic\", label: \"Italic\", icon: <ItalicIcon /> },\n      { value: \"underline\", label: \"Underline\", icon: <UnderlineIcon /> },\n    ]}\n    multiple\n    size=\"sm\"\n    aria-label=\"Text formatting\"\n    onValueChange={fn()}\n  />\n);",
+          "template": [
+            "const Multiple = () => (\n  <ToggleGroupView",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"bold\", label: \"Bold\", icon: <BoldIcon /> },\n      { value: \"italic\", label: \"Italic\", icon: <ItalicIcon /> },\n      { value: \"underline\", label: \"Underline\", icon: <UnderlineIcon /> },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "multiple",
+              "text": "\n    multiple",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"sm\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Text formatting\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onValueChange",
+              "text": "\n    onValueChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "multiple",
+                "size",
+                "aria-label",
+                "onValueChange"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`multiple` lets several buttons stay pressed; `value` and `onValueChange` then use a list.",
+          "summary": "for independent options pressed together, such as text formatting"
+        },
+        "composed-togglegroupview--icon-only": {
+          "id": "composed-togglegroupview--icon-only",
+          "name": "Icon Only",
+          "snippet": "const IconOnly = () => (\n  <ToggleGroupView\n    items={[\n      { value: \"bold\", label: \"Bold\", icon: <BoldIcon /> },\n      { value: \"italic\", label: \"Italic\", icon: <ItalicIcon /> },\n      { value: \"underline\", label: \"Underline\", icon: <UnderlineIcon /> },\n    ]}\n    multiple\n    hideLabel\n    aria-label=\"Text formatting\"\n    onValueChange={fn()}\n  />\n);",
+          "template": [
+            "const IconOnly = () => (\n  <ToggleGroupView",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"bold\", label: \"Bold\", icon: <BoldIcon /> },\n      { value: \"italic\", label: \"Italic\", icon: <ItalicIcon /> },\n      { value: \"underline\", label: \"Underline\", icon: <UnderlineIcon /> },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "multiple",
+              "text": "\n    multiple",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hideLabel",
+              "text": "\n    hideLabel",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Text formatting\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onValueChange",
+              "text": "\n    onValueChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "multiple",
+                "hideLabel",
+                "aria-label",
+                "onValueChange"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`hideLabel` shows only the icons; each label becomes the button's accessible name, so screen\nreaders still say \"Bold\".",
+          "summary": "for an icon-only toolbar"
+        },
+        "composed-togglegroupview--controlled": {
+          "id": "composed-togglegroupview--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = (args) => {\n  const [view, setView] = useState<string | null>(\"list\")\n  return (\n    <div className=\"flex flex-col gap-2\">\n      <ToggleGroupView\n        items={[\n          { value: \"list\", label: \"List\" },\n          { value: \"board\", label: \"Board\" },\n          { value: \"calendar\", label: \"Calendar\", disabled: true },\n        ]}\n        variant=\"outline\"\n        aria-label=\"View\"\n        value={view}\n        onValueChange={(value) => {\n          setView(value)\n          ;(\n            args.onValueChange as ((value: string | null) => void) | undefined\n          )?.(value)\n        }}\n      />\n      <p className=\"text-sm text-muted-foreground\">View: {view ?? \"none\"}</p>\n    </div>\n  )\n};",
+          "template": [
+            "const Controlled = (args) => {\n  const [view, setView] = useState<string | null>(\"list\")\n  return (\n    <div className=\"flex flex-col gap-2\">\n      <ToggleGroupView",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n        items={[\n          { value: \"list\", label: \"List\" },\n          { value: \"board\", label: \"Board\" },\n          { value: \"calendar\", label: \"Calendar\", disabled: true },\n        ]}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n        variant=\"outline\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n        aria-label=\"View\"",
+              "space": "\n        "
+            },
+            "\n        value={view}\n        onValueChange={(value) => {\n          setView(value)\n          ;(\n            args.onValueChange as ((value: string | null) => void) | undefined\n          )?.(value)\n        }}\n      />\n      <p className=\"text-sm text-muted-foreground\">View: {view ?? \"none\"}</p>\n    </div>\n  )\n};"
+          ],
+          "description": "The parent owns the pressed value through `value` and `onValueChange`; pressing the pressed\nbutton again releases it and reports `null`. A `disabled` item cannot be pressed.",
+          "summary": "when the parent owns the pressed value"
+        },
+        "composed-togglegroupview--disabled": {
+          "id": "composed-togglegroupview--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <ToggleGroupView\n    items={[\n      { value: \"left\", label: \"Left\", icon: <AlignLeftIcon /> },\n      { value: \"center\", label: \"Center\", icon: <AlignCenterIcon /> },\n      { value: \"right\", label: \"Right\", icon: <AlignRightIcon /> },\n    ]}\n    defaultValue=\"center\"\n    disabled\n    aria-label=\"Text alignment\"\n  />\n);",
+          "template": [
+            "const Disabled = () => (\n  <ToggleGroupView",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"left\", label: \"Left\", icon: <AlignLeftIcon /> },\n      { value: \"center\", label: \"Center\", icon: <AlignCenterIcon /> },\n      { value: \"right\", label: \"Right\", icon: <AlignRightIcon /> },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"center\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Text alignment\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "defaultValue",
+                "disabled",
+                "aria-label"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The value cannot change right now, such as while a document is read-only.",
+          "summary": "when the value cannot change right now"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

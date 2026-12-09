@@ -1,0 +1,88 @@
+{
+  "components": {
+    "ui-radio-group": {
+      "id": "ui-radio-group",
+      "name": "RadioGroup",
+      "path": "./src/components/ui/radio-group.stories.tsx",
+      "import": "import { Field, FieldContent, FieldDescription, FieldError, FieldLabel, FieldLegend, FieldSet } from 'erp-miniapp-ui/field';\nimport { RadioGroup, RadioGroupItem } from 'erp-miniapp-ui/radio-group';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "ui-radio-group--default": {
+          "id": "ui-radio-group--default",
+          "name": "Default",
+          "snippet": "const Default = () => <FieldSet>\n  <FieldLegend variant=\"label\">Delivery</FieldLegend>\n  <RadioGroup defaultValue=\"standard\" onValueChange={fn()}>\n    <Field orientation=\"horizontal\">\n      <RadioGroupItem value=\"standard\" id=\"radio-default-standard\" />\n      <FieldLabel htmlFor=\"radio-default-standard\">Standard</FieldLabel>\n    </Field>\n    <Field orientation=\"horizontal\">\n      <RadioGroupItem value=\"express\" id=\"radio-default-express\" />\n      <FieldLabel htmlFor=\"radio-default-express\">Express</FieldLabel>\n    </Field>\n    <Field orientation=\"horizontal\">\n      <RadioGroupItem value=\"pickup\" id=\"radio-default-pickup\" />\n      <FieldLabel htmlFor=\"radio-default-pickup\">\n        Pick up in store\n      </FieldLabel>\n    </Field>\n  </RadioGroup>\n</FieldSet>;",
+          "template": [
+            "const Default = () => <FieldSet>\n  <FieldLegend variant=\"label\">Delivery</FieldLegend>\n  <RadioGroup",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue=\"standard\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onValueChange",
+              "text": " onValueChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "onValueChange",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <Field orientation=\"horizontal\">\n      <RadioGroupItem value=\"standard\" id=\"radio-default-standard\" />\n      <FieldLabel htmlFor=\"radio-default-standard\">Standard</FieldLabel>\n    </Field>\n    <Field orientation=\"horizontal\">\n      <RadioGroupItem value=\"express\" id=\"radio-default-express\" />\n      <FieldLabel htmlFor=\"radio-default-express\">Express</FieldLabel>\n    </Field>\n    <Field orientation=\"horizontal\">\n      <RadioGroupItem value=\"pickup\" id=\"radio-default-pickup\" />\n      <FieldLabel htmlFor=\"radio-default-pickup\">\n        Pick up in store\n      </FieldLabel>\n    </Field>\n  </RadioGroup>\n</FieldSet>;"
+          ],
+          "description": "A required single choice with a sensible default, such as a plan or a delivery speed.",
+          "summary": "for a required single choice with a sensible default"
+        },
+        "ui-radio-group--with-description": {
+          "id": "ui-radio-group--with-description",
+          "name": "With Description",
+          "snippet": "const WithDescription = () => (\n  <FieldSet className=\"w-80\">\n    <FieldLegend variant=\"label\">Plan</FieldLegend>\n    <RadioGroup defaultValue=\"pro\">\n      <Field orientation=\"horizontal\">\n        <RadioGroupItem value=\"free\" id=\"radio-description-free\" />\n        <FieldContent>\n          <FieldLabel htmlFor=\"radio-description-free\">Free</FieldLabel>\n          <FieldDescription>\n            For personal projects, up to 3 members.\n          </FieldDescription>\n        </FieldContent>\n      </Field>\n      <Field orientation=\"horizontal\">\n        <RadioGroupItem value=\"pro\" id=\"radio-description-pro\" />\n        <FieldContent>\n          <FieldLabel htmlFor=\"radio-description-pro\">Pro</FieldLabel>\n          <FieldDescription>For teams, unlimited members.</FieldDescription>\n        </FieldContent>\n      </Field>\n    </RadioGroup>\n  </FieldSet>\n);",
+          "template": [
+            "const WithDescription = () => (\n  <FieldSet className=\"w-80\">\n    <FieldLegend variant=\"label\">Plan</FieldLegend>\n    <RadioGroup defaultValue=\"pro\">\n      <Field orientation=\"horizontal\">\n        <RadioGroupItem value=\"free\" id=\"radio-description-free\" />\n        <FieldContent>\n          <FieldLabel htmlFor=\"radio-description-free\">Free</FieldLabel>\n          <FieldDescription>\n            For personal projects, up to 3 members.\n          </FieldDescription>\n        </FieldContent>\n      </Field>\n      <Field orientation=\"horizontal\">\n        <RadioGroupItem value=\"pro\" id=\"radio-description-pro\" />\n        <FieldContent>\n          <FieldLabel htmlFor=\"radio-description-pro\">Pro</FieldLabel>\n          <FieldDescription>For teams, unlimited members.</FieldDescription>\n        </FieldContent>\n      </Field>\n    </RadioGroup>\n  </FieldSet>\n);"
+          ],
+          "description": "When options need explaining, put a description under each label in a `FieldContent`.",
+          "summary": "when the options need explaining, such as plans"
+        },
+        "ui-radio-group--choice-cards": {
+          "id": "ui-radio-group--choice-cards",
+          "name": "Choice Cards",
+          "snippet": "const ChoiceCards = () => (\n  <FieldSet className=\"w-80\">\n    <FieldLegend variant=\"label\">Compute</FieldLegend>\n    <RadioGroup defaultValue=\"cpu\">\n      <FieldLabel htmlFor=\"radio-cards-cpu\">\n        <Field orientation=\"horizontal\">\n          <FieldContent>\n            <span>CPU</span>\n            <FieldDescription>General workloads.</FieldDescription>\n          </FieldContent>\n          <RadioGroupItem value=\"cpu\" id=\"radio-cards-cpu\" />\n        </Field>\n      </FieldLabel>\n      <FieldLabel htmlFor=\"radio-cards-gpu\">\n        <Field orientation=\"horizontal\">\n          <FieldContent>\n            <span>GPU</span>\n            <FieldDescription>Training and inference.</FieldDescription>\n          </FieldContent>\n          <RadioGroupItem value=\"gpu\" id=\"radio-cards-gpu\" />\n        </Field>\n      </FieldLabel>\n    </RadioGroup>\n  </FieldSet>\n);",
+          "template": [
+            "const ChoiceCards = () => (\n  <FieldSet className=\"w-80\">\n    <FieldLegend variant=\"label\">Compute</FieldLegend>\n    <RadioGroup defaultValue=\"cpu\">\n      <FieldLabel htmlFor=\"radio-cards-cpu\">\n        <Field orientation=\"horizontal\">\n          <FieldContent>\n            <span>CPU</span>\n            <FieldDescription>General workloads.</FieldDescription>\n          </FieldContent>\n          <RadioGroupItem value=\"cpu\" id=\"radio-cards-cpu\" />\n        </Field>\n      </FieldLabel>\n      <FieldLabel htmlFor=\"radio-cards-gpu\">\n        <Field orientation=\"horizontal\">\n          <FieldContent>\n            <span>GPU</span>\n            <FieldDescription>Training and inference.</FieldDescription>\n          </FieldContent>\n          <RadioGroupItem value=\"gpu\" id=\"radio-cards-gpu\" />\n        </Field>\n      </FieldLabel>\n    </RadioGroup>\n  </FieldSet>\n);"
+          ],
+          "description": "Bigger click targets for a prominent choice: wrap each `Field` in a `FieldLabel` to get a\nbordered card that highlights when selected.",
+          "summary": "for a prominent choice that deserves big click targets"
+        },
+        "ui-radio-group--invalid": {
+          "id": "ui-radio-group--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => (\n  <FieldSet>\n    <FieldLegend variant=\"label\">Size</FieldLegend>\n    <RadioGroup aria-describedby=\"radio-invalid-error\">\n      <Field orientation=\"horizontal\" data-invalid>\n        <RadioGroupItem value=\"s\" id=\"radio-invalid-s\" aria-invalid />\n        <FieldLabel htmlFor=\"radio-invalid-s\">Small</FieldLabel>\n      </Field>\n      <Field orientation=\"horizontal\" data-invalid>\n        <RadioGroupItem value=\"m\" id=\"radio-invalid-m\" aria-invalid />\n        <FieldLabel htmlFor=\"radio-invalid-m\">Medium</FieldLabel>\n      </Field>\n    </RadioGroup>\n    <FieldError id=\"radio-invalid-error\">Pick a size.</FieldError>\n  </FieldSet>\n);",
+          "template": [
+            "const Invalid = () => (\n  <FieldSet>\n    <FieldLegend variant=\"label\">Size</FieldLegend>\n    <RadioGroup aria-describedby=\"radio-invalid-error\">\n      <Field orientation=\"horizontal\" data-invalid>\n        <RadioGroupItem value=\"s\" id=\"radio-invalid-s\" aria-invalid />\n        <FieldLabel htmlFor=\"radio-invalid-s\">Small</FieldLabel>\n      </Field>\n      <Field orientation=\"horizontal\" data-invalid>\n        <RadioGroupItem value=\"m\" id=\"radio-invalid-m\" aria-invalid />\n        <FieldLabel htmlFor=\"radio-invalid-m\">Medium</FieldLabel>\n      </Field>\n    </RadioGroup>\n    <FieldError id=\"radio-invalid-error\">Pick a size.</FieldError>\n  </FieldSet>\n);"
+          ],
+          "description": "No option chosen on submit: set `aria-invalid` on the items and explain in a `FieldError`.",
+          "summary": "when no option was chosen on submit"
+        },
+        "ui-radio-group--disabled": {
+          "id": "ui-radio-group--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <FieldSet>\n    <FieldLegend variant=\"label\">Region</FieldLegend>\n    <RadioGroup defaultValue=\"eu\">\n      <Field orientation=\"horizontal\">\n        <RadioGroupItem value=\"eu\" id=\"radio-disabled-eu\" />\n        <FieldLabel htmlFor=\"radio-disabled-eu\">Europe</FieldLabel>\n      </Field>\n      <Field orientation=\"horizontal\" data-disabled>\n        <RadioGroupItem value=\"us\" id=\"radio-disabled-us\" disabled />\n        <FieldLabel htmlFor=\"radio-disabled-us\">\n          United States (full)\n        </FieldLabel>\n      </Field>\n    </RadioGroup>\n  </FieldSet>\n);",
+          "template": [
+            "const Disabled = () => (\n  <FieldSet>\n    <FieldLegend variant=\"label\">Region</FieldLegend>\n    <RadioGroup defaultValue=\"eu\">\n      <Field orientation=\"horizontal\">\n        <RadioGroupItem value=\"eu\" id=\"radio-disabled-eu\" />\n        <FieldLabel htmlFor=\"radio-disabled-eu\">Europe</FieldLabel>\n      </Field>\n      <Field orientation=\"horizontal\" data-disabled>\n        <RadioGroupItem value=\"us\" id=\"radio-disabled-us\" disabled />\n        <FieldLabel htmlFor=\"radio-disabled-us\">\n          United States (full)\n        </FieldLabel>\n      </Field>\n    </RadioGroup>\n  </FieldSet>\n);"
+          ],
+          "description": "Disable a single option that is unavailable, or the whole group with `disabled`.",
+          "summary": "when an option is unavailable, such as locked by plan"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

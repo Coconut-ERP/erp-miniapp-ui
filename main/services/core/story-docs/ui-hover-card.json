@@ -1,0 +1,55 @@
+{
+  "components": {
+    "ui-hover-card": {
+      "id": "ui-hover-card",
+      "name": "HoverCard",
+      "path": "./src/components/ui/hover-card.stories.tsx",
+      "import": "import { Avatar, AvatarFallback, AvatarImage } from 'erp-miniapp-ui/avatar';\nimport { HoverCard, HoverCardContent, HoverCardTrigger } from 'erp-miniapp-ui/hover-card';",
+      "stories": {
+        "ui-hover-card--default": {
+          "id": "ui-hover-card--default",
+          "name": "Default",
+          "snippet": "const Default = () => <HoverCard>\n  <HoverCardTrigger\n    href=\"#\"\n    className=\"font-medium underline underline-offset-4\"\n  >\n    @ada\n  </HoverCardTrigger>\n  <HoverCardContent>\n    <div className=\"flex gap-3\">\n      <Avatar>\n        <AvatarImage src=\"/favicon.svg\" alt=\"Ada Lovelace\" />\n        <AvatarFallback>AL</AvatarFallback>\n      </Avatar>\n      <div className=\"grid gap-1\">\n        <p className=\"font-medium\">Ada Lovelace</p>\n        <p className=\"text-muted-foreground\">\n          Writes the first programs. Joined March 2024.\n        </p>\n      </div>\n    </div>\n  </HoverCardContent>\n</HoverCard>;",
+          "template": [
+            "const Default = () => <HoverCard",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <HoverCardTrigger\n    href=\"#\"\n    className=\"font-medium underline underline-offset-4\"\n  >\n    @ada\n  </HoverCardTrigger>\n  <HoverCardContent>\n    <div className=\"flex gap-3\">\n      <Avatar>\n        <AvatarImage src=\"/favicon.svg\" alt=\"Ada Lovelace\" />\n        <AvatarFallback>AL</AvatarFallback>\n      </Avatar>\n      <div className=\"grid gap-1\">\n        <p className=\"font-medium\">Ada Lovelace</p>\n        <p className=\"text-muted-foreground\">\n          Writes the first programs. Joined March 2024.\n        </p>\n      </div>\n    </div>\n  </HoverCardContent>\n</HoverCard>;"
+          ],
+          "description": "A user mention that previews the profile. Moving the pointer away closes the card.",
+          "summary": "to preview a profile behind a user mention"
+        },
+        "ui-hover-card--side": {
+          "id": "ui-hover-card--side",
+          "name": "Side",
+          "snippet": "const Side = () => <HoverCard>\n  <HoverCardTrigger\n    href=\"#\"\n    className=\"font-medium underline underline-offset-4\"\n  >\n    ENG-142\n  </HoverCardTrigger>\n  <HoverCardContent side=\"right\">\n    <p className=\"font-medium\">Fix login redirect</p>\n    <p className=\"text-muted-foreground\">In progress · assigned to Ada</p>\n  </HoverCardContent>\n</HoverCard>;",
+          "template": [
+            "const Side = () => <HoverCard",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <HoverCardTrigger\n    href=\"#\"\n    className=\"font-medium underline underline-offset-4\"\n  >\n    ENG-142\n  </HoverCardTrigger>\n  <HoverCardContent side=\"right\">\n    <p className=\"font-medium\">Fix login redirect</p>\n    <p className=\"text-muted-foreground\">In progress · assigned to Ada</p>\n  </HoverCardContent>\n</HoverCard>;"
+          ],
+          "description": "`side` (bottom by default) keeps the card clear of nearby content, such as above a link at the\nbottom of a list. It flips automatically when there is no room.",
+          "summary": "when the default position would cover nearby content"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

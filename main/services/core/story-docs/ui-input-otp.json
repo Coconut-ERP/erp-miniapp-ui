@@ -1,0 +1,53 @@
+{
+  "components": {
+    "ui-input-otp": {
+      "id": "ui-input-otp",
+      "name": "InputOTP",
+      "path": "./src/components/ui/input-otp.stories.tsx",
+      "import": "import { Field, FieldDescription, FieldError, FieldLabel } from 'erp-miniapp-ui/field';\nimport { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from 'erp-miniapp-ui/input-otp';",
+      "stories": {
+        "ui-input-otp--default": {
+          "id": "ui-input-otp--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Field className=\"w-fit\">\n    <FieldLabel htmlFor=\"input-otp-default-code\">\n      Verification code\n    </FieldLabel>\n    <InputOTP id=\"input-otp-default-code\" maxLength={6}>\n      <InputOTPGroup>\n        <InputOTPSlot index={0} />\n        <InputOTPSlot index={1} />\n        <InputOTPSlot index={2} />\n      </InputOTPGroup>\n      <InputOTPSeparator />\n      <InputOTPGroup>\n        <InputOTPSlot index={3} />\n        <InputOTPSlot index={4} />\n        <InputOTPSlot index={5} />\n      </InputOTPGroup>\n    </InputOTP>\n  </Field>\n);",
+          "template": [
+            "const Default = () => (\n  <Field className=\"w-fit\">\n    <FieldLabel htmlFor=\"input-otp-default-code\">\n      Verification code\n    </FieldLabel>\n    <InputOTP id=\"input-otp-default-code\" maxLength={6}>\n      <InputOTPGroup>\n        <InputOTPSlot index={0} />\n        <InputOTPSlot index={1} />\n        <InputOTPSlot index={2} />\n      </InputOTPGroup>\n      <InputOTPSeparator />\n      <InputOTPGroup>\n        <InputOTPSlot index={3} />\n        <InputOTPSlot index={4} />\n        <InputOTPSlot index={5} />\n      </InputOTPGroup>\n    </InputOTP>\n  </Field>\n);"
+          ],
+          "description": "A 6-digit code split into two groups of three, the common 2FA layout. `onComplete` fires when\nthe last box is filled, for example to submit automatically.",
+          "summary": "for a 6-digit sign-in or 2FA code"
+        },
+        "ui-input-otp--digits-only": {
+          "id": "ui-input-otp--digits-only",
+          "name": "Digits Only",
+          "snippet": "const DigitsOnly = () => (\n  <Field className=\"w-fit\">\n    <FieldLabel htmlFor=\"input-otp-digits-code\">SMS code</FieldLabel>\n    <InputOTP\n      id=\"input-otp-digits-code\"\n      maxLength={4}\n      pattern={REGEXP_ONLY_DIGITS}\n      inputMode=\"numeric\"\n      autoComplete=\"one-time-code\"\n      aria-describedby=\"input-otp-digits-code-help\"\n    >\n      <InputOTPGroup>\n        <InputOTPSlot index={0} />\n        <InputOTPSlot index={1} />\n        <InputOTPSlot index={2} />\n        <InputOTPSlot index={3} />\n      </InputOTPGroup>\n    </InputOTP>\n    <FieldDescription id=\"input-otp-digits-code-help\">\n      We sent a 4-digit code to your phone.\n    </FieldDescription>\n  </Field>\n);",
+          "template": [
+            "const DigitsOnly = () => (\n  <Field className=\"w-fit\">\n    <FieldLabel htmlFor=\"input-otp-digits-code\">SMS code</FieldLabel>\n    <InputOTP\n      id=\"input-otp-digits-code\"\n      maxLength={4}\n      pattern={REGEXP_ONLY_DIGITS}\n      inputMode=\"numeric\"\n      autoComplete=\"one-time-code\"\n      aria-describedby=\"input-otp-digits-code-help\"\n    >\n      <InputOTPGroup>\n        <InputOTPSlot index={0} />\n        <InputOTPSlot index={1} />\n        <InputOTPSlot index={2} />\n        <InputOTPSlot index={3} />\n      </InputOTPGroup>\n    </InputOTP>\n    <FieldDescription id=\"input-otp-digits-code-help\">\n      We sent a 4-digit code to your phone.\n    </FieldDescription>\n  </Field>\n);"
+          ],
+          "description": "`pattern={REGEXP_ONLY_DIGITS}` rejects letters, for numeric codes sent by SMS.",
+          "summary": "for numeric codes sent by SMS"
+        },
+        "ui-input-otp--invalid": {
+          "id": "ui-input-otp--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => (\n  <Field className=\"w-fit\" data-invalid>\n    <FieldLabel htmlFor=\"input-otp-invalid-code\">\n      Verification code\n    </FieldLabel>\n    <InputOTP\n      id=\"input-otp-invalid-code\"\n      maxLength={4}\n      defaultValue=\"1234\"\n      aria-invalid\n      aria-describedby=\"input-otp-invalid-code-error\"\n    >\n      <InputOTPGroup>\n        <InputOTPSlot index={0} aria-invalid />\n        <InputOTPSlot index={1} aria-invalid />\n        <InputOTPSlot index={2} aria-invalid />\n        <InputOTPSlot index={3} aria-invalid />\n      </InputOTPGroup>\n    </InputOTP>\n    <FieldError id=\"input-otp-invalid-code-error\">\n      This code is wrong or has expired.\n    </FieldError>\n  </Field>\n);",
+          "template": [
+            "const Invalid = () => (\n  <Field className=\"w-fit\" data-invalid>\n    <FieldLabel htmlFor=\"input-otp-invalid-code\">\n      Verification code\n    </FieldLabel>\n    <InputOTP\n      id=\"input-otp-invalid-code\"\n      maxLength={4}\n      defaultValue=\"1234\"\n      aria-invalid\n      aria-describedby=\"input-otp-invalid-code-error\"\n    >\n      <InputOTPGroup>\n        <InputOTPSlot index={0} aria-invalid />\n        <InputOTPSlot index={1} aria-invalid />\n        <InputOTPSlot index={2} aria-invalid />\n        <InputOTPSlot index={3} aria-invalid />\n      </InputOTPGroup>\n    </InputOTP>\n    <FieldError id=\"input-otp-invalid-code-error\">\n      This code is wrong or has expired.\n    </FieldError>\n  </Field>\n);"
+          ],
+          "description": "A wrong code: set `aria-invalid` on every slot to outline the group, and explain in a\n`FieldError`.",
+          "summary": "when the code was wrong and users must enter it again"
+        },
+        "ui-input-otp--disabled": {
+          "id": "ui-input-otp--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Field className=\"w-fit\" data-disabled>\n    <FieldLabel htmlFor=\"input-otp-disabled-code\">\n      Verification code\n    </FieldLabel>\n    <InputOTP\n      id=\"input-otp-disabled-code\"\n      maxLength={4}\n      defaultValue=\"1234\"\n      disabled\n    >\n      <InputOTPGroup>\n        <InputOTPSlot index={0} />\n        <InputOTPSlot index={1} />\n        <InputOTPSlot index={2} />\n        <InputOTPSlot index={3} />\n      </InputOTPGroup>\n    </InputOTP>\n  </Field>\n);",
+          "template": [
+            "const Disabled = () => (\n  <Field className=\"w-fit\" data-disabled>\n    <FieldLabel htmlFor=\"input-otp-disabled-code\">\n      Verification code\n    </FieldLabel>\n    <InputOTP\n      id=\"input-otp-disabled-code\"\n      maxLength={4}\n      defaultValue=\"1234\"\n      disabled\n    >\n      <InputOTPGroup>\n        <InputOTPSlot index={0} />\n        <InputOTPSlot index={1} />\n        <InputOTPSlot index={2} />\n        <InputOTPSlot index={3} />\n      </InputOTPGroup>\n    </InputOTP>\n  </Field>\n);"
+          ],
+          "description": "While the code is being checked, disable the field so it cannot be changed.",
+          "summary": "while the code is being checked"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

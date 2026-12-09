@@ -1,0 +1,188 @@
+{
+  "components": {
+    "ui-dropdown-menu": {
+      "id": "ui-dropdown-menu",
+      "name": "DropdownMenu",
+      "path": "./src/components/ui/dropdown-menu.stories.tsx",
+      "import": "import { Button } from 'erp-miniapp-ui/button';\nimport { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from 'erp-miniapp-ui/dropdown-menu';\nimport { LogOutIcon, SettingsIcon, TrashIcon, UserIcon } from 'lucide-react';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "ui-dropdown-menu--default": {
+          "id": "ui-dropdown-menu--default",
+          "name": "Default",
+          "snippet": "const Default = () => <DropdownMenu onOpenChange={fn()}>\n  <DropdownMenuTrigger render={<Button variant=\"outline\" />}>\n    My account\n  </DropdownMenuTrigger>\n  <DropdownMenuContent className=\"w-48\">\n    <DropdownMenuGroup>\n      <DropdownMenuLabel>Signed in as Ada</DropdownMenuLabel>\n      <DropdownMenuItem>\n        <UserIcon />\n        Profile\n      </DropdownMenuItem>\n      <DropdownMenuItem>\n        <SettingsIcon />\n        Settings\n      </DropdownMenuItem>\n    </DropdownMenuGroup>\n    <DropdownMenuSeparator />\n    <DropdownMenuItem>\n      <LogOutIcon />\n      Log out\n    </DropdownMenuItem>\n  </DropdownMenuContent>\n</DropdownMenu>;",
+          "template": [
+            "const Default = () => <DropdownMenu",
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": " onOpenChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onOpenChange",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <DropdownMenuTrigger render={<Button variant=\"outline\" />}>\n    My account\n  </DropdownMenuTrigger>\n  <DropdownMenuContent className=\"w-48\">\n    <DropdownMenuGroup>\n      <DropdownMenuLabel>Signed in as Ada</DropdownMenuLabel>\n      <DropdownMenuItem>\n        <UserIcon />\n        Profile\n      </DropdownMenuItem>\n      <DropdownMenuItem>\n        <SettingsIcon />\n        Settings\n      </DropdownMenuItem>\n    </DropdownMenuGroup>\n    <DropdownMenuSeparator />\n    <DropdownMenuItem>\n      <LogOutIcon />\n      Log out\n    </DropdownMenuItem>\n  </DropdownMenuContent>\n</DropdownMenu>;"
+          ],
+          "description": "An account menu: a labelled group of actions. Picking an item runs it and closes the menu.",
+          "summary": "for a set of actions behind one button, such as an account menu"
+        },
+        "ui-dropdown-menu--with-shortcuts": {
+          "id": "ui-dropdown-menu--with-shortcuts",
+          "name": "With Shortcuts",
+          "snippet": "const WithShortcuts = () => <DropdownMenu>\n  <DropdownMenuTrigger render={<Button variant=\"outline\" />}>\n    Edit\n  </DropdownMenuTrigger>\n  <DropdownMenuContent className=\"w-48\">\n    <DropdownMenuItem>\n      Undo\n      <DropdownMenuShortcut>⌘Z</DropdownMenuShortcut>\n    </DropdownMenuItem>\n    <DropdownMenuItem>\n      Redo\n      <DropdownMenuShortcut>⇧⌘Z</DropdownMenuShortcut>\n    </DropdownMenuItem>\n    <DropdownMenuSeparator />\n    <DropdownMenuItem>\n      Copy\n      <DropdownMenuShortcut>⌘C</DropdownMenuShortcut>\n    </DropdownMenuItem>\n    <DropdownMenuItem>\n      Paste\n      <DropdownMenuShortcut>⌘V</DropdownMenuShortcut>\n    </DropdownMenuItem>\n  </DropdownMenuContent>\n</DropdownMenu>;",
+          "template": [
+            "const WithShortcuts = () => <DropdownMenu",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <DropdownMenuTrigger render={<Button variant=\"outline\" />}>\n    Edit\n  </DropdownMenuTrigger>\n  <DropdownMenuContent className=\"w-48\">\n    <DropdownMenuItem>\n      Undo\n      <DropdownMenuShortcut>⌘Z</DropdownMenuShortcut>\n    </DropdownMenuItem>\n    <DropdownMenuItem>\n      Redo\n      <DropdownMenuShortcut>⇧⌘Z</DropdownMenuShortcut>\n    </DropdownMenuItem>\n    <DropdownMenuSeparator />\n    <DropdownMenuItem>\n      Copy\n      <DropdownMenuShortcut>⌘C</DropdownMenuShortcut>\n    </DropdownMenuItem>\n    <DropdownMenuItem>\n      Paste\n      <DropdownMenuShortcut>⌘V</DropdownMenuShortcut>\n    </DropdownMenuItem>\n  </DropdownMenuContent>\n</DropdownMenu>;"
+          ],
+          "description": "Show the keyboard shortcut of each action so users learn it. The shortcut is a hint only; bind the\nkeys yourself.",
+          "summary": "to teach users the keyboard shortcut of each action"
+        },
+        "ui-dropdown-menu--checkbox-items": {
+          "id": "ui-dropdown-menu--checkbox-items",
+          "name": "Checkbox Items",
+          "snippet": "const CheckboxItems = () => <DropdownMenu>\n  <DropdownMenuTrigger render={<Button variant=\"outline\" />}>\n    View\n  </DropdownMenuTrigger>\n  <DropdownMenuContent className=\"w-48\">\n    <DropdownMenuGroup>\n      <DropdownMenuLabel>Panels</DropdownMenuLabel>\n      <DropdownMenuCheckboxItem defaultChecked>\n        Status bar\n      </DropdownMenuCheckboxItem>\n      <DropdownMenuCheckboxItem>Activity bar</DropdownMenuCheckboxItem>\n      <DropdownMenuCheckboxItem>Minimap</DropdownMenuCheckboxItem>\n    </DropdownMenuGroup>\n  </DropdownMenuContent>\n</DropdownMenu>;",
+          "template": [
+            "const CheckboxItems = () => <DropdownMenu",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <DropdownMenuTrigger render={<Button variant=\"outline\" />}>\n    View\n  </DropdownMenuTrigger>\n  <DropdownMenuContent className=\"w-48\">\n    <DropdownMenuGroup>\n      <DropdownMenuLabel>Panels</DropdownMenuLabel>\n      <DropdownMenuCheckboxItem defaultChecked>\n        Status bar\n      </DropdownMenuCheckboxItem>\n      <DropdownMenuCheckboxItem>Activity bar</DropdownMenuCheckboxItem>\n      <DropdownMenuCheckboxItem>Minimap</DropdownMenuCheckboxItem>\n    </DropdownMenuGroup>\n  </DropdownMenuContent>\n</DropdownMenu>;"
+          ],
+          "description": "Independent on/off view options, such as which panels to show. The menu stays open so several can\nbe toggled.",
+          "summary": "for independent on/off view options, such as visible panels"
+        },
+        "ui-dropdown-menu--radio-items": {
+          "id": "ui-dropdown-menu--radio-items",
+          "name": "Radio Items",
+          "snippet": "const RadioItems = () => <DropdownMenu>\n  <DropdownMenuTrigger render={<Button variant=\"outline\" />}>\n    Sort\n  </DropdownMenuTrigger>\n  <DropdownMenuContent className=\"w-48\">\n    <DropdownMenuGroup>\n      <DropdownMenuLabel>Sort by</DropdownMenuLabel>\n      <DropdownMenuRadioGroup defaultValue=\"updated\">\n        <DropdownMenuRadioItem value=\"name\">Name</DropdownMenuRadioItem>\n        <DropdownMenuRadioItem value=\"created\">\n          Date created\n        </DropdownMenuRadioItem>\n        <DropdownMenuRadioItem value=\"updated\">\n          Last updated\n        </DropdownMenuRadioItem>\n      </DropdownMenuRadioGroup>\n    </DropdownMenuGroup>\n  </DropdownMenuContent>\n</DropdownMenu>;",
+          "template": [
+            "const RadioItems = () => <DropdownMenu",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <DropdownMenuTrigger render={<Button variant=\"outline\" />}>\n    Sort\n  </DropdownMenuTrigger>\n  <DropdownMenuContent className=\"w-48\">\n    <DropdownMenuGroup>\n      <DropdownMenuLabel>Sort by</DropdownMenuLabel>\n      <DropdownMenuRadioGroup defaultValue=\"updated\">\n        <DropdownMenuRadioItem value=\"name\">Name</DropdownMenuRadioItem>\n        <DropdownMenuRadioItem value=\"created\">\n          Date created\n        </DropdownMenuRadioItem>\n        <DropdownMenuRadioItem value=\"updated\">\n          Last updated\n        </DropdownMenuRadioItem>\n      </DropdownMenuRadioGroup>\n    </DropdownMenuGroup>\n  </DropdownMenuContent>\n</DropdownMenu>;"
+          ],
+          "description": "One choice out of a few, such as sort order. Control it with `value` and `onValueChange` on the\nradio group.",
+          "summary": "for one choice out of a few, such as sort order"
+        },
+        "ui-dropdown-menu--submenu": {
+          "id": "ui-dropdown-menu--submenu",
+          "name": "Submenu",
+          "snippet": "const Submenu = () => <DropdownMenu>\n  <DropdownMenuTrigger render={<Button variant=\"outline\" />}>\n    Actions\n  </DropdownMenuTrigger>\n  <DropdownMenuContent className=\"w-48\">\n    <DropdownMenuItem>Rename</DropdownMenuItem>\n    <DropdownMenuItem>Duplicate</DropdownMenuItem>\n    <DropdownMenuSub>\n      <DropdownMenuSubTrigger>Share</DropdownMenuSubTrigger>\n      <DropdownMenuSubContent>\n        <DropdownMenuItem>Email link</DropdownMenuItem>\n        <DropdownMenuItem>Copy link</DropdownMenuItem>\n      </DropdownMenuSubContent>\n    </DropdownMenuSub>\n  </DropdownMenuContent>\n</DropdownMenu>;",
+          "template": [
+            "const Submenu = () => <DropdownMenu",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <DropdownMenuTrigger render={<Button variant=\"outline\" />}>\n    Actions\n  </DropdownMenuTrigger>\n  <DropdownMenuContent className=\"w-48\">\n    <DropdownMenuItem>Rename</DropdownMenuItem>\n    <DropdownMenuItem>Duplicate</DropdownMenuItem>\n    <DropdownMenuSub>\n      <DropdownMenuSubTrigger>Share</DropdownMenuSubTrigger>\n      <DropdownMenuSubContent>\n        <DropdownMenuItem>Email link</DropdownMenuItem>\n        <DropdownMenuItem>Copy link</DropdownMenuItem>\n      </DropdownMenuSubContent>\n    </DropdownMenuSub>\n  </DropdownMenuContent>\n</DropdownMenu>;"
+          ],
+          "description": "Group related secondary actions, such as share targets, in a nested menu to keep the top level short.",
+          "summary": "to keep the menu short when secondary actions belong together"
+        },
+        "ui-dropdown-menu--destructive": {
+          "id": "ui-dropdown-menu--destructive",
+          "name": "Destructive",
+          "snippet": "const Destructive = () => <DropdownMenu>\n  <DropdownMenuTrigger render={<Button variant=\"outline\" />}>\n    Project\n  </DropdownMenuTrigger>\n  <DropdownMenuContent className=\"w-48\">\n    <DropdownMenuItem>Edit</DropdownMenuItem>\n    <DropdownMenuItem>Archive</DropdownMenuItem>\n    <DropdownMenuSeparator />\n    <DropdownMenuItem variant=\"destructive\">\n      <TrashIcon />\n      Delete project\n    </DropdownMenuItem>\n  </DropdownMenuContent>\n</DropdownMenu>;",
+          "template": [
+            "const Destructive = () => <DropdownMenu",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <DropdownMenuTrigger render={<Button variant=\"outline\" />}>\n    Project\n  </DropdownMenuTrigger>\n  <DropdownMenuContent className=\"w-48\">\n    <DropdownMenuItem>Edit</DropdownMenuItem>\n    <DropdownMenuItem>Archive</DropdownMenuItem>\n    <DropdownMenuSeparator />\n    <DropdownMenuItem variant=\"destructive\">\n      <TrashIcon />\n      Delete project\n    </DropdownMenuItem>\n  </DropdownMenuContent>\n</DropdownMenu>;"
+          ],
+          "description": "Mark delete and other irreversible actions with `variant=\"destructive\"`, last and after a separator.",
+          "summary": "for delete and other actions that cannot be undone"
+        },
+        "ui-dropdown-menu--disabled": {
+          "id": "ui-dropdown-menu--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <DropdownMenu>\n  <DropdownMenuTrigger render={<Button variant=\"outline\" />}>\n    Clipboard\n  </DropdownMenuTrigger>\n  <DropdownMenuContent className=\"w-48\">\n    <DropdownMenuItem>Copy</DropdownMenuItem>\n    <DropdownMenuItem disabled>Paste</DropdownMenuItem>\n  </DropdownMenuContent>\n</DropdownMenu>;",
+          "template": [
+            "const Disabled = () => <DropdownMenu",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <DropdownMenuTrigger render={<Button variant=\"outline\" />}>\n    Clipboard\n  </DropdownMenuTrigger>\n  <DropdownMenuContent className=\"w-48\">\n    <DropdownMenuItem>Copy</DropdownMenuItem>\n    <DropdownMenuItem disabled>Paste</DropdownMenuItem>\n  </DropdownMenuContent>\n</DropdownMenu>;"
+          ],
+          "description": "Keep an unavailable action visible but `disabled`, so users know it exists, for example Paste with\nan empty clipboard.",
+          "summary": "when an action exists but does not apply now, such as Paste"
+        },
+        "ui-dropdown-menu--inset": {
+          "id": "ui-dropdown-menu--inset",
+          "name": "Inset",
+          "snippet": "const Inset = () => <DropdownMenu>\n  <DropdownMenuTrigger render={<Button variant=\"outline\" />}>\n    Layout\n  </DropdownMenuTrigger>\n  <DropdownMenuContent className=\"w-48\">\n    <DropdownMenuGroup>\n      <DropdownMenuLabel inset>Layout</DropdownMenuLabel>\n      <DropdownMenuItem>\n        <SettingsIcon />\n        Preferences\n      </DropdownMenuItem>\n      <DropdownMenuItem inset>Reset layout</DropdownMenuItem>\n    </DropdownMenuGroup>\n  </DropdownMenuContent>\n</DropdownMenu>;",
+          "template": [
+            "const Inset = () => <DropdownMenu",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <DropdownMenuTrigger render={<Button variant=\"outline\" />}>\n    Layout\n  </DropdownMenuTrigger>\n  <DropdownMenuContent className=\"w-48\">\n    <DropdownMenuGroup>\n      <DropdownMenuLabel inset>Layout</DropdownMenuLabel>\n      <DropdownMenuItem>\n        <SettingsIcon />\n        Preferences\n      </DropdownMenuItem>\n      <DropdownMenuItem inset>Reset layout</DropdownMenuItem>\n    </DropdownMenuGroup>\n  </DropdownMenuContent>\n</DropdownMenu>;"
+          ],
+          "description": "`inset` indents a label or an item without an icon so it lines up with items that have a leading icon.",
+          "summary": "to line up items without an icon with items that have one"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

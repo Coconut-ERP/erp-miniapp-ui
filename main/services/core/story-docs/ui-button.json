@@ -1,0 +1,418 @@
+{
+  "components": {
+    "ui-button": {
+      "id": "ui-button",
+      "name": "Button",
+      "path": "./src/components/ui/button.stories.tsx",
+      "import": "import { ArrowRightIcon, PlusIcon, TrashIcon } from 'lucide-react';\nimport { Button } from 'erp-miniapp-ui/button';\nimport { Spinner } from 'erp-miniapp-ui/spinner';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "ui-button--default": {
+          "id": "ui-button--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Button onClick={fn()}>Save changes</Button>;",
+          "template": [
+            "const Default = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClick",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Save changes"
+            },
+            "</Button>;"
+          ],
+          "description": "The primary action of a view, such as Save or Continue. Keep one per view.",
+          "summary": "for the main action in a view"
+        },
+        "ui-button--outline": {
+          "id": "ui-button--outline",
+          "name": "Outline",
+          "snippet": "const Outline = () => <Button variant=\"outline\">Cancel</Button>;",
+          "template": [
+            "const Outline = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"outline\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Cancel"
+            },
+            "</Button>;"
+          ],
+          "description": "Secondary actions beside the primary one, such as Cancel next to Save.",
+          "summary": "for a secondary action next to the primary one, such as Cancel"
+        },
+        "ui-button--with-icon": {
+          "id": "ui-button--with-icon",
+          "name": "With Icon",
+          "snippet": "const WithIcon = () => <div className=\"flex gap-2\">\n  <Button>\n    <PlusIcon data-icon=\"inline-start\" />\n    New project\n  </Button>\n  <Button variant=\"outline\">\n    Next\n    <ArrowRightIcon data-icon=\"inline-end\" />\n  </Button>\n</div>;",
+          "template": [
+            "const WithIcon = () => <div className=\"flex gap-2\">\n  <Button",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <PlusIcon data-icon=\"inline-start\" />\n    New project\n  </Button>\n  <Button",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"outline\">\n    Next\n    <ArrowRightIcon data-icon=\"inline-end\" />\n  </Button>\n</div>;"
+          ],
+          "description": "An icon makes the action scannable. Mark the icon with `data-icon` so the padding adjusts.",
+          "summary": "when an icon makes the action quicker to scan"
+        },
+        "ui-button--secondary": {
+          "id": "ui-button--secondary",
+          "name": "Secondary",
+          "snippet": "const Secondary = () => <Button variant=\"secondary\">Duplicate</Button>;",
+          "template": [
+            "const Secondary = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"secondary\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Duplicate"
+            },
+            "</Button>;"
+          ],
+          "description": "A neutral filled action that should not compete with the primary button.",
+          "summary": "for a filled action that should not compete with the primary one"
+        },
+        "ui-button--ghost": {
+          "id": "ui-button--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => <Button variant=\"ghost\">Edit</Button>;",
+          "template": [
+            "const Ghost = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"ghost\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Edit"
+            },
+            "</Button>;"
+          ],
+          "description": "Toolbars and dense rows where a border or fill would add noise.",
+          "summary": "for toolbars and dense rows where a border or fill adds noise"
+        },
+        "ui-button--destructive": {
+          "id": "ui-button--destructive",
+          "name": "Destructive",
+          "snippet": "const Destructive = () => <Button variant=\"destructive\">\n  <TrashIcon data-icon=\"inline-start\" />\n  Delete project\n</Button>;",
+          "template": [
+            "const Destructive = () => <Button",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"destructive\">\n  <TrashIcon data-icon=\"inline-start\" />\n  Delete project\n</Button>;"
+          ],
+          "description": "Actions that delete or cannot be undone. Pair with a confirmation such as Alert Dialog.",
+          "summary": "for actions that delete or cannot be undone"
+        },
+        "ui-button--link": {
+          "id": "ui-button--link",
+          "name": "Link",
+          "snippet": "const Link = () => <Button variant=\"link\">Learn more</Button>;",
+          "template": [
+            "const Link = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"link\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Learn more"
+            },
+            "</Button>;"
+          ],
+          "description": "An action inside running text. For real navigation prefer a link element.",
+          "summary": "for an action inside running text"
+        },
+        "ui-button--sizes": {
+          "id": "ui-button--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => <div className=\"flex items-center gap-2\">\n  <Button size=\"xs\">\n    Extra small\n  </Button>\n  <Button size=\"sm\">\n    Small\n  </Button>\n  <Button size=\"default\">\n    Default\n  </Button>\n  <Button size=\"lg\">\n    Large\n  </Button>\n</div>;",
+          "template": [
+            "const Sizes = () => <div className=\"flex items-center gap-2\">\n  <Button",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"xs\">\n    Extra small\n  </Button>\n  <Button",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"sm\">\n    Small\n  </Button>\n  <Button",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"default\">\n    Default\n  </Button>\n  <Button",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"lg\">\n    Large\n  </Button>\n</div>;"
+          ],
+          "description": "Pick the size by density: `xs`/`sm` in tables and toolbars, `lg` for hero or touch layouts.",
+          "summary": "to match the density: xs/sm in tables and toolbars, lg for touch"
+        },
+        "ui-button--icon-sizes": {
+          "id": "ui-button--icon-sizes",
+          "name": "Icon Sizes",
+          "snippet": "const IconSizes = () => <div className=\"flex items-center gap-2\">\n  <Button size=\"icon-xs\" variant=\"outline\" aria-label=\"Add item\">\n    <PlusIcon />\n  </Button>\n  <Button size=\"icon-sm\" variant=\"outline\" aria-label=\"Add item\">\n    <PlusIcon />\n  </Button>\n  <Button size=\"icon\" variant=\"outline\" aria-label=\"Add item\">\n    <PlusIcon />\n  </Button>\n  <Button size=\"icon-lg\" variant=\"outline\" aria-label=\"Add item\">\n    <PlusIcon />\n  </Button>\n</div>;",
+          "template": [
+            "const IconSizes = () => <div className=\"flex items-center gap-2\">\n  <Button",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "variant",
+                "aria-label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"icon-xs\" variant=\"outline\" aria-label=\"Add item\">\n    <PlusIcon />\n  </Button>\n  <Button",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "variant",
+                "aria-label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"icon-sm\" variant=\"outline\" aria-label=\"Add item\">\n    <PlusIcon />\n  </Button>\n  <Button",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "variant",
+                "aria-label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"icon\" variant=\"outline\" aria-label=\"Add item\">\n    <PlusIcon />\n  </Button>\n  <Button",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "variant",
+                "aria-label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"icon-lg\" variant=\"outline\" aria-label=\"Add item\">\n    <PlusIcon />\n  </Button>\n</div>;"
+          ],
+          "description": "Square icon-only buttons for compact toolbars. Always give them an `aria-label`.",
+          "summary": "for compact toolbars where an icon names the action"
+        },
+        "ui-button--loading": {
+          "id": "ui-button--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => <Button disabled>\n  <Spinner data-icon=\"inline-start\" />\n  Saving\n</Button>;",
+          "template": [
+            "const Loading = () => <Button",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " disabled>\n  <Spinner data-icon=\"inline-start\" />\n  Saving\n</Button>;"
+          ],
+          "description": "While a request runs, disable the button and show a Spinner so it cannot be sent twice.",
+          "summary": "while a request runs, so the action cannot be sent twice"
+        },
+        "ui-button--disabled": {
+          "id": "ui-button--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Button disabled>Save changes</Button>;",
+          "template": [
+            "const Disabled = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Save changes"
+            },
+            "</Button>;"
+          ],
+          "description": "The action is unavailable, for example until a form is valid. It cannot be clicked.",
+          "summary": "when the action is unavailable, such as until a form is valid"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

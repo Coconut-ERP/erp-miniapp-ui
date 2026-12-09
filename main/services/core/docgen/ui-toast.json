@@ -1,0 +1,170 @@
+{
+  "components": {
+    "ui-toast": {
+      "id": "ui-toast",
+      "path": "./src/components/ui/toast.stories.tsx",
+      "name": "Toaster",
+      "description": "Toast shows a brief, non-blocking message about something that just happened (\"Changes saved\",\n\"Upload failed\"), stacked in the bottom-right corner and dismissed after 5 seconds. Render `Toaster`\nonce at the app root, then call `toast.add({ title, description, type })` from anywhere; `type` is\n`success`, `info`, `warning`, `error` or `loading`, and `toast.promise()` tracks a request.\nFor a message that must stay on the page use [Alert](?path=/docs/ui-alert--docs); to confirm before acting use\n[Alert Dialog](?path=/docs/ui-alert-dialog--docs).",
+      "summary": "a brief non-blocking message after an action, shown with toast.add()",
+      "jsDocTags": {
+        "summary": [
+          "a brief non-blocking message after an action, shown with toast.add()"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Toaster",
+        "exportName": "Toaster",
+        "filePath": "src/components/ui/toast.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToastProviderProps",
+              "fileName": "node_modules/@base-ui/react/toast/provider/ToastProvider.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ToastProviderProps",
+                "fileName": "node_modules/@base-ui/react/toast/provider/ToastProvider.d.mts"
+              }
+            ]
+          },
+          "timeout": {
+            "name": "timeout",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The default amount of time (in ms) before a toast is auto dismissed.\nA value of `0` will prevent the toast from being dismissed automatically.",
+            "defaultValue": {
+              "value": "5000"
+            },
+            "parent": {
+              "name": "ToastProviderProps",
+              "fileName": "node_modules/@base-ui/react/toast/provider/ToastProvider.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ToastProviderProps",
+                "fileName": "node_modules/@base-ui/react/toast/provider/ToastProvider.d.mts"
+              }
+            ]
+          },
+          "limit": {
+            "name": "limit",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The maximum number of toasts that can be displayed at once.\nWhen the limit is exceeded, the oldest toasts are marked as `limited` (via the `data-limited`\nattribute) rather than removed, so they can be hidden or animated out.",
+            "defaultValue": {
+              "value": "3"
+            },
+            "parent": {
+              "name": "ToastProviderProps",
+              "fileName": "node_modules/@base-ui/react/toast/provider/ToastProvider.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ToastProviderProps",
+                "fileName": "node_modules/@base-ui/react/toast/provider/ToastProvider.d.mts"
+              }
+            ]
+          },
+          "toastManager": {
+            "name": "toastManager",
+            "required": false,
+            "type": {
+              "name": "ToastManager<any>"
+            },
+            "description": "A global manager for toasts to use outside of a React component.",
+            "defaultValue": {
+              "value": "ToastPrimitive.createToastManager()"
+            },
+            "parent": {
+              "name": "ToastProviderProps",
+              "fileName": "node_modules/@base-ui/react/toast/provider/ToastProvider.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ToastProviderProps",
+                "fileName": "node_modules/@base-ui/react/toast/provider/ToastProvider.d.mts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "timeout": {
+          "name": "timeout",
+          "description": "The default amount of time (in ms) before a toast is auto dismissed.\nA value of `0` will prevent the toast from being dismissed automatically.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "5000"
+            }
+          }
+        },
+        "limit": {
+          "name": "limit",
+          "description": "The maximum number of toasts that can be displayed at once.\nWhen the limit is exceeded, the oldest toasts are marked as `limited` (via the `data-limited`\nattribute) rather than removed, so they can be hidden or animated out.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "3"
+            }
+          }
+        },
+        "toastManager": {
+          "name": "toastManager",
+          "description": "A global manager for toasts to use outside of a React component.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ToastManager<any>"
+          },
+          "table": {
+            "type": {
+              "summary": "ToastManager<any>"
+            },
+            "defaultValue": {
+              "summary": "ToastPrimitive.createToastManager()"
+            }
+          }
+        }
+      }
+    }
+  }
+}

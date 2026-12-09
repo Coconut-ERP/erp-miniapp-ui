@@ -1,0 +1,101 @@
+{
+  "components": {
+    "ui-slider": {
+      "id": "ui-slider",
+      "name": "Slider",
+      "path": "./src/components/ui/slider.stories.tsx",
+      "import": "import { Field, FieldDescription, FieldLabel } from 'erp-miniapp-ui/field';\nimport { Slider } from 'erp-miniapp-ui/slider';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "ui-slider--default": {
+          "id": "ui-slider--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Field className=\"w-64\">\n  <FieldLabel id=\"slider-default-label\">Volume</FieldLabel>\n  <Slider\n    defaultValue={[50]}\n    max={100}\n    aria-labelledby=\"slider-default-label\"\n    onValueChange={fn()}\n  />\n</Field>;",
+          "template": [
+            "const Default = () => <Field className=\"w-64\">\n  <FieldLabel id=\"slider-default-label\">Volume</FieldLabel>\n  <Slider",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={[50]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": "\n    max={100}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aria-labelledby",
+              "text": "\n    aria-labelledby=\"slider-default-label\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onValueChange",
+              "text": "\n    onValueChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "max",
+                "aria-labelledby",
+                "onValueChange"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n  />\n</Field>;"
+          ],
+          "description": "A single value with one thumb. Arrow keys step the value; Page Up/Down step faster.",
+          "summary": "to pick one value on a scale, such as volume"
+        },
+        "ui-slider--range": {
+          "id": "ui-slider--range",
+          "name": "Range",
+          "snippet": "const Range = () => (\n  <Field className=\"w-64\">\n    <FieldLabel id=\"slider-range-label\">Price</FieldLabel>\n    <Slider\n      defaultValue={[20, 80]}\n      max={100}\n      aria-labelledby=\"slider-range-label\"\n    />\n    <FieldDescription>From $20 to $80.</FieldDescription>\n  </Field>\n);",
+          "template": [
+            "const Range = () => (\n  <Field className=\"w-64\">\n    <FieldLabel id=\"slider-range-label\">Price</FieldLabel>\n    <Slider\n      defaultValue={[20, 80]}\n      max={100}\n      aria-labelledby=\"slider-range-label\"\n    />\n    <FieldDescription>From $20 to $80.</FieldDescription>\n  </Field>\n);"
+          ],
+          "description": "Pass an array as `defaultValue` (or `value`) to get one thumb per entry, for a min/max filter.",
+          "summary": "to filter by a minimum and maximum, such as a price range"
+        },
+        "ui-slider--step": {
+          "id": "ui-slider--step",
+          "name": "Step",
+          "snippet": "const Step = () => (\n  <Field className=\"w-64\">\n    <FieldLabel id=\"slider-step-label\">Zoom</FieldLabel>\n    <Slider\n      defaultValue={[100]}\n      min={50}\n      max={200}\n      step={10}\n      aria-labelledby=\"slider-step-label\"\n    />\n  </Field>\n);",
+          "template": [
+            "const Step = () => (\n  <Field className=\"w-64\">\n    <FieldLabel id=\"slider-step-label\">Zoom</FieldLabel>\n    <Slider\n      defaultValue={[100]}\n      min={50}\n      max={200}\n      step={10}\n      aria-labelledby=\"slider-step-label\"\n    />\n  </Field>\n);"
+          ],
+          "description": "`step` snaps the value to fixed increments, such as 10% zoom levels.",
+          "summary": "when only fixed increments make sense, such as zoom levels"
+        },
+        "ui-slider--vertical": {
+          "id": "ui-slider--vertical",
+          "name": "Vertical",
+          "snippet": "const Vertical = () => (\n  <div className=\"flex h-48 flex-col items-center gap-2\">\n    <Slider\n      defaultValue={[30]}\n      orientation=\"vertical\"\n      aria-labelledby=\"slider-vertical-label\"\n    />\n    <FieldLabel id=\"slider-vertical-label\">Bass</FieldLabel>\n  </div>\n);",
+          "template": [
+            "const Vertical = () => (\n  <div className=\"flex h-48 flex-col items-center gap-2\">\n    <Slider\n      defaultValue={[30]}\n      orientation=\"vertical\"\n      aria-labelledby=\"slider-vertical-label\"\n    />\n    <FieldLabel id=\"slider-vertical-label\">Bass</FieldLabel>\n  </div>\n);"
+          ],
+          "description": "`orientation=\"vertical\"` for equalizers or a narrow side panel. The slider fills the height of\nits container (at least 10rem).",
+          "summary": "for equalizers or a narrow side panel"
+        },
+        "ui-slider--disabled": {
+          "id": "ui-slider--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Field className=\"w-64\" data-disabled>\n    <FieldLabel id=\"slider-disabled-label\">Brightness</FieldLabel>\n    <Slider\n      defaultValue={[70]}\n      disabled\n      aria-labelledby=\"slider-disabled-label\"\n    />\n  </Field>\n);",
+          "template": [
+            "const Disabled = () => (\n  <Field className=\"w-64\" data-disabled>\n    <FieldLabel id=\"slider-disabled-label\">Brightness</FieldLabel>\n    <Slider\n      defaultValue={[70]}\n      disabled\n      aria-labelledby=\"slider-disabled-label\"\n    />\n  </Field>\n);"
+          ],
+          "description": "A value the user cannot change right now.",
+          "summary": "when the value is locked, such as by plan or role"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

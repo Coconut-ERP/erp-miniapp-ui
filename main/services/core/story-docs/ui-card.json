@@ -1,0 +1,102 @@
+{
+  "components": {
+    "ui-card": {
+      "id": "ui-card",
+      "name": "Card",
+      "path": "./src/components/ui/card.stories.tsx",
+      "import": "import { Button } from 'erp-miniapp-ui/button';\nimport { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from 'erp-miniapp-ui/card';\nimport { Input } from 'erp-miniapp-ui/input';\nimport { Label } from 'erp-miniapp-ui/label';",
+      "stories": {
+        "ui-card--default": {
+          "id": "ui-card--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Card className=\"w-80\">\n  <CardHeader>\n    <CardTitle>Create project</CardTitle>\n    <CardDescription>Deploy your new project in one click.</CardDescription>\n  </CardHeader>\n  <CardContent>\n    <div className=\"flex flex-col gap-2\">\n      <Label htmlFor=\"card-default-name\">Name</Label>\n      <Input id=\"card-default-name\" placeholder=\"my-app\" />\n    </div>\n  </CardContent>\n  <CardFooter className=\"justify-end gap-2\">\n    <Button variant=\"outline\">Cancel</Button>\n    <Button>Deploy</Button>\n  </CardFooter>\n</Card>;",
+          "template": [
+            "const Default = () => <Card",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"w-80\">\n  <CardHeader>\n    <CardTitle>Create project</CardTitle>\n    <CardDescription>Deploy your new project in one click.</CardDescription>\n  </CardHeader>\n  <CardContent>\n    <div className=\"flex flex-col gap-2\">\n      <Label htmlFor=\"card-default-name\">Name</Label>\n      <Input id=\"card-default-name\" placeholder=\"my-app\" />\n    </div>\n  </CardContent>\n  <CardFooter className=\"justify-end gap-2\">\n    <Button variant=\"outline\">Cancel</Button>\n    <Button>Deploy</Button>\n  </CardFooter>\n</Card>;"
+          ],
+          "description": "A self-contained section with a heading, its body and the actions that apply to it.",
+          "summary": "for a self-contained section with its own heading and actions"
+        },
+        "ui-card--with-action": {
+          "id": "ui-card--with-action",
+          "name": "With Action",
+          "snippet": "const WithAction = () => <Card className=\"w-80\">\n  <CardHeader>\n    <CardTitle>Recent sales</CardTitle>\n    <CardDescription>You made 265 sales this month.</CardDescription>\n    <CardAction>\n      <Button variant=\"link\" size=\"sm\">\n        View all\n      </Button>\n    </CardAction>\n  </CardHeader>\n  <CardContent>\n    <p>Olivia Martin bought the Pro plan for $1,999.00.</p>\n  </CardContent>\n</Card>;",
+          "template": [
+            "const WithAction = () => <Card",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"w-80\">\n  <CardHeader>\n    <CardTitle>Recent sales</CardTitle>\n    <CardDescription>You made 265 sales this month.</CardDescription>\n    <CardAction>\n      <Button variant=\"link\" size=\"sm\">\n        View all\n      </Button>\n    </CardAction>\n  </CardHeader>\n  <CardContent>\n    <p>Olivia Martin bought the Pro plan for $1,999.00.</p>\n  </CardContent>\n</Card>;"
+          ],
+          "description": "`CardAction` pins a control to the top-right of the header, such as a link to see all or a menu.",
+          "summary": "when a section needs one control in its corner, such as \"See all\""
+        },
+        "ui-card--small": {
+          "id": "ui-card--small",
+          "name": "Small",
+          "snippet": "const Small = () => <Card size=\"sm\" className=\"w-56\">\n  <CardHeader>\n    <CardDescription>Total revenue</CardDescription>\n    <CardTitle className=\"text-2xl tabular-nums\">$45,231.89</CardTitle>\n  </CardHeader>\n  <CardContent className=\"text-muted-foreground\">\n    +20.1% from last month\n  </CardContent>\n</Card>;",
+          "template": [
+            "const Small = () => <Card",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"sm\" className=\"w-56\">\n  <CardHeader>\n    <CardDescription>Total revenue</CardDescription>\n    <CardTitle className=\"text-2xl tabular-nums\">$45,231.89</CardTitle>\n  </CardHeader>\n  <CardContent className=\"text-muted-foreground\">\n    +20.1% from last month\n  </CardContent>\n</Card>;"
+          ],
+          "description": "`size=\"sm\"` tightens the spacing for dense grids such as dashboard stat tiles.",
+          "summary": "for dense grids such as dashboard stat tiles"
+        },
+        "ui-card--with-image": {
+          "id": "ui-card--with-image",
+          "name": "With Image",
+          "snippet": "const WithImage = () => <Card className=\"w-72\">\n  <img\n    src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%23d4d4d8'/%3E%3C/svg%3E\"\n    alt=\"Mountain lake at sunrise\"\n    className=\"aspect-video w-full object-cover\"\n  />\n  <CardHeader>\n    <CardTitle>Lake Louise</CardTitle>\n    <CardDescription>\n      A 3-day guided hike in Banff National Park.\n    </CardDescription>\n  </CardHeader>\n</Card>;",
+          "template": [
+            "const WithImage = () => <Card",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"w-72\">\n  <img\n    src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%23d4d4d8'/%3E%3C/svg%3E\"\n    alt=\"Mountain lake at sunrise\"\n    className=\"aspect-video w-full object-cover\"\n  />\n  <CardHeader>\n    <CardTitle>Lake Louise</CardTitle>\n    <CardDescription>\n      A 3-day guided hike in Banff National Park.\n    </CardDescription>\n  </CardHeader>\n</Card>;"
+          ],
+          "description": "An image as the first child goes edge to edge at the top, for products or articles.",
+          "summary": "for products or articles led by a picture"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

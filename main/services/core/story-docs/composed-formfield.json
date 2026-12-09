@@ -1,0 +1,33 @@
+{
+  "components": {
+    "composed-formfield": {
+      "id": "composed-formfield",
+      "name": "FormField",
+      "path": "./src/components/composed/form-field.stories.tsx",
+      "import": "import { Button } from 'erp-miniapp-ui/button';\nimport { FieldGroup } from 'erp-miniapp-ui/field';\nimport { FormField } from 'erp-miniapp-ui/composed/form-field';\nimport { Input } from 'erp-miniapp-ui/input';\nimport { SelectField } from 'erp-miniapp-ui/composed/select-field';",
+      "stories": {
+        "composed-formfield--default": {
+          "id": "composed-formfield--default",
+          "name": "Default",
+          "snippet": "const Default = () => <EmailForm />;",
+          "template": [
+            "const Default = () => <EmailForm />;"
+          ],
+          "description": "An input validated with a zod schema: submitting it empty shows the error, typing a valid\naddress clears it.",
+          "summary": "for one validated input in a react-hook-form form"
+        },
+        "composed-formfield--invite-member": {
+          "id": "composed-formfield--invite-member",
+          "name": "Invite Member",
+          "snippet": "const InviteMember = () => <InviteForm />;",
+          "template": [
+            "const InviteMember = () => <InviteForm />;"
+          ],
+          "description": "An invite form with text inputs and a `SelectField`: every field shows its own error, and the\nsubmit handler gets the parsed values once all of them are valid.",
+          "summary": "for a whole form with inputs and a select, validated by zod"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

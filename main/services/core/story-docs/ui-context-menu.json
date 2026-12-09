@@ -1,0 +1,188 @@
+{
+  "components": {
+    "ui-context-menu": {
+      "id": "ui-context-menu",
+      "name": "ContextMenu",
+      "path": "./src/components/ui/context-menu.stories.tsx",
+      "import": "import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuGroup, ContextMenuItem, ContextMenuLabel, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from 'erp-miniapp-ui/context-menu';\nimport { CopyIcon, PencilIcon, TrashIcon } from 'lucide-react';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "ui-context-menu--default": {
+          "id": "ui-context-menu--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ContextMenu onOpenChange={fn()}>\n  <ContextMenuTrigger className=\"flex h-36 w-72 items-center justify-center rounded-lg border border-dashed text-sm\">\n    Right-click report.pdf\n  </ContextMenuTrigger>\n  <ContextMenuContent className=\"w-48\">\n    <ContextMenuItem>\n      <PencilIcon />\n      Rename\n    </ContextMenuItem>\n    <ContextMenuItem>\n      <CopyIcon />\n      Duplicate\n    </ContextMenuItem>\n  </ContextMenuContent>\n</ContextMenu>;",
+          "template": [
+            "const Default = () => <ContextMenu",
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": " onOpenChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onOpenChange",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <ContextMenuTrigger className=\"flex h-36 w-72 items-center justify-center rounded-lg border border-dashed text-sm\">\n    Right-click report.pdf\n  </ContextMenuTrigger>\n  <ContextMenuContent className=\"w-48\">\n    <ContextMenuItem>\n      <PencilIcon />\n      Rename\n    </ContextMenuItem>\n    <ContextMenuItem>\n      <CopyIcon />\n      Duplicate\n    </ContextMenuItem>\n  </ContextMenuContent>\n</ContextMenu>;"
+          ],
+          "description": "Quick actions on a file or row. Picking an item runs it and closes the menu.",
+          "summary": "for quick right-click actions on a file or row"
+        },
+        "ui-context-menu--with-shortcuts": {
+          "id": "ui-context-menu--with-shortcuts",
+          "name": "With Shortcuts",
+          "snippet": "const WithShortcuts = () => <ContextMenu>\n  <ContextMenuTrigger className=\"flex h-36 w-72 items-center justify-center rounded-lg border border-dashed text-sm\">\n    Right-click the page\n  </ContextMenuTrigger>\n  <ContextMenuContent className=\"w-48\">\n    <ContextMenuItem>\n      Back\n      <ContextMenuShortcut>⌘[</ContextMenuShortcut>\n    </ContextMenuItem>\n    <ContextMenuItem>\n      Forward\n      <ContextMenuShortcut>⌘]</ContextMenuShortcut>\n    </ContextMenuItem>\n    <ContextMenuItem>\n      Reload\n      <ContextMenuShortcut>⌘R</ContextMenuShortcut>\n    </ContextMenuItem>\n  </ContextMenuContent>\n</ContextMenu>;",
+          "template": [
+            "const WithShortcuts = () => <ContextMenu",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <ContextMenuTrigger className=\"flex h-36 w-72 items-center justify-center rounded-lg border border-dashed text-sm\">\n    Right-click the page\n  </ContextMenuTrigger>\n  <ContextMenuContent className=\"w-48\">\n    <ContextMenuItem>\n      Back\n      <ContextMenuShortcut>⌘[</ContextMenuShortcut>\n    </ContextMenuItem>\n    <ContextMenuItem>\n      Forward\n      <ContextMenuShortcut>⌘]</ContextMenuShortcut>\n    </ContextMenuItem>\n    <ContextMenuItem>\n      Reload\n      <ContextMenuShortcut>⌘R</ContextMenuShortcut>\n    </ContextMenuItem>\n  </ContextMenuContent>\n</ContextMenu>;"
+          ],
+          "description": "Show the keyboard shortcut of each action so power users learn it. The shortcut is a hint only; bind\nthe keys yourself.",
+          "summary": "to teach power users the keyboard shortcut of each action"
+        },
+        "ui-context-menu--checkbox-items": {
+          "id": "ui-context-menu--checkbox-items",
+          "name": "Checkbox Items",
+          "snippet": "const CheckboxItems = () => <ContextMenu>\n  <ContextMenuTrigger className=\"flex h-36 w-72 items-center justify-center rounded-lg border border-dashed text-sm\">\n    Right-click the canvas\n  </ContextMenuTrigger>\n  <ContextMenuContent className=\"w-48\">\n    <ContextMenuGroup>\n      <ContextMenuLabel>Show</ContextMenuLabel>\n      <ContextMenuCheckboxItem defaultChecked>\n        Rulers\n      </ContextMenuCheckboxItem>\n      <ContextMenuCheckboxItem>Grid</ContextMenuCheckboxItem>\n    </ContextMenuGroup>\n  </ContextMenuContent>\n</ContextMenu>;",
+          "template": [
+            "const CheckboxItems = () => <ContextMenu",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <ContextMenuTrigger className=\"flex h-36 w-72 items-center justify-center rounded-lg border border-dashed text-sm\">\n    Right-click the canvas\n  </ContextMenuTrigger>\n  <ContextMenuContent className=\"w-48\">\n    <ContextMenuGroup>\n      <ContextMenuLabel>Show</ContextMenuLabel>\n      <ContextMenuCheckboxItem defaultChecked>\n        Rulers\n      </ContextMenuCheckboxItem>\n      <ContextMenuCheckboxItem>Grid</ContextMenuCheckboxItem>\n    </ContextMenuGroup>\n  </ContextMenuContent>\n</ContextMenu>;"
+          ],
+          "description": "Independent on/off options for the clicked area, such as which guides a canvas shows. The menu stays\nopen so several can be toggled.",
+          "summary": "for independent on/off options of the clicked area"
+        },
+        "ui-context-menu--radio-items": {
+          "id": "ui-context-menu--radio-items",
+          "name": "Radio Items",
+          "snippet": "const RadioItems = () => <ContextMenu>\n  <ContextMenuTrigger className=\"flex h-36 w-72 items-center justify-center rounded-lg border border-dashed text-sm\">\n    Right-click the image\n  </ContextMenuTrigger>\n  <ContextMenuContent className=\"w-48\">\n    <ContextMenuGroup>\n      <ContextMenuLabel>Zoom</ContextMenuLabel>\n      <ContextMenuRadioGroup defaultValue=\"fit\">\n        <ContextMenuRadioItem value=\"fit\">\n          Fit to screen\n        </ContextMenuRadioItem>\n        <ContextMenuRadioItem value=\"100\">100%</ContextMenuRadioItem>\n        <ContextMenuRadioItem value=\"200\">200%</ContextMenuRadioItem>\n      </ContextMenuRadioGroup>\n    </ContextMenuGroup>\n  </ContextMenuContent>\n</ContextMenu>;",
+          "template": [
+            "const RadioItems = () => <ContextMenu",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <ContextMenuTrigger className=\"flex h-36 w-72 items-center justify-center rounded-lg border border-dashed text-sm\">\n    Right-click the image\n  </ContextMenuTrigger>\n  <ContextMenuContent className=\"w-48\">\n    <ContextMenuGroup>\n      <ContextMenuLabel>Zoom</ContextMenuLabel>\n      <ContextMenuRadioGroup defaultValue=\"fit\">\n        <ContextMenuRadioItem value=\"fit\">\n          Fit to screen\n        </ContextMenuRadioItem>\n        <ContextMenuRadioItem value=\"100\">100%</ContextMenuRadioItem>\n        <ContextMenuRadioItem value=\"200\">200%</ContextMenuRadioItem>\n      </ContextMenuRadioGroup>\n    </ContextMenuGroup>\n  </ContextMenuContent>\n</ContextMenu>;"
+          ],
+          "description": "One choice out of a few for the clicked area, such as the zoom level.",
+          "summary": "for one choice out of a few, such as the zoom level"
+        },
+        "ui-context-menu--submenu": {
+          "id": "ui-context-menu--submenu",
+          "name": "Submenu",
+          "snippet": "const Submenu = () => <ContextMenu>\n  <ContextMenuTrigger className=\"flex h-36 w-72 items-center justify-center rounded-lg border border-dashed text-sm\">\n    Right-click the message\n  </ContextMenuTrigger>\n  <ContextMenuContent className=\"w-48\">\n    <ContextMenuItem>Reply</ContextMenuItem>\n    <ContextMenuSub>\n      <ContextMenuSubTrigger>Move to</ContextMenuSubTrigger>\n      <ContextMenuSubContent>\n        <ContextMenuItem>Archive</ContextMenuItem>\n        <ContextMenuItem>Spam</ContextMenuItem>\n      </ContextMenuSubContent>\n    </ContextMenuSub>\n  </ContextMenuContent>\n</ContextMenu>;",
+          "template": [
+            "const Submenu = () => <ContextMenu",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <ContextMenuTrigger className=\"flex h-36 w-72 items-center justify-center rounded-lg border border-dashed text-sm\">\n    Right-click the message\n  </ContextMenuTrigger>\n  <ContextMenuContent className=\"w-48\">\n    <ContextMenuItem>Reply</ContextMenuItem>\n    <ContextMenuSub>\n      <ContextMenuSubTrigger>Move to</ContextMenuSubTrigger>\n      <ContextMenuSubContent>\n        <ContextMenuItem>Archive</ContextMenuItem>\n        <ContextMenuItem>Spam</ContextMenuItem>\n      </ContextMenuSubContent>\n    </ContextMenuSub>\n  </ContextMenuContent>\n</ContextMenu>;"
+          ],
+          "description": "Group related secondary actions, such as \"Move to\" targets, in a nested menu to keep the top level short.",
+          "summary": "to keep the menu short when secondary actions belong together"
+        },
+        "ui-context-menu--destructive": {
+          "id": "ui-context-menu--destructive",
+          "name": "Destructive",
+          "snippet": "const Destructive = () => <ContextMenu>\n  <ContextMenuTrigger className=\"flex h-36 w-72 items-center justify-center rounded-lg border border-dashed text-sm\">\n    Right-click the row\n  </ContextMenuTrigger>\n  <ContextMenuContent className=\"w-48\">\n    <ContextMenuItem>Edit</ContextMenuItem>\n    <ContextMenuSeparator />\n    <ContextMenuItem variant=\"destructive\">\n      <TrashIcon />\n      Delete row\n    </ContextMenuItem>\n  </ContextMenuContent>\n</ContextMenu>;",
+          "template": [
+            "const Destructive = () => <ContextMenu",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <ContextMenuTrigger className=\"flex h-36 w-72 items-center justify-center rounded-lg border border-dashed text-sm\">\n    Right-click the row\n  </ContextMenuTrigger>\n  <ContextMenuContent className=\"w-48\">\n    <ContextMenuItem>Edit</ContextMenuItem>\n    <ContextMenuSeparator />\n    <ContextMenuItem variant=\"destructive\">\n      <TrashIcon />\n      Delete row\n    </ContextMenuItem>\n  </ContextMenuContent>\n</ContextMenu>;"
+          ],
+          "description": "Mark delete and other irreversible actions with `variant=\"destructive\"`, last and after a separator.",
+          "summary": "for delete and other actions that cannot be undone"
+        },
+        "ui-context-menu--disabled": {
+          "id": "ui-context-menu--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <ContextMenu>\n  <ContextMenuTrigger className=\"flex h-36 w-72 items-center justify-center rounded-lg border border-dashed text-sm\">\n    Right-click the cell\n  </ContextMenuTrigger>\n  <ContextMenuContent className=\"w-48\">\n    <ContextMenuItem>Copy</ContextMenuItem>\n    <ContextMenuItem disabled>Paste</ContextMenuItem>\n  </ContextMenuContent>\n</ContextMenu>;",
+          "template": [
+            "const Disabled = () => <ContextMenu",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <ContextMenuTrigger className=\"flex h-36 w-72 items-center justify-center rounded-lg border border-dashed text-sm\">\n    Right-click the cell\n  </ContextMenuTrigger>\n  <ContextMenuContent className=\"w-48\">\n    <ContextMenuItem>Copy</ContextMenuItem>\n    <ContextMenuItem disabled>Paste</ContextMenuItem>\n  </ContextMenuContent>\n</ContextMenu>;"
+          ],
+          "description": "Keep an unavailable action visible but `disabled`, so users know it exists, for example Paste with\nan empty clipboard.",
+          "summary": "when an action exists but does not apply now, such as Paste"
+        },
+        "ui-context-menu--inset": {
+          "id": "ui-context-menu--inset",
+          "name": "Inset",
+          "snippet": "const Inset = () => <ContextMenu>\n  <ContextMenuTrigger className=\"flex h-36 w-72 items-center justify-center rounded-lg border border-dashed text-sm\">\n    Right-click the layer\n  </ContextMenuTrigger>\n  <ContextMenuContent className=\"w-48\">\n    <ContextMenuGroup>\n      <ContextMenuLabel inset>Layer</ContextMenuLabel>\n      <ContextMenuItem>\n        <CopyIcon />\n        Duplicate\n      </ContextMenuItem>\n      <ContextMenuItem inset>Bring to front</ContextMenuItem>\n    </ContextMenuGroup>\n  </ContextMenuContent>\n</ContextMenu>;",
+          "template": [
+            "const Inset = () => <ContextMenu",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <ContextMenuTrigger className=\"flex h-36 w-72 items-center justify-center rounded-lg border border-dashed text-sm\">\n    Right-click the layer\n  </ContextMenuTrigger>\n  <ContextMenuContent className=\"w-48\">\n    <ContextMenuGroup>\n      <ContextMenuLabel inset>Layer</ContextMenuLabel>\n      <ContextMenuItem>\n        <CopyIcon />\n        Duplicate\n      </ContextMenuItem>\n      <ContextMenuItem inset>Bring to front</ContextMenuItem>\n    </ContextMenuGroup>\n  </ContextMenuContent>\n</ContextMenu>;"
+          ],
+          "description": "`inset` indents a label or an item without an icon so it lines up with items that have a leading icon.",
+          "summary": "to line up items without an icon with items that have one"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

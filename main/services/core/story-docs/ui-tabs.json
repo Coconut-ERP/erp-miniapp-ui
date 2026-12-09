@@ -1,0 +1,142 @@
+{
+  "components": {
+    "ui-tabs": {
+      "id": "ui-tabs",
+      "name": "Tabs",
+      "path": "./src/components/ui/tabs.stories.tsx",
+      "import": "import { CodeIcon, EyeIcon } from 'lucide-react';\nimport { Tabs, TabsContent, TabsList, TabsTrigger } from 'erp-miniapp-ui/tabs';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "ui-tabs--default": {
+          "id": "ui-tabs--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Tabs\n  defaultValue=\"account\"\n  onValueChange={fn()}\n  className=\"w-80\"\n>\n  <TabsList>\n    <TabsTrigger value=\"account\">Account</TabsTrigger>\n    <TabsTrigger value=\"password\">Password</TabsTrigger>\n  </TabsList>\n  <TabsContent value=\"account\">Change your name and email.</TabsContent>\n  <TabsContent value=\"password\">Change your password.</TabsContent>\n</Tabs>;",
+          "template": [
+            "const Default = () => <Tabs",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n  defaultValue=\"account\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onValueChange",
+              "text": "\n  onValueChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "defaultValue",
+                "onValueChange",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n  className=\"w-80\"\n>\n  <TabsList>\n    <TabsTrigger value=\"account\">Account</TabsTrigger>\n    <TabsTrigger value=\"password\">Password</TabsTrigger>\n  </TabsList>\n  <TabsContent value=\"account\">Change your name and email.</TabsContent>\n  <TabsContent value=\"password\">Change your password.</TabsContent>\n</Tabs>;"
+          ],
+          "description": "Settings split into views. Set `defaultValue` for the first view; `onValueChange` reports a switch.",
+          "summary": "to split settings or content into views on one page"
+        },
+        "ui-tabs--line": {
+          "id": "ui-tabs--line",
+          "name": "Line",
+          "snippet": "const Line = () => <Tabs defaultValue=\"overview\" className=\"w-80\">\n  <TabsList variant=\"line\">\n    <TabsTrigger value=\"overview\">Overview</TabsTrigger>\n    <TabsTrigger value=\"activity\">Activity</TabsTrigger>\n    <TabsTrigger value=\"settings\">Settings</TabsTrigger>\n  </TabsList>\n  <TabsContent value=\"overview\">Project summary.</TabsContent>\n  <TabsContent value=\"activity\">Recent changes.</TabsContent>\n  <TabsContent value=\"settings\">Project settings.</TabsContent>\n</Tabs>;",
+          "template": [
+            "const Line = () => <Tabs",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " defaultValue=\"overview\" className=\"w-80\">\n  <TabsList variant=\"line\">\n    <TabsTrigger value=\"overview\">Overview</TabsTrigger>\n    <TabsTrigger value=\"activity\">Activity</TabsTrigger>\n    <TabsTrigger value=\"settings\">Settings</TabsTrigger>\n  </TabsList>\n  <TabsContent value=\"overview\">Project summary.</TabsContent>\n  <TabsContent value=\"activity\">Recent changes.</TabsContent>\n  <TabsContent value=\"settings\">Project settings.</TabsContent>\n</Tabs>;"
+          ],
+          "description": "`variant=\"line\"` on the list underlines the active tab: lighter, for page sections under a header.",
+          "summary": "for page sections under a header, lighter than filled tabs"
+        },
+        "ui-tabs--vertical": {
+          "id": "ui-tabs--vertical",
+          "name": "Vertical",
+          "snippet": "const Vertical = () => <Tabs\n  defaultValue=\"general\"\n  orientation=\"vertical\"\n  className=\"w-96\"\n>\n  <TabsList>\n    <TabsTrigger value=\"general\">General</TabsTrigger>\n    <TabsTrigger value=\"members\">Members</TabsTrigger>\n    <TabsTrigger value=\"billing\">Billing</TabsTrigger>\n  </TabsList>\n  <TabsContent value=\"general\">Workspace name and URL.</TabsContent>\n  <TabsContent value=\"members\">Invite and remove people.</TabsContent>\n  <TabsContent value=\"billing\">Plan and invoices.</TabsContent>\n</Tabs>;",
+          "template": [
+            "const Vertical = () => <Tabs",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "orientation",
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n  defaultValue=\"general\"\n  orientation=\"vertical\"\n  className=\"w-96\"\n>\n  <TabsList>\n    <TabsTrigger value=\"general\">General</TabsTrigger>\n    <TabsTrigger value=\"members\">Members</TabsTrigger>\n    <TabsTrigger value=\"billing\">Billing</TabsTrigger>\n  </TabsList>\n  <TabsContent value=\"general\">Workspace name and URL.</TabsContent>\n  <TabsContent value=\"members\">Invite and remove people.</TabsContent>\n  <TabsContent value=\"billing\">Plan and invoices.</TabsContent>\n</Tabs>;"
+          ],
+          "description": "`orientation=\"vertical\"` puts the tabs in a column beside the panel, for many sections such as a\nsettings page.",
+          "summary": "for many sections, such as a settings page"
+        },
+        "ui-tabs--with-icons": {
+          "id": "ui-tabs--with-icons",
+          "name": "With Icons",
+          "snippet": "const WithIcons = () => <Tabs defaultValue=\"preview\" className=\"w-80\">\n  <TabsList>\n    <TabsTrigger value=\"preview\">\n      <EyeIcon data-icon=\"inline-start\" />\n      Preview\n    </TabsTrigger>\n    <TabsTrigger value=\"code\">\n      <CodeIcon data-icon=\"inline-start\" />\n      Code\n    </TabsTrigger>\n  </TabsList>\n  <TabsContent value=\"preview\">The rendered component.</TabsContent>\n  <TabsContent value=\"code\">The source code.</TabsContent>\n</Tabs>;",
+          "template": [
+            "const WithIcons = () => <Tabs",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " defaultValue=\"preview\" className=\"w-80\">\n  <TabsList>\n    <TabsTrigger value=\"preview\">\n      <EyeIcon data-icon=\"inline-start\" />\n      Preview\n    </TabsTrigger>\n    <TabsTrigger value=\"code\">\n      <CodeIcon data-icon=\"inline-start\" />\n      Code\n    </TabsTrigger>\n  </TabsList>\n  <TabsContent value=\"preview\">The rendered component.</TabsContent>\n  <TabsContent value=\"code\">The source code.</TabsContent>\n</Tabs>;"
+          ],
+          "description": "Icons help users scan the tabs. Mark them with `data-icon` so the padding adjusts.",
+          "summary": "when icons help users scan the tabs"
+        },
+        "ui-tabs--disabled": {
+          "id": "ui-tabs--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Tabs defaultValue=\"usage\" className=\"w-80\">\n  <TabsList>\n    <TabsTrigger value=\"usage\">Usage</TabsTrigger>\n    <TabsTrigger value=\"audit\" disabled>\n      Audit log\n    </TabsTrigger>\n  </TabsList>\n  <TabsContent value=\"usage\">Requests this month.</TabsContent>\n  <TabsContent value=\"audit\">Every change by every member.</TabsContent>\n</Tabs>;",
+          "template": [
+            "const Disabled = () => <Tabs",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " defaultValue=\"usage\" className=\"w-80\">\n  <TabsList>\n    <TabsTrigger value=\"usage\">Usage</TabsTrigger>\n    <TabsTrigger value=\"audit\" disabled>\n      Audit log\n    </TabsTrigger>\n  </TabsList>\n  <TabsContent value=\"usage\">Requests this month.</TabsContent>\n  <TabsContent value=\"audit\">Every change by every member.</TabsContent>\n</Tabs>;"
+          ],
+          "description": "Keep a view that is not available yet visible but `disabled`, such as a section of a higher plan.",
+          "summary": "when a view is not available yet, such as on a higher plan"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

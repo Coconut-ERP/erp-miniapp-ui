@@ -1,0 +1,214 @@
+{
+  "components": {
+    "composed-actionmenu": {
+      "id": "composed-actionmenu",
+      "name": "ActionMenu",
+      "path": "./src/components/composed/action-menu.stories.tsx",
+      "import": "import { ActionMenu } from 'erp-miniapp-ui/composed/action-menu';\nimport { Button } from 'erp-miniapp-ui/button';\nimport {\n  CopyIcon,\n  EllipsisIcon,\n  LogOutIcon,\n  PencilIcon,\n  SettingsIcon,\n  TrashIcon,\n  UserIcon,\n} from 'lucide-react';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "composed-actionmenu--default": {
+          "id": "composed-actionmenu--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <ActionMenu\n    trigger={<Button variant=\"outline\">My account</Button>}\n    items={[\n      {\n        type: \"group\",\n        heading: \"Signed in as Ada\",\n        items: [\n          {\n            label: \"Profile\",\n            icon: <UserIcon />,\n            shortcut: \"⇧⌘P\",\n            onSelect: fn(),\n          },\n          {\n            label: \"Settings\",\n            icon: <SettingsIcon />,\n            shortcut: \"⌘,\",\n            disabled: true,\n          },\n        ],\n      },\n      { type: \"separator\" },\n      { label: \"Log out\", icon: <LogOutIcon /> },\n    ]}\n    className=\"w-52\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <ActionMenu",
+            {
+              "kind": "attr",
+              "arg": "trigger",
+              "text": "\n    trigger={<Button variant=\"outline\">My account</Button>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      {\n        type: \"group\",\n        heading: \"Signed in as Ada\",\n        items: [\n          {\n            label: \"Profile\",\n            icon: <UserIcon />,\n            shortcut: \"⇧⌘P\",\n            onSelect: fn(),\n          },\n          {\n            label: \"Settings\",\n            icon: <SettingsIcon />,\n            shortcut: \"⌘,\",\n            disabled: true,\n          },\n        ],\n      },\n      { type: \"separator\" },\n      { label: \"Log out\", icon: <LogOutIcon /> },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-52\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "trigger",
+                "items",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "An account menu: a group with a heading, icons and shortcut hints, and a disabled action. Picking an\naction calls its `onSelect` and closes the menu.",
+          "summary": "for a set of actions behind one button"
+        },
+        "composed-actionmenu--checkbox-and-radio": {
+          "id": "composed-actionmenu--checkbox-and-radio",
+          "name": "Checkbox And Radio",
+          "snippet": "const CheckboxAndRadio = () => {\n  const [statusBar, setStatusBar] = useState(true)\n  const [sort, setSort] = useState(\"updated\")\n  return (\n    <ActionMenu\n      trigger={<Button variant=\"outline\">View</Button>} className=\"w-48\"\n      items={[\n        {\n          type: \"group\",\n          heading: \"Panels\",\n          items: [\n            {\n              type: \"checkbox\",\n              label: \"Status bar\",\n              checked: statusBar,\n              onCheckedChange: setStatusBar,\n            },\n          ],\n        },\n        { type: \"separator\" },\n        {\n          type: \"group\",\n          heading: \"Sort by\",\n          items: [\n            {\n              type: \"radio-group\",\n              value: sort,\n              onValueChange: setSort,\n              items: [\n                { value: \"name\", label: \"Name\" },\n                { value: \"updated\", label: \"Last updated\" },\n              ],\n            },\n          ],\n        },\n      ]}\n    />\n  )\n};",
+          "template": [
+            "const CheckboxAndRadio = () => {\n  const [statusBar, setStatusBar] = useState(true)\n  const [sort, setSort] = useState(\"updated\")\n  return (\n    <ActionMenu",
+            {
+              "kind": "attr",
+              "arg": "trigger",
+              "text": "\n      trigger={<Button variant=\"outline\">View</Button>}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": " className=\"w-48\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "trigger",
+                "className"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      items={[\n        {\n          type: \"group\",\n          heading: \"Panels\",\n          items: [\n            {\n              type: \"checkbox\",\n              label: \"Status bar\",\n              checked: statusBar,\n              onCheckedChange: setStatusBar,\n            },\n          ],\n        },\n        { type: \"separator\" },\n        {\n          type: \"group\",\n          heading: \"Sort by\",\n          items: [\n            {\n              type: \"radio-group\",\n              value: sort,\n              onValueChange: setSort,\n              items: [\n                { value: \"name\", label: \"Name\" },\n                { value: \"updated\", label: \"Last updated\" },\n              ],\n            },\n          ],\n        },\n      ]}\n    />\n  )\n};"
+          ],
+          "description": "`checkbox` entries toggle a setting and `radio-group` entries pick one option; both keep the menu\nopen and report through their callbacks, so the parent holds the state.",
+          "summary": "for view options such as visible panels and sort order"
+        },
+        "composed-actionmenu--submenu": {
+          "id": "composed-actionmenu--submenu",
+          "name": "Submenu",
+          "snippet": "const Submenu = () => (\n  <ActionMenu\n    trigger={<Button variant=\"outline\">Share</Button>}\n    items={[\n      { label: \"Copy link\", icon: <CopyIcon /> },\n      {\n        type: \"submenu\",\n        label: \"Send to\",\n        items: [{ label: \"Email\", onSelect: fn() }, { label: \"Slack\" }],\n      },\n    ]}\n    className=\"w-44\"\n  />\n);",
+          "template": [
+            "const Submenu = () => (\n  <ActionMenu",
+            {
+              "kind": "attr",
+              "arg": "trigger",
+              "text": "\n    trigger={<Button variant=\"outline\">Share</Button>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { label: \"Copy link\", icon: <CopyIcon /> },\n      {\n        type: \"submenu\",\n        label: \"Send to\",\n        items: [{ label: \"Email\", onSelect: fn() }, { label: \"Slack\" }],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-44\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "trigger",
+                "items",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A `submenu` entry groups secondary actions in a nested menu to keep the top level short.",
+          "summary": "to tuck secondary actions into a nested menu"
+        },
+        "composed-actionmenu--destructive": {
+          "id": "composed-actionmenu--destructive",
+          "name": "Destructive",
+          "snippet": "const Destructive = () => (\n  <ActionMenu\n    trigger={<Button variant=\"ghost\" size=\"icon\" aria-label=\"More actions\">\n      <EllipsisIcon />\n    </Button>}\n    items={[\n      { label: \"Rename\", icon: <PencilIcon /> },\n      { label: \"Duplicate\", icon: <CopyIcon /> },\n      { type: \"separator\" },\n      {\n        label: \"Delete\",\n        icon: <TrashIcon />,\n        destructive: true,\n        onSelect: fn(),\n      },\n    ]}\n    align=\"end\"\n    className=\"w-40\"\n  />\n);",
+          "template": [
+            "const Destructive = () => (\n  <ActionMenu",
+            {
+              "kind": "attr",
+              "arg": "trigger",
+              "text": "\n    trigger={<Button variant=\"ghost\" size=\"icon\" aria-label=\"More actions\">\n      <EllipsisIcon />\n    </Button>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { label: \"Rename\", icon: <PencilIcon /> },\n      { label: \"Duplicate\", icon: <CopyIcon /> },\n      { type: \"separator\" },\n      {\n        label: \"Delete\",\n        icon: <TrashIcon />,\n        destructive: true,\n        onSelect: fn(),\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "align",
+              "text": "\n    align=\"end\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-40\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "trigger",
+                "items",
+                "align",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A row's \"more actions\" menu. Mark delete and other irreversible actions `destructive`, last and\nafter a separator; confirm them with [ConfirmDialog](?path=/docs/composed-confirmdialog--docs).",
+          "summary": "for a row's more-actions button with a delete action"
+        },
+        "composed-actionmenu--controlled": {
+          "id": "composed-actionmenu--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = (args) => {\n  const [open, setOpen] = useState(false)\n  return (\n    <div className=\"flex flex-col items-start gap-2\">\n      <ActionMenu\n        trigger={<Button variant=\"outline\">My account</Button>} items={[\n          { label: \"Profile\", icon: <UserIcon /> },\n          { label: \"Log out\", icon: <LogOutIcon /> },\n        ]}\n        open={open}\n        onOpenChange={(next) => {\n          setOpen(next)\n          args.onOpenChange?.(next)\n        }}\n      />\n      <p className=\"text-sm text-muted-foreground\">Open: {String(open)}</p>\n    </div>\n  )\n};",
+          "template": [
+            "const Controlled = (args) => {\n  const [open, setOpen] = useState(false)\n  return (\n    <div className=\"flex flex-col items-start gap-2\">\n      <ActionMenu",
+            {
+              "kind": "attr",
+              "arg": "trigger",
+              "text": "\n        trigger={<Button variant=\"outline\">My account</Button>}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": " items={[\n          { label: \"Profile\", icon: <UserIcon /> },\n          { label: \"Log out\", icon: <LogOutIcon /> },\n        ]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "open",
+                "onOpenChange",
+                "trigger",
+                "items"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        open={open}\n        onOpenChange={(next) => {\n          setOpen(next)\n          args.onOpenChange?.(next)\n        }}\n      />\n      <p className=\"text-sm text-muted-foreground\">Open: {String(open)}</p>\n    </div>\n  )\n};"
+          ],
+          "description": "The parent owns the open state through `open` and `onOpenChange`, such as to close the menu from\noutside.",
+          "summary": "when the parent owns the open state"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

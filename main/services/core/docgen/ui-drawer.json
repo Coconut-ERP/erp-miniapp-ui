@@ -1,0 +1,1504 @@
+{
+  "components": {
+    "ui-drawer": {
+      "id": "ui-drawer",
+      "path": "./src/components/ui/drawer.stories.tsx",
+      "name": "Drawer",
+      "description": "Drawer is a panel that slides in from a screen edge and can be swiped away, built for touch screens:\nmobile menus, action sheets, a record's details on a phone. `swipeDirection` (down by default) sets\nthe edge, `showSwipeHandle` adds a grab bar, `snapPoints` lets it rest at several heights.\nOn desktop prefer [Sheet](?path=/docs/ui-sheet--docs) for side panels or [Dialog](?path=/docs/ui-dialog--docs)\nfor a centered modal. Always give it a `DrawerTitle`.",
+      "summary": "a swipeable panel from a screen edge for touch screens",
+      "jsDocTags": {
+        "summary": [
+          "a swipeable panel from a screen edge for touch screens"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Drawer",
+        "exportName": "Drawer",
+        "filePath": "src/components/ui/drawer.tsx",
+        "props": {
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the drawer is currently open.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerRootProps",
+              "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DrawerRootProps",
+                "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the drawer is initially open.\n\nTo render a controlled drawer, use the `open` prop instead.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DrawerRootProps",
+              "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DrawerRootProps",
+                "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+              }
+            ]
+          },
+          "modal": {
+            "name": "modal",
+            "required": false,
+            "type": {
+              "name": "boolean | \"trap-focus\" | undefined"
+            },
+            "description": "Determines if the drawer enters a modal state when open.\n- `true`: user interaction is limited to just the drawer: focus is trapped, document page scroll is locked, and pointer interactions on outside elements are disabled.\n- `false`: user interaction with the rest of the document is allowed.\n- `'trap-focus'`: focus is trapped inside the drawer, but document page scroll is not locked and pointer interactions outside of it remain enabled.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "DrawerRootProps",
+              "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DrawerRootProps",
+                "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean, eventDetails: DrawerRootChangeEventDetails) => void"
+            },
+            "description": "Event handler called when the drawer is opened or closed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerRootProps",
+              "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DrawerRootProps",
+                "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+              }
+            ]
+          },
+          "onOpenChangeComplete": {
+            "name": "onOpenChangeComplete",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Event handler called after any animations complete when the drawer is opened or closed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerRootProps",
+              "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DrawerRootProps",
+                "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+              }
+            ]
+          },
+          "disablePointerDismissal": {
+            "name": "disablePointerDismissal",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to prevent the drawer from closing on outside presses.\nFor non-modal drawers, this also prevents the drawer from closing when focus moves outside of it.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DrawerRootProps",
+              "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DrawerRootProps",
+                "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+              }
+            ]
+          },
+          "actionsRef": {
+            "name": "actionsRef",
+            "required": false,
+            "type": {
+              "name": "RefObject<DrawerRootActions | null>"
+            },
+            "description": "A ref to imperative actions.\n- `unmount`: Ends the closing phase of the drawer after an externally controlled closing animation finishes.\nCall `preventUnmountOnClose()` in `onOpenChange` first, otherwise the drawer completes closing on its own.\nWhether it leaves the DOM is decided by `keepMounted` on the portal.\n- `close`: Closes the drawer imperatively when called.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerRootProps",
+              "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DrawerRootProps",
+                "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+              }
+            ]
+          },
+          "handle": {
+            "name": "handle",
+            "required": false,
+            "type": {
+              "name": "DrawerHandle<unknown>"
+            },
+            "description": "A handle to associate the drawer with a trigger.\nIf specified, allows detached triggers to control the drawer's open state.\nCan be created with the Drawer.createHandle() method.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerRootProps",
+              "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DrawerRootProps",
+                "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+              }
+            ]
+          },
+          "triggerId": {
+            "name": "triggerId",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "ID of the trigger that the drawer is associated with.\nThis is useful in conjunction with the `open` prop to create a controlled drawer.\nThere's no need to specify this prop when the drawer is uncontrolled (that is, when the `open` prop is not set).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerRootProps",
+              "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DrawerRootProps",
+                "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+              }
+            ]
+          },
+          "defaultTriggerId": {
+            "name": "defaultTriggerId",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "ID of the trigger that the drawer is associated with.\nThis is useful in conjunction with the `defaultOpen` prop to create an initially open drawer.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerRootProps",
+              "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DrawerRootProps",
+                "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode | PayloadChildRenderFunction<unknown>"
+            },
+            "description": "The content of the drawer.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerRootProps",
+              "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DrawerRootProps",
+                "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+              }
+            ]
+          },
+          "swipeDirection": {
+            "name": "swipeDirection",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"up\" | \"down\" | \"left\" | \"right\"",
+              "value": [
+                {
+                  "value": "\"up\""
+                },
+                {
+                  "value": "\"down\""
+                },
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                }
+              ]
+            },
+            "description": "The swipe direction used to dismiss the drawer.",
+            "defaultValue": {
+              "value": "\"down\""
+            },
+            "parent": {
+              "name": "DrawerRootProps",
+              "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DrawerRootProps",
+                "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+              }
+            ]
+          },
+          "snapPoints": {
+            "name": "snapPoints",
+            "required": false,
+            "type": {
+              "name": "DrawerSnapPoint[]",
+              "element": {
+                "name": "DrawerSnapPoint"
+              }
+            },
+            "description": "Snap points used to position the drawer.\nUse numbers between 0 and 1 to represent fractions of the viewport height,\nnumbers greater than 1 as pixel values, or strings in `px`/`rem` units\n(for example, `'148px'` or `'30rem'`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerRootProps",
+              "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DrawerRootProps",
+                "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+              }
+            ]
+          },
+          "snapToSequentialPoints": {
+            "name": "snapToSequentialPoints",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disables velocity-based snap skipping so drag distance determines the next snap point.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DrawerRootProps",
+              "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DrawerRootProps",
+                "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+              }
+            ]
+          },
+          "snapPoint": {
+            "name": "snapPoint",
+            "required": false,
+            "type": {
+              "name": "DrawerSnapPoint | null | undefined"
+            },
+            "description": "The currently active snap point. Use with `onSnapPointChange` to control the snap point.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerRootProps",
+              "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DrawerRootProps",
+                "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+              }
+            ]
+          },
+          "defaultSnapPoint": {
+            "name": "defaultSnapPoint",
+            "required": false,
+            "type": {
+              "name": "DrawerSnapPoint | null | undefined"
+            },
+            "description": "The initial snap point value when uncontrolled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerRootProps",
+              "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DrawerRootProps",
+                "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+              }
+            ]
+          },
+          "onSnapPointChange": {
+            "name": "onSnapPointChange",
+            "required": false,
+            "type": {
+              "name": "(snapPoint: DrawerSnapPoint | null, eventDetails: DrawerRootSnapPointChangeEventDetails) => void"
+            },
+            "description": "Callback fired when the snap point changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerRootProps",
+              "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DrawerRootProps",
+                "fileName": "node_modules/@base-ui/react/drawer/root/DrawerRoot.d.mts"
+              }
+            ]
+          },
+          "showSwipeHandle": {
+            "name": "showSwipeHandle",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/ui/drawer.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "DrawerTrigger": {
+          "name": "DrawerTrigger",
+          "path": "./src/components/ui/drawer.tsx",
+          "import": "import { DrawerTrigger } from 'erp-miniapp-ui/drawer';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "DrawerTrigger",
+            "exportName": "DrawerTrigger",
+            "filePath": "src/components/ui/drawer.tsx",
+            "props": {
+              "handle": {
+                "name": "handle",
+                "required": false,
+                "type": {
+                  "name": "DrawerHandle<unknown>"
+                },
+                "description": "A handle to associate the trigger with a drawer.\nCan be created with the Drawer.createHandle() method.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DrawerTriggerProps",
+                  "fileName": "node_modules/@base-ui/react/drawer/trigger/DrawerTrigger.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "DrawerTriggerProps",
+                    "fileName": "node_modules/@base-ui/react/drawer/trigger/DrawerTrigger.d.mts"
+                  }
+                ]
+              },
+              "payload": {
+                "name": "payload",
+                "required": false,
+                "type": {
+                  "name": "unknown"
+                },
+                "description": "A payload to pass to the drawer when it is opened.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DrawerTriggerProps",
+                  "fileName": "node_modules/@base-ui/react/drawer/trigger/DrawerTrigger.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "DrawerTriggerProps",
+                    "fileName": "node_modules/@base-ui/react/drawer/trigger/DrawerTrigger.d.mts"
+                  }
+                ]
+              },
+              "id": {
+                "name": "id",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "ID of the trigger. In addition to being forwarded to the rendered element,\nit is also used to specify the active trigger for drawers in controlled mode (with the Drawer.Root `triggerId` prop).",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DrawerTriggerProps",
+                  "fileName": "node_modules/@base-ui/react/drawer/trigger/DrawerTrigger.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "DrawerTriggerProps",
+                    "fileName": "node_modules/@base-ui/react/drawer/trigger/DrawerTrigger.d.mts"
+                  }
+                ]
+              },
+              "nativeButton": {
+                "name": "nativeButton",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `false` if the rendered element is not a button (for example, `<div>`).",
+                "defaultValue": {
+                  "value": "true"
+                },
+                "parent": {
+                  "name": "NativeButtonProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "NativeButtonProps",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: DrawerTriggerState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, DrawerTriggerState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: DrawerTriggerState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "handle": {
+              "name": "handle",
+              "description": "A handle to associate the trigger with a drawer.\nCan be created with the Drawer.createHandle() method.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "DrawerHandle<unknown>"
+              },
+              "table": {
+                "type": {
+                  "summary": "DrawerHandle<unknown>"
+                }
+              }
+            },
+            "payload": {
+              "name": "payload",
+              "description": "A payload to pass to the drawer when it is opened.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "unknown"
+              },
+              "table": {
+                "type": {
+                  "summary": "unknown"
+                }
+              }
+            },
+            "id": {
+              "name": "id",
+              "description": "ID of the trigger. In addition to being forwarded to the rendered element,\nit is also used to specify the active trigger for drawers in controlled mode (with the Drawer.Root `triggerId` prop).",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "nativeButton": {
+              "name": "nativeButton",
+              "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `false` if the rendered element is not a button (for example, `<div>`).",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "true"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: DrawerTriggerState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: DrawerTriggerState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, DrawerTriggerState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, DrawerTriggerState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: DrawerTriggerState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: DrawerTriggerState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "DrawerContent": {
+          "name": "DrawerContent",
+          "path": "./src/components/ui/drawer.tsx",
+          "import": "import { DrawerContent } from 'erp-miniapp-ui/drawer';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "DrawerContent",
+            "exportName": "DrawerContent",
+            "filePath": "src/components/ui/drawer.tsx",
+            "props": {
+              "initialFocus": {
+                "name": "initialFocus",
+                "required": false,
+                "type": {
+                  "name": "boolean | RefObject<HTMLElement | null> | ((openType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+                },
+                "description": "Determines the element to focus when the drawer is opened.\n\n- `false`: Do not move focus.\n- `true`: Move focus based on the default behavior (first tabbable element or popup).\n- `RefObject`: Move focus to the ref element.\n- `function`: Called with the interaction type (`mouse`, `touch`, `pen`, or `keyboard`).\n  Return an element to focus, `true` to use the default behavior, or `false`/`undefined` to do nothing.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DrawerPopupProps",
+                  "fileName": "node_modules/@base-ui/react/drawer/popup/DrawerPopup.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "DrawerPopupProps",
+                    "fileName": "node_modules/@base-ui/react/drawer/popup/DrawerPopup.d.mts"
+                  }
+                ]
+              },
+              "finalFocus": {
+                "name": "finalFocus",
+                "required": false,
+                "type": {
+                  "name": "boolean | RefObject<HTMLElement | null> | ((closeType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+                },
+                "description": "Determines the element to focus when the drawer is closed.\n\n- `false`: Do not move focus.\n- `true`: Move focus based on the default behavior (trigger or previously focused element).\n- `RefObject`: Move focus to the ref element.\n- `function`: Called with the interaction type (`mouse`, `touch`, `pen`, or `keyboard`).\n  Return an element to focus, `true` to use the default behavior, or `false`/`undefined` to do nothing.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DrawerPopupProps",
+                  "fileName": "node_modules/@base-ui/react/drawer/popup/DrawerPopup.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "DrawerPopupProps",
+                    "fileName": "node_modules/@base-ui/react/drawer/popup/DrawerPopup.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: DrawerPopupState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, DrawerPopupState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: DrawerPopupState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "initialFocus": {
+              "name": "initialFocus",
+              "description": "Determines the element to focus when the drawer is opened.\n\n- `false`: Do not move focus.\n- `true`: Move focus based on the default behavior (first tabbable element or popup).\n- `RefObject`: Move focus to the ref element.\n- `function`: Called with the interaction type (`mouse`, `touch`, `pen`, or `keyboard`).\n  Return an element to focus, `true` to use the default behavior, or `false`/`undefined` to do nothing.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "boolean | RefObject<HTMLElement | null> | ((openType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean | RefObject<HTMLElement | null> | ((openType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+                }
+              }
+            },
+            "finalFocus": {
+              "name": "finalFocus",
+              "description": "Determines the element to focus when the drawer is closed.\n\n- `false`: Do not move focus.\n- `true`: Move focus based on the default behavior (trigger or previously focused element).\n- `RefObject`: Move focus to the ref element.\n- `function`: Called with the interaction type (`mouse`, `touch`, `pen`, or `keyboard`).\n  Return an element to focus, `true` to use the default behavior, or `false`/`undefined` to do nothing.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "boolean | RefObject<HTMLElement | null> | ((closeType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean | RefObject<HTMLElement | null> | ((closeType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: DrawerPopupState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: DrawerPopupState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, DrawerPopupState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, DrawerPopupState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: DrawerPopupState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: DrawerPopupState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "DrawerHeader": {
+          "name": "DrawerHeader",
+          "path": "./src/components/ui/drawer.tsx",
+          "import": "import { DrawerHeader } from 'erp-miniapp-ui/drawer';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "DrawerHeader",
+            "exportName": "DrawerHeader",
+            "filePath": "src/components/ui/drawer.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "DrawerTitle": {
+          "name": "DrawerTitle",
+          "path": "./src/components/ui/drawer.tsx",
+          "import": "import { DrawerTitle } from 'erp-miniapp-ui/drawer';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "DrawerTitle",
+            "exportName": "DrawerTitle",
+            "filePath": "src/components/ui/drawer.tsx",
+            "props": {
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: DrawerTitleState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, DrawerTitleState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: DrawerTitleState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: DrawerTitleState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: DrawerTitleState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, DrawerTitleState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, DrawerTitleState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: DrawerTitleState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: DrawerTitleState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "DrawerDescription": {
+          "name": "DrawerDescription",
+          "path": "./src/components/ui/drawer.tsx",
+          "import": "import { DrawerDescription } from 'erp-miniapp-ui/drawer';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "DrawerDescription",
+            "exportName": "DrawerDescription",
+            "filePath": "src/components/ui/drawer.tsx",
+            "props": {
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: DrawerDescriptionState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, DrawerDescriptionState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: DrawerDescriptionState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: DrawerDescriptionState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: DrawerDescriptionState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, DrawerDescriptionState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, DrawerDescriptionState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: DrawerDescriptionState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: DrawerDescriptionState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "DrawerFooter": {
+          "name": "DrawerFooter",
+          "path": "./src/components/ui/drawer.tsx",
+          "import": "import { DrawerFooter } from 'erp-miniapp-ui/drawer';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "DrawerFooter",
+            "exportName": "DrawerFooter",
+            "filePath": "src/components/ui/drawer.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "DrawerClose": {
+          "name": "DrawerClose",
+          "path": "./src/components/ui/drawer.tsx",
+          "import": "import { DrawerClose } from 'erp-miniapp-ui/drawer';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "DrawerClose",
+            "exportName": "DrawerClose",
+            "filePath": "src/components/ui/drawer.tsx",
+            "props": {
+              "nativeButton": {
+                "name": "nativeButton",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `false` if the rendered element is not a button (for example, `<div>`).",
+                "defaultValue": {
+                  "value": "true"
+                },
+                "parent": {
+                  "name": "NativeButtonProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "NativeButtonProps",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: DrawerCloseState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, DrawerCloseState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: DrawerCloseState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "nativeButton": {
+              "name": "nativeButton",
+              "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `false` if the rendered element is not a button (for example, `<div>`).",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "true"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: DrawerCloseState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: DrawerCloseState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, DrawerCloseState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, DrawerCloseState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: DrawerCloseState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: DrawerCloseState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "open": {
+          "name": "open",
+          "description": "Whether the drawer is currently open.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Whether the drawer is initially open.\n\nTo render a controlled drawer, use the `open` prop instead.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "modal": {
+          "name": "modal",
+          "description": "Determines if the drawer enters a modal state when open.\n- `true`: user interaction is limited to just the drawer: focus is trapped, document page scroll is locked, and pointer interactions on outside elements are disabled.\n- `false`: user interaction with the rest of the document is allowed.\n- `'trap-focus'`: focus is trapped inside the drawer, but document page scroll is not locked and pointer interactions outside of it remain enabled.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | \"trap-focus\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | \"trap-focus\" | undefined"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Event handler called when the drawer is opened or closed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean, eventDetails: DrawerRootChangeEventDetails) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean, eventDetails: DrawerRootChangeEventDetails) => void"
+            }
+          }
+        },
+        "onOpenChangeComplete": {
+          "name": "onOpenChangeComplete",
+          "description": "Event handler called after any animations complete when the drawer is opened or closed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "disablePointerDismissal": {
+          "name": "disablePointerDismissal",
+          "description": "Whether to prevent the drawer from closing on outside presses.\nFor non-modal drawers, this also prevents the drawer from closing when focus moves outside of it.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "actionsRef": {
+          "name": "actionsRef",
+          "description": "A ref to imperative actions.\n- `unmount`: Ends the closing phase of the drawer after an externally controlled closing animation finishes.\nCall `preventUnmountOnClose()` in `onOpenChange` first, otherwise the drawer completes closing on its own.\nWhether it leaves the DOM is decided by `keepMounted` on the portal.\n- `close`: Closes the drawer imperatively when called.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RefObject<DrawerRootActions | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "RefObject<DrawerRootActions | null>"
+            }
+          }
+        },
+        "handle": {
+          "name": "handle",
+          "description": "A handle to associate the drawer with a trigger.\nIf specified, allows detached triggers to control the drawer's open state.\nCan be created with the Drawer.createHandle() method.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DrawerHandle<unknown>"
+          },
+          "table": {
+            "type": {
+              "summary": "DrawerHandle<unknown>"
+            }
+          }
+        },
+        "triggerId": {
+          "name": "triggerId",
+          "description": "ID of the trigger that the drawer is associated with.\nThis is useful in conjunction with the `open` prop to create a controlled drawer.\nThere's no need to specify this prop when the drawer is uncontrolled (that is, when the `open` prop is not set).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "defaultTriggerId": {
+          "name": "defaultTriggerId",
+          "description": "ID of the trigger that the drawer is associated with.\nThis is useful in conjunction with the `defaultOpen` prop to create an initially open drawer.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The content of the drawer.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode | PayloadChildRenderFunction<unknown>"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode | PayloadChildRenderFunction<unknown>"
+            }
+          }
+        },
+        "swipeDirection": {
+          "name": "swipeDirection",
+          "description": "The swipe direction used to dismiss the drawer.",
+          "type": {
+            "required": false,
+            "raw": "\"up\" | \"down\" | \"left\" | \"right\"",
+            "name": "enum",
+            "value": [
+              "up",
+              "down",
+              "left",
+              "right"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"up\" | \"down\" | \"left\" | \"right\""
+            },
+            "defaultValue": {
+              "summary": "\"down\""
+            }
+          }
+        },
+        "snapPoints": {
+          "name": "snapPoints",
+          "description": "Snap points used to position the drawer.\nUse numbers between 0 and 1 to represent fractions of the viewport height,\nnumbers greater than 1 as pixel values, or strings in `px`/`rem` units\n(for example, `'148px'` or `'30rem'`).",
+          "type": {
+            "required": false,
+            "raw": "DrawerSnapPoint[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "DrawerSnapPoint"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "DrawerSnapPoint[]"
+            }
+          }
+        },
+        "snapToSequentialPoints": {
+          "name": "snapToSequentialPoints",
+          "description": "Disables velocity-based snap skipping so drag distance determines the next snap point.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "snapPoint": {
+          "name": "snapPoint",
+          "description": "The currently active snap point. Use with `onSnapPointChange` to control the snap point.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DrawerSnapPoint | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "DrawerSnapPoint | null | undefined"
+            }
+          }
+        },
+        "defaultSnapPoint": {
+          "name": "defaultSnapPoint",
+          "description": "The initial snap point value when uncontrolled.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DrawerSnapPoint | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "DrawerSnapPoint | null | undefined"
+            }
+          }
+        },
+        "onSnapPointChange": {
+          "name": "onSnapPointChange",
+          "description": "Callback fired when the snap point changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(snapPoint: DrawerSnapPoint | null, eventDetails: DrawerRootSnapPointChangeEventDetails) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(snapPoint: DrawerSnapPoint | null, eventDetails: DrawerRootSnapPointChangeEventDetails) => void"
+            }
+          }
+        },
+        "showSwipeHandle": {
+          "name": "showSwipeHandle",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

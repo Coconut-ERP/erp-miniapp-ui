@@ -1,0 +1,113 @@
+{
+  "components": {
+    "ui-field": {
+      "id": "ui-field",
+      "name": "Field",
+      "path": "./src/components/ui/field.stories.tsx",
+      "import": "import { Button } from 'erp-miniapp-ui/button';\nimport { Checkbox } from 'erp-miniapp-ui/checkbox';\nimport { Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSeparator, FieldSet, FieldTitle } from 'erp-miniapp-ui/field';\nimport { Input } from 'erp-miniapp-ui/input';\nimport { RadioGroup, RadioGroupItem } from 'erp-miniapp-ui/radio-group';\nimport { Switch } from 'erp-miniapp-ui/switch';",
+      "stories": {
+        "ui-field--default": {
+          "id": "ui-field--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Field className=\"w-72\">\n    <FieldLabel htmlFor=\"field-default-username\">Username</FieldLabel>\n    <Input\n      id=\"field-default-username\"\n      placeholder=\"ada\"\n      aria-describedby=\"field-default-username-help\"\n    />\n    <FieldDescription id=\"field-default-username-help\">\n      Choose a unique name of 3 to 20 characters.\n    </FieldDescription>\n  </Field>\n);",
+          "template": [
+            "const Default = () => (\n  <Field className=\"w-72\">\n    <FieldLabel htmlFor=\"field-default-username\">Username</FieldLabel>\n    <Input\n      id=\"field-default-username\"\n      placeholder=\"ada\"\n      aria-describedby=\"field-default-username-help\"\n    />\n    <FieldDescription id=\"field-default-username-help\">\n      Choose a unique name of 3 to 20 characters.\n    </FieldDescription>\n  </Field>\n);"
+          ],
+          "description": "The basic vertical field: label, control and a help text.",
+          "summary": "for any labelled form control with help text"
+        },
+        "ui-field--form": {
+          "id": "ui-field--form",
+          "name": "Form",
+          "snippet": "const Form = () => (\n  <form className=\"w-96\" onSubmit={(event) => event.preventDefault()}>\n    <FieldGroup>\n      <FieldSet>\n        <FieldLegend>Shipping address</FieldLegend>\n        <FieldDescription>Where should we send your order?</FieldDescription>\n        <FieldGroup>\n          <Field>\n            <FieldLabel htmlFor=\"field-form-street\">Street</FieldLabel>\n            <Input id=\"field-form-street\" autoComplete=\"street-address\" />\n          </Field>\n          <div className=\"grid grid-cols-2 gap-4\">\n            <Field>\n              <FieldLabel htmlFor=\"field-form-city\">City</FieldLabel>\n              <Input id=\"field-form-city\" autoComplete=\"address-level2\" />\n            </Field>\n            <Field>\n              <FieldLabel htmlFor=\"field-form-zip\">Postal code</FieldLabel>\n              <Input id=\"field-form-zip\" autoComplete=\"postal-code\" />\n            </Field>\n          </div>\n        </FieldGroup>\n      </FieldSet>\n      <FieldSeparator />\n      <Field orientation=\"horizontal\">\n        <Checkbox id=\"field-form-billing\" defaultChecked />\n        <FieldLabel htmlFor=\"field-form-billing\">\n          Use as billing address\n        </FieldLabel>\n      </Field>\n      <Field orientation=\"horizontal\">\n        <Button type=\"submit\">Continue</Button>\n        <Button type=\"button\" variant=\"outline\">\n          Back\n        </Button>\n      </Field>\n    </FieldGroup>\n  </form>\n);",
+          "template": [
+            "const Form = () => (\n  <form className=\"w-96\" onSubmit={(event) => event.preventDefault()}>\n    <FieldGroup>\n      <FieldSet>\n        <FieldLegend>Shipping address</FieldLegend>\n        <FieldDescription>Where should we send your order?</FieldDescription>\n        <FieldGroup>\n          <Field>\n            <FieldLabel htmlFor=\"field-form-street\">Street</FieldLabel>\n            <Input id=\"field-form-street\" autoComplete=\"street-address\" />\n          </Field>\n          <div className=\"grid grid-cols-2 gap-4\">\n            <Field>\n              <FieldLabel htmlFor=\"field-form-city\">City</FieldLabel>\n              <Input id=\"field-form-city\" autoComplete=\"address-level2\" />\n            </Field>\n            <Field>\n              <FieldLabel htmlFor=\"field-form-zip\">Postal code</FieldLabel>\n              <Input id=\"field-form-zip\" autoComplete=\"postal-code\" />\n            </Field>\n          </div>\n        </FieldGroup>\n      </FieldSet>\n      <FieldSeparator />\n      <Field orientation=\"horizontal\">\n        <Checkbox id=\"field-form-billing\" defaultChecked />\n        <FieldLabel htmlFor=\"field-form-billing\">\n          Use as billing address\n        </FieldLabel>\n      </Field>\n      <Field orientation=\"horizontal\">\n        <Button type=\"submit\">Continue</Button>\n        <Button type=\"button\" variant=\"outline\">\n          Back\n        </Button>\n      </Field>\n    </FieldGroup>\n  </form>\n);"
+          ],
+          "description": "A whole form: `FieldSet` and `FieldLegend` for a section, `FieldGroup` to space the fields,\n`FieldSeparator` between sections and a submit Button in a horizontal Field.",
+          "summary": "to lay out a whole form with sections and a submit button"
+        },
+        "ui-field--invalid": {
+          "id": "ui-field--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => (\n  <Field className=\"w-72\" data-invalid>\n    <FieldLabel htmlFor=\"field-invalid-email\">Email</FieldLabel>\n    <Input\n      id=\"field-invalid-email\"\n      type=\"email\"\n      defaultValue=\"ada@\"\n      aria-invalid\n      aria-describedby=\"field-invalid-email-error\"\n    />\n    <FieldError id=\"field-invalid-email-error\">\n      Enter a complete email address.\n    </FieldError>\n  </Field>\n);",
+          "template": [
+            "const Invalid = () => (\n  <Field className=\"w-72\" data-invalid>\n    <FieldLabel htmlFor=\"field-invalid-email\">Email</FieldLabel>\n    <Input\n      id=\"field-invalid-email\"\n      type=\"email\"\n      defaultValue=\"ada@\"\n      aria-invalid\n      aria-describedby=\"field-invalid-email-error\"\n    />\n    <FieldError id=\"field-invalid-email-error\">\n      Enter a complete email address.\n    </FieldError>\n  </Field>\n);"
+          ],
+          "description": "After validation fails: `data-invalid` on the Field, `aria-invalid` on the control and the\nmessage in `FieldError` (rendered as `role=\"alert\"`).",
+          "summary": "when a value fails validation and users must fix it"
+        },
+        "ui-field--multiple-errors": {
+          "id": "ui-field--multiple-errors",
+          "name": "Multiple Errors",
+          "snippet": "const MultipleErrors = () => (\n  <Field className=\"w-72\" data-invalid>\n    <FieldLabel htmlFor=\"field-errors-password\">Password</FieldLabel>\n    <Input\n      id=\"field-errors-password\"\n      type=\"password\"\n      defaultValue=\"abc\"\n      aria-invalid\n      aria-describedby=\"field-errors-password-error\"\n    />\n    <FieldError\n      id=\"field-errors-password-error\"\n      errors={[\n        { message: \"Use at least 8 characters.\" },\n        { message: \"Include a number.\" },\n        { message: \"Include a number.\" },\n      ]}\n    />\n  </Field>\n);",
+          "template": [
+            "const MultipleErrors = () => (\n  <Field className=\"w-72\" data-invalid>\n    <FieldLabel htmlFor=\"field-errors-password\">Password</FieldLabel>\n    <Input\n      id=\"field-errors-password\"\n      type=\"password\"\n      defaultValue=\"abc\"\n      aria-invalid\n      aria-describedby=\"field-errors-password-error\"\n    />\n    <FieldError\n      id=\"field-errors-password-error\"\n      errors={[\n        { message: \"Use at least 8 characters.\" },\n        { message: \"Include a number.\" },\n        { message: \"Include a number.\" },\n      ]}\n    />\n  </Field>\n);"
+          ],
+          "description": "Pass validator output to `errors`: duplicates are removed and several messages become a list.\nThis fits form libraries that return `{ message }` objects.",
+          "summary": "when a validator returns several messages for one field"
+        },
+        "ui-field--horizontal": {
+          "id": "ui-field--horizontal",
+          "name": "Horizontal",
+          "snippet": "const Horizontal = () => (\n  <Field orientation=\"horizontal\" className=\"w-80\">\n    <FieldContent>\n      <FieldLabel htmlFor=\"field-horizontal-notifications\">\n        Push notifications\n      </FieldLabel>\n      <FieldDescription id=\"field-horizontal-notifications-help\">\n        Get notified about mentions and replies.\n      </FieldDescription>\n    </FieldContent>\n    <Switch\n      id=\"field-horizontal-notifications\"\n      aria-describedby=\"field-horizontal-notifications-help\"\n    />\n  </Field>\n);",
+          "template": [
+            "const Horizontal = () => (\n  <Field orientation=\"horizontal\" className=\"w-80\">\n    <FieldContent>\n      <FieldLabel htmlFor=\"field-horizontal-notifications\">\n        Push notifications\n      </FieldLabel>\n      <FieldDescription id=\"field-horizontal-notifications-help\">\n        Get notified about mentions and replies.\n      </FieldDescription>\n    </FieldContent>\n    <Switch\n      id=\"field-horizontal-notifications\"\n      aria-describedby=\"field-horizontal-notifications-help\"\n    />\n  </Field>\n);"
+          ],
+          "description": "`orientation=\"horizontal\"` puts the control beside its label, for checkboxes and switches.\nWrap label and description in `FieldContent` to stack them.",
+          "summary": "for checkboxes and switches that sit beside their label"
+        },
+        "ui-field--responsive": {
+          "id": "ui-field--responsive",
+          "name": "Responsive",
+          "snippet": "const Responsive = () => (\n  <FieldGroup className=\"max-w-2xl\">\n    <Field orientation=\"responsive\">\n      <FieldContent>\n        <FieldLabel htmlFor=\"field-responsive-name\">Display name</FieldLabel>\n        <FieldDescription>\n          Shown on your profile and in comments.\n        </FieldDescription>\n      </FieldContent>\n      <Input\n        id=\"field-responsive-name\"\n        className=\"md:w-64\"\n        defaultValue=\"Ada Lovelace\"\n      />\n    </Field>\n  </FieldGroup>\n);",
+          "template": [
+            "const Responsive = () => (\n  <FieldGroup className=\"max-w-2xl\">\n    <Field orientation=\"responsive\">\n      <FieldContent>\n        <FieldLabel htmlFor=\"field-responsive-name\">Display name</FieldLabel>\n        <FieldDescription>\n          Shown on your profile and in comments.\n        </FieldDescription>\n      </FieldContent>\n      <Input\n        id=\"field-responsive-name\"\n        className=\"md:w-64\"\n        defaultValue=\"Ada Lovelace\"\n      />\n    </Field>\n  </FieldGroup>\n);"
+          ],
+          "description": "`orientation=\"responsive\"` stacks on narrow containers and goes horizontal once the parent\n`FieldGroup` is at least `md` wide, for settings pages that also render in a sidebar.",
+          "summary": "for settings forms that render in both narrow and wide containers"
+        },
+        "ui-field--checkbox-group": {
+          "id": "ui-field--checkbox-group",
+          "name": "Checkbox Group",
+          "snippet": "const CheckboxGroup = () => (\n  <FieldSet>\n    <FieldLegend variant=\"label\">Notify me about</FieldLegend>\n    <FieldDescription>\n      We will email you for the selected events.\n    </FieldDescription>\n    <FieldGroup data-slot=\"checkbox-group\">\n      <Field orientation=\"horizontal\">\n        <Checkbox id=\"field-checkbox-comments\" defaultChecked />\n        <FieldLabel htmlFor=\"field-checkbox-comments\">Comments</FieldLabel>\n      </Field>\n      <Field orientation=\"horizontal\">\n        <Checkbox id=\"field-checkbox-mentions\" />\n        <FieldLabel htmlFor=\"field-checkbox-mentions\">Mentions</FieldLabel>\n      </Field>\n    </FieldGroup>\n  </FieldSet>\n);",
+          "template": [
+            "const CheckboxGroup = () => (\n  <FieldSet>\n    <FieldLegend variant=\"label\">Notify me about</FieldLegend>\n    <FieldDescription>\n      We will email you for the selected events.\n    </FieldDescription>\n    <FieldGroup data-slot=\"checkbox-group\">\n      <Field orientation=\"horizontal\">\n        <Checkbox id=\"field-checkbox-comments\" defaultChecked />\n        <FieldLabel htmlFor=\"field-checkbox-comments\">Comments</FieldLabel>\n      </Field>\n      <Field orientation=\"horizontal\">\n        <Checkbox id=\"field-checkbox-mentions\" />\n        <FieldLabel htmlFor=\"field-checkbox-mentions\">Mentions</FieldLabel>\n      </Field>\n    </FieldGroup>\n  </FieldSet>\n);"
+          ],
+          "description": "A set of related choices: `FieldSet` + `FieldLegend` name the group, each option is a\nhorizontal Field.",
+          "summary": "for a set of related choices under one name"
+        },
+        "ui-field--choice-card": {
+          "id": "ui-field--choice-card",
+          "name": "Choice Card",
+          "snippet": "const ChoiceCard = () => (\n  <FieldSet className=\"w-80\">\n    <FieldLegend variant=\"label\">Billing period</FieldLegend>\n    <RadioGroup defaultValue=\"yearly\">\n      <FieldLabel htmlFor=\"field-card-monthly\">\n        <Field orientation=\"horizontal\">\n          <FieldContent>\n            <FieldTitle>Monthly</FieldTitle>\n            <FieldDescription>$12 per month.</FieldDescription>\n          </FieldContent>\n          <RadioGroupItem value=\"monthly\" id=\"field-card-monthly\" />\n        </Field>\n      </FieldLabel>\n      <FieldLabel htmlFor=\"field-card-yearly\">\n        <Field orientation=\"horizontal\">\n          <FieldContent>\n            <FieldTitle>Yearly</FieldTitle>\n            <FieldDescription>\n              $120 per year, two months free.\n            </FieldDescription>\n          </FieldContent>\n          <RadioGroupItem value=\"yearly\" id=\"field-card-yearly\" />\n        </Field>\n      </FieldLabel>\n    </RadioGroup>\n  </FieldSet>\n);",
+          "template": [
+            "const ChoiceCard = () => (\n  <FieldSet className=\"w-80\">\n    <FieldLegend variant=\"label\">Billing period</FieldLegend>\n    <RadioGroup defaultValue=\"yearly\">\n      <FieldLabel htmlFor=\"field-card-monthly\">\n        <Field orientation=\"horizontal\">\n          <FieldContent>\n            <FieldTitle>Monthly</FieldTitle>\n            <FieldDescription>$12 per month.</FieldDescription>\n          </FieldContent>\n          <RadioGroupItem value=\"monthly\" id=\"field-card-monthly\" />\n        </Field>\n      </FieldLabel>\n      <FieldLabel htmlFor=\"field-card-yearly\">\n        <Field orientation=\"horizontal\">\n          <FieldContent>\n            <FieldTitle>Yearly</FieldTitle>\n            <FieldDescription>\n              $120 per year, two months free.\n            </FieldDescription>\n          </FieldContent>\n          <RadioGroupItem value=\"yearly\" id=\"field-card-yearly\" />\n        </Field>\n      </FieldLabel>\n    </RadioGroup>\n  </FieldSet>\n);"
+          ],
+          "description": "A `FieldLabel` that wraps a whole Field becomes a selectable card; use `FieldTitle` for the\ncard heading so there is only one `<label>`.",
+          "summary": "for a prominent choice, such as a plan, shown as cards"
+        },
+        "ui-field--separator": {
+          "id": "ui-field--separator",
+          "name": "Separator",
+          "snippet": "const Separator = () => (\n  <FieldGroup className=\"w-72\">\n    <Field>\n      <Button variant=\"outline\">Continue with Google</Button>\n    </Field>\n    <FieldSeparator>Or</FieldSeparator>\n    <Field>\n      <FieldLabel htmlFor=\"field-separator-email\">Email</FieldLabel>\n      <Input id=\"field-separator-email\" type=\"email\" />\n    </Field>\n  </FieldGroup>\n);",
+          "template": [
+            "const Separator = () => (\n  <FieldGroup className=\"w-72\">\n    <Field>\n      <Button variant=\"outline\">Continue with Google</Button>\n    </Field>\n    <FieldSeparator>Or</FieldSeparator>\n    <Field>\n      <FieldLabel htmlFor=\"field-separator-email\">Email</FieldLabel>\n      <Input id=\"field-separator-email\" type=\"email\" />\n    </Field>\n  </FieldGroup>\n);"
+          ],
+          "description": "`FieldSeparator` with text splits alternatives, such as social sign-in versus email.",
+          "summary": "to split alternative ways to fill a form, such as social vs. email"
+        },
+        "ui-field--disabled": {
+          "id": "ui-field--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Field className=\"w-72\" data-disabled>\n    <FieldLabel htmlFor=\"field-disabled-plan\">Plan</FieldLabel>\n    <Input id=\"field-disabled-plan\" defaultValue=\"Enterprise\" disabled />\n    <FieldDescription>\n      Contact your admin to change the plan.\n    </FieldDescription>\n  </Field>\n);",
+          "template": [
+            "const Disabled = () => (\n  <Field className=\"w-72\" data-disabled>\n    <FieldLabel htmlFor=\"field-disabled-plan\">Plan</FieldLabel>\n    <Input id=\"field-disabled-plan\" defaultValue=\"Enterprise\" disabled />\n    <FieldDescription>\n      Contact your admin to change the plan.\n    </FieldDescription>\n  </Field>\n);"
+          ],
+          "description": "`data-disabled` on the Field dims the label together with the disabled control.",
+          "summary": "when a field is locked, such as by plan or role"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

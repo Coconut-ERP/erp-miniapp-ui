@@ -1,0 +1,88 @@
+{
+  "components": {
+    "ui-collapsible": {
+      "id": "ui-collapsible",
+      "name": "Collapsible",
+      "path": "./src/components/ui/collapsible.stories.tsx",
+      "import": "import { Button } from 'erp-miniapp-ui/button';\nimport { Collapsible, CollapsibleContent, CollapsibleTrigger } from 'erp-miniapp-ui/collapsible';\nimport { ChevronsUpDownIcon } from 'lucide-react';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "ui-collapsible--default": {
+          "id": "ui-collapsible--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Collapsible\n  onOpenChange={fn()}\n  className=\"flex w-72 flex-col gap-2\"\n>\n  <div className=\"flex items-center justify-between\">\n    <span className=\"text-sm font-medium\">3 starred repositories</span>\n    <CollapsibleTrigger\n      render={\n        <Button\n          variant=\"ghost\"\n          size=\"icon-sm\"\n          aria-label=\"Show all repositories\"\n        />\n      }\n    >\n      <ChevronsUpDownIcon />\n    </CollapsibleTrigger>\n  </div>\n  <div className=\"rounded-md border px-3 py-2 text-sm\">acme/web</div>\n  <CollapsibleContent className=\"flex flex-col gap-2\">\n    <div className=\"rounded-md border px-3 py-2 text-sm\">acme/api</div>\n    <div className=\"rounded-md border px-3 py-2 text-sm\">acme/docs</div>\n  </CollapsibleContent>\n</Collapsible>;",
+          "template": [
+            "const Default = () => <Collapsible",
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n  onOpenChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "onOpenChange",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n  className=\"flex w-72 flex-col gap-2\"\n>\n  <div className=\"flex items-center justify-between\">\n    <span className=\"text-sm font-medium\">3 starred repositories</span>\n    <CollapsibleTrigger\n      render={\n        <Button\n          variant=\"ghost\"\n          size=\"icon-sm\"\n          aria-label=\"Show all repositories\"\n        />\n      }\n    >\n      <ChevronsUpDownIcon />\n    </CollapsibleTrigger>\n  </div>\n  <div className=\"rounded-md border px-3 py-2 text-sm\">acme/web</div>\n  <CollapsibleContent className=\"flex flex-col gap-2\">\n    <div className=\"rounded-md border px-3 py-2 text-sm\">acme/api</div>\n    <div className=\"rounded-md border px-3 py-2 text-sm\">acme/docs</div>\n  </CollapsibleContent>\n</Collapsible>;"
+          ],
+          "description": "Hide rarely used items until asked, such as the rest of a list. `onOpenChange` reports the toggle.",
+          "summary": "to hide rarely used content until users ask for it"
+        },
+        "ui-collapsible--default-open": {
+          "id": "ui-collapsible--default-open",
+          "name": "Default Open",
+          "snippet": "const DefaultOpen = () => <Collapsible\n  defaultOpen\n  className=\"flex w-72 flex-col gap-2\"\n>\n  <CollapsibleTrigger render={<Button variant=\"outline\" />}>\n    Advanced options\n  </CollapsibleTrigger>\n  <CollapsibleContent className=\"rounded-md border px-3 py-2 text-sm\">\n    Cache responses for 60 seconds.\n  </CollapsibleContent>\n</Collapsible>;",
+          "template": [
+            "const DefaultOpen = () => <Collapsible",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultOpen",
+                "className",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n  defaultOpen\n  className=\"flex w-72 flex-col gap-2\"\n>\n  <CollapsibleTrigger render={<Button variant=\"outline\" />}>\n    Advanced options\n  </CollapsibleTrigger>\n  <CollapsibleContent className=\"rounded-md border px-3 py-2 text-sm\">\n    Cache responses for 60 seconds.\n  </CollapsibleContent>\n</Collapsible>;"
+          ],
+          "description": "Start open with `defaultOpen` when most users need the content but some want to hide it.",
+          "summary": "when most users need the content but some want to hide it"
+        },
+        "ui-collapsible--disabled": {
+          "id": "ui-collapsible--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Collapsible\n  disabled\n  className=\"flex w-72 flex-col gap-2\"\n>\n  <CollapsibleTrigger render={<Button variant=\"outline\" />}>\n    Advanced options\n  </CollapsibleTrigger>\n  <CollapsibleContent className=\"rounded-md border px-3 py-2 text-sm\">\n    Cache responses for 60 seconds.\n  </CollapsibleContent>\n</Collapsible>;",
+          "template": [
+            "const Disabled = () => <Collapsible",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled",
+                "className",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n  disabled\n  className=\"flex w-72 flex-col gap-2\"\n>\n  <CollapsibleTrigger render={<Button variant=\"outline\" />}>\n    Advanced options\n  </CollapsibleTrigger>\n  <CollapsibleContent className=\"rounded-md border px-3 py-2 text-sm\">\n    Cache responses for 60 seconds.\n  </CollapsibleContent>\n</Collapsible>;"
+          ],
+          "description": "`disabled` locks the region in its current state, for example while a form is saving.",
+          "summary": "when the region must stay as it is, such as while a form saves"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

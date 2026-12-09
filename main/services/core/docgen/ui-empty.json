@@ -1,0 +1,120 @@
+{
+  "components": {
+    "ui-empty": {
+      "id": "ui-empty",
+      "path": "./src/components/ui/empty.stories.tsx",
+      "name": "Empty",
+      "description": "Empty fills the space of a list, table or page that has no data yet, and tells the user why and\nwhat to do next. Use it instead of a blank area. For content that is still loading use\n[Skeleton](?path=/docs/ui-skeleton--docs); for an error use [Alert](?path=/docs/ui-alert--docs).\n\nProps: every native `<div>` attribute (plus `className`, merged with the default classes); there are no custom props.",
+      "summary": "a placeholder for a list or page with no data, with a next step",
+      "jsDocTags": {
+        "summary": [
+          "a placeholder for a list or page with no data, with a next step"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Empty",
+        "exportName": "Empty",
+        "filePath": "src/components/ui/empty.tsx",
+        "props": {}
+      },
+      "subcomponents": {
+        "EmptyHeader": {
+          "name": "EmptyHeader",
+          "path": "./src/components/ui/empty.tsx",
+          "import": "import { EmptyHeader } from 'erp-miniapp-ui/empty';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "EmptyHeader",
+            "exportName": "EmptyHeader",
+            "filePath": "src/components/ui/empty.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "EmptyMedia": {
+          "name": "EmptyMedia",
+          "path": "./src/components/ui/empty.tsx",
+          "import": "import { EmptyMedia } from 'erp-miniapp-ui/empty';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "EmptyMedia",
+            "exportName": "EmptyMedia",
+            "filePath": "src/components/ui/empty.tsx",
+            "props": {
+              "variant": {
+                "name": "variant",
+                "required": false,
+                "type": {
+                  "name": "\"icon\" | \"default\" | null | undefined"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"default\""
+                }
+              }
+            }
+          },
+          "argTypes": {
+            "variant": {
+              "name": "variant",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "\"icon\" | \"default\" | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "\"icon\" | \"default\" | null | undefined"
+                },
+                "defaultValue": {
+                  "summary": "\"default\""
+                }
+              }
+            }
+          }
+        },
+        "EmptyTitle": {
+          "name": "EmptyTitle",
+          "path": "./src/components/ui/empty.tsx",
+          "import": "import { EmptyTitle } from 'erp-miniapp-ui/empty';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "EmptyTitle",
+            "exportName": "EmptyTitle",
+            "filePath": "src/components/ui/empty.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "EmptyDescription": {
+          "name": "EmptyDescription",
+          "path": "./src/components/ui/empty.tsx",
+          "import": "import { EmptyDescription } from 'erp-miniapp-ui/empty';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "EmptyDescription",
+            "exportName": "EmptyDescription",
+            "filePath": "src/components/ui/empty.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "EmptyContent": {
+          "name": "EmptyContent",
+          "path": "./src/components/ui/empty.tsx",
+          "import": "import { EmptyContent } from 'erp-miniapp-ui/empty';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "EmptyContent",
+            "exportName": "EmptyContent",
+            "filePath": "src/components/ui/empty.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        }
+      },
+      "argTypes": {}
+    }
+  }
+}

@@ -1,0 +1,401 @@
+{
+  "components": {
+    "composed-confirmdialog": {
+      "id": "composed-confirmdialog",
+      "name": "ConfirmDialog",
+      "path": "./src/components/composed/confirm-dialog.stories.tsx",
+      "import": "import { Button } from 'erp-miniapp-ui/button';\nimport { ConfirmDialog } from 'erp-miniapp-ui/composed/confirm-dialog';\nimport { Input } from 'erp-miniapp-ui/input';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "composed-confirmdialog--default": {
+          "id": "composed-confirmdialog--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <ConfirmDialog\n    trigger={<Button variant=\"outline\">Reset settings</Button>}\n    title=\"Reset all settings?\"\n    description=\"Your preferences return to their defaults. Your projects are not affected.\"\n    confirmLabel=\"Reset\"\n    cancelLabel=\"Cancel\"\n    onConfirm={fn()}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <ConfirmDialog",
+            {
+              "kind": "attr",
+              "arg": "trigger",
+              "text": "\n    trigger={<Button variant=\"outline\">Reset settings</Button>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Reset all settings?\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Your preferences return to their defaults. Your projects are not affected.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "confirmLabel",
+              "text": "\n    confirmLabel=\"Reset\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "cancelLabel",
+              "text": "\n    cancelLabel=\"Cancel\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onConfirm",
+              "text": "\n    onConfirm={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "trigger",
+                "title",
+                "description",
+                "confirmLabel",
+                "cancelLabel",
+                "onConfirm"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The `trigger` opens the dialog; Confirm calls `onConfirm` and closes it.",
+          "summary": "to confirm a change from a button"
+        },
+        "composed-confirmdialog--destructive": {
+          "id": "composed-confirmdialog--destructive",
+          "name": "Destructive",
+          "snippet": "const Destructive = () => <DeleteProject\n  trigger={<Button variant=\"destructive\">Delete project</Button>}\n  title=\"Delete “website”?\"\n  description=\"This permanently deletes the project and its 24 files. Type its name to confirm.\"\n  confirmLabel=\"Delete\"\n  cancelLabel=\"Cancel\"\n  destructive\n  onConfirm={fn()}\n/>;",
+          "template": [
+            "const Destructive = () => <DeleteProject",
+            {
+              "kind": "attr",
+              "arg": "trigger",
+              "text": "\n  trigger={<Button variant=\"destructive\">Delete project</Button>}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n  title=\"Delete “website”?\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n  description=\"This permanently deletes the project and its 24 files. Type its name to confirm.\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "confirmLabel",
+              "text": "\n  confirmLabel=\"Delete\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "cancelLabel",
+              "text": "\n  cancelLabel=\"Cancel\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "destructive",
+              "text": "\n  destructive",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onConfirm",
+              "text": "\n  onConfirm={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "trigger",
+                "title",
+                "description",
+                "confirmLabel",
+                "cancelLabel",
+                "destructive",
+                "onConfirm"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ],
+          "description": "`destructive` makes Confirm red. Here `children` adds a name field and `confirmDisabled` blocks\nDelete until it matches; Cancel closes without calling `onConfirm`.",
+          "summary": "when the action deletes data"
+        },
+        "composed-confirmdialog--async-confirm": {
+          "id": "composed-confirmdialog--async-confirm",
+          "name": "Async Confirm",
+          "snippet": "const AsyncConfirm = () => (\n  <ConfirmDialog\n    trigger={<Button variant=\"outline\">Archive project</Button>}\n    title=\"Archive this project?\"\n    description=\"It moves to the archive and becomes read-only.\"\n    confirmLabel=\"Archive\"\n    cancelLabel=\"Cancel\"\n    onConfirm={fn(\n      () => new Promise<void>((resolve) => setTimeout(resolve, 500))\n    )}\n  />\n);",
+          "template": [
+            "const AsyncConfirm = () => (\n  <ConfirmDialog",
+            {
+              "kind": "attr",
+              "arg": "trigger",
+              "text": "\n    trigger={<Button variant=\"outline\">Archive project</Button>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Archive this project?\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"It moves to the archive and becomes read-only.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "confirmLabel",
+              "text": "\n    confirmLabel=\"Archive\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "cancelLabel",
+              "text": "\n    cancelLabel=\"Cancel\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onConfirm",
+              "text": "\n    onConfirm={fn(\n      () => new Promise<void>((resolve) => setTimeout(resolve, 500))\n    )}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "trigger",
+                "title",
+                "description",
+                "confirmLabel",
+                "cancelLabel",
+                "onConfirm"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`onConfirm` returns a Promise: Confirm shows a spinner and both buttons are blocked until it\nresolves, then the dialog closes.",
+          "summary": "when confirming runs a request"
+        },
+        "composed-confirmdialog--rejected-confirm": {
+          "id": "composed-confirmdialog--rejected-confirm",
+          "name": "Rejected Confirm",
+          "snippet": "const RejectedConfirm = () => (\n  <ConfirmDialog\n    trigger={<Button variant=\"outline\">Publish site</Button>}\n    title=\"Publish the site?\"\n    description=\"The current draft goes live for every visitor.\"\n    confirmLabel=\"Publish\"\n    cancelLabel=\"Cancel\"\n    onConfirm={fn(\n      () =>\n        new Promise<void>((_, reject) =>\n          setTimeout(() => reject(new Error(\"Network error\")), 300)\n        )\n    )}\n  />\n);",
+          "template": [
+            "const RejectedConfirm = () => (\n  <ConfirmDialog",
+            {
+              "kind": "attr",
+              "arg": "trigger",
+              "text": "\n    trigger={<Button variant=\"outline\">Publish site</Button>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Publish the site?\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"The current draft goes live for every visitor.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "confirmLabel",
+              "text": "\n    confirmLabel=\"Publish\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "cancelLabel",
+              "text": "\n    cancelLabel=\"Cancel\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onConfirm",
+              "text": "\n    onConfirm={fn(\n      () =>\n        new Promise<void>((_, reject) =>\n          setTimeout(() => reject(new Error(\"Network error\")), 300)\n        )\n    )}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "trigger",
+                "title",
+                "description",
+                "confirmLabel",
+                "cancelLabel",
+                "onConfirm"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`onConfirm` rejects, such as a failed request: the spinner goes away and the dialog stays open so\nthe user can retry or cancel. Report the error inside `onConfirm`, such as with a toast.",
+          "summary": "when the confirmed request fails"
+        },
+        "composed-confirmdialog--controlled": {
+          "id": "composed-confirmdialog--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = (args) => {\n  const [open, setOpen] = useState(false)\n  return (\n    <>\n      <Button variant=\"outline\" onClick={() => setOpen(true)}>\n        Close editor\n      </Button>\n      <ConfirmDialog\n        title=\"Discard changes?\" description=\"Your unsaved edits are lost.\" confirmLabel=\"Discard\" cancelLabel=\"Keep editing\" destructive onConfirm={fn()}\n        open={open}\n        onOpenChange={(next) => {\n          setOpen(next)\n          args.onOpenChange?.(next)\n        }}\n      />\n    </>\n  )\n};",
+          "template": [
+            "const Controlled = (args) => {\n  const [open, setOpen] = useState(false)\n  return (\n    <>\n      <Button variant=\"outline\" onClick={() => setOpen(true)}>\n        Close editor\n      </Button>\n      <ConfirmDialog",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n        title=\"Discard changes?\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": " description=\"Your unsaved edits are lost.\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "confirmLabel",
+              "text": " confirmLabel=\"Discard\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "cancelLabel",
+              "text": " cancelLabel=\"Keep editing\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "destructive",
+              "text": " destructive",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onConfirm",
+              "text": " onConfirm={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "open",
+                "onOpenChange",
+                "title",
+                "description",
+                "confirmLabel",
+                "cancelLabel",
+                "destructive",
+                "onConfirm"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        open={open}\n        onOpenChange={(next) => {\n          setOpen(next)\n          args.onOpenChange?.(next)\n        }}\n      />\n    </>\n  )\n};"
+          ],
+          "description": "The parent owns `open` through `onOpenChange`, such as opening it from a menu item or a\nkeyboard shortcut instead of a trigger.",
+          "summary": "when the parent opens the dialog"
+        },
+        "composed-confirmdialog--with-close-button": {
+          "id": "composed-confirmdialog--with-close-button",
+          "name": "With Close Button",
+          "snippet": "const WithCloseButton = () => (\n  <ConfirmDialog\n    trigger={<Button variant=\"outline\">Leave team</Button>}\n    title=\"Leave “Design”?\"\n    description=\"You lose access to its projects until someone invites you again.\"\n    confirmLabel=\"Leave\"\n    cancelLabel=\"Cancel\"\n    showCloseButton\n    onConfirm={fn()}\n  />\n);",
+          "template": [
+            "const WithCloseButton = () => (\n  <ConfirmDialog",
+            {
+              "kind": "attr",
+              "arg": "trigger",
+              "text": "\n    trigger={<Button variant=\"outline\">Leave team</Button>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Leave “Design”?\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"You lose access to its projects until someone invites you again.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "confirmLabel",
+              "text": "\n    confirmLabel=\"Leave\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "cancelLabel",
+              "text": "\n    cancelLabel=\"Cancel\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showCloseButton",
+              "text": "\n    showCloseButton",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onConfirm",
+              "text": "\n    onConfirm={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "trigger",
+                "title",
+                "description",
+                "confirmLabel",
+                "cancelLabel",
+                "showCloseButton",
+                "onConfirm"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`showCloseButton` adds an X in the corner that cancels, for dialogs users expect to dismiss.",
+          "summary": "when the dialog should also close from the corner"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

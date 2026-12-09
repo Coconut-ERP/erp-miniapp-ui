@@ -1,0 +1,4009 @@
+{
+  "components": {
+    "ui-context-menu": {
+      "id": "ui-context-menu",
+      "path": "./src/components/ui/context-menu.stories.tsx",
+      "name": "ContextMenu",
+      "description": "Context Menu opens a menu of actions at the pointer when the user right-clicks (or long-presses) an\narea, such as a file, a canvas object or a table row. It is a shortcut for power users: every action\nin it must also be reachable another way, for example through a\n[Dropdown Menu](?path=/docs/ui-dropdown-menu--docs) on a \"more\" button, because touch and keyboard\nusers may never find it. For an app-level File/Edit bar use [Menubar](?path=/docs/ui-menubar--docs).",
+      "summary": "a menu of actions opened by right-clicking an area",
+      "jsDocTags": {
+        "summary": [
+          "a menu of actions opened by right-clicking an area"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "ContextMenu",
+        "exportName": "ContextMenu",
+        "filePath": "src/components/ui/context-menu.tsx",
+        "props": {
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean, eventDetails: ContextMenuRootChangeEventDetails) => void"
+            },
+            "description": "Event handler called when the menu is opened or closed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContextMenuRootProps",
+              "fileName": "node_modules/@base-ui/react/context-menu/root/ContextMenuRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ContextMenuRootProps",
+                "fileName": "node_modules/@base-ui/react/context-menu/root/ContextMenuRoot.d.mts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContextMenuRootProps",
+              "fileName": "node_modules/@base-ui/react/context-menu/root/ContextMenuRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ContextMenuRootProps",
+                "fileName": "node_modules/@base-ui/react/context-menu/root/ContextMenuRoot.d.mts"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the menu is initially open.\n\nTo render a controlled menu, use the `open` prop instead.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MenuRootProps",
+              "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "MenuRootProps",
+                "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+              }
+            ]
+          },
+          "loopFocus": {
+            "name": "loopFocus",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to loop keyboard focus back to the first item\nwhen the end of the list is reached while using the arrow keys.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "MenuRootProps",
+              "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "MenuRootProps",
+                "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+              }
+            ]
+          },
+          "highlightItemOnHover": {
+            "name": "highlightItemOnHover",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether moving the pointer over items should highlight them.\nDisabling this prop allows CSS `:hover` to be differentiated from the `:focus` (`data-highlighted`) state.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "MenuRootProps",
+              "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "MenuRootProps",
+                "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+              }
+            ]
+          },
+          "onOpenChangeComplete": {
+            "name": "onOpenChangeComplete",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Event handler called after any animations complete when the menu is opened or closed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuRootProps",
+              "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "MenuRootProps",
+                "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+              }
+            ]
+          },
+          "onItemHighlighted": {
+            "name": "onItemHighlighted",
+            "required": false,
+            "type": {
+              "name": "(highlightedItem: HTMLElement | undefined, eventDetails: MenuRootHighlightEventDetails) => void"
+            },
+            "description": "Callback fired when an item is highlighted or unhighlighted.\nReceives the highlighted item element (or `undefined` if no item is highlighted) and details\ncontaining the reason for the change, the event, and the item's text label.\nThe `reason` can be:\n- `'keyboard'`: the highlight changed due to keyboard navigation.\n- `'pointer'`: the highlight changed due to pointer hovering. The event may be a `MouseEvent`\n  rather than a `PointerEvent`.\n- `'none'`: the highlight changed for another reason, such as automatic highlighting while\n  filtering, the item list changing, or the popup opening or closing.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuRootProps",
+              "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "MenuRootProps",
+                "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the menu is currently open.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuRootProps",
+              "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "MenuRootProps",
+                "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+              }
+            ]
+          },
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"horizontal\" | \"vertical\"",
+              "value": [
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"vertical\""
+                }
+              ]
+            },
+            "description": "The visual orientation of the menu.\nControls whether roving focus uses up/down or left/right arrow keys.",
+            "defaultValue": {
+              "value": "'vertical'"
+            },
+            "parent": {
+              "name": "MenuRootProps",
+              "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "MenuRootProps",
+                "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the component should ignore user interaction.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MenuRootProps",
+              "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "MenuRootProps",
+                "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+              }
+            ]
+          },
+          "actionsRef": {
+            "name": "actionsRef",
+            "required": false,
+            "type": {
+              "name": "RefObject<MenuRootActions | null>"
+            },
+            "description": "A ref to imperative actions.\n- `unmount`: Ends the closing phase of the menu after an externally controlled closing animation finishes.\n  Call `preventUnmountOnClose()` in `onOpenChange` first, otherwise the menu completes closing on its own.\n  Whether it leaves the DOM is decided by `keepMounted` on the portal.\n- `close`: Closes the menu imperatively when called.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuRootProps",
+              "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "MenuRootProps",
+                "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "ContextMenuTrigger": {
+          "name": "ContextMenuTrigger",
+          "path": "./src/components/ui/context-menu.tsx",
+          "import": "import { ContextMenuTrigger } from 'erp-miniapp-ui/context-menu';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ContextMenuTrigger",
+            "exportName": "ContextMenuTrigger",
+            "filePath": "src/components/ui/context-menu.tsx",
+            "props": {
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: ContextMenuTriggerState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ContextMenuTriggerState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: ContextMenuTriggerState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: ContextMenuTriggerState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: ContextMenuTriggerState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ContextMenuTriggerState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ContextMenuTriggerState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: ContextMenuTriggerState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: ContextMenuTriggerState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "ContextMenuContent": {
+          "name": "ContextMenuContent",
+          "path": "./src/components/ui/context-menu.tsx",
+          "import": "import { ContextMenuContent } from 'erp-miniapp-ui/context-menu';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ContextMenuContent",
+            "exportName": "ContextMenuContent",
+            "filePath": "src/components/ui/context-menu.tsx",
+            "props": {
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MenuPopupProps",
+                  "fileName": "node_modules/@base-ui/react/menu/popup/MenuPopup.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuPopupProps",
+                    "fileName": "node_modules/@base-ui/react/menu/popup/MenuPopup.d.mts"
+                  }
+                ]
+              },
+              "finalFocus": {
+                "name": "finalFocus",
+                "required": false,
+                "type": {
+                  "name": "boolean | RefObject<HTMLElement | null> | ((closeType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+                },
+                "description": "Determines the element to focus when the menu is closed.\n\n- `false`: Do not move focus.\n- `true`: Move focus based on the default behavior (trigger or previously focused element).\n- `RefObject`: Move focus to the ref element.\n- `function`: Called with the interaction type (`mouse`, `touch`, `pen`, or `keyboard`).\n  Return an element to focus, `true` to use the default behavior, or `false`/`undefined` to do nothing.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MenuPopupProps",
+                  "fileName": "node_modules/@base-ui/react/menu/popup/MenuPopup.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuPopupProps",
+                    "fileName": "node_modules/@base-ui/react/menu/popup/MenuPopup.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: MenuPopupState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, MenuPopupState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: MenuPopupState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "side": {
+                "name": "side",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"bottom\" | \"inline-end\" | \"inline-start\" | \"left\" | \"right\" | \"top\"",
+                  "value": [
+                    {
+                      "value": "\"bottom\""
+                    },
+                    {
+                      "value": "\"inline-end\""
+                    },
+                    {
+                      "value": "\"inline-start\""
+                    },
+                    {
+                      "value": "\"left\""
+                    },
+                    {
+                      "value": "\"right\""
+                    },
+                    {
+                      "value": "\"top\""
+                    }
+                  ]
+                },
+                "description": "Which side of the anchor element to align the popup against.\nMay automatically change to avoid collisions.\n\nSubmenus default to `'inline-end'`.",
+                "defaultValue": {
+                  "value": "\"right\""
+                },
+                "parent": {
+                  "name": "ContextMenuPositionerProps",
+                  "fileName": "node_modules/@base-ui/react/context-menu/positioner/ContextMenuPositioner.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "ContextMenuPositionerProps",
+                    "fileName": "node_modules/@base-ui/react/context-menu/positioner/ContextMenuPositioner.d.mts"
+                  }
+                ]
+              },
+              "sideOffset": {
+                "name": "sideOffset",
+                "required": false,
+                "type": {
+                  "name": "number | OffsetFunction | undefined"
+                },
+                "description": "Distance between the anchor and the popup in pixels.\nAlso accepts a function that returns the distance to read the dimensions of the anchor\nand positioner elements, along with its side and alignment.\n\nThe function takes a `data` object parameter with the following properties:\n- `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.\n- `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.\n- `data.side`: which side of the anchor element the positioner is aligned against.\n- `data.align`: how the positioner is aligned relative to the specified side.\n\nDefaults to `-5` for root context menus when `side` is not specified and `align` is not\n`'center'`. Otherwise, it defaults to `0`.",
+                "defaultValue": {
+                  "value": "0"
+                },
+                "parent": {
+                  "name": "ContextMenuPositionerProps",
+                  "fileName": "node_modules/@base-ui/react/context-menu/positioner/ContextMenuPositioner.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "ContextMenuPositionerProps",
+                    "fileName": "node_modules/@base-ui/react/context-menu/positioner/ContextMenuPositioner.d.mts"
+                  }
+                ]
+              },
+              "align": {
+                "name": "align",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"center\" | \"end\" | \"start\"",
+                  "value": [
+                    {
+                      "value": "\"center\""
+                    },
+                    {
+                      "value": "\"end\""
+                    },
+                    {
+                      "value": "\"start\""
+                    }
+                  ]
+                },
+                "description": "How to align the popup relative to the specified side.",
+                "defaultValue": {
+                  "value": "\"start\""
+                },
+                "parent": {
+                  "name": "ContextMenuPositionerProps",
+                  "fileName": "node_modules/@base-ui/react/context-menu/positioner/ContextMenuPositioner.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "ContextMenuPositionerProps",
+                    "fileName": "node_modules/@base-ui/react/context-menu/positioner/ContextMenuPositioner.d.mts"
+                  }
+                ]
+              },
+              "alignOffset": {
+                "name": "alignOffset",
+                "required": false,
+                "type": {
+                  "name": "number | OffsetFunction | undefined"
+                },
+                "description": "Additional offset along the alignment axis in pixels.\nAlso accepts a function that returns the offset to read the dimensions of the anchor\nand positioner elements, along with its side and alignment.\n\nThe function takes a `data` object parameter with the following properties:\n- `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.\n- `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.\n- `data.side`: which side of the anchor element the positioner is aligned against.\n- `data.align`: how the positioner is aligned relative to the specified side.\n\nDefaults to `2` for root context menus when `side` is not specified and `align` is not\n`'center'`. Otherwise, it defaults to `0`.",
+                "defaultValue": {
+                  "value": "4"
+                },
+                "parent": {
+                  "name": "ContextMenuPositionerProps",
+                  "fileName": "node_modules/@base-ui/react/context-menu/positioner/ContextMenuPositioner.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "ContextMenuPositionerProps",
+                    "fileName": "node_modules/@base-ui/react/context-menu/positioner/ContextMenuPositioner.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "children": {
+              "name": "children",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "finalFocus": {
+              "name": "finalFocus",
+              "description": "Determines the element to focus when the menu is closed.\n\n- `false`: Do not move focus.\n- `true`: Move focus based on the default behavior (trigger or previously focused element).\n- `RefObject`: Move focus to the ref element.\n- `function`: Called with the interaction type (`mouse`, `touch`, `pen`, or `keyboard`).\n  Return an element to focus, `true` to use the default behavior, or `false`/`undefined` to do nothing.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "boolean | RefObject<HTMLElement | null> | ((closeType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean | RefObject<HTMLElement | null> | ((closeType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: MenuPopupState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: MenuPopupState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, MenuPopupState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, MenuPopupState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: MenuPopupState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: MenuPopupState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            },
+            "side": {
+              "name": "side",
+              "description": "Which side of the anchor element to align the popup against.\nMay automatically change to avoid collisions.\n\nSubmenus default to `'inline-end'`.",
+              "type": {
+                "required": false,
+                "raw": "\"bottom\" | \"inline-end\" | \"inline-start\" | \"left\" | \"right\" | \"top\"",
+                "name": "enum",
+                "value": [
+                  "bottom",
+                  "inline-end",
+                  "inline-start",
+                  "left",
+                  "right",
+                  "top"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"bottom\" | \"inline-end\" | \"inline-start\" | \"left\" | \"right\" | \"top\""
+                },
+                "defaultValue": {
+                  "summary": "\"right\""
+                }
+              }
+            },
+            "sideOffset": {
+              "name": "sideOffset",
+              "description": "Distance between the anchor and the popup in pixels.\nAlso accepts a function that returns the distance to read the dimensions of the anchor\nand positioner elements, along with its side and alignment.\n\nThe function takes a `data` object parameter with the following properties:\n- `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.\n- `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.\n- `data.side`: which side of the anchor element the positioner is aligned against.\n- `data.align`: how the positioner is aligned relative to the specified side.\n\nDefaults to `-5` for root context menus when `side` is not specified and `align` is not\n`'center'`. Otherwise, it defaults to `0`.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "number | OffsetFunction | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "number | OffsetFunction | undefined"
+                },
+                "defaultValue": {
+                  "summary": "0"
+                }
+              }
+            },
+            "align": {
+              "name": "align",
+              "description": "How to align the popup relative to the specified side.",
+              "type": {
+                "required": false,
+                "raw": "\"center\" | \"end\" | \"start\"",
+                "name": "enum",
+                "value": [
+                  "center",
+                  "end",
+                  "start"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"center\" | \"end\" | \"start\""
+                },
+                "defaultValue": {
+                  "summary": "\"start\""
+                }
+              }
+            },
+            "alignOffset": {
+              "name": "alignOffset",
+              "description": "Additional offset along the alignment axis in pixels.\nAlso accepts a function that returns the offset to read the dimensions of the anchor\nand positioner elements, along with its side and alignment.\n\nThe function takes a `data` object parameter with the following properties:\n- `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.\n- `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.\n- `data.side`: which side of the anchor element the positioner is aligned against.\n- `data.align`: how the positioner is aligned relative to the specified side.\n\nDefaults to `2` for root context menus when `side` is not specified and `align` is not\n`'center'`. Otherwise, it defaults to `0`.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "number | OffsetFunction | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "number | OffsetFunction | undefined"
+                },
+                "defaultValue": {
+                  "summary": "4"
+                }
+              }
+            }
+          }
+        },
+        "ContextMenuGroup": {
+          "name": "ContextMenuGroup",
+          "path": "./src/components/ui/context-menu.tsx",
+          "import": "import { ContextMenuGroup } from 'erp-miniapp-ui/context-menu';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ContextMenuGroup",
+            "exportName": "ContextMenuGroup",
+            "filePath": "src/components/ui/context-menu.tsx",
+            "props": {
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The content of the component.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MenuGroupProps",
+                  "fileName": "node_modules/@base-ui/react/menu/group/MenuGroup.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuGroupProps",
+                    "fileName": "node_modules/@base-ui/react/menu/group/MenuGroup.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: MenuGroupState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, MenuGroupState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: MenuGroupState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "children": {
+              "name": "children",
+              "description": "The content of the component.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: MenuGroupState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: MenuGroupState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, MenuGroupState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, MenuGroupState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: MenuGroupState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: MenuGroupState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "ContextMenuLabel": {
+          "name": "ContextMenuLabel",
+          "path": "./src/components/ui/context-menu.tsx",
+          "import": "import { ContextMenuLabel } from 'erp-miniapp-ui/context-menu';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ContextMenuLabel",
+            "exportName": "ContextMenuLabel",
+            "filePath": "src/components/ui/context-menu.tsx",
+            "props": {
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: MenuGroupLabelState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, MenuGroupLabelState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: MenuGroupLabelState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "inset": {
+                "name": "inset",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "",
+                "defaultValue": null,
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/context-menu.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: MenuGroupLabelState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: MenuGroupLabelState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, MenuGroupLabelState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, MenuGroupLabelState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: MenuGroupLabelState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: MenuGroupLabelState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            },
+            "inset": {
+              "name": "inset",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            }
+          }
+        },
+        "ContextMenuItem": {
+          "name": "ContextMenuItem",
+          "path": "./src/components/ui/context-menu.tsx",
+          "import": "import { ContextMenuItem } from 'erp-miniapp-ui/context-menu';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ContextMenuItem",
+            "exportName": "ContextMenuItem",
+            "filePath": "src/components/ui/context-menu.tsx",
+            "props": {
+              "onClick": {
+                "name": "onClick",
+                "required": false,
+                "type": {
+                  "name": "(event: BaseUIEvent<MouseEvent<HTMLDivElement, MouseEvent>>) => void"
+                },
+                "description": "The click handler for the menu item.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MenuItemProps",
+                  "fileName": "node_modules/@base-ui/react/menu/item/MenuItem.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuItemProps",
+                    "fileName": "node_modules/@base-ui/react/menu/item/MenuItem.d.mts"
+                  }
+                ]
+              },
+              "disabled": {
+                "name": "disabled",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component should ignore user interaction.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "MenuItemProps",
+                  "fileName": "node_modules/@base-ui/react/menu/item/MenuItem.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuItemProps",
+                    "fileName": "node_modules/@base-ui/react/menu/item/MenuItem.d.mts"
+                  }
+                ]
+              },
+              "label": {
+                "name": "label",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Overrides the text used for keyboard text navigation and filtering.\nFalls back to the rendered text when not provided.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MenuItemProps",
+                  "fileName": "node_modules/@base-ui/react/menu/item/MenuItem.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuItemProps",
+                    "fileName": "node_modules/@base-ui/react/menu/item/MenuItem.d.mts"
+                  }
+                ]
+              },
+              "closeOnClick": {
+                "name": "closeOnClick",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether to close the menu when the item is clicked.",
+                "defaultValue": {
+                  "value": "true"
+                },
+                "parent": {
+                  "name": "MenuItemProps",
+                  "fileName": "node_modules/@base-ui/react/menu/item/MenuItem.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuItemProps",
+                    "fileName": "node_modules/@base-ui/react/menu/item/MenuItem.d.mts"
+                  }
+                ]
+              },
+              "nativeButton": {
+                "name": "nativeButton",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `true` if the rendered element is a native button.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "NonNativeButtonProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "NonNativeButtonProps",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: MenuItemState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, MenuItemState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: MenuItemState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "inset": {
+                "name": "inset",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "",
+                "defaultValue": null,
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/context-menu.tsx"
+                  }
+                ]
+              },
+              "variant": {
+                "name": "variant",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"default\" | \"destructive\"",
+                  "value": [
+                    {
+                      "value": "\"default\""
+                    },
+                    {
+                      "value": "\"destructive\""
+                    }
+                  ]
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"default\""
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/context-menu.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "onClick": {
+              "name": "onClick",
+              "description": "The click handler for the menu item.",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(event: BaseUIEvent<MouseEvent<HTMLDivElement, MouseEvent>>) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(event: BaseUIEvent<MouseEvent<HTMLDivElement, MouseEvent>>) => void"
+                }
+              }
+            },
+            "disabled": {
+              "name": "disabled",
+              "description": "Whether the component should ignore user interaction.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "label": {
+              "name": "label",
+              "description": "Overrides the text used for keyboard text navigation and filtering.\nFalls back to the rendered text when not provided.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "closeOnClick": {
+              "name": "closeOnClick",
+              "description": "Whether to close the menu when the item is clicked.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "true"
+                }
+              }
+            },
+            "nativeButton": {
+              "name": "nativeButton",
+              "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `true` if the rendered element is a native button.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: MenuItemState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: MenuItemState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, MenuItemState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, MenuItemState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: MenuItemState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: MenuItemState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            },
+            "inset": {
+              "name": "inset",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "variant": {
+              "name": "variant",
+              "description": "",
+              "type": {
+                "required": false,
+                "raw": "\"default\" | \"destructive\"",
+                "name": "enum",
+                "value": [
+                  "default",
+                  "destructive"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"default\" | \"destructive\""
+                },
+                "defaultValue": {
+                  "summary": "\"default\""
+                }
+              }
+            }
+          }
+        },
+        "ContextMenuCheckboxItem": {
+          "name": "ContextMenuCheckboxItem",
+          "path": "./src/components/ui/context-menu.tsx",
+          "import": "import { ContextMenuCheckboxItem } from 'erp-miniapp-ui/context-menu';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ContextMenuCheckboxItem",
+            "exportName": "ContextMenuCheckboxItem",
+            "filePath": "src/components/ui/context-menu.tsx",
+            "props": {
+              "checked": {
+                "name": "checked",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the checkbox item is currently ticked.\n\nTo render an uncontrolled checkbox item, use the `defaultChecked` prop instead.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MenuCheckboxItemProps",
+                  "fileName": "node_modules/@base-ui/react/menu/checkbox-item/MenuCheckboxItem.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuCheckboxItemProps",
+                    "fileName": "node_modules/@base-ui/react/menu/checkbox-item/MenuCheckboxItem.d.mts"
+                  }
+                ]
+              },
+              "defaultChecked": {
+                "name": "defaultChecked",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the checkbox item is initially ticked.\n\nTo render a controlled checkbox item, use the `checked` prop instead.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "MenuCheckboxItemProps",
+                  "fileName": "node_modules/@base-ui/react/menu/checkbox-item/MenuCheckboxItem.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuCheckboxItemProps",
+                    "fileName": "node_modules/@base-ui/react/menu/checkbox-item/MenuCheckboxItem.d.mts"
+                  }
+                ]
+              },
+              "onCheckedChange": {
+                "name": "onCheckedChange",
+                "required": false,
+                "type": {
+                  "name": "(checked: boolean, eventDetails: MenuRootChangeEventDetails) => void"
+                },
+                "description": "Event handler called when the checkbox item is ticked or unticked.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MenuCheckboxItemProps",
+                  "fileName": "node_modules/@base-ui/react/menu/checkbox-item/MenuCheckboxItem.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuCheckboxItemProps",
+                    "fileName": "node_modules/@base-ui/react/menu/checkbox-item/MenuCheckboxItem.d.mts"
+                  }
+                ]
+              },
+              "onClick": {
+                "name": "onClick",
+                "required": false,
+                "type": {
+                  "name": "(event: BaseUIEvent<MouseEvent<HTMLDivElement, MouseEvent>>) => void"
+                },
+                "description": "The click handler for the menu item.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MenuCheckboxItemProps",
+                  "fileName": "node_modules/@base-ui/react/menu/checkbox-item/MenuCheckboxItem.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuCheckboxItemProps",
+                    "fileName": "node_modules/@base-ui/react/menu/checkbox-item/MenuCheckboxItem.d.mts"
+                  }
+                ]
+              },
+              "disabled": {
+                "name": "disabled",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component should ignore user interaction.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "MenuCheckboxItemProps",
+                  "fileName": "node_modules/@base-ui/react/menu/checkbox-item/MenuCheckboxItem.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuCheckboxItemProps",
+                    "fileName": "node_modules/@base-ui/react/menu/checkbox-item/MenuCheckboxItem.d.mts"
+                  }
+                ]
+              },
+              "label": {
+                "name": "label",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Overrides the text used for keyboard text navigation and filtering.\nFalls back to the rendered text when not provided.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MenuCheckboxItemProps",
+                  "fileName": "node_modules/@base-ui/react/menu/checkbox-item/MenuCheckboxItem.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuCheckboxItemProps",
+                    "fileName": "node_modules/@base-ui/react/menu/checkbox-item/MenuCheckboxItem.d.mts"
+                  }
+                ]
+              },
+              "closeOnClick": {
+                "name": "closeOnClick",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether to close the menu when the item is clicked.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "MenuCheckboxItemProps",
+                  "fileName": "node_modules/@base-ui/react/menu/checkbox-item/MenuCheckboxItem.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuCheckboxItemProps",
+                    "fileName": "node_modules/@base-ui/react/menu/checkbox-item/MenuCheckboxItem.d.mts"
+                  }
+                ]
+              },
+              "nativeButton": {
+                "name": "nativeButton",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `true` if the rendered element is a native button.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "NonNativeButtonProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "NonNativeButtonProps",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: MenuCheckboxItemState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, MenuCheckboxItemState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: MenuCheckboxItemState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "inset": {
+                "name": "inset",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "",
+                "defaultValue": null,
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/context-menu.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "checked": {
+              "name": "checked",
+              "description": "Whether the checkbox item is currently ticked.\n\nTo render an uncontrolled checkbox item, use the `defaultChecked` prop instead.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "defaultChecked": {
+              "name": "defaultChecked",
+              "description": "Whether the checkbox item is initially ticked.\n\nTo render a controlled checkbox item, use the `checked` prop instead.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "onCheckedChange": {
+              "name": "onCheckedChange",
+              "description": "Event handler called when the checkbox item is ticked or unticked.",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(checked: boolean, eventDetails: MenuRootChangeEventDetails) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(checked: boolean, eventDetails: MenuRootChangeEventDetails) => void"
+                }
+              }
+            },
+            "onClick": {
+              "name": "onClick",
+              "description": "The click handler for the menu item.",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(event: BaseUIEvent<MouseEvent<HTMLDivElement, MouseEvent>>) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(event: BaseUIEvent<MouseEvent<HTMLDivElement, MouseEvent>>) => void"
+                }
+              }
+            },
+            "disabled": {
+              "name": "disabled",
+              "description": "Whether the component should ignore user interaction.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "label": {
+              "name": "label",
+              "description": "Overrides the text used for keyboard text navigation and filtering.\nFalls back to the rendered text when not provided.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "closeOnClick": {
+              "name": "closeOnClick",
+              "description": "Whether to close the menu when the item is clicked.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "nativeButton": {
+              "name": "nativeButton",
+              "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `true` if the rendered element is a native button.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: MenuCheckboxItemState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: MenuCheckboxItemState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, MenuCheckboxItemState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, MenuCheckboxItemState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: MenuCheckboxItemState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: MenuCheckboxItemState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            },
+            "inset": {
+              "name": "inset",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            }
+          }
+        },
+        "ContextMenuRadioGroup": {
+          "name": "ContextMenuRadioGroup",
+          "path": "./src/components/ui/context-menu.tsx",
+          "import": "import { ContextMenuRadioGroup } from 'erp-miniapp-ui/context-menu';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ContextMenuRadioGroup",
+            "exportName": "ContextMenuRadioGroup",
+            "filePath": "src/components/ui/context-menu.tsx",
+            "props": {
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The content of the component.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MenuRadioGroupProps",
+                  "fileName": "node_modules/@base-ui/react/menu/radio-group/MenuRadioGroup.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuRadioGroupProps",
+                    "fileName": "node_modules/@base-ui/react/menu/radio-group/MenuRadioGroup.d.mts"
+                  }
+                ]
+              },
+              "value": {
+                "name": "value",
+                "required": false,
+                "type": {
+                  "name": "any"
+                },
+                "description": "The controlled value of the radio item that should be currently selected.\n\nTo render an uncontrolled radio group, use the `defaultValue` prop instead.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MenuRadioGroupProps",
+                  "fileName": "node_modules/@base-ui/react/menu/radio-group/MenuRadioGroup.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuRadioGroupProps",
+                    "fileName": "node_modules/@base-ui/react/menu/radio-group/MenuRadioGroup.d.mts"
+                  }
+                ]
+              },
+              "defaultValue": {
+                "name": "defaultValue",
+                "required": false,
+                "type": {
+                  "name": "any"
+                },
+                "description": "The uncontrolled value of the radio item that should be initially selected.\n\nTo render a controlled radio group, use the `value` prop instead.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MenuRadioGroupProps",
+                  "fileName": "node_modules/@base-ui/react/menu/radio-group/MenuRadioGroup.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuRadioGroupProps",
+                    "fileName": "node_modules/@base-ui/react/menu/radio-group/MenuRadioGroup.d.mts"
+                  }
+                ]
+              },
+              "onValueChange": {
+                "name": "onValueChange",
+                "required": false,
+                "type": {
+                  "name": "(value: any, eventDetails: MenuRootChangeEventDetails) => void"
+                },
+                "description": "Function called when the selected value changes.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MenuRadioGroupProps",
+                  "fileName": "node_modules/@base-ui/react/menu/radio-group/MenuRadioGroup.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuRadioGroupProps",
+                    "fileName": "node_modules/@base-ui/react/menu/radio-group/MenuRadioGroup.d.mts"
+                  }
+                ]
+              },
+              "disabled": {
+                "name": "disabled",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component should ignore user interaction.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "MenuRadioGroupProps",
+                  "fileName": "node_modules/@base-ui/react/menu/radio-group/MenuRadioGroup.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuRadioGroupProps",
+                    "fileName": "node_modules/@base-ui/react/menu/radio-group/MenuRadioGroup.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: MenuRadioGroupState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, MenuRadioGroupState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: MenuRadioGroupState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "children": {
+              "name": "children",
+              "description": "The content of the component.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "value": {
+              "name": "value",
+              "description": "The controlled value of the radio item that should be currently selected.\n\nTo render an uncontrolled radio group, use the `defaultValue` prop instead.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "any"
+              },
+              "table": {
+                "type": {
+                  "summary": "any"
+                }
+              }
+            },
+            "defaultValue": {
+              "name": "defaultValue",
+              "description": "The uncontrolled value of the radio item that should be initially selected.\n\nTo render a controlled radio group, use the `value` prop instead.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "any"
+              },
+              "table": {
+                "type": {
+                  "summary": "any"
+                }
+              }
+            },
+            "onValueChange": {
+              "name": "onValueChange",
+              "description": "Function called when the selected value changes.",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(value: any, eventDetails: MenuRootChangeEventDetails) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(value: any, eventDetails: MenuRootChangeEventDetails) => void"
+                }
+              }
+            },
+            "disabled": {
+              "name": "disabled",
+              "description": "Whether the component should ignore user interaction.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: MenuRadioGroupState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: MenuRadioGroupState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, MenuRadioGroupState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, MenuRadioGroupState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: MenuRadioGroupState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: MenuRadioGroupState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "ContextMenuRadioItem": {
+          "name": "ContextMenuRadioItem",
+          "path": "./src/components/ui/context-menu.tsx",
+          "import": "import { ContextMenuRadioItem } from 'erp-miniapp-ui/context-menu';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ContextMenuRadioItem",
+            "exportName": "ContextMenuRadioItem",
+            "filePath": "src/components/ui/context-menu.tsx",
+            "props": {
+              "value": {
+                "name": "value",
+                "required": true,
+                "type": {
+                  "name": "any"
+                },
+                "description": "Value of the radio item.\nThis is the value that will be set in the MenuRadioGroup when the item is selected.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MenuRadioItemProps",
+                  "fileName": "node_modules/@base-ui/react/menu/radio-item/MenuRadioItem.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuRadioItemProps",
+                    "fileName": "node_modules/@base-ui/react/menu/radio-item/MenuRadioItem.d.mts"
+                  }
+                ]
+              },
+              "onClick": {
+                "name": "onClick",
+                "required": false,
+                "type": {
+                  "name": "(event: BaseUIEvent<MouseEvent<HTMLDivElement, MouseEvent>>) => void"
+                },
+                "description": "The click handler for the menu item.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MenuRadioItemProps",
+                  "fileName": "node_modules/@base-ui/react/menu/radio-item/MenuRadioItem.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuRadioItemProps",
+                    "fileName": "node_modules/@base-ui/react/menu/radio-item/MenuRadioItem.d.mts"
+                  }
+                ]
+              },
+              "disabled": {
+                "name": "disabled",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component should ignore user interaction.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "MenuRadioItemProps",
+                  "fileName": "node_modules/@base-ui/react/menu/radio-item/MenuRadioItem.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuRadioItemProps",
+                    "fileName": "node_modules/@base-ui/react/menu/radio-item/MenuRadioItem.d.mts"
+                  }
+                ]
+              },
+              "label": {
+                "name": "label",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Overrides the text used for keyboard text navigation and filtering.\nFalls back to the rendered text when not provided.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MenuRadioItemProps",
+                  "fileName": "node_modules/@base-ui/react/menu/radio-item/MenuRadioItem.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuRadioItemProps",
+                    "fileName": "node_modules/@base-ui/react/menu/radio-item/MenuRadioItem.d.mts"
+                  }
+                ]
+              },
+              "closeOnClick": {
+                "name": "closeOnClick",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether to close the menu when the item is clicked.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "MenuRadioItemProps",
+                  "fileName": "node_modules/@base-ui/react/menu/radio-item/MenuRadioItem.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuRadioItemProps",
+                    "fileName": "node_modules/@base-ui/react/menu/radio-item/MenuRadioItem.d.mts"
+                  }
+                ]
+              },
+              "nativeButton": {
+                "name": "nativeButton",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `true` if the rendered element is a native button.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "NonNativeButtonProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "NonNativeButtonProps",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: MenuRadioItemState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, MenuRadioItemState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: MenuRadioItemState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "inset": {
+                "name": "inset",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "",
+                "defaultValue": null,
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/context-menu.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "value": {
+              "name": "value",
+              "description": "Value of the radio item.\nThis is the value that will be set in the MenuRadioGroup when the item is selected.",
+              "type": {
+                "required": true,
+                "name": "other",
+                "value": "any"
+              },
+              "table": {
+                "type": {
+                  "summary": "any"
+                }
+              }
+            },
+            "onClick": {
+              "name": "onClick",
+              "description": "The click handler for the menu item.",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(event: BaseUIEvent<MouseEvent<HTMLDivElement, MouseEvent>>) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(event: BaseUIEvent<MouseEvent<HTMLDivElement, MouseEvent>>) => void"
+                }
+              }
+            },
+            "disabled": {
+              "name": "disabled",
+              "description": "Whether the component should ignore user interaction.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "label": {
+              "name": "label",
+              "description": "Overrides the text used for keyboard text navigation and filtering.\nFalls back to the rendered text when not provided.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "closeOnClick": {
+              "name": "closeOnClick",
+              "description": "Whether to close the menu when the item is clicked.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "nativeButton": {
+              "name": "nativeButton",
+              "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `true` if the rendered element is a native button.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: MenuRadioItemState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: MenuRadioItemState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, MenuRadioItemState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, MenuRadioItemState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: MenuRadioItemState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: MenuRadioItemState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            },
+            "inset": {
+              "name": "inset",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            }
+          }
+        },
+        "ContextMenuSeparator": {
+          "name": "ContextMenuSeparator",
+          "path": "./src/components/ui/context-menu.tsx",
+          "import": "import { ContextMenuSeparator } from 'erp-miniapp-ui/context-menu';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ContextMenuSeparator",
+            "exportName": "ContextMenuSeparator",
+            "filePath": "src/components/ui/context-menu.tsx",
+            "props": {
+              "orientation": {
+                "name": "orientation",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"horizontal\" | \"vertical\"",
+                  "value": [
+                    {
+                      "value": "\"horizontal\""
+                    },
+                    {
+                      "value": "\"vertical\""
+                    }
+                  ]
+                },
+                "description": "The orientation of the separator.",
+                "defaultValue": {
+                  "value": "'horizontal'"
+                },
+                "parent": {
+                  "name": "SeparatorProps",
+                  "fileName": "node_modules/@base-ui/react/separator/Separator.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "SeparatorProps",
+                    "fileName": "node_modules/@base-ui/react/separator/Separator.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: SeparatorState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SeparatorState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: SeparatorState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "orientation": {
+              "name": "orientation",
+              "description": "The orientation of the separator.",
+              "type": {
+                "required": false,
+                "raw": "\"horizontal\" | \"vertical\"",
+                "name": "enum",
+                "value": [
+                  "horizontal",
+                  "vertical"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"horizontal\" | \"vertical\""
+                },
+                "defaultValue": {
+                  "summary": "'horizontal'"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: SeparatorState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: SeparatorState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SeparatorState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SeparatorState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: SeparatorState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: SeparatorState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "ContextMenuShortcut": {
+          "name": "ContextMenuShortcut",
+          "path": "./src/components/ui/context-menu.tsx",
+          "import": "import { ContextMenuShortcut } from 'erp-miniapp-ui/context-menu';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ContextMenuShortcut",
+            "exportName": "ContextMenuShortcut",
+            "filePath": "src/components/ui/context-menu.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "ContextMenuSub": {
+          "name": "ContextMenuSub",
+          "path": "./src/components/ui/context-menu.tsx",
+          "import": "import { ContextMenuSub } from 'erp-miniapp-ui/context-menu';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ContextMenuSub",
+            "exportName": "ContextMenuSub",
+            "filePath": "src/components/ui/context-menu.tsx",
+            "props": {
+              "onOpenChange": {
+                "name": "onOpenChange",
+                "required": false,
+                "type": {
+                  "name": "(open: boolean, eventDetails: MenuRootChangeEventDetails) => void"
+                },
+                "description": "Event handler called when the menu is opened or closed.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MenuSubmenuRootProps",
+                  "fileName": "node_modules/@base-ui/react/menu/submenu-root/MenuSubmenuRoot.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuSubmenuRootProps",
+                    "fileName": "node_modules/@base-ui/react/menu/submenu-root/MenuSubmenuRoot.d.mts"
+                  }
+                ]
+              },
+              "closeParentOnEsc": {
+                "name": "closeParentOnEsc",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "When in a submenu, determines whether pressing the Escape key\ncloses the entire menu, or only the current child menu.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "MenuSubmenuRootProps",
+                  "fileName": "node_modules/@base-ui/react/menu/submenu-root/MenuSubmenuRoot.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuSubmenuRootProps",
+                    "fileName": "node_modules/@base-ui/react/menu/submenu-root/MenuSubmenuRoot.d.mts"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The content of the submenu.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MenuSubmenuRootProps",
+                  "fileName": "node_modules/@base-ui/react/menu/submenu-root/MenuSubmenuRoot.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuSubmenuRootProps",
+                    "fileName": "node_modules/@base-ui/react/menu/submenu-root/MenuSubmenuRoot.d.mts"
+                  }
+                ]
+              },
+              "defaultOpen": {
+                "name": "defaultOpen",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the menu is initially open.\n\nTo render a controlled menu, use the `open` prop instead.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "MenuRootProps",
+                  "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuRootProps",
+                    "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+                  }
+                ]
+              },
+              "loopFocus": {
+                "name": "loopFocus",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether to loop keyboard focus back to the first item\nwhen the end of the list is reached while using the arrow keys.",
+                "defaultValue": {
+                  "value": "true"
+                },
+                "parent": {
+                  "name": "MenuRootProps",
+                  "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuRootProps",
+                    "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+                  }
+                ]
+              },
+              "highlightItemOnHover": {
+                "name": "highlightItemOnHover",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether moving the pointer over items should highlight them.\nDisabling this prop allows CSS `:hover` to be differentiated from the `:focus` (`data-highlighted`) state.",
+                "defaultValue": {
+                  "value": "true"
+                },
+                "parent": {
+                  "name": "MenuRootProps",
+                  "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuRootProps",
+                    "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+                  }
+                ]
+              },
+              "onOpenChangeComplete": {
+                "name": "onOpenChangeComplete",
+                "required": false,
+                "type": {
+                  "name": "(open: boolean) => void"
+                },
+                "description": "Event handler called after any animations complete when the menu is opened or closed.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MenuRootProps",
+                  "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuRootProps",
+                    "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+                  }
+                ]
+              },
+              "onItemHighlighted": {
+                "name": "onItemHighlighted",
+                "required": false,
+                "type": {
+                  "name": "(highlightedItem: HTMLElement | undefined, eventDetails: MenuRootHighlightEventDetails) => void"
+                },
+                "description": "Callback fired when an item is highlighted or unhighlighted.\nReceives the highlighted item element (or `undefined` if no item is highlighted) and details\ncontaining the reason for the change, the event, and the item's text label.\nThe `reason` can be:\n- `'keyboard'`: the highlight changed due to keyboard navigation.\n- `'pointer'`: the highlight changed due to pointer hovering. The event may be a `MouseEvent`\n  rather than a `PointerEvent`.\n- `'none'`: the highlight changed for another reason, such as automatic highlighting while\n  filtering, the item list changing, or the popup opening or closing.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MenuRootProps",
+                  "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuRootProps",
+                    "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+                  }
+                ]
+              },
+              "open": {
+                "name": "open",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the menu is currently open.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MenuRootProps",
+                  "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuRootProps",
+                    "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+                  }
+                ]
+              },
+              "orientation": {
+                "name": "orientation",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"horizontal\" | \"vertical\"",
+                  "value": [
+                    {
+                      "value": "\"horizontal\""
+                    },
+                    {
+                      "value": "\"vertical\""
+                    }
+                  ]
+                },
+                "description": "The visual orientation of the menu.\nControls whether roving focus uses up/down or left/right arrow keys.",
+                "defaultValue": {
+                  "value": "'vertical'"
+                },
+                "parent": {
+                  "name": "MenuRootProps",
+                  "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuRootProps",
+                    "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+                  }
+                ]
+              },
+              "disabled": {
+                "name": "disabled",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component should ignore user interaction.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "MenuRootProps",
+                  "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuRootProps",
+                    "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+                  }
+                ]
+              },
+              "actionsRef": {
+                "name": "actionsRef",
+                "required": false,
+                "type": {
+                  "name": "RefObject<MenuRootActions | null>"
+                },
+                "description": "A ref to imperative actions.\n- `unmount`: Ends the closing phase of the menu after an externally controlled closing animation finishes.\n  Call `preventUnmountOnClose()` in `onOpenChange` first, otherwise the menu completes closing on its own.\n  Whether it leaves the DOM is decided by `keepMounted` on the portal.\n- `close`: Closes the menu imperatively when called.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MenuRootProps",
+                  "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuRootProps",
+                    "fileName": "node_modules/@base-ui/react/menu/root/MenuRoot.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "onOpenChange": {
+              "name": "onOpenChange",
+              "description": "Event handler called when the menu is opened or closed.",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(open: boolean, eventDetails: MenuRootChangeEventDetails) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(open: boolean, eventDetails: MenuRootChangeEventDetails) => void"
+                }
+              }
+            },
+            "closeParentOnEsc": {
+              "name": "closeParentOnEsc",
+              "description": "When in a submenu, determines whether pressing the Escape key\ncloses the entire menu, or only the current child menu.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "The content of the submenu.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "defaultOpen": {
+              "name": "defaultOpen",
+              "description": "Whether the menu is initially open.\n\nTo render a controlled menu, use the `open` prop instead.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "loopFocus": {
+              "name": "loopFocus",
+              "description": "Whether to loop keyboard focus back to the first item\nwhen the end of the list is reached while using the arrow keys.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "true"
+                }
+              }
+            },
+            "highlightItemOnHover": {
+              "name": "highlightItemOnHover",
+              "description": "Whether moving the pointer over items should highlight them.\nDisabling this prop allows CSS `:hover` to be differentiated from the `:focus` (`data-highlighted`) state.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "true"
+                }
+              }
+            },
+            "onOpenChangeComplete": {
+              "name": "onOpenChangeComplete",
+              "description": "Event handler called after any animations complete when the menu is opened or closed.",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(open: boolean) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(open: boolean) => void"
+                }
+              }
+            },
+            "onItemHighlighted": {
+              "name": "onItemHighlighted",
+              "description": "Callback fired when an item is highlighted or unhighlighted.\nReceives the highlighted item element (or `undefined` if no item is highlighted) and details\ncontaining the reason for the change, the event, and the item's text label.\nThe `reason` can be:\n- `'keyboard'`: the highlight changed due to keyboard navigation.\n- `'pointer'`: the highlight changed due to pointer hovering. The event may be a `MouseEvent`\n  rather than a `PointerEvent`.\n- `'none'`: the highlight changed for another reason, such as automatic highlighting while\n  filtering, the item list changing, or the popup opening or closing.",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(highlightedItem: HTMLElement | undefined, eventDetails: MenuRootHighlightEventDetails) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(highlightedItem: HTMLElement | undefined, eventDetails: MenuRootHighlightEventDetails) => void"
+                }
+              }
+            },
+            "open": {
+              "name": "open",
+              "description": "Whether the menu is currently open.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "orientation": {
+              "name": "orientation",
+              "description": "The visual orientation of the menu.\nControls whether roving focus uses up/down or left/right arrow keys.",
+              "type": {
+                "required": false,
+                "raw": "\"horizontal\" | \"vertical\"",
+                "name": "enum",
+                "value": [
+                  "horizontal",
+                  "vertical"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"horizontal\" | \"vertical\""
+                },
+                "defaultValue": {
+                  "summary": "'vertical'"
+                }
+              }
+            },
+            "disabled": {
+              "name": "disabled",
+              "description": "Whether the component should ignore user interaction.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "actionsRef": {
+              "name": "actionsRef",
+              "description": "A ref to imperative actions.\n- `unmount`: Ends the closing phase of the menu after an externally controlled closing animation finishes.\n  Call `preventUnmountOnClose()` in `onOpenChange` first, otherwise the menu completes closing on its own.\n  Whether it leaves the DOM is decided by `keepMounted` on the portal.\n- `close`: Closes the menu imperatively when called.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RefObject<MenuRootActions | null>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RefObject<MenuRootActions | null>"
+                }
+              }
+            }
+          }
+        },
+        "ContextMenuSubTrigger": {
+          "name": "ContextMenuSubTrigger",
+          "path": "./src/components/ui/context-menu.tsx",
+          "import": "import { ContextMenuSubTrigger } from 'erp-miniapp-ui/context-menu';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ContextMenuSubTrigger",
+            "exportName": "ContextMenuSubTrigger",
+            "filePath": "src/components/ui/context-menu.tsx",
+            "props": {
+              "onClick": {
+                "name": "onClick",
+                "required": false,
+                "type": {
+                  "name": "(event: BaseUIEvent<MouseEvent<HTMLDivElement, MouseEvent>>) => void"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MenuSubmenuTriggerProps",
+                  "fileName": "node_modules/@base-ui/react/menu/submenu-trigger/MenuSubmenuTrigger.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuSubmenuTriggerProps",
+                    "fileName": "node_modules/@base-ui/react/menu/submenu-trigger/MenuSubmenuTrigger.d.mts"
+                  }
+                ]
+              },
+              "label": {
+                "name": "label",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Overrides the text used for keyboard text navigation and filtering.\nFalls back to the rendered text when not provided.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MenuSubmenuTriggerProps",
+                  "fileName": "node_modules/@base-ui/react/menu/submenu-trigger/MenuSubmenuTrigger.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuSubmenuTriggerProps",
+                    "fileName": "node_modules/@base-ui/react/menu/submenu-trigger/MenuSubmenuTrigger.d.mts"
+                  }
+                ]
+              },
+              "disabled": {
+                "name": "disabled",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component should ignore user interaction.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "MenuSubmenuTriggerProps",
+                  "fileName": "node_modules/@base-ui/react/menu/submenu-trigger/MenuSubmenuTrigger.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuSubmenuTriggerProps",
+                    "fileName": "node_modules/@base-ui/react/menu/submenu-trigger/MenuSubmenuTrigger.d.mts"
+                  }
+                ]
+              },
+              "delay": {
+                "name": "delay",
+                "required": false,
+                "type": {
+                  "name": "number"
+                },
+                "description": "How long to wait before the menu may be opened on hover. Specified in milliseconds.\n\nRequires the `openOnHover` prop.",
+                "defaultValue": {
+                  "value": "100"
+                },
+                "parent": {
+                  "name": "MenuSubmenuTriggerProps",
+                  "fileName": "node_modules/@base-ui/react/menu/submenu-trigger/MenuSubmenuTrigger.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuSubmenuTriggerProps",
+                    "fileName": "node_modules/@base-ui/react/menu/submenu-trigger/MenuSubmenuTrigger.d.mts"
+                  }
+                ]
+              },
+              "closeDelay": {
+                "name": "closeDelay",
+                "required": false,
+                "type": {
+                  "name": "number"
+                },
+                "description": "How long to wait before closing the menu that was opened on hover.\nSpecified in milliseconds.\n\nRequires the `openOnHover` prop.",
+                "defaultValue": {
+                  "value": "0"
+                },
+                "parent": {
+                  "name": "MenuSubmenuTriggerProps",
+                  "fileName": "node_modules/@base-ui/react/menu/submenu-trigger/MenuSubmenuTrigger.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuSubmenuTriggerProps",
+                    "fileName": "node_modules/@base-ui/react/menu/submenu-trigger/MenuSubmenuTrigger.d.mts"
+                  }
+                ]
+              },
+              "openOnHover": {
+                "name": "openOnHover",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the menu should also open when the trigger is hovered.",
+                "defaultValue": {
+                  "value": "true"
+                },
+                "parent": {
+                  "name": "MenuSubmenuTriggerProps",
+                  "fileName": "node_modules/@base-ui/react/menu/submenu-trigger/MenuSubmenuTrigger.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuSubmenuTriggerProps",
+                    "fileName": "node_modules/@base-ui/react/menu/submenu-trigger/MenuSubmenuTrigger.d.mts"
+                  }
+                ]
+              },
+              "nativeButton": {
+                "name": "nativeButton",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `true` if the rendered element is a native button.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "NonNativeButtonProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "NonNativeButtonProps",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: MenuSubmenuTriggerState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, MenuSubmenuTriggerState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: MenuSubmenuTriggerState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "inset": {
+                "name": "inset",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "",
+                "defaultValue": null,
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/context-menu.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "onClick": {
+              "name": "onClick",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(event: BaseUIEvent<MouseEvent<HTMLDivElement, MouseEvent>>) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(event: BaseUIEvent<MouseEvent<HTMLDivElement, MouseEvent>>) => void"
+                }
+              }
+            },
+            "label": {
+              "name": "label",
+              "description": "Overrides the text used for keyboard text navigation and filtering.\nFalls back to the rendered text when not provided.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "disabled": {
+              "name": "disabled",
+              "description": "Whether the component should ignore user interaction.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "delay": {
+              "name": "delay",
+              "description": "How long to wait before the menu may be opened on hover. Specified in milliseconds.\n\nRequires the `openOnHover` prop.",
+              "type": {
+                "required": false,
+                "name": "number"
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "defaultValue": {
+                  "summary": "100"
+                }
+              }
+            },
+            "closeDelay": {
+              "name": "closeDelay",
+              "description": "How long to wait before closing the menu that was opened on hover.\nSpecified in milliseconds.\n\nRequires the `openOnHover` prop.",
+              "type": {
+                "required": false,
+                "name": "number"
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "defaultValue": {
+                  "summary": "0"
+                }
+              }
+            },
+            "openOnHover": {
+              "name": "openOnHover",
+              "description": "Whether the menu should also open when the trigger is hovered.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "true"
+                }
+              }
+            },
+            "nativeButton": {
+              "name": "nativeButton",
+              "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `true` if the rendered element is a native button.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: MenuSubmenuTriggerState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: MenuSubmenuTriggerState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, MenuSubmenuTriggerState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, MenuSubmenuTriggerState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: MenuSubmenuTriggerState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: MenuSubmenuTriggerState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            },
+            "inset": {
+              "name": "inset",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            }
+          }
+        },
+        "ContextMenuSubContent": {
+          "name": "ContextMenuSubContent",
+          "path": "./src/components/ui/context-menu.tsx",
+          "import": "import { ContextMenuSubContent } from 'erp-miniapp-ui/context-menu';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ContextMenuSubContent",
+            "exportName": "ContextMenuSubContent",
+            "filePath": "src/components/ui/context-menu.tsx",
+            "props": {
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MenuPopupProps",
+                  "fileName": "node_modules/@base-ui/react/menu/popup/MenuPopup.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuPopupProps",
+                    "fileName": "node_modules/@base-ui/react/menu/popup/MenuPopup.d.mts"
+                  }
+                ]
+              },
+              "finalFocus": {
+                "name": "finalFocus",
+                "required": false,
+                "type": {
+                  "name": "boolean | RefObject<HTMLElement | null> | ((closeType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+                },
+                "description": "Determines the element to focus when the menu is closed.\n\n- `false`: Do not move focus.\n- `true`: Move focus based on the default behavior (trigger or previously focused element).\n- `RefObject`: Move focus to the ref element.\n- `function`: Called with the interaction type (`mouse`, `touch`, `pen`, or `keyboard`).\n  Return an element to focus, `true` to use the default behavior, or `false`/`undefined` to do nothing.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MenuPopupProps",
+                  "fileName": "node_modules/@base-ui/react/menu/popup/MenuPopup.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "MenuPopupProps",
+                    "fileName": "node_modules/@base-ui/react/menu/popup/MenuPopup.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: MenuPopupState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, MenuPopupState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: MenuPopupState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "side": {
+                "name": "side",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"bottom\" | \"inline-end\" | \"inline-start\" | \"left\" | \"right\" | \"top\"",
+                  "value": [
+                    {
+                      "value": "\"bottom\""
+                    },
+                    {
+                      "value": "\"inline-end\""
+                    },
+                    {
+                      "value": "\"inline-start\""
+                    },
+                    {
+                      "value": "\"left\""
+                    },
+                    {
+                      "value": "\"right\""
+                    },
+                    {
+                      "value": "\"top\""
+                    }
+                  ]
+                },
+                "description": "Which side of the anchor element to align the popup against.\nMay automatically change to avoid collisions.\n\nSubmenus default to `'inline-end'`.",
+                "defaultValue": {
+                  "value": "'bottom'"
+                },
+                "parent": {
+                  "name": "ContextMenuPositionerProps",
+                  "fileName": "node_modules/@base-ui/react/context-menu/positioner/ContextMenuPositioner.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "ContextMenuPositionerProps",
+                    "fileName": "node_modules/@base-ui/react/context-menu/positioner/ContextMenuPositioner.d.mts"
+                  }
+                ]
+              },
+              "sideOffset": {
+                "name": "sideOffset",
+                "required": false,
+                "type": {
+                  "name": "number | OffsetFunction | undefined"
+                },
+                "description": "Distance between the anchor and the popup in pixels.\nAlso accepts a function that returns the distance to read the dimensions of the anchor\nand positioner elements, along with its side and alignment.\n\nThe function takes a `data` object parameter with the following properties:\n- `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.\n- `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.\n- `data.side`: which side of the anchor element the positioner is aligned against.\n- `data.align`: how the positioner is aligned relative to the specified side.\n\nDefaults to `-5` for root context menus when `side` is not specified and `align` is not\n`'center'`. Otherwise, it defaults to `0`.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ContextMenuPositionerProps",
+                  "fileName": "node_modules/@base-ui/react/context-menu/positioner/ContextMenuPositioner.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "ContextMenuPositionerProps",
+                    "fileName": "node_modules/@base-ui/react/context-menu/positioner/ContextMenuPositioner.d.mts"
+                  }
+                ]
+              },
+              "align": {
+                "name": "align",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"center\" | \"end\" | \"start\"",
+                  "value": [
+                    {
+                      "value": "\"center\""
+                    },
+                    {
+                      "value": "\"end\""
+                    },
+                    {
+                      "value": "\"start\""
+                    }
+                  ]
+                },
+                "description": "How to align the popup relative to the specified side.",
+                "defaultValue": {
+                  "value": "'start'"
+                },
+                "parent": {
+                  "name": "ContextMenuPositionerProps",
+                  "fileName": "node_modules/@base-ui/react/context-menu/positioner/ContextMenuPositioner.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "ContextMenuPositionerProps",
+                    "fileName": "node_modules/@base-ui/react/context-menu/positioner/ContextMenuPositioner.d.mts"
+                  }
+                ]
+              },
+              "alignOffset": {
+                "name": "alignOffset",
+                "required": false,
+                "type": {
+                  "name": "number | OffsetFunction | undefined"
+                },
+                "description": "Additional offset along the alignment axis in pixels.\nAlso accepts a function that returns the offset to read the dimensions of the anchor\nand positioner elements, along with its side and alignment.\n\nThe function takes a `data` object parameter with the following properties:\n- `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.\n- `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.\n- `data.side`: which side of the anchor element the positioner is aligned against.\n- `data.align`: how the positioner is aligned relative to the specified side.\n\nDefaults to `2` for root context menus when `side` is not specified and `align` is not\n`'center'`. Otherwise, it defaults to `0`.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ContextMenuPositionerProps",
+                  "fileName": "node_modules/@base-ui/react/context-menu/positioner/ContextMenuPositioner.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "ContextMenuPositionerProps",
+                    "fileName": "node_modules/@base-ui/react/context-menu/positioner/ContextMenuPositioner.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "children": {
+              "name": "children",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "finalFocus": {
+              "name": "finalFocus",
+              "description": "Determines the element to focus when the menu is closed.\n\n- `false`: Do not move focus.\n- `true`: Move focus based on the default behavior (trigger or previously focused element).\n- `RefObject`: Move focus to the ref element.\n- `function`: Called with the interaction type (`mouse`, `touch`, `pen`, or `keyboard`).\n  Return an element to focus, `true` to use the default behavior, or `false`/`undefined` to do nothing.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "boolean | RefObject<HTMLElement | null> | ((closeType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean | RefObject<HTMLElement | null> | ((closeType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: MenuPopupState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: MenuPopupState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, MenuPopupState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, MenuPopupState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: MenuPopupState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: MenuPopupState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            },
+            "side": {
+              "name": "side",
+              "description": "Which side of the anchor element to align the popup against.\nMay automatically change to avoid collisions.\n\nSubmenus default to `'inline-end'`.",
+              "type": {
+                "required": false,
+                "raw": "\"bottom\" | \"inline-end\" | \"inline-start\" | \"left\" | \"right\" | \"top\"",
+                "name": "enum",
+                "value": [
+                  "bottom",
+                  "inline-end",
+                  "inline-start",
+                  "left",
+                  "right",
+                  "top"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"bottom\" | \"inline-end\" | \"inline-start\" | \"left\" | \"right\" | \"top\""
+                },
+                "defaultValue": {
+                  "summary": "'bottom'"
+                }
+              }
+            },
+            "sideOffset": {
+              "name": "sideOffset",
+              "description": "Distance between the anchor and the popup in pixels.\nAlso accepts a function that returns the distance to read the dimensions of the anchor\nand positioner elements, along with its side and alignment.\n\nThe function takes a `data` object parameter with the following properties:\n- `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.\n- `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.\n- `data.side`: which side of the anchor element the positioner is aligned against.\n- `data.align`: how the positioner is aligned relative to the specified side.\n\nDefaults to `-5` for root context menus when `side` is not specified and `align` is not\n`'center'`. Otherwise, it defaults to `0`.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "number | OffsetFunction | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "number | OffsetFunction | undefined"
+                }
+              }
+            },
+            "align": {
+              "name": "align",
+              "description": "How to align the popup relative to the specified side.",
+              "type": {
+                "required": false,
+                "raw": "\"center\" | \"end\" | \"start\"",
+                "name": "enum",
+                "value": [
+                  "center",
+                  "end",
+                  "start"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"center\" | \"end\" | \"start\""
+                },
+                "defaultValue": {
+                  "summary": "'start'"
+                }
+              }
+            },
+            "alignOffset": {
+              "name": "alignOffset",
+              "description": "Additional offset along the alignment axis in pixels.\nAlso accepts a function that returns the offset to read the dimensions of the anchor\nand positioner elements, along with its side and alignment.\n\nThe function takes a `data` object parameter with the following properties:\n- `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.\n- `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.\n- `data.side`: which side of the anchor element the positioner is aligned against.\n- `data.align`: how the positioner is aligned relative to the specified side.\n\nDefaults to `2` for root context menus when `side` is not specified and `align` is not\n`'center'`. Otherwise, it defaults to `0`.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "number | OffsetFunction | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "number | OffsetFunction | undefined"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Event handler called when the menu is opened or closed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean, eventDetails: ContextMenuRootChangeEventDetails) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean, eventDetails: ContextMenuRootChangeEventDetails) => void"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Whether the menu is initially open.\n\nTo render a controlled menu, use the `open` prop instead.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "loopFocus": {
+          "name": "loopFocus",
+          "description": "Whether to loop keyboard focus back to the first item\nwhen the end of the list is reached while using the arrow keys.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "highlightItemOnHover": {
+          "name": "highlightItemOnHover",
+          "description": "Whether moving the pointer over items should highlight them.\nDisabling this prop allows CSS `:hover` to be differentiated from the `:focus` (`data-highlighted`) state.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "onOpenChangeComplete": {
+          "name": "onOpenChangeComplete",
+          "description": "Event handler called after any animations complete when the menu is opened or closed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "onItemHighlighted": {
+          "name": "onItemHighlighted",
+          "description": "Callback fired when an item is highlighted or unhighlighted.\nReceives the highlighted item element (or `undefined` if no item is highlighted) and details\ncontaining the reason for the change, the event, and the item's text label.\nThe `reason` can be:\n- `'keyboard'`: the highlight changed due to keyboard navigation.\n- `'pointer'`: the highlight changed due to pointer hovering. The event may be a `MouseEvent`\n  rather than a `PointerEvent`.\n- `'none'`: the highlight changed for another reason, such as automatic highlighting while\n  filtering, the item list changing, or the popup opening or closing.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(highlightedItem: HTMLElement | undefined, eventDetails: MenuRootHighlightEventDetails) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(highlightedItem: HTMLElement | undefined, eventDetails: MenuRootHighlightEventDetails) => void"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "Whether the menu is currently open.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "orientation": {
+          "name": "orientation",
+          "description": "The visual orientation of the menu.\nControls whether roving focus uses up/down or left/right arrow keys.",
+          "type": {
+            "required": false,
+            "raw": "\"horizontal\" | \"vertical\"",
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"horizontal\" | \"vertical\""
+            },
+            "defaultValue": {
+              "summary": "'vertical'"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the component should ignore user interaction.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "actionsRef": {
+          "name": "actionsRef",
+          "description": "A ref to imperative actions.\n- `unmount`: Ends the closing phase of the menu after an externally controlled closing animation finishes.\n  Call `preventUnmountOnClose()` in `onOpenChange` first, otherwise the menu completes closing on its own.\n  Whether it leaves the DOM is decided by `keepMounted` on the portal.\n- `close`: Closes the menu imperatively when called.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RefObject<MenuRootActions | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "RefObject<MenuRootActions | null>"
+            }
+          }
+        }
+      }
+    }
+  }
+}

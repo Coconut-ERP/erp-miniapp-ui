@@ -1,0 +1,655 @@
+{
+  "components": {
+    "charts-area-chart": {
+      "id": "charts-area-chart",
+      "name": "AreaChart",
+      "path": "./src/components/charts/area-chart.stories.tsx",
+      "import": "import { AreaChart } from 'erp-miniapp-ui/charts/area-chart';\nimport { ReferenceLine } from 'recharts';",
+      "stories": {
+        "charts-area-chart--default": {
+          "id": "charts-area-chart--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <AreaChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    className=\"max-w-lg\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <AreaChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"month\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryFormatter",
+              "text": "\n    categoryFormatter={(value) => value.slice(0, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "categoryFormatter",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Show how one or more series change over time, with overlapping translucent areas.",
+          "summary": "the default overlapping area chart with natural curves"
+        },
+        "charts-area-chart--linear": {
+          "id": "charts-area-chart--linear",
+          "name": "Linear",
+          "snippet": "const Linear = () => (\n  <AreaChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    className=\"max-w-lg\"\n    curve=\"linear\"\n  />\n);",
+          "template": [
+            "const Linear = () => (\n  <AreaChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"month\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryFormatter",
+              "text": "\n    categoryFormatter={(value) => value.slice(0, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "curve",
+              "text": "\n    curve=\"linear\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "categoryFormatter",
+                "className",
+                "curve"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Use straight segments when points are discrete measurements and smoothing would suggest values in between.",
+          "summary": "straight lines between points"
+        },
+        "charts-area-chart--step": {
+          "id": "charts-area-chart--step",
+          "name": "Step",
+          "snippet": "const Step = () => (\n  <AreaChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    className=\"max-w-lg\"\n    curve=\"step\"\n  />\n);",
+          "template": [
+            "const Step = () => (\n  <AreaChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"month\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryFormatter",
+              "text": "\n    categoryFormatter={(value) => value.slice(0, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "curve",
+              "text": "\n    curve=\"step\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "categoryFormatter",
+                "className",
+                "curve"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Use steps when the value holds until the next point, such as a price or plan tier.",
+          "summary": "step lines for values that hold until the next change"
+        },
+        "charts-area-chart--stacked": {
+          "id": "charts-area-chart--stacked",
+          "name": "Stacked",
+          "snippet": "const Stacked = () => (\n  <AreaChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    className=\"max-w-lg\"\n    stackMode=\"normal\"\n  />\n);",
+          "template": [
+            "const Stacked = () => (\n  <AreaChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"month\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryFormatter",
+              "text": "\n    categoryFormatter={(value) => value.slice(0, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stackMode",
+              "text": "\n    stackMode=\"normal\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "categoryFormatter",
+                "className",
+                "stackMode"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Stack the series to show how parts add up to a total.",
+          "summary": "series stacked on top of each other to show a total"
+        },
+        "charts-area-chart--percent": {
+          "id": "charts-area-chart--percent",
+          "name": "Percent",
+          "snippet": "const Percent = () => (\n  <AreaChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    className=\"max-w-lg\"\n    stackMode=\"percent\"\n    showYAxis\n  />\n);",
+          "template": [
+            "const Percent = () => (\n  <AreaChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"month\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryFormatter",
+              "text": "\n    categoryFormatter={(value) => value.slice(0, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stackMode",
+              "text": "\n    stackMode=\"percent\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showYAxis",
+              "text": "\n    showYAxis",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "categoryFormatter",
+                "className",
+                "stackMode",
+                "showYAxis"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Stack the series to fill 100% to compare their shares, not their amounts; the value axis shows percents.",
+          "summary": "stacked to 100% to compare each series' share"
+        },
+        "charts-area-chart--gradient": {
+          "id": "charts-area-chart--gradient",
+          "name": "Gradient",
+          "snippet": "const Gradient = () => (\n  <AreaChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    className=\"max-w-lg\"\n    gradient\n    stackMode=\"normal\"\n  />\n);",
+          "template": [
+            "const Gradient = () => (\n  <AreaChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"month\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryFormatter",
+              "text": "\n    categoryFormatter={(value) => value.slice(0, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "gradient",
+              "text": "\n    gradient",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stackMode",
+              "text": "\n    stackMode=\"normal\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "categoryFormatter",
+                "className",
+                "gradient",
+                "stackMode"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Fade the fill from top to bottom for a lighter look, often on dashboards with one or two series.",
+          "summary": "areas with a vertical gradient fill"
+        },
+        "charts-area-chart--legend": {
+          "id": "charts-area-chart--legend",
+          "name": "Legend",
+          "snippet": "const Legend = () => (\n  <AreaChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    className=\"max-w-lg\"\n    showLegend\n    stackMode=\"normal\"\n  />\n);",
+          "template": [
+            "const Legend = () => (\n  <AreaChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"month\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryFormatter",
+              "text": "\n    categoryFormatter={(value) => value.slice(0, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showLegend",
+              "text": "\n    showLegend",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stackMode",
+              "text": "\n    stackMode=\"normal\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "categoryFormatter",
+                "className",
+                "showLegend",
+                "stackMode"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Name the series below the chart when the colors alone do not say which is which.",
+          "summary": "a legend that names each series"
+        },
+        "charts-area-chart--label-only-config-key": {
+          "id": "charts-area-chart--label-only-config-key",
+          "name": "Label-only Config Key",
+          "snippet": "const LabelOnlyConfigKey = () => (\n  <AreaChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{\n      visitors: { label: \"Visitors\" },\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    className=\"max-w-lg\"\n    showLegend\n  />\n);",
+          "template": [
+            "const LabelOnlyConfigKey = () => (\n  <AreaChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{\n      visitors: { label: \"Visitors\" },\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"month\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryFormatter",
+              "text": "\n    categoryFormatter={(value) => value.slice(0, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showLegend",
+              "text": "\n    showLegend",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "categoryFormatter",
+                "className",
+                "showLegend"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A `config` key without `color` or `theme` only names things (shadcn's `visitors: { label }`); it is not drawn\nas a series, and gets no legend or tooltip row.",
+          "summary": "label-only config keys are not series"
+        },
+        "charts-area-chart--y-axis-value-formatter": {
+          "id": "charts-area-chart--y-axis-value-formatter",
+          "name": "Y Axis + valueFormatter",
+          "snippet": "const YAxisValueFormatter = () => (\n  <AreaChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    className=\"max-w-lg\"\n    showYAxis\n    valueFormatter={(value) => `$${value}`}\n  />\n);",
+          "template": [
+            "const YAxisValueFormatter = () => (\n  <AreaChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"month\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryFormatter",
+              "text": "\n    categoryFormatter={(value) => value.slice(0, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showYAxis",
+              "text": "\n    showYAxis",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "valueFormatter",
+              "text": "\n    valueFormatter={(value) => `$${value}`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "categoryFormatter",
+                "className",
+                "showYAxis",
+                "valueFormatter"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Show the value axis when readers need the scale; `valueFormatter` formats its ticks and the tooltip values.",
+          "summary": "a y-axis with formatted values, such as currency"
+        },
+        "charts-area-chart--children": {
+          "id": "charts-area-chart--children",
+          "name": "Children escape hatch",
+          "snippet": "const Children = () => (\n  <AreaChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    className=\"max-w-lg\"\n  >\n    <ReferenceLine\n      y={200}\n      stroke=\"var(--muted-foreground)\"\n      strokeDasharray=\"4 4\"\n      label=\"Target\"\n    />\n  </AreaChart>\n);",
+          "template": [
+            "const Children = () => (\n  <AreaChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "config",
+              "text": "\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n      mobile: { label: \"Mobile\", color: \"var(--chart-2)\" },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryKey",
+              "text": "\n    categoryKey=\"month\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "categoryFormatter",
+              "text": "\n    categoryFormatter={(value) => value.slice(0, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"max-w-lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "config",
+                "categoryKey",
+                "categoryFormatter",
+                "className",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <ReferenceLine\n      y={200}\n      stroke=\"var(--muted-foreground)\"\n      strokeDasharray=\"4 4\"\n      label=\"Target\"\n    />",
+              "space": "\n    "
+            },
+            "\n  </AreaChart>\n);"
+          ],
+          "description": "Pass Recharts elements as `children` for what the props do not cover, such as a target line.",
+          "summary": "children escape hatch: a ReferenceLine marks a target"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

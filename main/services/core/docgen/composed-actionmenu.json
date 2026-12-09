@@ -1,0 +1,277 @@
+{
+  "components": {
+    "composed-actionmenu": {
+      "id": "composed-actionmenu",
+      "path": "./src/components/composed/action-menu.stories.tsx",
+      "name": "ActionMenu",
+      "description": "ActionMenu renders a DropdownMenu from an `items` list. Every menu entry type is one object:\nactions (`item`, the default, with `icon`, `shortcut`, `destructive` and `onSelect`), `checkbox`,\n`radio-group`, `separator`, `label`, `group` and `submenu`. The same `items` work in\n[ContextActionMenu](?path=/docs/composed-contextactionmenu--docs) and\n[MenubarView](?path=/docs/composed-menubarview--docs).\nUse when the actions come from data or follow the usual layout; for custom layouts use\n[DropdownMenu](?path=/docs/ui-dropdown-menu--docs).",
+      "summary": "a dropdown menu of actions built from an items list",
+      "jsDocTags": {
+        "summary": [
+          "a dropdown menu of actions built from an items list"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "ActionMenu",
+        "exportName": "ActionMenu",
+        "filePath": "src/components/composed/action-menu.tsx",
+        "props": {
+          "trigger": {
+            "name": "trigger",
+            "required": true,
+            "type": {
+              "name": "ReactElement<unknown, string | JSXElementConstructor<any>>"
+            },
+            "description": "Element that opens the menu, such as a `Button`; it becomes the trigger.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActionMenuProps",
+              "fileName": "src/components/composed/action-menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/action-menu.tsx"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "readonly MenuEntry[]",
+              "element": {
+                "name": "MenuEntry"
+              }
+            },
+            "description": "Entries of the menu, rendered in this order.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActionMenuProps",
+              "fileName": "src/components/composed/action-menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/action-menu.tsx"
+              }
+            ]
+          },
+          "align": {
+            "name": "align",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"center\" | \"end\" | \"start\"",
+              "value": [
+                {
+                  "value": "\"center\""
+                },
+                {
+                  "value": "\"end\""
+                },
+                {
+                  "value": "\"start\""
+                }
+              ]
+            },
+            "description": "Alignment of the menu to the trigger.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActionMenuProps",
+              "fileName": "src/components/composed/action-menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/action-menu.tsx"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the menu is open. Use when controlled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActionMenuProps",
+              "fileName": "src/components/composed/action-menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/action-menu.tsx"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the menu is open on first render. Use when uncontrolled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActionMenuProps",
+              "fileName": "src/components/composed/action-menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/action-menu.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Called when the menu opens or closes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActionMenuProps",
+              "fileName": "src/components/composed/action-menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/action-menu.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Classes for the menu popup.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActionMenuProps",
+              "fileName": "src/components/composed/action-menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/action-menu.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "trigger": {
+          "name": "trigger",
+          "description": "Element that opens the menu, such as a `Button`; it becomes the trigger.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactElement<unknown, string | JSXElementConstructor<any>>"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactElement<unknown, string | JSXElementConstructor<any>>"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "Entries of the menu, rendered in this order.",
+          "type": {
+            "required": true,
+            "raw": "readonly MenuEntry[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "MenuEntry"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly MenuEntry[]"
+            }
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "Alignment of the menu to the trigger.",
+          "type": {
+            "required": false,
+            "raw": "\"center\" | \"end\" | \"start\"",
+            "name": "enum",
+            "value": [
+              "center",
+              "end",
+              "start"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"center\" | \"end\" | \"start\""
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "Whether the menu is open. Use when controlled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Whether the menu is open on first render. Use when uncontrolled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Called when the menu opens or closes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Classes for the menu popup.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

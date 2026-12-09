@@ -1,0 +1,38 @@
+{
+  "components": {
+    "ui-kbd": {
+      "id": "ui-kbd",
+      "path": "./src/components/ui/kbd.stories.tsx",
+      "name": "Kbd",
+      "description": "Kbd shows a keyboard key or shortcut in text, menus and tooltips. Group a key combination\nwith `KbdGroup`. It is display-only: it does not register the shortcut.\n\nProps: every native `<kbd>` attribute (plus `className`, merged with the default classes); there are no custom props.",
+      "summary": "displays a keyboard key or shortcut",
+      "jsDocTags": {
+        "summary": [
+          "displays a keyboard key or shortcut"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Kbd",
+        "exportName": "Kbd",
+        "filePath": "src/components/ui/kbd.tsx",
+        "props": {}
+      },
+      "subcomponents": {
+        "KbdGroup": {
+          "name": "KbdGroup",
+          "path": "./src/components/ui/kbd.tsx",
+          "import": "import { KbdGroup } from 'erp-miniapp-ui/kbd';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "KbdGroup",
+            "exportName": "KbdGroup",
+            "filePath": "src/components/ui/kbd.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        }
+      },
+      "argTypes": {}
+    }
+  }
+}

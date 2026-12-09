@@ -1,0 +1,390 @@
+{
+  "components": {
+    "composed-togglegroupview": {
+      "id": "composed-togglegroupview",
+      "path": "./src/components/composed/toggle-group-view.stories.tsx",
+      "name": "ToggleGroupView",
+      "description": "ToggleGroupView renders a Toggle Group from an `items` list, so each button is declared once.\nOne value is pressed at a time (`null` when released); with `multiple` the value is a list.\nUse when the options come from data; for custom layouts use [ToggleGroup](?path=/docs/ui-toggle-group--docs).",
+      "summary": "a toggle group built from an items list, single or multiple choice",
+      "jsDocTags": {
+        "summary": [
+          "a toggle group built from an items list, single or multiple choice"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "ToggleGroupView",
+        "exportName": "ToggleGroupView",
+        "filePath": "src/components/composed/toggle-group-view.tsx",
+        "props": {
+          "multiple": {
+            "name": "multiple",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Allows several values at once; `value` is then a list.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposedSelectionProps",
+              "fileName": "src/components/composed/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/shared.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string | readonly string[] | null | undefined"
+            },
+            "description": "Selected value, `null` for none. Use when controlled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposedSelectionProps",
+              "fileName": "src/components/composed/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/shared.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string | readonly string[] | null | undefined"
+            },
+            "description": "Value selected on first render. Use when uncontrolled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposedSelectionProps",
+              "fileName": "src/components/composed/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/shared.tsx"
+              }
+            ]
+          },
+          "onValueChange": {
+            "name": "onValueChange",
+            "required": false,
+            "type": {
+              "name": "((value: string | null) => void) | ((value: string[]) => void) | undefined"
+            },
+            "description": "Called with the new value, `null` when the user clears it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposedSelectionProps",
+              "fileName": "src/components/composed/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/shared.tsx"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "readonly ToggleGroupViewItem<string>[]",
+              "element": {
+                "name": "ToggleGroupViewItem<string>"
+              }
+            },
+            "description": "Buttons, rendered in this order.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToggleGroupViewProps",
+              "fileName": "src/components/composed/toggle-group-view.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/toggle-group-view.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "\"outline\" | \"default\" | null | undefined"
+            },
+            "description": "Look of every button: plain (`default`) or bordered (`outline`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToggleGroupViewProps",
+              "fileName": "src/components/composed/toggle-group-view.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/toggle-group-view.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "\"default\" | \"sm\" | \"lg\" | null | undefined"
+            },
+            "description": "Size of every button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToggleGroupViewProps",
+              "fileName": "src/components/composed/toggle-group-view.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/toggle-group-view.tsx"
+              }
+            ]
+          },
+          "hideLabel": {
+            "name": "hideLabel",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Shows only the icons; each text `label` becomes the button's `aria-label` (a non-text label stays visible).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToggleGroupViewProps",
+              "fileName": "src/components/composed/toggle-group-view.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/toggle-group-view.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Blocks pressing every button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToggleGroupViewProps",
+              "fileName": "src/components/composed/toggle-group-view.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/toggle-group-view.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name of the group, such as \"Text alignment\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToggleGroupViewProps",
+              "fileName": "src/components/composed/toggle-group-view.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/toggle-group-view.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Classes for the root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToggleGroupViewProps",
+              "fileName": "src/components/composed/toggle-group-view.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/toggle-group-view.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "multiple": {
+          "name": "multiple",
+          "description": "Allows several values at once; `value` is then a list.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Selected value, `null` for none. Use when controlled.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | readonly string[] | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | readonly string[] | null | undefined"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "Value selected on first render. Use when uncontrolled.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | readonly string[] | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | readonly string[] | null | undefined"
+            }
+          }
+        },
+        "onValueChange": {
+          "name": "onValueChange",
+          "description": "Called with the new value, `null` when the user clears it.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "((value: string | null) => void) | ((value: string[]) => void) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "((value: string | null) => void) | ((value: string[]) => void) | undefined"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "Buttons, rendered in this order.",
+          "type": {
+            "required": true,
+            "raw": "readonly ToggleGroupViewItem<string>[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ToggleGroupViewItem<string>"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly ToggleGroupViewItem<string>[]"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Look of every button: plain (`default`) or bordered (`outline`).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"outline\" | \"default\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"outline\" | \"default\" | null | undefined"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of every button.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"default\" | \"sm\" | \"lg\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"sm\" | \"lg\" | null | undefined"
+            }
+          }
+        },
+        "hideLabel": {
+          "name": "hideLabel",
+          "description": "Shows only the icons; each text `label` becomes the button's `aria-label` (a non-text label stays visible).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Blocks pressing every button.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible name of the group, such as \"Text alignment\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Classes for the root element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

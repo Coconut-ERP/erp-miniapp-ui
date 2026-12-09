@@ -1,0 +1,174 @@
+{
+  "components": {
+    "composed-contextactionmenu": {
+      "id": "composed-contextactionmenu",
+      "name": "ContextActionMenu",
+      "path": "./src/components/composed/context-action-menu.stories.tsx",
+      "import": "import { ContextActionMenu } from 'erp-miniapp-ui/composed/context-action-menu';\nimport { CopyIcon, PencilIcon, TrashIcon } from 'lucide-react';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "composed-contextactionmenu--default": {
+          "id": "composed-contextactionmenu--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <ContextActionMenu\n    className=\"flex h-36 w-72 items-center justify-center rounded-lg border border-dashed text-sm\"\n    items={[\n      { label: \"Rename\", icon: <PencilIcon />, shortcut: \"F2\", onSelect: fn() },\n      { label: \"Duplicate\", icon: <CopyIcon />, shortcut: \"⌘D\" },\n    ]}\n  >\n    Right-click report.pdf\n  </ContextActionMenu>\n);",
+          "template": [
+            "const Default = () => (\n  <ContextActionMenu",
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"flex h-36 w-72 items-center justify-center rounded-lg border border-dashed text-sm\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { label: \"Rename\", icon: <PencilIcon />, shortcut: \"F2\", onSelect: fn() },\n      { label: \"Duplicate\", icon: <CopyIcon />, shortcut: \"⌘D\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "items",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Right-click report.pdf",
+              "space": "\n    "
+            },
+            "\n  </ContextActionMenu>\n);"
+          ],
+          "description": "Right-click the area to open the menu; picking an action calls its `onSelect` and closes the menu.",
+          "summary": "for right-click actions on a file or row"
+        },
+        "composed-contextactionmenu--checkbox-and-radio": {
+          "id": "composed-contextactionmenu--checkbox-and-radio",
+          "name": "Checkbox And Radio",
+          "snippet": "const CheckboxAndRadio = () => {\n  const [grid, setGrid] = useState(false)\n  const [zoom, setZoom] = useState(\"fit\")\n  return (\n    <ContextActionMenu\n      className=\"flex h-36 w-72 items-center justify-center rounded-lg border border-dashed text-sm\"\n      items={[\n        {\n          type: \"checkbox\",\n          label: \"Grid\",\n          checked: grid,\n          onCheckedChange: setGrid,\n        },\n        { type: \"separator\" },\n        { type: \"label\", label: \"Zoom\" },\n        {\n          type: \"radio-group\",\n          value: zoom,\n          onValueChange: setZoom,\n          items: [\n            { value: \"fit\", label: \"Fit to screen\" },\n            { value: \"100\", label: \"100%\" },\n          ],\n        },\n      ]}>Right-click the canvas</ContextActionMenu>\n  )\n};",
+          "template": [
+            "const CheckboxAndRadio = () => {\n  const [grid, setGrid] = useState(false)\n  const [zoom, setZoom] = useState(\"fit\")\n  return (\n    <ContextActionMenu",
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n      className=\"flex h-36 w-72 items-center justify-center rounded-lg border border-dashed text-sm\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      items={[\n        {\n          type: \"checkbox\",\n          label: \"Grid\",\n          checked: grid,\n          onCheckedChange: setGrid,\n        },\n        { type: \"separator\" },\n        { type: \"label\", label: \"Zoom\" },\n        {\n          type: \"radio-group\",\n          value: zoom,\n          onValueChange: setZoom,\n          items: [\n            { value: \"fit\", label: \"Fit to screen\" },\n            { value: \"100\", label: \"100%\" },\n          ],\n        },\n      ]}>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Right-click the canvas"
+            },
+            "</ContextActionMenu>\n  )\n};"
+          ],
+          "description": "`checkbox` entries toggle a setting and `radio-group` entries pick one option; the menu stays open\nand the parent holds the state.",
+          "summary": "for view options on a canvas"
+        },
+        "composed-contextactionmenu--submenu": {
+          "id": "composed-contextactionmenu--submenu",
+          "name": "Submenu",
+          "snippet": "const Submenu = () => (\n  <ContextActionMenu\n    className=\"flex h-36 w-72 items-center justify-center rounded-lg border border-dashed text-sm\"\n    items={[\n      { label: \"Copy\", icon: <CopyIcon /> },\n      {\n        type: \"submenu\",\n        label: \"Copy as\",\n        items: [{ label: \"PNG\", onSelect: fn() }, { label: \"SVG\" }],\n      },\n    ]}\n  >\n    Right-click the image\n  </ContextActionMenu>\n);",
+          "template": [
+            "const Submenu = () => (\n  <ContextActionMenu",
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"flex h-36 w-72 items-center justify-center rounded-lg border border-dashed text-sm\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { label: \"Copy\", icon: <CopyIcon /> },\n      {\n        type: \"submenu\",\n        label: \"Copy as\",\n        items: [{ label: \"PNG\", onSelect: fn() }, { label: \"SVG\" }],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "items",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Right-click the image",
+              "space": "\n    "
+            },
+            "\n  </ContextActionMenu>\n);"
+          ],
+          "description": "A `submenu` entry keeps secondary actions, such as export formats, out of the top level.",
+          "summary": "to tuck secondary actions into a nested menu"
+        },
+        "composed-contextactionmenu--destructive": {
+          "id": "composed-contextactionmenu--destructive",
+          "name": "Destructive",
+          "snippet": "const Destructive = () => (\n  <ContextActionMenu\n    className=\"flex h-36 w-72 items-center justify-center rounded-lg border border-dashed text-sm\"\n    items={[\n      { label: \"Edit\", icon: <PencilIcon /> },\n      { type: \"separator\" },\n      {\n        label: \"Delete\",\n        icon: <TrashIcon />,\n        destructive: true,\n        onSelect: fn(),\n      },\n    ]}\n  >\n    Right-click the message\n  </ContextActionMenu>\n);",
+          "template": [
+            "const Destructive = () => (\n  <ContextActionMenu",
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"flex h-36 w-72 items-center justify-center rounded-lg border border-dashed text-sm\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { label: \"Edit\", icon: <PencilIcon /> },\n      { type: \"separator\" },\n      {\n        label: \"Delete\",\n        icon: <TrashIcon />,\n        destructive: true,\n        onSelect: fn(),\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "items",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Right-click the message",
+              "space": "\n    "
+            },
+            "\n  </ContextActionMenu>\n);"
+          ],
+          "description": "Mark delete and other irreversible actions `destructive`, last and after a separator.",
+          "summary": "for a right-click delete action"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

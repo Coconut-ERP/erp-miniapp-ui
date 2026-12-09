@@ -1,0 +1,53 @@
+{
+  "components": {
+    "ui-aspect-ratio": {
+      "id": "ui-aspect-ratio",
+      "path": "./src/components/ui/aspect-ratio.stories.tsx",
+      "name": "AspectRatio",
+      "description": "AspectRatio keeps its content at a fixed width-to-height ratio (`ratio={16 / 9}`) as the width\nchanges, so images, videos and maps do not shift the layout while loading. Place the media\ninside with `size-full object-cover`.",
+      "summary": "keeps media at a fixed width-to-height ratio",
+      "jsDocTags": {
+        "summary": [
+          "keeps media at a fixed width-to-height ratio"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "AspectRatio",
+        "exportName": "AspectRatio",
+        "filePath": "src/components/ui/aspect-ratio.tsx",
+        "props": {
+          "ratio": {
+            "name": "ratio",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/ui/aspect-ratio.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "ratio": {
+          "name": "ratio",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

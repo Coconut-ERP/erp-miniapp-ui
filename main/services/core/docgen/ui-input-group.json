@@ -1,0 +1,402 @@
+{
+  "components": {
+    "ui-input-group": {
+      "id": "ui-input-group",
+      "path": "./src/components/ui/input-group.stories.tsx",
+      "name": "InputGroup",
+      "description": "Input Group puts icons, text, keyboard hints or buttons inside the border of a text field:\na search icon, a `https://` prefix, a copy button, a send button under a textarea. Use\n`InputGroupInput` or `InputGroupTextarea` as the control and `InputGroupAddon` (with `align`)\nfor the extras. Clicking an addon focuses the input. Label the control with `FieldLabel`\n(see [Field](?path=/docs/ui-field--docs)) or an `aria-label`. For a plain field use\n[Input](?path=/docs/ui-input--docs).\n\nProps: every native `<div>` attribute (plus `className`, merged with the default classes); there are no custom props.",
+      "summary": "a text field with icons, text or buttons inside its border",
+      "jsDocTags": {
+        "summary": [
+          "a text field with icons, text or buttons inside its border"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "InputGroup",
+        "exportName": "InputGroup",
+        "filePath": "src/components/ui/input-group.tsx",
+        "props": {}
+      },
+      "subcomponents": {
+        "InputGroupAddon": {
+          "name": "InputGroupAddon",
+          "path": "./src/components/ui/input-group.tsx",
+          "import": "import { InputGroupAddon } from 'erp-miniapp-ui/input-group';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "InputGroupAddon",
+            "exportName": "InputGroupAddon",
+            "filePath": "src/components/ui/input-group.tsx",
+            "props": {
+              "align": {
+                "name": "align",
+                "required": false,
+                "type": {
+                  "name": "\"inline-end\" | \"inline-start\" | \"block-start\" | \"block-end\" | null | undefined"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"inline-start\""
+                }
+              }
+            }
+          },
+          "argTypes": {
+            "align": {
+              "name": "align",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "\"inline-end\" | \"inline-start\" | \"block-start\" | \"block-end\" | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "\"inline-end\" | \"inline-start\" | \"block-start\" | \"block-end\" | null | undefined"
+                },
+                "defaultValue": {
+                  "summary": "\"inline-start\""
+                }
+              }
+            }
+          }
+        },
+        "InputGroupButton": {
+          "name": "InputGroupButton",
+          "path": "./src/components/ui/input-group.tsx",
+          "import": "import { InputGroupButton } from 'erp-miniapp-ui/input-group';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "InputGroupButton",
+            "exportName": "InputGroupButton",
+            "filePath": "src/components/ui/input-group.tsx",
+            "props": {
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: ButtonState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ButtonState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: ButtonState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "variant": {
+                "name": "variant",
+                "required": false,
+                "type": {
+                  "name": "\"outline\" | \"link\" | \"destructive\" | \"default\" | \"secondary\" | \"ghost\" | null | undefined"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"ghost\""
+                }
+              },
+              "nativeButton": {
+                "name": "nativeButton",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `false` if the rendered element is not a button (for example, `<div>`).",
+                "defaultValue": {
+                  "value": "true"
+                },
+                "parent": {
+                  "name": "NativeButtonProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "NativeButtonProps",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "focusableWhenDisabled": {
+                "name": "focusableWhenDisabled",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the button should be focusable when disabled.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "ButtonProps",
+                  "fileName": "node_modules/@base-ui/react/button/Button.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "ButtonProps",
+                    "fileName": "node_modules/@base-ui/react/button/Button.d.mts"
+                  }
+                ]
+              },
+              "size": {
+                "name": "size",
+                "required": false,
+                "type": {
+                  "name": "\"sm\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | null | undefined"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"xs\""
+                }
+              },
+              "type": {
+                "name": "type",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"button\" | \"submit\" | \"reset\"",
+                  "value": [
+                    {
+                      "value": "\"button\""
+                    },
+                    {
+                      "value": "\"submit\""
+                    },
+                    {
+                      "value": "\"reset\""
+                    }
+                  ]
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"button\""
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/input-group.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: ButtonState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: ButtonState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ButtonState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ButtonState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: ButtonState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: ButtonState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            },
+            "variant": {
+              "name": "variant",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "\"outline\" | \"link\" | \"destructive\" | \"default\" | \"secondary\" | \"ghost\" | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "\"outline\" | \"link\" | \"destructive\" | \"default\" | \"secondary\" | \"ghost\" | null | undefined"
+                },
+                "defaultValue": {
+                  "summary": "\"ghost\""
+                }
+              }
+            },
+            "nativeButton": {
+              "name": "nativeButton",
+              "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `false` if the rendered element is not a button (for example, `<div>`).",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "true"
+                }
+              }
+            },
+            "focusableWhenDisabled": {
+              "name": "focusableWhenDisabled",
+              "description": "Whether the button should be focusable when disabled.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "size": {
+              "name": "size",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "\"sm\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "\"sm\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | null | undefined"
+                },
+                "defaultValue": {
+                  "summary": "\"xs\""
+                }
+              }
+            },
+            "type": {
+              "name": "type",
+              "description": "",
+              "type": {
+                "required": false,
+                "raw": "\"button\" | \"submit\" | \"reset\"",
+                "name": "enum",
+                "value": [
+                  "button",
+                  "submit",
+                  "reset"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"button\" | \"submit\" | \"reset\""
+                },
+                "defaultValue": {
+                  "summary": "\"button\""
+                }
+              }
+            }
+          }
+        },
+        "InputGroupInput": {
+          "name": "InputGroupInput",
+          "path": "./src/components/ui/input-group.tsx",
+          "import": "import { InputGroupInput } from 'erp-miniapp-ui/input-group';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "InputGroupInput",
+            "exportName": "InputGroupInput",
+            "filePath": "src/components/ui/input-group.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "InputGroupText": {
+          "name": "InputGroupText",
+          "path": "./src/components/ui/input-group.tsx",
+          "import": "import { InputGroupText } from 'erp-miniapp-ui/input-group';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "InputGroupText",
+            "exportName": "InputGroupText",
+            "filePath": "src/components/ui/input-group.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "InputGroupTextarea": {
+          "name": "InputGroupTextarea",
+          "path": "./src/components/ui/input-group.tsx",
+          "import": "import { InputGroupTextarea } from 'erp-miniapp-ui/input-group';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "InputGroupTextarea",
+            "exportName": "InputGroupTextarea",
+            "filePath": "src/components/ui/input-group.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        }
+      },
+      "argTypes": {}
+    }
+  }
+}

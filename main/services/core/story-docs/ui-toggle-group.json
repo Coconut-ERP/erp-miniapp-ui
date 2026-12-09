@@ -1,0 +1,115 @@
+{
+  "components": {
+    "ui-toggle-group": {
+      "id": "ui-toggle-group",
+      "name": "ToggleGroup",
+      "path": "./src/components/ui/toggle-group.stories.tsx",
+      "import": "import {\n  AlignCenterIcon,\n  AlignLeftIcon,\n  AlignRightIcon,\n  BoldIcon,\n  ItalicIcon,\n  UnderlineIcon,\n} from 'lucide-react';\nimport { ToggleGroup, ToggleGroupItem } from 'erp-miniapp-ui/toggle-group';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "ui-toggle-group--default": {
+          "id": "ui-toggle-group--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ToggleGroup\n  aria-label=\"Text alignment\"\n  defaultValue={[\"left\"]}\n  onValueChange={fn()}\n>\n  <ToggleGroupItem value=\"left\" aria-label=\"Align left\">\n    <AlignLeftIcon />\n  </ToggleGroupItem>\n  <ToggleGroupItem value=\"center\" aria-label=\"Align center\">\n    <AlignCenterIcon />\n  </ToggleGroupItem>\n  <ToggleGroupItem value=\"right\" aria-label=\"Align right\">\n    <AlignRightIcon />\n  </ToggleGroupItem>\n</ToggleGroup>;",
+          "template": [
+            "const Default = () => <ToggleGroup",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n  aria-label=\"Text alignment\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n  defaultValue={[\"left\"]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onValueChange",
+              "text": "\n  onValueChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "defaultValue",
+                "onValueChange",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <ToggleGroupItem value=\"left\" aria-label=\"Align left\">\n    <AlignLeftIcon />\n  </ToggleGroupItem>\n  <ToggleGroupItem value=\"center\" aria-label=\"Align center\">\n    <AlignCenterIcon />\n  </ToggleGroupItem>\n  <ToggleGroupItem value=\"right\" aria-label=\"Align right\">\n    <AlignRightIcon />\n  </ToggleGroupItem>\n</ToggleGroup>;"
+          ],
+          "description": "A single choice, such as text alignment: pressing one item releases the others.",
+          "summary": "for a single choice in a toolbar, such as text alignment"
+        },
+        "ui-toggle-group--multiple": {
+          "id": "ui-toggle-group--multiple",
+          "name": "Multiple",
+          "snippet": "const Multiple = () => (\n  <ToggleGroup aria-label=\"Text formatting\" multiple variant=\"outline\">\n    <ToggleGroupItem value=\"bold\" aria-label=\"Bold\">\n      <BoldIcon />\n    </ToggleGroupItem>\n    <ToggleGroupItem value=\"italic\" aria-label=\"Italic\">\n      <ItalicIcon />\n    </ToggleGroupItem>\n    <ToggleGroupItem value=\"underline\" aria-label=\"Underline\">\n      <UnderlineIcon />\n    </ToggleGroupItem>\n  </ToggleGroup>\n);",
+          "template": [
+            "const Multiple = () => (\n  <ToggleGroup aria-label=\"Text formatting\" multiple variant=\"outline\">\n    <ToggleGroupItem value=\"bold\" aria-label=\"Bold\">\n      <BoldIcon />\n    </ToggleGroupItem>\n    <ToggleGroupItem value=\"italic\" aria-label=\"Italic\">\n      <ItalicIcon />\n    </ToggleGroupItem>\n    <ToggleGroupItem value=\"underline\" aria-label=\"Underline\">\n      <UnderlineIcon />\n    </ToggleGroupItem>\n  </ToggleGroup>\n);"
+          ],
+          "description": "`multiple` lets several items be pressed together, such as text formatting.",
+          "summary": "when several options can be on together, such as text formatting"
+        },
+        "ui-toggle-group--outline": {
+          "id": "ui-toggle-group--outline",
+          "name": "Outline",
+          "snippet": "const Outline = () => (\n  <ToggleGroup\n    aria-label=\"Time range\"\n    variant=\"outline\"\n    defaultValue={[\"week\"]}\n  >\n    <ToggleGroupItem value=\"day\">Day</ToggleGroupItem>\n    <ToggleGroupItem value=\"week\">Week</ToggleGroupItem>\n    <ToggleGroupItem value=\"month\">Month</ToggleGroupItem>\n  </ToggleGroup>\n);",
+          "template": [
+            "const Outline = () => (\n  <ToggleGroup\n    aria-label=\"Time range\"\n    variant=\"outline\"\n    defaultValue={[\"week\"]}\n  >\n    <ToggleGroupItem value=\"day\">Day</ToggleGroupItem>\n    <ToggleGroupItem value=\"week\">Week</ToggleGroupItem>\n    <ToggleGroupItem value=\"month\">Month</ToggleGroupItem>\n  </ToggleGroup>\n);"
+          ],
+          "description": "`variant=\"outline\"` borders every item so the group reads as a control outside a toolbar.",
+          "summary": "for a toggle group outside a toolbar"
+        },
+        "ui-toggle-group--joined": {
+          "id": "ui-toggle-group--joined",
+          "name": "Joined",
+          "snippet": "const Joined = () => (\n  <ToggleGroup\n    aria-label=\"View\"\n    variant=\"outline\"\n    spacing={0}\n    defaultValue={[\"list\"]}\n  >\n    <ToggleGroupItem value=\"list\">List</ToggleGroupItem>\n    <ToggleGroupItem value=\"board\">Board</ToggleGroupItem>\n    <ToggleGroupItem value=\"calendar\">Calendar</ToggleGroupItem>\n  </ToggleGroup>\n);",
+          "template": [
+            "const Joined = () => (\n  <ToggleGroup\n    aria-label=\"View\"\n    variant=\"outline\"\n    spacing={0}\n    defaultValue={[\"list\"]}\n  >\n    <ToggleGroupItem value=\"list\">List</ToggleGroupItem>\n    <ToggleGroupItem value=\"board\">Board</ToggleGroupItem>\n    <ToggleGroupItem value=\"calendar\">Calendar</ToggleGroupItem>\n  </ToggleGroup>\n);"
+          ],
+          "description": "`spacing={0}` joins the items into one segmented bar with shared borders.",
+          "summary": "when the options should read as one segmented control"
+        },
+        "ui-toggle-group--sizes": {
+          "id": "ui-toggle-group--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n  <div className=\"flex flex-col items-start gap-3\">\n    <ToggleGroup\n      aria-label=\"Formatting, small\"\n      size=\"sm\"\n      variant=\"outline\"\n      multiple\n    >\n      <ToggleGroupItem value=\"bold\" aria-label=\"Bold\">\n        <BoldIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"italic\" aria-label=\"Italic\">\n        <ItalicIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n    <ToggleGroup\n      aria-label=\"Formatting, default\"\n      size=\"default\"\n      variant=\"outline\"\n      multiple\n    >\n      <ToggleGroupItem value=\"bold\" aria-label=\"Bold\">\n        <BoldIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"italic\" aria-label=\"Italic\">\n        <ItalicIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n    <ToggleGroup\n      aria-label=\"Formatting, large\"\n      size=\"lg\"\n      variant=\"outline\"\n      multiple\n    >\n      <ToggleGroupItem value=\"bold\" aria-label=\"Bold\">\n        <BoldIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"italic\" aria-label=\"Italic\">\n        <ItalicIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n  </div>\n);",
+          "template": [
+            "const Sizes = () => (\n  <div className=\"flex flex-col items-start gap-3\">\n    <ToggleGroup\n      aria-label=\"Formatting, small\"\n      size=\"sm\"\n      variant=\"outline\"\n      multiple\n    >\n      <ToggleGroupItem value=\"bold\" aria-label=\"Bold\">\n        <BoldIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"italic\" aria-label=\"Italic\">\n        <ItalicIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n    <ToggleGroup\n      aria-label=\"Formatting, default\"\n      size=\"default\"\n      variant=\"outline\"\n      multiple\n    >\n      <ToggleGroupItem value=\"bold\" aria-label=\"Bold\">\n        <BoldIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"italic\" aria-label=\"Italic\">\n        <ItalicIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n    <ToggleGroup\n      aria-label=\"Formatting, large\"\n      size=\"lg\"\n      variant=\"outline\"\n      multiple\n    >\n      <ToggleGroupItem value=\"bold\" aria-label=\"Bold\">\n        <BoldIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"italic\" aria-label=\"Italic\">\n        <ItalicIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n  </div>\n);"
+          ],
+          "description": "Set `size` on the group, not on each item: `sm` for dense toolbars, `lg` for touch layouts.",
+          "summary": "to match the density: sm in toolbars, lg for touch"
+        },
+        "ui-toggle-group--vertical": {
+          "id": "ui-toggle-group--vertical",
+          "name": "Vertical",
+          "snippet": "const Vertical = () => (\n  <ToggleGroup\n    aria-label=\"Text alignment\"\n    orientation=\"vertical\"\n    variant=\"outline\"\n    defaultValue={[\"left\"]}\n  >\n    <ToggleGroupItem value=\"left\" aria-label=\"Align left\">\n      <AlignLeftIcon />\n    </ToggleGroupItem>\n    <ToggleGroupItem value=\"center\" aria-label=\"Align center\">\n      <AlignCenterIcon />\n    </ToggleGroupItem>\n    <ToggleGroupItem value=\"right\" aria-label=\"Align right\">\n      <AlignRightIcon />\n    </ToggleGroupItem>\n  </ToggleGroup>\n);",
+          "template": [
+            "const Vertical = () => (\n  <ToggleGroup\n    aria-label=\"Text alignment\"\n    orientation=\"vertical\"\n    variant=\"outline\"\n    defaultValue={[\"left\"]}\n  >\n    <ToggleGroupItem value=\"left\" aria-label=\"Align left\">\n      <AlignLeftIcon />\n    </ToggleGroupItem>\n    <ToggleGroupItem value=\"center\" aria-label=\"Align center\">\n      <AlignCenterIcon />\n    </ToggleGroupItem>\n    <ToggleGroupItem value=\"right\" aria-label=\"Align right\">\n      <AlignRightIcon />\n    </ToggleGroupItem>\n  </ToggleGroup>\n);"
+          ],
+          "description": "`orientation=\"vertical\"` stacks the items, for a side toolbar.",
+          "summary": "for a side toolbar"
+        },
+        "ui-toggle-group--disabled": {
+          "id": "ui-toggle-group--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <ToggleGroup aria-label=\"Text formatting\" multiple disabled>\n    <ToggleGroupItem value=\"bold\" aria-label=\"Bold\">\n      <BoldIcon />\n    </ToggleGroupItem>\n    <ToggleGroupItem value=\"italic\" aria-label=\"Italic\">\n      <ItalicIcon />\n    </ToggleGroupItem>\n  </ToggleGroup>\n);",
+          "template": [
+            "const Disabled = () => (\n  <ToggleGroup aria-label=\"Text formatting\" multiple disabled>\n    <ToggleGroupItem value=\"bold\" aria-label=\"Bold\">\n      <BoldIcon />\n    </ToggleGroupItem>\n    <ToggleGroupItem value=\"italic\" aria-label=\"Italic\">\n      <ItalicIcon />\n    </ToggleGroupItem>\n  </ToggleGroup>\n);"
+          ],
+          "description": "`disabled` on the group disables every item, for example while the editor is read-only.",
+          "summary": "when the content cannot be changed, such as a read-only editor"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,82 @@
+{
+  "components": {
+    "ui-command": {
+      "id": "ui-command",
+      "name": "Command",
+      "path": "./src/components/ui/command.stories.tsx",
+      "import": "import { Button } from 'erp-miniapp-ui/button';\nimport { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut } from 'erp-miniapp-ui/command';\nimport { Kbd, KbdGroup } from 'erp-miniapp-ui/kbd';\nimport { CalendarIcon, SettingsIcon, SmileIcon, UserIcon } from 'lucide-react';",
+      "stories": {
+        "ui-command--default": {
+          "id": "ui-command--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Command\n  label=\"Command menu\"\n  className=\"w-80 rounded-lg border\"\n>\n  <CommandInput placeholder=\"Type a command or search...\" />\n  <CommandList>\n    <CommandEmpty>No results found.</CommandEmpty>\n    <CommandGroup heading=\"Suggestions\">\n      <CommandItem>\n        <CalendarIcon />\n        Calendar\n      </CommandItem>\n      <CommandItem>\n        <SmileIcon />\n        Search emoji\n      </CommandItem>\n    </CommandGroup>\n    <CommandSeparator />\n    <CommandGroup heading=\"Settings\">\n      <CommandItem>\n        <UserIcon />\n        Profile\n        <CommandShortcut>⌘P</CommandShortcut>\n      </CommandItem>\n      <CommandItem>\n        <SettingsIcon />\n        Settings\n        <CommandShortcut>⌘S</CommandShortcut>\n      </CommandItem>\n    </CommandGroup>\n  </CommandList>\n</Command>;",
+          "template": [
+            "const Default = () => <Command",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Command menu\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "label",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n  className=\"w-80 rounded-lg border\"\n>\n  <CommandInput placeholder=\"Type a command or search...\" />\n  <CommandList>\n    <CommandEmpty>No results found.</CommandEmpty>\n    <CommandGroup heading=\"Suggestions\">\n      <CommandItem>\n        <CalendarIcon />\n        Calendar\n      </CommandItem>\n      <CommandItem>\n        <SmileIcon />\n        Search emoji\n      </CommandItem>\n    </CommandGroup>\n    <CommandSeparator />\n    <CommandGroup heading=\"Settings\">\n      <CommandItem>\n        <UserIcon />\n        Profile\n        <CommandShortcut>⌘P</CommandShortcut>\n      </CommandItem>\n      <CommandItem>\n        <SettingsIcon />\n        Settings\n        <CommandShortcut>⌘S</CommandShortcut>\n      </CommandItem>\n    </CommandGroup>\n  </CommandList>\n</Command>;"
+          ],
+          "description": "An inline command menu, such as a search panel in a sidebar. Group related commands and show\ntheir keyboard shortcut with `CommandShortcut`.",
+          "summary": "for an inline searchable list of commands, such as in a side panel"
+        },
+        "ui-command--in-dialog": {
+          "id": "ui-command--in-dialog",
+          "name": "In Dialog",
+          "snippet": "const InDialog = function InDialogRender() {\n  const [open, setOpen] = useState(false)\n  return (\n    <>\n      <Button variant=\"outline\" onClick={() => setOpen(true)}>\n        Search\n        <KbdGroup>\n          <Kbd>⌘</Kbd>\n          <Kbd>K</Kbd>\n        </KbdGroup>\n      </Button>\n      <CommandDialog\n        open={open}\n        onOpenChange={setOpen}\n        title=\"Command palette\"\n        description=\"Search for a command to run\"\n      >\n        <Command>\n          <CommandInput placeholder=\"Type a command or search...\" />\n          <CommandList>\n            <CommandEmpty>No results found.</CommandEmpty>\n            <CommandGroup heading=\"Pages\">\n              <CommandItem onSelect={() => setOpen(false)}>\n                Dashboard\n              </CommandItem>\n              <CommandItem onSelect={() => setOpen(false)}>\n                Billing\n              </CommandItem>\n            </CommandGroup>\n          </CommandList>\n        </Command>\n      </CommandDialog>\n    </>\n  )\n};",
+          "template": [
+            "const InDialog = function InDialogRender() {\n  const [open, setOpen] = useState(false)\n  return (\n    <>\n      <Button variant=\"outline\" onClick={() => setOpen(true)}>\n        Search\n        <KbdGroup>\n          <Kbd>⌘</Kbd>\n          <Kbd>K</Kbd>\n        </KbdGroup>\n      </Button>\n      <CommandDialog\n        open={open}\n        onOpenChange={setOpen}\n        title=\"Command palette\"\n        description=\"Search for a command to run\"\n      >\n        <Command>\n          <CommandInput placeholder=\"Type a command or search...\" />\n          <CommandList>\n            <CommandEmpty>No results found.</CommandEmpty>\n            <CommandGroup heading=\"Pages\">\n              <CommandItem onSelect={() => setOpen(false)}>\n                Dashboard\n              </CommandItem>\n              <CommandItem onSelect={() => setOpen(false)}>\n                Billing\n              </CommandItem>\n            </CommandGroup>\n          </CommandList>\n        </Command>\n      </CommandDialog>\n    </>\n  )\n};"
+          ],
+          "description": "The app-wide ⌘K palette: a button (or the shortcut) opens `CommandDialog`, choosing an item\nruns it and closes the dialog. `title` and `description` name the dialog for screen readers.",
+          "summary": "for the app-wide ⌘K command palette"
+        },
+        "ui-command--checked-item": {
+          "id": "ui-command--checked-item",
+          "name": "Checked Item",
+          "snippet": "const CheckedItem = () => (\n  <Command label=\"Theme\" className=\"w-64 rounded-lg border\">\n    <CommandList>\n      <CommandGroup heading=\"Theme\">\n        <CommandItem>Light</CommandItem>\n        <CommandItem data-checked=\"true\">Dark</CommandItem>\n        <CommandItem>System</CommandItem>\n      </CommandGroup>\n    </CommandList>\n  </Command>\n);",
+          "template": [
+            "const CheckedItem = () => (\n  <Command label=\"Theme\" className=\"w-64 rounded-lg border\">\n    <CommandList>\n      <CommandGroup heading=\"Theme\">\n        <CommandItem>Light</CommandItem>\n        <CommandItem data-checked=\"true\">Dark</CommandItem>\n        <CommandItem>System</CommandItem>\n      </CommandGroup>\n    </CommandList>\n  </Command>\n);"
+          ],
+          "description": "Mark the current choice with `data-checked`, for example the active theme in a settings menu.",
+          "summary": "to mark the current choice, such as the active theme"
+        },
+        "ui-command--disabled-item": {
+          "id": "ui-command--disabled-item",
+          "name": "Disabled Item",
+          "snippet": "const DisabledItem = () => (\n  <Command label=\"Project actions\" className=\"w-64 rounded-lg border\">\n    <CommandInput placeholder=\"Search actions...\" />\n    <CommandList>\n      <CommandGroup heading=\"Project\">\n        <CommandItem>Rename</CommandItem>\n        <CommandItem disabled>Delete</CommandItem>\n      </CommandGroup>\n    </CommandList>\n  </Command>\n);",
+          "template": [
+            "const DisabledItem = () => (\n  <Command label=\"Project actions\" className=\"w-64 rounded-lg border\">\n    <CommandInput placeholder=\"Search actions...\" />\n    <CommandList>\n      <CommandGroup heading=\"Project\">\n        <CommandItem>Rename</CommandItem>\n        <CommandItem disabled>Delete</CommandItem>\n      </CommandGroup>\n    </CommandList>\n  </Command>\n);"
+          ],
+          "description": "A command that exists but cannot run now, such as Delete without permission. It is skipped by\nkeyboard navigation.",
+          "summary": "when a command exists but cannot run now, such as without permission"
+        },
+        "ui-command--empty": {
+          "id": "ui-command--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <Command label=\"Search files\" className=\"w-64 rounded-lg border\">\n    <CommandInput placeholder=\"Search files...\" />\n    <CommandList>\n      <CommandEmpty>No files found.</CommandEmpty>\n      <CommandGroup heading=\"Recent\">\n        <CommandItem>report.pdf</CommandItem>\n        <CommandItem>budget.xlsx</CommandItem>\n      </CommandGroup>\n    </CommandList>\n  </Command>\n);",
+          "template": [
+            "const Empty = () => (\n  <Command label=\"Search files\" className=\"w-64 rounded-lg border\">\n    <CommandInput placeholder=\"Search files...\" />\n    <CommandList>\n      <CommandEmpty>No files found.</CommandEmpty>\n      <CommandGroup heading=\"Recent\">\n        <CommandItem>report.pdf</CommandItem>\n        <CommandItem>budget.xlsx</CommandItem>\n      </CommandGroup>\n    </CommandList>\n  </Command>\n);"
+          ],
+          "description": "When nothing matches the search, `CommandEmpty` tells the user so instead of an empty box.",
+          "summary": "to tell users their search matched nothing"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

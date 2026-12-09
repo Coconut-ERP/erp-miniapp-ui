@@ -1,0 +1,489 @@
+{
+  "components": {
+    "ui-input-otp": {
+      "id": "ui-input-otp",
+      "path": "./src/components/ui/input-otp.stories.tsx",
+      "name": "InputOTP",
+      "description": "Input OTP enters a short one-time code (2FA, email verification) as a row of boxes. It is one\nreal `<input>` behind the slots, so paste and autofill (`autoComplete=\"one-time-code\"`) work.\nSet `maxLength` to the number of `InputOTPSlot`s and label it with `FieldLabel`\n(see [Field](?path=/docs/ui-field--docs)). For any other text use\n[Input](?path=/docs/ui-input--docs).",
+      "summary": "a row of boxes for entering a one-time code",
+      "jsDocTags": {
+        "summary": [
+          "a row of boxes for entering a one-time code"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "InputOTP",
+        "exportName": "InputOTP",
+        "filePath": "src/components/ui/input-otp.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OTPInputBaseProps",
+              "fileName": "node_modules/input-otp/dist/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/input-otp/dist/index.d.ts"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(newValue: string) => unknown"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OTPInputBaseProps",
+              "fileName": "node_modules/input-otp/dist/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/input-otp/dist/index.d.ts"
+              }
+            ]
+          },
+          "maxLength": {
+            "name": "maxLength",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OTPInputBaseProps",
+              "fileName": "node_modules/input-otp/dist/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/input-otp/dist/index.d.ts"
+              }
+            ]
+          },
+          "textAlign": {
+            "name": "textAlign",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"left\" | \"center\" | \"right\"",
+              "value": [
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"center\""
+                },
+                {
+                  "value": "\"right\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OTPInputBaseProps",
+              "fileName": "node_modules/input-otp/dist/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/input-otp/dist/index.d.ts"
+              }
+            ]
+          },
+          "onComplete": {
+            "name": "onComplete",
+            "required": false,
+            "type": {
+              "name": "(...args: any[]) => unknown"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OTPInputBaseProps",
+              "fileName": "node_modules/input-otp/dist/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/input-otp/dist/index.d.ts"
+              }
+            ]
+          },
+          "pushPasswordManagerStrategy": {
+            "name": "pushPasswordManagerStrategy",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"increase-width\" | \"none\"",
+              "value": [
+                {
+                  "value": "\"increase-width\""
+                },
+                {
+                  "value": "\"none\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OTPInputBaseProps",
+              "fileName": "node_modules/input-otp/dist/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/input-otp/dist/index.d.ts"
+              }
+            ]
+          },
+          "pasteTransformer": {
+            "name": "pasteTransformer",
+            "required": false,
+            "type": {
+              "name": "(pasted: string) => string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OTPInputBaseProps",
+              "fileName": "node_modules/input-otp/dist/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/input-otp/dist/index.d.ts"
+              }
+            ]
+          },
+          "containerClassName": {
+            "name": "containerClassName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OTPInputBaseProps",
+              "fileName": "node_modules/input-otp/dist/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/input-otp/dist/index.d.ts"
+              },
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/ui/input-otp.tsx"
+              }
+            ]
+          },
+          "noScriptCSSFallback": {
+            "name": "noScriptCSSFallback",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OTPInputBaseProps",
+              "fileName": "node_modules/input-otp/dist/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/input-otp/dist/index.d.ts"
+              }
+            ]
+          },
+          "nonce": {
+            "name": "nonce",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OTPInputBaseProps",
+              "fileName": "node_modules/input-otp/dist/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/input-otp/dist/index.d.ts"
+              }
+            ]
+          },
+          "render": {
+            "name": "render",
+            "required": false,
+            "type": {
+              "name": "InputOTPRenderFn | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OTPInputProps",
+              "fileName": "node_modules/input-otp/dist/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/input-otp/dist/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "InputOTPGroup": {
+          "name": "InputOTPGroup",
+          "path": "./src/components/ui/input-otp.tsx",
+          "import": "import { InputOTPGroup } from 'erp-miniapp-ui/input-otp';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "InputOTPGroup",
+            "exportName": "InputOTPGroup",
+            "filePath": "src/components/ui/input-otp.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "InputOTPSlot": {
+          "name": "InputOTPSlot",
+          "path": "./src/components/ui/input-otp.tsx",
+          "import": "import { InputOTPSlot } from 'erp-miniapp-ui/input-otp';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "InputOTPSlot",
+            "exportName": "InputOTPSlot",
+            "filePath": "src/components/ui/input-otp.tsx",
+            "props": {
+              "index": {
+                "name": "index",
+                "required": true,
+                "type": {
+                  "name": "number"
+                },
+                "description": "",
+                "defaultValue": null,
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/input-otp.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "index": {
+              "name": "index",
+              "description": "",
+              "type": {
+                "required": true,
+                "name": "number"
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                }
+              }
+            }
+          }
+        },
+        "InputOTPSeparator": {
+          "name": "InputOTPSeparator",
+          "path": "./src/components/ui/input-otp.tsx",
+          "import": "import { InputOTPSeparator } from 'erp-miniapp-ui/input-otp';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "InputOTPSeparator",
+            "exportName": "InputOTPSeparator",
+            "filePath": "src/components/ui/input-otp.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(newValue: string) => unknown"
+          },
+          "table": {
+            "type": {
+              "summary": "(newValue: string) => unknown"
+            }
+          }
+        },
+        "maxLength": {
+          "name": "maxLength",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "textAlign": {
+          "name": "textAlign",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"left\" | \"center\" | \"right\"",
+            "name": "enum",
+            "value": [
+              "left",
+              "center",
+              "right"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"left\" | \"center\" | \"right\""
+            }
+          }
+        },
+        "onComplete": {
+          "name": "onComplete",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(...args: any[]) => unknown"
+          },
+          "table": {
+            "type": {
+              "summary": "(...args: any[]) => unknown"
+            }
+          }
+        },
+        "pushPasswordManagerStrategy": {
+          "name": "pushPasswordManagerStrategy",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"increase-width\" | \"none\"",
+            "name": "enum",
+            "value": [
+              "increase-width",
+              "none"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"increase-width\" | \"none\""
+            }
+          }
+        },
+        "pasteTransformer": {
+          "name": "pasteTransformer",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(pasted: string) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(pasted: string) => string"
+            }
+          }
+        },
+        "containerClassName": {
+          "name": "containerClassName",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "noScriptCSSFallback": {
+          "name": "noScriptCSSFallback",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "nonce": {
+          "name": "nonce",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "render": {
+          "name": "render",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "InputOTPRenderFn | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "InputOTPRenderFn | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

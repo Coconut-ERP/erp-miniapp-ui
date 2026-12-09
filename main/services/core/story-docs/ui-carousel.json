@@ -1,0 +1,131 @@
+{
+  "components": {
+    "ui-carousel": {
+      "id": "ui-carousel",
+      "name": "Carousel",
+      "path": "./src/components/ui/carousel.stories.tsx",
+      "import": "import { Card, CardContent } from 'erp-miniapp-ui/card';\nimport { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from 'erp-miniapp-ui/carousel';",
+      "stories": {
+        "ui-carousel--default": {
+          "id": "ui-carousel--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Carousel\n  aria-label=\"Featured products\"\n  className=\"mx-12 w-64\"\n>\n  <CarouselContent>\n    <CarouselItem aria-label=\"Slide 1 of 3\">\n      <Card>\n        <CardContent className=\"flex aspect-square items-center justify-center text-4xl font-semibold\">\n          1\n        </CardContent>\n      </Card>\n    </CarouselItem>\n    <CarouselItem aria-label=\"Slide 2 of 3\">\n      <Card>\n        <CardContent className=\"flex aspect-square items-center justify-center text-4xl font-semibold\">\n          2\n        </CardContent>\n      </Card>\n    </CarouselItem>\n    <CarouselItem aria-label=\"Slide 3 of 3\">\n      <Card>\n        <CardContent className=\"flex aspect-square items-center justify-center text-4xl font-semibold\">\n          3\n        </CardContent>\n      </Card>\n    </CarouselItem>\n  </CarouselContent>\n  <CarouselPrevious />\n  <CarouselNext />\n</Carousel>;",
+          "template": [
+            "const Default = () => <Carousel",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "className",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n  aria-label=\"Featured products\"\n  className=\"mx-12 w-64\"\n>\n  <CarouselContent>\n    <CarouselItem aria-label=\"Slide 1 of 3\">\n      <Card>\n        <CardContent className=\"flex aspect-square items-center justify-center text-4xl font-semibold\">\n          1\n        </CardContent>\n      </Card>\n    </CarouselItem>\n    <CarouselItem aria-label=\"Slide 2 of 3\">\n      <Card>\n        <CardContent className=\"flex aspect-square items-center justify-center text-4xl font-semibold\">\n          2\n        </CardContent>\n      </Card>\n    </CarouselItem>\n    <CarouselItem aria-label=\"Slide 3 of 3\">\n      <Card>\n        <CardContent className=\"flex aspect-square items-center justify-center text-4xl font-semibold\">\n          3\n        </CardContent>\n      </Card>\n    </CarouselItem>\n  </CarouselContent>\n  <CarouselPrevious />\n  <CarouselNext />\n</Carousel>;"
+          ],
+          "description": "One slide at a time with buttons on both sides; Previous is disabled on the first slide.",
+          "summary": "to browse a few items one at a time, such as product photos"
+        },
+        "ui-carousel--multiple-per-view": {
+          "id": "ui-carousel--multiple-per-view",
+          "name": "Multiple per View",
+          "snippet": "const MultiplePerView = () => <Carousel\n  aria-label=\"Team members\"\n  opts={{ align: \"start\" }}\n  className=\"mx-12 w-96\"\n>\n  <CarouselContent>\n    <CarouselItem className=\"basis-1/3\" aria-label=\"Ada\">\n      <Card>\n        <CardContent className=\"flex aspect-square items-center justify-center font-semibold\">\n          Ada\n        </CardContent>\n      </Card>\n    </CarouselItem>\n    <CarouselItem className=\"basis-1/3\" aria-label=\"Grace\">\n      <Card>\n        <CardContent className=\"flex aspect-square items-center justify-center font-semibold\">\n          Grace\n        </CardContent>\n      </Card>\n    </CarouselItem>\n    <CarouselItem className=\"basis-1/3\" aria-label=\"Linus\">\n      <Card>\n        <CardContent className=\"flex aspect-square items-center justify-center font-semibold\">\n          Linus\n        </CardContent>\n      </Card>\n    </CarouselItem>\n    <CarouselItem className=\"basis-1/3\" aria-label=\"Margaret\">\n      <Card>\n        <CardContent className=\"flex aspect-square items-center justify-center font-semibold\">\n          Margaret\n        </CardContent>\n      </Card>\n    </CarouselItem>\n    <CarouselItem className=\"basis-1/3\" aria-label=\"Alan\">\n      <Card>\n        <CardContent className=\"flex aspect-square items-center justify-center font-semibold\">\n          Alan\n        </CardContent>\n      </Card>\n    </CarouselItem>\n  </CarouselContent>\n  <CarouselPrevious />\n  <CarouselNext />\n</Carousel>;",
+          "template": [
+            "const MultiplePerView = () => <Carousel",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "opts",
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n  aria-label=\"Team members\"\n  opts={{ align: \"start\" }}\n  className=\"mx-12 w-96\"\n>\n  <CarouselContent>\n    <CarouselItem className=\"basis-1/3\" aria-label=\"Ada\">\n      <Card>\n        <CardContent className=\"flex aspect-square items-center justify-center font-semibold\">\n          Ada\n        </CardContent>\n      </Card>\n    </CarouselItem>\n    <CarouselItem className=\"basis-1/3\" aria-label=\"Grace\">\n      <Card>\n        <CardContent className=\"flex aspect-square items-center justify-center font-semibold\">\n          Grace\n        </CardContent>\n      </Card>\n    </CarouselItem>\n    <CarouselItem className=\"basis-1/3\" aria-label=\"Linus\">\n      <Card>\n        <CardContent className=\"flex aspect-square items-center justify-center font-semibold\">\n          Linus\n        </CardContent>\n      </Card>\n    </CarouselItem>\n    <CarouselItem className=\"basis-1/3\" aria-label=\"Margaret\">\n      <Card>\n        <CardContent className=\"flex aspect-square items-center justify-center font-semibold\">\n          Margaret\n        </CardContent>\n      </Card>\n    </CarouselItem>\n    <CarouselItem className=\"basis-1/3\" aria-label=\"Alan\">\n      <Card>\n        <CardContent className=\"flex aspect-square items-center justify-center font-semibold\">\n          Alan\n        </CardContent>\n      </Card>\n    </CarouselItem>\n  </CarouselContent>\n  <CarouselPrevious />\n  <CarouselNext />\n</Carousel>;"
+          ],
+          "description": "Set a `basis-*` class on each item to show several slides per view, such as a product row.",
+          "summary": "to browse a row of items, such as related products"
+        },
+        "ui-carousel--vertical": {
+          "id": "ui-carousel--vertical",
+          "name": "Vertical",
+          "snippet": "const Vertical = () => <Carousel\n  aria-label=\"Announcements\"\n  orientation=\"vertical\"\n  className=\"my-12 w-64\"\n>\n  <CarouselContent className=\"h-40\">\n    <CarouselItem aria-label=\"Announcement 1 of 3\">\n      <Card>\n        <CardContent className=\"flex h-28 items-center justify-center\">\n          New dashboard is live\n        </CardContent>\n      </Card>\n    </CarouselItem>\n    <CarouselItem aria-label=\"Announcement 2 of 3\">\n      <Card>\n        <CardContent className=\"flex h-28 items-center justify-center\">\n          Dark mode is here\n        </CardContent>\n      </Card>\n    </CarouselItem>\n    <CarouselItem aria-label=\"Announcement 3 of 3\">\n      <Card>\n        <CardContent className=\"flex h-28 items-center justify-center\">\n          API v2 released\n        </CardContent>\n      </Card>\n    </CarouselItem>\n  </CarouselContent>\n  <CarouselPrevious />\n  <CarouselNext />\n</Carousel>;",
+          "template": [
+            "const Vertical = () => <Carousel",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "orientation",
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n  aria-label=\"Announcements\"\n  orientation=\"vertical\"\n  className=\"my-12 w-64\"\n>\n  <CarouselContent className=\"h-40\">\n    <CarouselItem aria-label=\"Announcement 1 of 3\">\n      <Card>\n        <CardContent className=\"flex h-28 items-center justify-center\">\n          New dashboard is live\n        </CardContent>\n      </Card>\n    </CarouselItem>\n    <CarouselItem aria-label=\"Announcement 2 of 3\">\n      <Card>\n        <CardContent className=\"flex h-28 items-center justify-center\">\n          Dark mode is here\n        </CardContent>\n      </Card>\n    </CarouselItem>\n    <CarouselItem aria-label=\"Announcement 3 of 3\">\n      <Card>\n        <CardContent className=\"flex h-28 items-center justify-center\">\n          API v2 released\n        </CardContent>\n      </Card>\n    </CarouselItem>\n  </CarouselContent>\n  <CarouselPrevious />\n  <CarouselNext />\n</Carousel>;"
+          ],
+          "description": "`orientation=\"vertical\"` scrolls up and down; give the content a fixed height.",
+          "summary": "when items scroll up and down in a fixed-height area"
+        },
+        "ui-carousel--loop": {
+          "id": "ui-carousel--loop",
+          "name": "Loop",
+          "snippet": "const Loop = () => <Carousel\n  aria-label=\"Testimonials\"\n  opts={{ loop: true }}\n  className=\"mx-12 w-64\"\n>\n  <CarouselContent>\n    <CarouselItem aria-label=\"Testimonial 1 of 3\">\n      <Card>\n        <CardContent className=\"flex aspect-video items-center justify-center\">\n          “Shipped in a day.”\n        </CardContent>\n      </Card>\n    </CarouselItem>\n    <CarouselItem aria-label=\"Testimonial 2 of 3\">\n      <Card>\n        <CardContent className=\"flex aspect-video items-center justify-center\">\n          “Our team loves it.”\n        </CardContent>\n      </Card>\n    </CarouselItem>\n    <CarouselItem aria-label=\"Testimonial 3 of 3\">\n      <Card>\n        <CardContent className=\"flex aspect-video items-center justify-center\">\n          “Best support ever.”\n        </CardContent>\n      </Card>\n    </CarouselItem>\n  </CarouselContent>\n  <CarouselPrevious />\n  <CarouselNext />\n</Carousel>;",
+          "template": [
+            "const Loop = () => <Carousel",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "opts",
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n  aria-label=\"Testimonials\"\n  opts={{ loop: true }}\n  className=\"mx-12 w-64\"\n>\n  <CarouselContent>\n    <CarouselItem aria-label=\"Testimonial 1 of 3\">\n      <Card>\n        <CardContent className=\"flex aspect-video items-center justify-center\">\n          “Shipped in a day.”\n        </CardContent>\n      </Card>\n    </CarouselItem>\n    <CarouselItem aria-label=\"Testimonial 2 of 3\">\n      <Card>\n        <CardContent className=\"flex aspect-video items-center justify-center\">\n          “Our team loves it.”\n        </CardContent>\n      </Card>\n    </CarouselItem>\n    <CarouselItem aria-label=\"Testimonial 3 of 3\">\n      <Card>\n        <CardContent className=\"flex aspect-video items-center justify-center\">\n          “Best support ever.”\n        </CardContent>\n      </Card>\n    </CarouselItem>\n  </CarouselContent>\n  <CarouselPrevious />\n  <CarouselNext />\n</Carousel>;"
+          ],
+          "description": "`opts={{ loop: true }}` wraps from the last slide to the first, so both buttons stay enabled.",
+          "summary": "when the items have no natural start or end"
+        },
+        "ui-carousel--with-slide-counter": {
+          "id": "ui-carousel--with-slide-counter",
+          "name": "With Slide Counter",
+          "snippet": "const WithSlideCounter = () => {\n  const [api, setApi] = useState<CarouselApi>()\n  const [current, setCurrent] = useState(1)\n  const [count, setCount] = useState(0)\n\n  useEffect(() => {\n    if (!api) return\n    setCount(api.scrollSnapList().length)\n    setCurrent(api.selectedScrollSnap() + 1)\n    api.on(\"select\", () => setCurrent(api.selectedScrollSnap() + 1))\n  }, [api])\n\n  return (\n    <div className=\"mx-12 w-64\">\n      <Carousel aria-label=\"Photos\" setApi={setApi}>\n        <CarouselContent>\n          <CarouselItem aria-label=\"Photo 1\">\n            <Card>\n              <CardContent className=\"flex aspect-square items-center justify-center text-4xl font-semibold\">\n                1\n              </CardContent>\n            </Card>\n          </CarouselItem>\n          <CarouselItem aria-label=\"Photo 2\">\n            <Card>\n              <CardContent className=\"flex aspect-square items-center justify-center text-4xl font-semibold\">\n                2\n              </CardContent>\n            </Card>\n          </CarouselItem>\n          <CarouselItem aria-label=\"Photo 3\">\n            <Card>\n              <CardContent className=\"flex aspect-square items-center justify-center text-4xl font-semibold\">\n                3\n              </CardContent>\n            </Card>\n          </CarouselItem>\n        </CarouselContent>\n        <CarouselPrevious />\n        <CarouselNext />\n      </Carousel>\n      <p\n        className=\"py-2 text-center text-sm text-muted-foreground\"\n        aria-live=\"polite\"\n      >\n        Slide {current} of {count}\n      </p>\n    </div>\n  )\n};",
+          "template": [
+            "const WithSlideCounter = () => {\n  const [api, setApi] = useState<CarouselApi>()\n  const [current, setCurrent] = useState(1)\n  const [count, setCount] = useState(0)\n\n  useEffect(() => {\n    if (!api) return\n    setCount(api.scrollSnapList().length)\n    setCurrent(api.selectedScrollSnap() + 1)\n    api.on(\"select\", () => setCurrent(api.selectedScrollSnap() + 1))\n  }, [api])\n\n  return (\n    <div className=\"mx-12 w-64\">\n      <Carousel",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "setApi",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " aria-label=\"Photos\" setApi={setApi}>\n        <CarouselContent>\n          <CarouselItem aria-label=\"Photo 1\">\n            <Card>\n              <CardContent className=\"flex aspect-square items-center justify-center text-4xl font-semibold\">\n                1\n              </CardContent>\n            </Card>\n          </CarouselItem>\n          <CarouselItem aria-label=\"Photo 2\">\n            <Card>\n              <CardContent className=\"flex aspect-square items-center justify-center text-4xl font-semibold\">\n                2\n              </CardContent>\n            </Card>\n          </CarouselItem>\n          <CarouselItem aria-label=\"Photo 3\">\n            <Card>\n              <CardContent className=\"flex aspect-square items-center justify-center text-4xl font-semibold\">\n                3\n              </CardContent>\n            </Card>\n          </CarouselItem>\n        </CarouselContent>\n        <CarouselPrevious />\n        <CarouselNext />\n      </Carousel>\n      <p\n        className=\"py-2 text-center text-sm text-muted-foreground\"\n        aria-live=\"polite\"\n      >\n        Slide {current} of {count}\n      </p>\n    </div>\n  )\n};"
+          ],
+          "description": "`setApi` hands you the Embla API, for example to show \"Slide 2 of 5\" or sync thumbnails.",
+          "summary": "to show the current position, such as \"Slide 2 of 5\""
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

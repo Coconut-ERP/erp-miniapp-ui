@@ -1,0 +1,63 @@
+{
+  "components": {
+    "ui-input": {
+      "id": "ui-input",
+      "name": "Input",
+      "path": "./src/components/ui/input.stories.tsx",
+      "import": "import { Field, FieldDescription, FieldError, FieldLabel } from 'erp-miniapp-ui/field';\nimport { Input } from 'erp-miniapp-ui/input';",
+      "stories": {
+        "ui-input--default": {
+          "id": "ui-input--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Field className=\"w-64\">\n    <FieldLabel htmlFor=\"input-default-name\">Full name</FieldLabel>\n    <Input id=\"input-default-name\" placeholder=\"Ada Lovelace\" />\n  </Field>\n);",
+          "template": [
+            "const Default = () => (\n  <Field className=\"w-64\">\n    <FieldLabel htmlFor=\"input-default-name\">Full name</FieldLabel>\n    <Input id=\"input-default-name\" placeholder=\"Ada Lovelace\" />\n  </Field>\n);"
+          ],
+          "description": "The basic labelled text field of a form.",
+          "summary": "for a single line of text in a form"
+        },
+        "ui-input--with-description": {
+          "id": "ui-input--with-description",
+          "name": "With Description",
+          "snippet": "const WithDescription = () => (\n  <Field className=\"w-64\">\n    <FieldLabel htmlFor=\"input-description-email\">Email</FieldLabel>\n    <Input\n      id=\"input-description-email\"\n      type=\"email\"\n      placeholder=\"you@example.com\"\n      aria-describedby=\"input-description-email-help\"\n    />\n    <FieldDescription id=\"input-description-email-help\">\n      We only use it to send receipts.\n    </FieldDescription>\n  </Field>\n);",
+          "template": [
+            "const WithDescription = () => (\n  <Field className=\"w-64\">\n    <FieldLabel htmlFor=\"input-description-email\">Email</FieldLabel>\n    <Input\n      id=\"input-description-email\"\n      type=\"email\"\n      placeholder=\"you@example.com\"\n      aria-describedby=\"input-description-email-help\"\n    />\n    <FieldDescription id=\"input-description-email-help\">\n      We only use it to send receipts.\n    </FieldDescription>\n  </Field>\n);"
+          ],
+          "description": "Add a description when the expected format or the use of the value is not obvious.",
+          "summary": "when the expected format or use of the value is not obvious"
+        },
+        "ui-input--invalid": {
+          "id": "ui-input--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => (\n  <Field className=\"w-64\" data-invalid>\n    <FieldLabel htmlFor=\"input-invalid-email\">Email</FieldLabel>\n    <Input\n      id=\"input-invalid-email\"\n      type=\"email\"\n      defaultValue=\"ada@\"\n      aria-invalid\n      aria-describedby=\"input-invalid-email-error\"\n    />\n    <FieldError id=\"input-invalid-email-error\">\n      Enter a complete email address.\n    </FieldError>\n  </Field>\n);",
+          "template": [
+            "const Invalid = () => (\n  <Field className=\"w-64\" data-invalid>\n    <FieldLabel htmlFor=\"input-invalid-email\">Email</FieldLabel>\n    <Input\n      id=\"input-invalid-email\"\n      type=\"email\"\n      defaultValue=\"ada@\"\n      aria-invalid\n      aria-describedby=\"input-invalid-email-error\"\n    />\n    <FieldError id=\"input-invalid-email-error\">\n      Enter a complete email address.\n    </FieldError>\n  </Field>\n);"
+          ],
+          "description": "After validation fails, set `aria-invalid` on the input and `data-invalid` on the Field,\nand show the reason in a `FieldError`.",
+          "summary": "when the value fails validation and users must fix it"
+        },
+        "ui-input--file-input": {
+          "id": "ui-input--file-input",
+          "name": "File",
+          "snippet": "const FileInput = () => (\n  <Field className=\"w-64\">\n    <FieldLabel htmlFor=\"input-file-avatar\">Avatar</FieldLabel>\n    <Input id=\"input-file-avatar\" type=\"file\" accept=\"image/*\" />\n  </Field>\n);",
+          "template": [
+            "const FileInput = () => (\n  <Field className=\"w-64\">\n    <FieldLabel htmlFor=\"input-file-avatar\">Avatar</FieldLabel>\n    <Input id=\"input-file-avatar\" type=\"file\" accept=\"image/*\" />\n  </Field>\n);"
+          ],
+          "description": "`type=\"file\"` styles the native file picker button to match the other fields.",
+          "summary": "for a simple file upload in a form"
+        },
+        "ui-input--disabled": {
+          "id": "ui-input--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Field className=\"w-64\" data-disabled>\n    <FieldLabel htmlFor=\"input-disabled-workspace\">Workspace</FieldLabel>\n    <Input id=\"input-disabled-workspace\" defaultValue=\"acme-inc\" disabled />\n  </Field>\n);",
+          "template": [
+            "const Disabled = () => (\n  <Field className=\"w-64\" data-disabled>\n    <FieldLabel htmlFor=\"input-disabled-workspace\">Workspace</FieldLabel>\n    <Input id=\"input-disabled-workspace\" defaultValue=\"acme-inc\" disabled />\n  </Field>\n);"
+          ],
+          "description": "A value the user cannot change right now, such as a field locked by a plan or a role.",
+          "summary": "when a setting is locked by plan or role and cannot be edited"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

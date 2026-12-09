@@ -1,0 +1,145 @@
+{
+  "components": {
+    "ui-trace": {
+      "id": "ui-trace",
+      "name": "Trace",
+      "path": "./src/components/ui/trace.stories.tsx",
+      "import": "import { CheckIcon, CircleIcon, FileSearchIcon, GlobeIcon, TerminalIcon, XIcon } from 'lucide-react';\nimport { Spinner } from 'erp-miniapp-ui/spinner';\nimport { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle } from 'erp-miniapp-ui/trace';",
+      "stories": {
+        "ui-trace--default": {
+          "id": "ui-trace--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Trace className=\"w-96\">\n  <TraceLine>\n    <TraceIcon>\n      <GlobeIcon />\n    </TraceIcon>\n    <TraceTitle>Searched the web for \"Lisbon weather\"</TraceTitle>\n    <TraceDescription>6 results</TraceDescription>\n  </TraceLine>\n  <TraceLine>\n    <TraceIcon>\n      <FileSearchIcon />\n    </TraceIcon>\n    <TraceTitle>Read forecast.json</TraceTitle>\n    <TraceDescription>0.4s</TraceDescription>\n  </TraceLine>\n  <TraceLine>\n    <TraceIcon>\n      <CheckIcon />\n    </TraceIcon>\n    <TraceTitle>Done</TraceTitle>\n  </TraceLine>\n</Trace>;",
+          "template": [
+            "const Default = () => <Trace",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"w-96\">\n  <TraceLine>\n    <TraceIcon>\n      <GlobeIcon />\n    </TraceIcon>\n    <TraceTitle>Searched the web for \"Lisbon weather\"</TraceTitle>\n    <TraceDescription>6 results</TraceDescription>\n  </TraceLine>\n  <TraceLine>\n    <TraceIcon>\n      <FileSearchIcon />\n    </TraceIcon>\n    <TraceTitle>Read forecast.json</TraceTitle>\n    <TraceDescription>0.4s</TraceDescription>\n  </TraceLine>\n  <TraceLine>\n    <TraceIcon>\n      <CheckIcon />\n    </TraceIcon>\n    <TraceTitle>Done</TraceTitle>\n  </TraceLine>\n</Trace>;"
+          ],
+          "description": "Steps the agent finished before answering, so the user can see what the answer is based on.",
+          "summary": "to show the steps an answer is based on"
+        },
+        "ui-trace--collapsible": {
+          "id": "ui-trace--collapsible",
+          "name": "Collapsible",
+          "snippet": "const Collapsible = () => <Trace className=\"w-96\">\n  <TraceCollapsible>\n    <TraceCollapsibleTrigger>\n      <TraceLine>\n        <TraceIcon>\n          <TerminalIcon />\n        </TraceIcon>\n        <TraceTitle>Ran npm test</TraceTitle>\n        <TraceDescription>12s</TraceDescription>\n      </TraceLine>\n    </TraceCollapsibleTrigger>\n    <TraceCollapsibleContent>\n      48 tests passed, 0 failed.\n    </TraceCollapsibleContent>\n  </TraceCollapsible>\n</Trace>;",
+          "template": [
+            "const Collapsible = () => <Trace",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"w-96\">\n  <TraceCollapsible>\n    <TraceCollapsibleTrigger>\n      <TraceLine>\n        <TraceIcon>\n          <TerminalIcon />\n        </TraceIcon>\n        <TraceTitle>Ran npm test</TraceTitle>\n        <TraceDescription>12s</TraceDescription>\n      </TraceLine>\n    </TraceCollapsibleTrigger>\n    <TraceCollapsibleContent>\n      48 tests passed, 0 failed.\n    </TraceCollapsibleContent>\n  </TraceCollapsible>\n</Trace>;"
+          ],
+          "description": "A step with details the user may want to check, such as the command and its output. It starts folded\nso the trace stays short.",
+          "summary": "when users may want to check a step's details, such as its output"
+        },
+        "ui-trace--running": {
+          "id": "ui-trace--running",
+          "name": "Running",
+          "snippet": "const Running = () => <Trace className=\"w-96\">\n  <TraceLine>\n    <TraceIcon>\n      <CheckIcon />\n    </TraceIcon>\n    <TraceTitle>Read package.json</TraceTitle>\n  </TraceLine>\n  <TraceLine status=\"running\">\n    <TraceIcon>\n      <Spinner />\n    </TraceIcon>\n    <TraceTitle>Installing dependencies</TraceTitle>\n  </TraceLine>\n</Trace>;",
+          "template": [
+            "const Running = () => <Trace",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"w-96\">\n  <TraceLine>\n    <TraceIcon>\n      <CheckIcon />\n    </TraceIcon>\n    <TraceTitle>Read package.json</TraceTitle>\n  </TraceLine>\n  <TraceLine status=\"running\">\n    <TraceIcon>\n      <Spinner />\n    </TraceIcon>\n    <TraceTitle>Installing dependencies</TraceTitle>\n  </TraceLine>\n</Trace>;"
+          ],
+          "description": "The step in progress. The title shimmers and a spinner replaces the icon until it finishes.",
+          "summary": "while the agent works on a step"
+        },
+        "ui-trace--pending": {
+          "id": "ui-trace--pending",
+          "name": "Pending",
+          "snippet": "const Pending = () => <Trace className=\"w-96\">\n  <TraceLine status=\"pending\">\n    <TraceIcon>\n      <CircleIcon />\n    </TraceIcon>\n    <TraceTitle>Run the test suite</TraceTitle>\n  </TraceLine>\n  <TraceLine status=\"pending\">\n    <TraceIcon>\n      <CircleIcon />\n    </TraceIcon>\n    <TraceTitle>Open a pull request</TraceTitle>\n  </TraceLine>\n</Trace>;",
+          "template": [
+            "const Pending = () => <Trace",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"w-96\">\n  <TraceLine status=\"pending\">\n    <TraceIcon>\n      <CircleIcon />\n    </TraceIcon>\n    <TraceTitle>Run the test suite</TraceTitle>\n  </TraceLine>\n  <TraceLine status=\"pending\">\n    <TraceIcon>\n      <CircleIcon />\n    </TraceIcon>\n    <TraceTitle>Open a pull request</TraceTitle>\n  </TraceLine>\n</Trace>;"
+          ],
+          "description": "Steps the agent plans to take but has not started. They are dimmed so the current step stands out.",
+          "summary": "to show what the agent plans to do next"
+        },
+        "ui-trace--error-state": {
+          "id": "ui-trace--error-state",
+          "name": "Error",
+          "snippet": "const ErrorState = () => <Trace className=\"w-96\">\n  <TraceLine status=\"error\">\n    <TraceIcon>\n      <XIcon />\n    </TraceIcon>\n    <TraceTitle>Could not reach api.example.com</TraceTitle>\n    <TraceDescription>timeout</TraceDescription>\n  </TraceLine>\n</Trace>;",
+          "template": [
+            "const ErrorState = () => <Trace",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"w-96\">\n  <TraceLine status=\"error\">\n    <TraceIcon>\n      <XIcon />\n    </TraceIcon>\n    <TraceTitle>Could not reach api.example.com</TraceTitle>\n    <TraceDescription>timeout</TraceDescription>\n  </TraceLine>\n</Trace>;"
+          ],
+          "description": "A step that failed. Say what failed in the title; put the error output in a collapsible below it.",
+          "summary": "when a step failed and users need to know why"
+        },
+        "ui-trace--clickable": {
+          "id": "ui-trace--clickable",
+          "name": "Clickable",
+          "snippet": "const Clickable = () => <Trace className=\"w-96\">\n  <button type=\"button\">\n    <TraceLine>\n      <TraceIcon>\n        <FileSearchIcon />\n      </TraceIcon>\n      <TraceTitle>Read src/app.tsx</TraceTitle>\n      <TraceDescription>214 lines</TraceDescription>\n    </TraceLine>\n  </button>\n</Trace>;",
+          "template": [
+            "const Clickable = () => <Trace",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"w-96\">\n  <button type=\"button\">\n    <TraceLine>\n      <TraceIcon>\n        <FileSearchIcon />\n      </TraceIcon>\n      <TraceTitle>Read src/app.tsx</TraceTitle>\n      <TraceDescription>214 lines</TraceDescription>\n    </TraceLine>\n  </button>\n</Trace>;"
+          ],
+          "description": "A step that links to its result, such as opening the file the agent read. Wrap the line in a button\nor link; it gets a hover color and a focus ring.",
+          "summary": "when a step leads to its result, such as the file the agent read"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,2239 @@
+{
+  "components": {
+    "ui-combobox": {
+      "id": "ui-combobox",
+      "path": "./src/components/ui/combobox.stories.tsx",
+      "name": "Combobox",
+      "description": "Combobox is a text input that filters a list as the user types, then picks one or more values.\nPass the options as `items` to `Combobox`, render them in `ComboboxList` with a function child,\nand add `ComboboxEmpty` for the no-match case. Use `multiple` with `ComboboxChips` for tags.\nFor a short list without typing use [Select](?path=/docs/ui-select--docs); for a menu of actions\nand search across commands use [Command](?path=/docs/ui-command--docs).\n\nProps (Base UI `Combobox.Root`, passed through unchanged; https://base-ui.com/react/components/combobox):\n- `items`: the options (strings, objects, or groups `{ value, items }`); `ComboboxList` renders them with a function child.\n- `value` / `defaultValue` / `onValueChange(value, details)`: controlled or uncontrolled selection (an array with `multiple`).\n- `multiple`: pick several values; render them with `ComboboxChips` + `ComboboxValue`.\n- `name`, `required`, `disabled`, `readOnly`: form behaviour; with `name` the value is submitted in a hidden input.\n- `itemToStringLabel` / `itemToStringValue` / `isItemEqualToValue`: how object items are shown, submitted and compared.\n- `inputValue` / `onInputValueChange`, `filter`, `autoHighlight`, `open` / `onOpenChange`: control typing, filtering and the popup.",
+      "summary": "a text input that filters a list to pick one or more values",
+      "jsDocTags": {
+        "summary": [
+          "a text input that filters a list to pick one or more values"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Combobox",
+        "exportName": "Combobox",
+        "filePath": "src/components/ui/combobox.tsx",
+        "props": {}
+      },
+      "subcomponents": {
+        "ComboboxInput": {
+          "name": "ComboboxInput",
+          "path": "./src/components/ui/combobox.tsx",
+          "import": "import { ComboboxInput } from 'erp-miniapp-ui/combobox';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ComboboxInput",
+            "exportName": "ComboboxInput",
+            "filePath": "src/components/ui/combobox.tsx",
+            "props": {
+              "disabled": {
+                "name": "disabled",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component should ignore user interaction.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "ComboboxInputProps",
+                  "fileName": "node_modules/@base-ui/react/combobox/input/ComboboxInput.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "ComboboxInputProps",
+                    "fileName": "node_modules/@base-ui/react/combobox/input/ComboboxInput.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: ComboboxInputState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxInputState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: ComboboxInputState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "showTrigger": {
+                "name": "showTrigger",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "true"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/combobox.tsx"
+                  }
+                ]
+              },
+              "showClear": {
+                "name": "showClear",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/combobox.tsx"
+                  }
+                ]
+              },
+              "clearLabel": {
+                "name": "clearLabel",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Accessible name of the clear button, e.g. a translated \"Clear\".",
+                "defaultValue": {
+                  "value": "\"Clear\""
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/combobox.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "disabled": {
+              "name": "disabled",
+              "description": "Whether the component should ignore user interaction.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: ComboboxInputState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: ComboboxInputState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxInputState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxInputState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: ComboboxInputState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: ComboboxInputState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            },
+            "showTrigger": {
+              "name": "showTrigger",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "true"
+                }
+              }
+            },
+            "showClear": {
+              "name": "showClear",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "clearLabel": {
+              "name": "clearLabel",
+              "description": "Accessible name of the clear button, e.g. a translated \"Clear\".",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "defaultValue": {
+                  "summary": "\"Clear\""
+                }
+              }
+            }
+          }
+        },
+        "ComboboxContent": {
+          "name": "ComboboxContent",
+          "path": "./src/components/ui/combobox.tsx",
+          "import": "import { ComboboxContent } from 'erp-miniapp-ui/combobox';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ComboboxContent",
+            "exportName": "ComboboxContent",
+            "filePath": "src/components/ui/combobox.tsx",
+            "props": {
+              "initialFocus": {
+                "name": "initialFocus",
+                "required": false,
+                "type": {
+                  "name": "boolean | RefObject<HTMLElement | null> | ((openType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+                },
+                "description": "Determines the element to focus when the popup is opened.\n\n- `false`: Do not move focus.\n- `true`: Move focus based on the default behavior (first tabbable element or popup).\n- `RefObject`: Move focus to the ref element.\n- `function`: Called with the interaction type (`mouse`, `touch`, `pen`, or `keyboard`).\n  Return an element to focus, `true` to use the default behavior, or `false`/`undefined` to do nothing.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ComboboxPopupProps",
+                  "fileName": "node_modules/@base-ui/react/combobox/popup/ComboboxPopup.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "ComboboxPopupProps",
+                    "fileName": "node_modules/@base-ui/react/combobox/popup/ComboboxPopup.d.mts"
+                  }
+                ]
+              },
+              "finalFocus": {
+                "name": "finalFocus",
+                "required": false,
+                "type": {
+                  "name": "boolean | RefObject<HTMLElement | null> | ((closeType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+                },
+                "description": "Determines the element to focus when the popup is closed.\n\n- `false`: Do not move focus.\n- `true`: Move focus based on the default behavior (trigger or previously focused element).\n- `RefObject`: Move focus to the ref element.\n- `function`: Called with the interaction type (`mouse`, `touch`, `pen`, or `keyboard`).\n  Return an element to focus, `true` to use the default behavior, or `false`/`undefined` to do nothing.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ComboboxPopupProps",
+                  "fileName": "node_modules/@base-ui/react/combobox/popup/ComboboxPopup.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "ComboboxPopupProps",
+                    "fileName": "node_modules/@base-ui/react/combobox/popup/ComboboxPopup.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: ComboboxPopupState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxPopupState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: ComboboxPopupState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "anchor": {
+                "name": "anchor",
+                "required": false,
+                "type": {
+                  "name": "Element | VirtualElement | RefObject<Element | null> | (() => Element | VirtualElement | null) | null | undefined"
+                },
+                "description": "An element to position the popup against.\nBy default, the popup will be positioned against the trigger.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "UseAnchorPositioningSharedParameters",
+                  "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "UseAnchorPositioningSharedParameters",
+                    "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                  }
+                ]
+              },
+              "side": {
+                "name": "side",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"inline-end\" | \"inline-start\"",
+                  "value": [
+                    {
+                      "value": "\"top\""
+                    },
+                    {
+                      "value": "\"bottom\""
+                    },
+                    {
+                      "value": "\"left\""
+                    },
+                    {
+                      "value": "\"right\""
+                    },
+                    {
+                      "value": "\"inline-end\""
+                    },
+                    {
+                      "value": "\"inline-start\""
+                    }
+                  ]
+                },
+                "description": "Which side of the anchor element to align the popup against.\nMay automatically change to avoid collisions.",
+                "defaultValue": {
+                  "value": "\"bottom\""
+                },
+                "parent": {
+                  "name": "UseAnchorPositioningSharedParameters",
+                  "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "UseAnchorPositioningSharedParameters",
+                    "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                  }
+                ]
+              },
+              "sideOffset": {
+                "name": "sideOffset",
+                "required": false,
+                "type": {
+                  "name": "number | OffsetFunction | undefined"
+                },
+                "description": "Distance between the anchor and the popup in pixels.\nAlso accepts a function that returns the distance to read the dimensions of the anchor\nand positioner elements, along with its side and alignment.\n\nThe function takes a `data` object parameter with the following properties:\n- `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.\n- `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.\n- `data.side`: which side of the anchor element the positioner is aligned against.\n- `data.align`: how the positioner is aligned relative to the specified side.",
+                "defaultValue": {
+                  "value": "6"
+                },
+                "parent": {
+                  "name": "UseAnchorPositioningSharedParameters",
+                  "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "UseAnchorPositioningSharedParameters",
+                    "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                  }
+                ]
+              },
+              "align": {
+                "name": "align",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"start\" | \"center\" | \"end\"",
+                  "value": [
+                    {
+                      "value": "\"start\""
+                    },
+                    {
+                      "value": "\"center\""
+                    },
+                    {
+                      "value": "\"end\""
+                    }
+                  ]
+                },
+                "description": "How to align the popup relative to the specified side.",
+                "defaultValue": {
+                  "value": "\"start\""
+                },
+                "parent": {
+                  "name": "UseAnchorPositioningSharedParameters",
+                  "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "UseAnchorPositioningSharedParameters",
+                    "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                  }
+                ]
+              },
+              "alignOffset": {
+                "name": "alignOffset",
+                "required": false,
+                "type": {
+                  "name": "number | OffsetFunction | undefined"
+                },
+                "description": "Additional offset along the alignment axis in pixels.\nAlso accepts a function that returns the offset to read the dimensions of the anchor\nand positioner elements, along with its side and alignment.\n\nThe function takes a `data` object parameter with the following properties:\n- `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.\n- `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.\n- `data.side`: which side of the anchor element the positioner is aligned against.\n- `data.align`: how the positioner is aligned relative to the specified side.",
+                "defaultValue": {
+                  "value": "0"
+                },
+                "parent": {
+                  "name": "UseAnchorPositioningSharedParameters",
+                  "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "UseAnchorPositioningSharedParameters",
+                    "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "initialFocus": {
+              "name": "initialFocus",
+              "description": "Determines the element to focus when the popup is opened.\n\n- `false`: Do not move focus.\n- `true`: Move focus based on the default behavior (first tabbable element or popup).\n- `RefObject`: Move focus to the ref element.\n- `function`: Called with the interaction type (`mouse`, `touch`, `pen`, or `keyboard`).\n  Return an element to focus, `true` to use the default behavior, or `false`/`undefined` to do nothing.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "boolean | RefObject<HTMLElement | null> | ((openType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean | RefObject<HTMLElement | null> | ((openType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+                }
+              }
+            },
+            "finalFocus": {
+              "name": "finalFocus",
+              "description": "Determines the element to focus when the popup is closed.\n\n- `false`: Do not move focus.\n- `true`: Move focus based on the default behavior (trigger or previously focused element).\n- `RefObject`: Move focus to the ref element.\n- `function`: Called with the interaction type (`mouse`, `touch`, `pen`, or `keyboard`).\n  Return an element to focus, `true` to use the default behavior, or `false`/`undefined` to do nothing.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "boolean | RefObject<HTMLElement | null> | ((closeType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean | RefObject<HTMLElement | null> | ((closeType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: ComboboxPopupState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: ComboboxPopupState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxPopupState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxPopupState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: ComboboxPopupState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: ComboboxPopupState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            },
+            "anchor": {
+              "name": "anchor",
+              "description": "An element to position the popup against.\nBy default, the popup will be positioned against the trigger.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "Element | VirtualElement | RefObject<Element | null> | (() => Element | VirtualElement | null) | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "Element | VirtualElement | RefObject<Element | null> | (() => Element | VirtualElement | null) | null | undefined"
+                }
+              }
+            },
+            "side": {
+              "name": "side",
+              "description": "Which side of the anchor element to align the popup against.\nMay automatically change to avoid collisions.",
+              "type": {
+                "required": false,
+                "raw": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"inline-end\" | \"inline-start\"",
+                "name": "enum",
+                "value": [
+                  "top",
+                  "bottom",
+                  "left",
+                  "right",
+                  "inline-end",
+                  "inline-start"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"inline-end\" | \"inline-start\""
+                },
+                "defaultValue": {
+                  "summary": "\"bottom\""
+                }
+              }
+            },
+            "sideOffset": {
+              "name": "sideOffset",
+              "description": "Distance between the anchor and the popup in pixels.\nAlso accepts a function that returns the distance to read the dimensions of the anchor\nand positioner elements, along with its side and alignment.\n\nThe function takes a `data` object parameter with the following properties:\n- `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.\n- `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.\n- `data.side`: which side of the anchor element the positioner is aligned against.\n- `data.align`: how the positioner is aligned relative to the specified side.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "number | OffsetFunction | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "number | OffsetFunction | undefined"
+                },
+                "defaultValue": {
+                  "summary": "6"
+                }
+              }
+            },
+            "align": {
+              "name": "align",
+              "description": "How to align the popup relative to the specified side.",
+              "type": {
+                "required": false,
+                "raw": "\"start\" | \"center\" | \"end\"",
+                "name": "enum",
+                "value": [
+                  "start",
+                  "center",
+                  "end"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"start\" | \"center\" | \"end\""
+                },
+                "defaultValue": {
+                  "summary": "\"start\""
+                }
+              }
+            },
+            "alignOffset": {
+              "name": "alignOffset",
+              "description": "Additional offset along the alignment axis in pixels.\nAlso accepts a function that returns the offset to read the dimensions of the anchor\nand positioner elements, along with its side and alignment.\n\nThe function takes a `data` object parameter with the following properties:\n- `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.\n- `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.\n- `data.side`: which side of the anchor element the positioner is aligned against.\n- `data.align`: how the positioner is aligned relative to the specified side.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "number | OffsetFunction | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "number | OffsetFunction | undefined"
+                },
+                "defaultValue": {
+                  "summary": "0"
+                }
+              }
+            }
+          }
+        },
+        "ComboboxList": {
+          "name": "ComboboxList",
+          "path": "./src/components/ui/combobox.tsx",
+          "import": "import { ComboboxList } from 'erp-miniapp-ui/combobox';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ComboboxList",
+            "exportName": "ComboboxList",
+            "filePath": "src/components/ui/combobox.tsx",
+            "props": {
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode | ((item: any, index: number) => ReactNode)"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ComboboxListProps",
+                  "fileName": "node_modules/@base-ui/react/combobox/list/ComboboxList.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "ComboboxListProps",
+                    "fileName": "node_modules/@base-ui/react/combobox/list/ComboboxList.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: ComboboxListState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxListState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: ComboboxListState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "children": {
+              "name": "children",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode | ((item: any, index: number) => ReactNode)"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode | ((item: any, index: number) => ReactNode)"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: ComboboxListState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: ComboboxListState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxListState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxListState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: ComboboxListState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: ComboboxListState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "ComboboxItem": {
+          "name": "ComboboxItem",
+          "path": "./src/components/ui/combobox.tsx",
+          "import": "import { ComboboxItem } from 'erp-miniapp-ui/combobox';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ComboboxItem",
+            "exportName": "ComboboxItem",
+            "filePath": "src/components/ui/combobox.tsx",
+            "props": {
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ComboboxItemProps",
+                  "fileName": "node_modules/@base-ui/react/combobox/item/ComboboxItem.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "ComboboxItemProps",
+                    "fileName": "node_modules/@base-ui/react/combobox/item/ComboboxItem.d.mts"
+                  }
+                ]
+              },
+              "onClick": {
+                "name": "onClick",
+                "required": false,
+                "type": {
+                  "name": "(event: BaseUIEvent<MouseEvent<HTMLDivElement, MouseEvent>>) => void"
+                },
+                "description": "An optional click handler for the item when selected.\nIt fires when clicking the item with the pointer, as well as when pressing `Enter` with the keyboard if the item is highlighted when the `Input` or `List` element has focus.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ComboboxItemProps",
+                  "fileName": "node_modules/@base-ui/react/combobox/item/ComboboxItem.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "ComboboxItemProps",
+                    "fileName": "node_modules/@base-ui/react/combobox/item/ComboboxItem.d.mts"
+                  }
+                ]
+              },
+              "index": {
+                "name": "index",
+                "required": false,
+                "type": {
+                  "name": "number"
+                },
+                "description": "The index of the item in the list. Improves performance when specified by avoiding the need to calculate the index automatically from the DOM.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ComboboxItemProps",
+                  "fileName": "node_modules/@base-ui/react/combobox/item/ComboboxItem.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "ComboboxItemProps",
+                    "fileName": "node_modules/@base-ui/react/combobox/item/ComboboxItem.d.mts"
+                  }
+                ]
+              },
+              "value": {
+                "name": "value",
+                "required": false,
+                "type": {
+                  "name": "any"
+                },
+                "description": "A unique value that identifies this item.",
+                "defaultValue": {
+                  "value": "null"
+                },
+                "parent": {
+                  "name": "ComboboxItemProps",
+                  "fileName": "node_modules/@base-ui/react/combobox/item/ComboboxItem.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "ComboboxItemProps",
+                    "fileName": "node_modules/@base-ui/react/combobox/item/ComboboxItem.d.mts"
+                  }
+                ]
+              },
+              "disabled": {
+                "name": "disabled",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component should ignore user interaction.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "ComboboxItemProps",
+                  "fileName": "node_modules/@base-ui/react/combobox/item/ComboboxItem.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "ComboboxItemProps",
+                    "fileName": "node_modules/@base-ui/react/combobox/item/ComboboxItem.d.mts"
+                  }
+                ]
+              },
+              "nativeButton": {
+                "name": "nativeButton",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `true` if the rendered element is a native button.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "NonNativeButtonProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "NonNativeButtonProps",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: ComboboxItemState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxItemState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: ComboboxItemState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "children": {
+              "name": "children",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "onClick": {
+              "name": "onClick",
+              "description": "An optional click handler for the item when selected.\nIt fires when clicking the item with the pointer, as well as when pressing `Enter` with the keyboard if the item is highlighted when the `Input` or `List` element has focus.",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(event: BaseUIEvent<MouseEvent<HTMLDivElement, MouseEvent>>) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(event: BaseUIEvent<MouseEvent<HTMLDivElement, MouseEvent>>) => void"
+                }
+              }
+            },
+            "index": {
+              "name": "index",
+              "description": "The index of the item in the list. Improves performance when specified by avoiding the need to calculate the index automatically from the DOM.",
+              "type": {
+                "required": false,
+                "name": "number"
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                }
+              }
+            },
+            "value": {
+              "name": "value",
+              "description": "A unique value that identifies this item.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "any"
+              },
+              "table": {
+                "type": {
+                  "summary": "any"
+                }
+              }
+            },
+            "disabled": {
+              "name": "disabled",
+              "description": "Whether the component should ignore user interaction.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "nativeButton": {
+              "name": "nativeButton",
+              "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `true` if the rendered element is a native button.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: ComboboxItemState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: ComboboxItemState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxItemState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxItemState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: ComboboxItemState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: ComboboxItemState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "ComboboxEmpty": {
+          "name": "ComboboxEmpty",
+          "path": "./src/components/ui/combobox.tsx",
+          "import": "import { ComboboxEmpty } from 'erp-miniapp-ui/combobox';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ComboboxEmpty",
+            "exportName": "ComboboxEmpty",
+            "filePath": "src/components/ui/combobox.tsx",
+            "props": {
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: ComboboxEmptyState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxEmptyState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: ComboboxEmptyState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: ComboboxEmptyState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: ComboboxEmptyState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxEmptyState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxEmptyState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: ComboboxEmptyState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: ComboboxEmptyState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "ComboboxGroup": {
+          "name": "ComboboxGroup",
+          "path": "./src/components/ui/combobox.tsx",
+          "import": "import { ComboboxGroup } from 'erp-miniapp-ui/combobox';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ComboboxGroup",
+            "exportName": "ComboboxGroup",
+            "filePath": "src/components/ui/combobox.tsx",
+            "props": {
+              "items": {
+                "name": "items",
+                "required": false,
+                "type": {
+                  "name": "readonly any[]",
+                  "element": {
+                    "name": "any"
+                  }
+                },
+                "description": "Items to be rendered within this group.\nWhen provided, child `Collection` components will use these items.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ComboboxGroupProps",
+                  "fileName": "node_modules/@base-ui/react/combobox/group/ComboboxGroup.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "ComboboxGroupProps",
+                    "fileName": "node_modules/@base-ui/react/combobox/group/ComboboxGroup.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: ComboboxGroupState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxGroupState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: ComboboxGroupState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "items": {
+              "name": "items",
+              "description": "Items to be rendered within this group.\nWhen provided, child `Collection` components will use these items.",
+              "type": {
+                "required": false,
+                "raw": "readonly any[]",
+                "name": "array",
+                "value": {
+                  "name": "other",
+                  "value": "any"
+                }
+              },
+              "table": {
+                "type": {
+                  "summary": "readonly any[]"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: ComboboxGroupState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: ComboboxGroupState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxGroupState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxGroupState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: ComboboxGroupState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: ComboboxGroupState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "ComboboxLabel": {
+          "name": "ComboboxLabel",
+          "path": "./src/components/ui/combobox.tsx",
+          "import": "import { ComboboxLabel } from 'erp-miniapp-ui/combobox';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ComboboxLabel",
+            "exportName": "ComboboxLabel",
+            "filePath": "src/components/ui/combobox.tsx",
+            "props": {
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: ComboboxGroupLabelState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxGroupLabelState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: ComboboxGroupLabelState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: ComboboxGroupLabelState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: ComboboxGroupLabelState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxGroupLabelState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxGroupLabelState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: ComboboxGroupLabelState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: ComboboxGroupLabelState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "ComboboxSeparator": {
+          "name": "ComboboxSeparator",
+          "path": "./src/components/ui/combobox.tsx",
+          "import": "import { ComboboxSeparator } from 'erp-miniapp-ui/combobox';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ComboboxSeparator",
+            "exportName": "ComboboxSeparator",
+            "filePath": "src/components/ui/combobox.tsx",
+            "props": {
+              "orientation": {
+                "name": "orientation",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"horizontal\" | \"vertical\"",
+                  "value": [
+                    {
+                      "value": "\"horizontal\""
+                    },
+                    {
+                      "value": "\"vertical\""
+                    }
+                  ]
+                },
+                "description": "The orientation of the separator.",
+                "defaultValue": {
+                  "value": "'horizontal'"
+                },
+                "parent": {
+                  "name": "ComboboxSeparatorProps",
+                  "fileName": "node_modules/@base-ui/react/combobox/separator/ComboboxSeparator.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "ComboboxSeparatorProps",
+                    "fileName": "node_modules/@base-ui/react/combobox/separator/ComboboxSeparator.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: ComboboxSeparatorState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxSeparatorState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: ComboboxSeparatorState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "orientation": {
+              "name": "orientation",
+              "description": "The orientation of the separator.",
+              "type": {
+                "required": false,
+                "raw": "\"horizontal\" | \"vertical\"",
+                "name": "enum",
+                "value": [
+                  "horizontal",
+                  "vertical"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"horizontal\" | \"vertical\""
+                },
+                "defaultValue": {
+                  "summary": "'horizontal'"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: ComboboxSeparatorState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: ComboboxSeparatorState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxSeparatorState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxSeparatorState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: ComboboxSeparatorState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: ComboboxSeparatorState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "ComboboxChips": {
+          "name": "ComboboxChips",
+          "path": "./src/components/ui/combobox.tsx",
+          "import": "import { ComboboxChips } from 'erp-miniapp-ui/combobox';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ComboboxChips",
+            "exportName": "ComboboxChips",
+            "filePath": "src/components/ui/combobox.tsx",
+            "props": {
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: ComboboxChipsState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  },
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxChipsState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  },
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: ComboboxChipsState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  },
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: ComboboxChipsState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: ComboboxChipsState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxChipsState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxChipsState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: ComboboxChipsState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: ComboboxChipsState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "ComboboxChip": {
+          "name": "ComboboxChip",
+          "path": "./src/components/ui/combobox.tsx",
+          "import": "import { ComboboxChip } from 'erp-miniapp-ui/combobox';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ComboboxChip",
+            "exportName": "ComboboxChip",
+            "filePath": "src/components/ui/combobox.tsx",
+            "props": {
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: ComboboxChipState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxChipState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: ComboboxChipState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "showRemove": {
+                "name": "showRemove",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "true"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/combobox.tsx"
+                  }
+                ]
+              },
+              "removeLabel": {
+                "name": "removeLabel",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Accessible name of the remove button; name the item (\"Remove Bug\") so chips are told apart.",
+                "defaultValue": {
+                  "value": "\"Remove\""
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/combobox.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: ComboboxChipState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: ComboboxChipState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxChipState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxChipState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: ComboboxChipState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: ComboboxChipState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            },
+            "showRemove": {
+              "name": "showRemove",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "true"
+                }
+              }
+            },
+            "removeLabel": {
+              "name": "removeLabel",
+              "description": "Accessible name of the remove button; name the item (\"Remove Bug\") so chips are told apart.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "defaultValue": {
+                  "summary": "\"Remove\""
+                }
+              }
+            }
+          }
+        },
+        "ComboboxChipsInput": {
+          "name": "ComboboxChipsInput",
+          "path": "./src/components/ui/combobox.tsx",
+          "import": "import { ComboboxChipsInput } from 'erp-miniapp-ui/combobox';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ComboboxChipsInput",
+            "exportName": "ComboboxChipsInput",
+            "filePath": "src/components/ui/combobox.tsx",
+            "props": {
+              "disabled": {
+                "name": "disabled",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component should ignore user interaction.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "ComboboxInputProps",
+                  "fileName": "node_modules/@base-ui/react/combobox/input/ComboboxInput.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "ComboboxInputProps",
+                    "fileName": "node_modules/@base-ui/react/combobox/input/ComboboxInput.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: ComboboxInputState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxInputState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: ComboboxInputState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "disabled": {
+              "name": "disabled",
+              "description": "Whether the component should ignore user interaction.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: ComboboxInputState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: ComboboxInputState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxInputState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ComboboxInputState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: ComboboxInputState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: ComboboxInputState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "ComboboxValue": {
+          "name": "ComboboxValue",
+          "path": "./src/components/ui/combobox.tsx",
+          "import": "import { ComboboxValue } from 'erp-miniapp-ui/combobox';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ComboboxValue",
+            "exportName": "ComboboxValue",
+            "filePath": "src/components/ui/combobox.tsx",
+            "props": {
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode | ((selectedValue: any) => ReactNode)"
+                },
+                "description": "Accepts a function that returns a `ReactNode` to format the selected value.\nTreat the value as read-only: in `multiple` mode it may be a shared frozen array\nwhen nothing is selected.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ComboboxValueProps",
+                  "fileName": "node_modules/@base-ui/react/combobox/value/ComboboxValue.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "ComboboxValueProps",
+                    "fileName": "node_modules/@base-ui/react/combobox/value/ComboboxValue.d.mts"
+                  }
+                ]
+              },
+              "placeholder": {
+                "name": "placeholder",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The placeholder value to display when no value is selected.\nThis is overridden by `children` if specified, or by a null item's label in `items`.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ComboboxValueProps",
+                  "fileName": "node_modules/@base-ui/react/combobox/value/ComboboxValue.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "ComboboxValueProps",
+                    "fileName": "node_modules/@base-ui/react/combobox/value/ComboboxValue.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "children": {
+              "name": "children",
+              "description": "Accepts a function that returns a `ReactNode` to format the selected value.\nTreat the value as read-only: in `multiple` mode it may be a shared frozen array\nwhen nothing is selected.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode | ((selectedValue: any) => ReactNode)"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode | ((selectedValue: any) => ReactNode)"
+                }
+              }
+            },
+            "placeholder": {
+              "name": "placeholder",
+              "description": "The placeholder value to display when no value is selected.\nThis is overridden by `children` if specified, or by a null item's label in `items`.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {}
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "components": {
+    "ui-input": {
+      "id": "ui-input",
+      "path": "./src/components/ui/input.stories.tsx",
+      "name": "Input",
+      "description": "Input is a single-line text control: names, emails, passwords, numbers, files.\nAlways give it a label: wrap it in [Field](?path=/docs/ui-field--docs) with `FieldLabel`\n(or use [Label](?path=/docs/ui-label--docs) with `htmlFor`). For multi-line text use\n[Textarea](?path=/docs/ui-textarea--docs); for icons, prefixes or buttons inside the box use\n[Input Group](?path=/docs/ui-input-group--docs); for one-time codes use\n[Input OTP](?path=/docs/ui-input-otp--docs).\n\nProps: every native `<input>` attribute (plus `className`, merged with the default classes); there are no custom props.",
+      "summary": "a single-line text control for forms",
+      "jsDocTags": {
+        "summary": [
+          "a single-line text control for forms"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Input",
+        "exportName": "Input",
+        "filePath": "src/components/ui/input.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

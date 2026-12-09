@@ -1,0 +1,345 @@
+{
+  "components": {
+    "ui-pagination": {
+      "id": "ui-pagination",
+      "path": "./src/components/ui/pagination.stories.tsx",
+      "name": "Pagination",
+      "description": "Pagination links to the pages of a long list or table (search results, invoices) when only one page is\nloaded at a time. Each entry is a link, so pages can be bookmarked; mark the current page with\n`isActive`. For the path to the current page use [Breadcrumb](?path=/docs/ui-breadcrumb--docs); for\nswitching views of the same content use [Tabs](?path=/docs/ui-tabs--docs).\n\nProps: every native `<nav>` attribute (plus `className`, merged with the default classes); there are no custom props.",
+      "summary": "links to the pages of a long list, with the current page marked",
+      "jsDocTags": {
+        "summary": [
+          "links to the pages of a long list, with the current page marked"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Pagination",
+        "exportName": "Pagination",
+        "filePath": "src/components/ui/pagination.tsx",
+        "props": {}
+      },
+      "subcomponents": {
+        "PaginationContent": {
+          "name": "PaginationContent",
+          "path": "./src/components/ui/pagination.tsx",
+          "import": "import { PaginationContent } from 'erp-miniapp-ui/pagination';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "PaginationContent",
+            "exportName": "PaginationContent",
+            "filePath": "src/components/ui/pagination.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "PaginationItem": {
+          "name": "PaginationItem",
+          "path": "./src/components/ui/pagination.tsx",
+          "import": "import { PaginationItem } from 'erp-miniapp-ui/pagination';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "PaginationItem",
+            "exportName": "PaginationItem",
+            "filePath": "src/components/ui/pagination.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "PaginationLink": {
+          "name": "PaginationLink",
+          "path": "./src/components/ui/pagination.tsx",
+          "import": "import { PaginationLink } from 'erp-miniapp-ui/pagination';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "PaginationLink",
+            "exportName": "PaginationLink",
+            "filePath": "src/components/ui/pagination.tsx",
+            "props": {
+              "isActive": {
+                "name": "isActive",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "PaginationLinkProps",
+                  "fileName": "src/components/ui/pagination.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/pagination.tsx"
+                  }
+                ]
+              },
+              "size": {
+                "name": "size",
+                "required": false,
+                "type": {
+                  "name": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"icon\""
+                }
+              }
+            }
+          },
+          "argTypes": {
+            "isActive": {
+              "name": "isActive",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "size": {
+              "name": "size",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+                },
+                "defaultValue": {
+                  "summary": "\"icon\""
+                }
+              }
+            }
+          }
+        },
+        "PaginationPrevious": {
+          "name": "PaginationPrevious",
+          "path": "./src/components/ui/pagination.tsx",
+          "import": "import { PaginationPrevious } from 'erp-miniapp-ui/pagination';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "PaginationPrevious",
+            "exportName": "PaginationPrevious",
+            "filePath": "src/components/ui/pagination.tsx",
+            "props": {
+              "isActive": {
+                "name": "isActive",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "PaginationLinkProps",
+                  "fileName": "src/components/ui/pagination.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/pagination.tsx"
+                  }
+                ]
+              },
+              "size": {
+                "name": "size",
+                "required": false,
+                "type": {
+                  "name": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+                },
+                "description": "",
+                "defaultValue": null
+              },
+              "text": {
+                "name": "text",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"Previous\""
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/pagination.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "isActive": {
+              "name": "isActive",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "size": {
+              "name": "size",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+                }
+              }
+            },
+            "text": {
+              "name": "text",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "defaultValue": {
+                  "summary": "\"Previous\""
+                }
+              }
+            }
+          }
+        },
+        "PaginationNext": {
+          "name": "PaginationNext",
+          "path": "./src/components/ui/pagination.tsx",
+          "import": "import { PaginationNext } from 'erp-miniapp-ui/pagination';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "PaginationNext",
+            "exportName": "PaginationNext",
+            "filePath": "src/components/ui/pagination.tsx",
+            "props": {
+              "isActive": {
+                "name": "isActive",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "PaginationLinkProps",
+                  "fileName": "src/components/ui/pagination.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/pagination.tsx"
+                  }
+                ]
+              },
+              "size": {
+                "name": "size",
+                "required": false,
+                "type": {
+                  "name": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+                },
+                "description": "",
+                "defaultValue": null
+              },
+              "text": {
+                "name": "text",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"Next\""
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/pagination.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "isActive": {
+              "name": "isActive",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "size": {
+              "name": "size",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+                }
+              }
+            },
+            "text": {
+              "name": "text",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "defaultValue": {
+                  "summary": "\"Next\""
+                }
+              }
+            }
+          }
+        },
+        "PaginationEllipsis": {
+          "name": "PaginationEllipsis",
+          "path": "./src/components/ui/pagination.tsx",
+          "import": "import { PaginationEllipsis } from 'erp-miniapp-ui/pagination';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "PaginationEllipsis",
+            "exportName": "PaginationEllipsis",
+            "filePath": "src/components/ui/pagination.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        }
+      },
+      "argTypes": {}
+    }
+  }
+}

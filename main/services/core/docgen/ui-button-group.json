@@ -1,0 +1,263 @@
+{
+  "components": {
+    "ui-button-group": {
+      "id": "ui-button-group",
+      "path": "./src/components/ui/button-group.stories.tsx",
+      "name": "ButtonGroup",
+      "description": "Button Group joins related controls into one bar with shared borders: toolbars, split buttons,\nan input with its action, pagination arrows. It renders `role=\"group\"`, so give it an\n`aria-label`. It only lays out; for buttons that keep a pressed/selected state use\n[Toggle Group](?path=/docs/ui-toggle-group--docs). For icons or text inside one text field use\n[Input Group](?path=/docs/ui-input-group--docs).",
+      "summary": "joins related buttons, inputs and selects into one bar",
+      "jsDocTags": {
+        "summary": [
+          "joins related buttons, inputs and selects into one bar"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "ButtonGroup",
+        "exportName": "ButtonGroup",
+        "filePath": "src/components/ui/button-group.tsx",
+        "props": {
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "\"vertical\" | \"horizontal\" | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null
+          }
+        }
+      },
+      "subcomponents": {
+        "ButtonGroupSeparator": {
+          "name": "ButtonGroupSeparator",
+          "path": "./src/components/ui/button-group.tsx",
+          "import": "import { ButtonGroupSeparator } from 'erp-miniapp-ui/button-group';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ButtonGroupSeparator",
+            "exportName": "ButtonGroupSeparator",
+            "filePath": "src/components/ui/button-group.tsx",
+            "props": {
+              "orientation": {
+                "name": "orientation",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"horizontal\" | \"vertical\"",
+                  "value": [
+                    {
+                      "value": "\"horizontal\""
+                    },
+                    {
+                      "value": "\"vertical\""
+                    }
+                  ]
+                },
+                "description": "The orientation of the separator.",
+                "defaultValue": {
+                  "value": "\"vertical\""
+                },
+                "parent": {
+                  "name": "SeparatorProps",
+                  "fileName": "node_modules/@base-ui/react/separator/Separator.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "SeparatorProps",
+                    "fileName": "node_modules/@base-ui/react/separator/Separator.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: SeparatorState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SeparatorState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: SeparatorState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "orientation": {
+              "name": "orientation",
+              "description": "The orientation of the separator.",
+              "type": {
+                "required": false,
+                "raw": "\"horizontal\" | \"vertical\"",
+                "name": "enum",
+                "value": [
+                  "horizontal",
+                  "vertical"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"horizontal\" | \"vertical\""
+                },
+                "defaultValue": {
+                  "summary": "\"vertical\""
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: SeparatorState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: SeparatorState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SeparatorState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SeparatorState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: SeparatorState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: SeparatorState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "ButtonGroupText": {
+          "name": "ButtonGroupText",
+          "path": "./src/components/ui/button-group.tsx",
+          "import": "import { ButtonGroupText } from 'erp-miniapp-ui/button-group';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ButtonGroupText",
+            "exportName": "ButtonGroupText",
+            "filePath": "src/components/ui/button-group.tsx",
+            "props": {
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, {}> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "UseRenderComponentProps",
+                  "fileName": "node_modules/@base-ui/react/use-render/useRender.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/use-render/useRender.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, {}> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, {}> | undefined"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "orientation": {
+          "name": "orientation",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"vertical\" | \"horizontal\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\" | null | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,614 @@
+{
+  "components": {
+    "ui-switch": {
+      "id": "ui-switch",
+      "path": "./src/components/ui/switch.stories.tsx",
+      "name": "Switch",
+      "description": "Switch turns a setting on or off with immediate effect, like a light switch. Put it in a\nhorizontal [Field](?path=/docs/ui-field--docs) with a `FieldLabel`. When the choice only takes\neffect on submit, use [Checkbox](?path=/docs/ui-checkbox--docs); for a pressed toolbar button\nuse [Toggle](?path=/docs/ui-toggle--docs).",
+      "summary": "an on/off setting that applies immediately",
+      "jsDocTags": {
+        "summary": [
+          "an on/off setting that applies immediately"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Switch",
+        "exportName": "Switch",
+        "filePath": "src/components/ui/switch.tsx",
+        "props": {
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The id of the hidden input element.\n\nWhen `nativeButton` is `true`, the id is applied to the root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchRootProps",
+              "fileName": "node_modules/@base-ui/react/switch/root/SwitchRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SwitchRootProps",
+                "fileName": "node_modules/@base-ui/react/switch/root/SwitchRoot.d.mts"
+              }
+            ]
+          },
+          "checked": {
+            "name": "checked",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the switch is currently active.\n\nTo render an uncontrolled switch, use the `defaultChecked` prop instead.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchRootProps",
+              "fileName": "node_modules/@base-ui/react/switch/root/SwitchRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SwitchRootProps",
+                "fileName": "node_modules/@base-ui/react/switch/root/SwitchRoot.d.mts"
+              }
+            ]
+          },
+          "defaultChecked": {
+            "name": "defaultChecked",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the switch is initially active.\n\nTo render a controlled switch, use the `checked` prop instead.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SwitchRootProps",
+              "fileName": "node_modules/@base-ui/react/switch/root/SwitchRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SwitchRootProps",
+                "fileName": "node_modules/@base-ui/react/switch/root/SwitchRoot.d.mts"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the component should ignore user interaction.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SwitchRootProps",
+              "fileName": "node_modules/@base-ui/react/switch/root/SwitchRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SwitchRootProps",
+                "fileName": "node_modules/@base-ui/react/switch/root/SwitchRoot.d.mts"
+              }
+            ]
+          },
+          "inputRef": {
+            "name": "inputRef",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLInputElement> | undefined"
+            },
+            "description": "A ref to access the hidden `<input>` element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchRootProps",
+              "fileName": "node_modules/@base-ui/react/switch/root/SwitchRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SwitchRootProps",
+                "fileName": "node_modules/@base-ui/react/switch/root/SwitchRoot.d.mts"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the field when a form is submitted.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchRootProps",
+              "fileName": "node_modules/@base-ui/react/switch/root/SwitchRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SwitchRootProps",
+                "fileName": "node_modules/@base-ui/react/switch/root/SwitchRoot.d.mts"
+              }
+            ]
+          },
+          "form": {
+            "name": "form",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the form that owns the hidden input.\nUseful when the switch is rendered outside the form.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchRootProps",
+              "fileName": "node_modules/@base-ui/react/switch/root/SwitchRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SwitchRootProps",
+                "fileName": "node_modules/@base-ui/react/switch/root/SwitchRoot.d.mts"
+              }
+            ]
+          },
+          "onCheckedChange": {
+            "name": "onCheckedChange",
+            "required": false,
+            "type": {
+              "name": "(checked: boolean, eventDetails: { reason: \"none\"; event: Event; cancel: () => void; allowPropagation: () => void; isCanceled: boolean; isPropagationAllowed: boolean; trigger: Element | undefined; }) => void"
+            },
+            "description": "Event handler called when the switch is activated or deactivated.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchRootProps",
+              "fileName": "node_modules/@base-ui/react/switch/root/SwitchRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SwitchRootProps",
+                "fileName": "node_modules/@base-ui/react/switch/root/SwitchRoot.d.mts"
+              }
+            ]
+          },
+          "readOnly": {
+            "name": "readOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the user should be unable to activate or deactivate the switch.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SwitchRootProps",
+              "fileName": "node_modules/@base-ui/react/switch/root/SwitchRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SwitchRootProps",
+                "fileName": "node_modules/@base-ui/react/switch/root/SwitchRoot.d.mts"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the user must activate the switch before submitting a form.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SwitchRootProps",
+              "fileName": "node_modules/@base-ui/react/switch/root/SwitchRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SwitchRootProps",
+                "fileName": "node_modules/@base-ui/react/switch/root/SwitchRoot.d.mts"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The value submitted with the form when the switch is on.\nBy default, switch submits the \"on\" value, matching native checkbox behavior.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchRootProps",
+              "fileName": "node_modules/@base-ui/react/switch/root/SwitchRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SwitchRootProps",
+                "fileName": "node_modules/@base-ui/react/switch/root/SwitchRoot.d.mts"
+              }
+            ]
+          },
+          "uncheckedValue": {
+            "name": "uncheckedValue",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The value submitted with the form when the switch is off.\nBy default, unchecked switches do not submit any value, matching native checkbox behavior.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchRootProps",
+              "fileName": "node_modules/@base-ui/react/switch/root/SwitchRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SwitchRootProps",
+                "fileName": "node_modules/@base-ui/react/switch/root/SwitchRoot.d.mts"
+              }
+            ]
+          },
+          "nativeButton": {
+            "name": "nativeButton",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `true` if the rendered element is a native button.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "NonNativeButtonProps",
+              "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "NonNativeButtonProps",
+                "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string | ((state: SwitchRootState) => string | undefined) | undefined"
+            },
+            "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "render": {
+            "name": "render",
+            "required": false,
+            "type": {
+              "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SwitchRootState> | undefined"
+            },
+            "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties | ((state: SwitchRootState) => CSSProperties | undefined) | undefined"
+            },
+            "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"default\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"default\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"default\""
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/ui/switch.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "id": {
+          "name": "id",
+          "description": "The id of the hidden input element.\n\nWhen `nativeButton` is `true`, the id is applied to the root element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "checked": {
+          "name": "checked",
+          "description": "Whether the switch is currently active.\n\nTo render an uncontrolled switch, use the `defaultChecked` prop instead.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultChecked": {
+          "name": "defaultChecked",
+          "description": "Whether the switch is initially active.\n\nTo render a controlled switch, use the `checked` prop instead.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the component should ignore user interaction.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "inputRef": {
+          "name": "inputRef",
+          "description": "A ref to access the hidden `<input>` element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLInputElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLInputElement> | undefined"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Identifies the field when a form is submitted.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "form": {
+          "name": "form",
+          "description": "Identifies the form that owns the hidden input.\nUseful when the switch is rendered outside the form.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onCheckedChange": {
+          "name": "onCheckedChange",
+          "description": "Event handler called when the switch is activated or deactivated.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(checked: boolean, eventDetails: { reason: \"none\"; event: Event; cancel: () => void; allowPropagation: () => void; isCanceled: boolean; isPropagationAllowed: boolean; trigger: Element | undefined; }) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(checked: boolean, eventDetails: { reason: \"none\"; event: Event; cancel: () => void; allowPropagation: () => void; isCanceled: boolean; isPropagationAllowed: boolean; trigger: Element | undefined; }) => void"
+            }
+          }
+        },
+        "readOnly": {
+          "name": "readOnly",
+          "description": "Whether the user should be unable to activate or deactivate the switch.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Whether the user must activate the switch before submitting a form.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The value submitted with the form when the switch is on.\nBy default, switch submits the \"on\" value, matching native checkbox behavior.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "uncheckedValue": {
+          "name": "uncheckedValue",
+          "description": "The value submitted with the form when the switch is off.\nBy default, unchecked switches do not submit any value, matching native checkbox behavior.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "nativeButton": {
+          "name": "nativeButton",
+          "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `true` if the rendered element is a native button.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | ((state: SwitchRootState) => string | undefined) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | ((state: SwitchRootState) => string | undefined) | undefined"
+            }
+          }
+        },
+        "render": {
+          "name": "render",
+          "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SwitchRootState> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SwitchRootState> | undefined"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties | ((state: SwitchRootState) => CSSProperties | undefined) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties | ((state: SwitchRootState) => CSSProperties | undefined) | undefined"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"default\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "default"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"default\""
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

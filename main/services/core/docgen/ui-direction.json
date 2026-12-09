@@ -1,0 +1,109 @@
+{
+  "components": {
+    "ui-direction": {
+      "id": "ui-direction",
+      "path": "./src/components/ui/direction.stories.tsx",
+      "name": "DirectionProvider",
+      "description": "DirectionProvider tells Base UI components the reading direction, so keyboard navigation, sliders\nand popup placement follow right-to-left languages such as Arabic or Hebrew. It only sets behavior:\nalso set `dir=\"rtl\"` on an element (usually `<html>`) so the browser lays out text and CSS\nlogical properties right to left. Wrap the app once, near the root. It renders no element.",
+      "summary": "sets right-to-left behavior for the components inside it",
+      "jsDocTags": {
+        "summary": [
+          "sets right-to-left behavior for the components inside it"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "DirectionProvider",
+        "exportName": "DirectionProvider",
+        "filePath": "src/components/ui/direction.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DirectionProviderProps",
+              "fileName": "node_modules/@base-ui/react/direction-provider/DirectionProvider.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DirectionProviderProps",
+                "fileName": "node_modules/@base-ui/react/direction-provider/DirectionProvider.d.mts"
+              }
+            ]
+          },
+          "direction": {
+            "name": "direction",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"ltr\" | \"rtl\"",
+              "value": [
+                {
+                  "value": "\"ltr\""
+                },
+                {
+                  "value": "\"rtl\""
+                }
+              ]
+            },
+            "description": "The reading direction of the text",
+            "defaultValue": {
+              "value": "'ltr'"
+            },
+            "parent": {
+              "name": "DirectionProviderProps",
+              "fileName": "node_modules/@base-ui/react/direction-provider/DirectionProvider.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "DirectionProviderProps",
+                "fileName": "node_modules/@base-ui/react/direction-provider/DirectionProvider.d.mts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "direction": {
+          "name": "direction",
+          "description": "The reading direction of the text",
+          "type": {
+            "required": false,
+            "raw": "\"ltr\" | \"rtl\"",
+            "name": "enum",
+            "value": [
+              "ltr",
+              "rtl"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"ltr\" | \"rtl\""
+            },
+            "defaultValue": {
+              "summary": "'ltr'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

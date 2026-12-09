@@ -1,0 +1,23 @@
+{
+  "components": {
+    "ui-spinner": {
+      "id": "ui-spinner",
+      "path": "./src/components/ui/spinner.stories.tsx",
+      "name": "Spinner",
+      "description": "Spinner shows that something is in progress for an unknown, short time. It has\n`role=\"status\"` and `aria-label=\"Loading\"`; override the label to say what is loading.\nFor loading content use [Skeleton](?path=/docs/ui-skeleton--docs); for measurable progress use\n[Progress](?path=/docs/ui-progress--docs).\n\nProps: every native `<svg>` attribute (plus `className`, merged with the default classes); there are no custom props.",
+      "summary": "an indicator for short work of unknown duration",
+      "jsDocTags": {
+        "summary": [
+          "an indicator for short work of unknown duration"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Spinner",
+        "exportName": "Spinner",
+        "filePath": "src/components/ui/spinner.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

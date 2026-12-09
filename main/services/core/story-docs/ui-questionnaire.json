@@ -1,0 +1,181 @@
+{
+  "components": {
+    "ui-questionnaire": {
+      "id": "ui-questionnaire",
+      "name": "Questionnaire",
+      "path": "./src/components/ui/questionnaire.stories.tsx",
+      "import": "import { Questionnaire, QuestionnaireActions, QuestionnaireChoice, QuestionnaireChoiceDescription, QuestionnaireChoices, QuestionnaireDescription, QuestionnaireError, QuestionnaireInput, QuestionnaireItem, QuestionnaireNext, QuestionnairePrevious, QuestionnaireProgress, QuestionnaireSkip, QuestionnaireSubmit, QuestionnaireTitle } from 'erp-miniapp-ui/questionnaire';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "ui-questionnaire--default": {
+          "id": "ui-questionnaire--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Questionnaire\n  onSubmit={fn((event: { preventDefault(): void }) => event.preventDefault())}\n  className=\"w-96\"\n>\n  <QuestionnaireProgress />\n  <QuestionnaireItem name=\"destination\">\n    <QuestionnaireTitle>Where do you want to go?</QuestionnaireTitle>\n    <QuestionnaireChoices>\n      <QuestionnaireChoice value=\"lisbon\">Lisbon</QuestionnaireChoice>\n      <QuestionnaireChoice value=\"kyoto\">Kyoto</QuestionnaireChoice>\n      <QuestionnaireChoice value=\"mexico-city\">\n        Mexico City\n      </QuestionnaireChoice>\n    </QuestionnaireChoices>\n  </QuestionnaireItem>\n  <QuestionnaireItem name=\"length\">\n    <QuestionnaireTitle>How long is the trip?</QuestionnaireTitle>\n    <QuestionnaireChoices>\n      <QuestionnaireChoice value=\"weekend\">A weekend</QuestionnaireChoice>\n      <QuestionnaireChoice value=\"week\">One week</QuestionnaireChoice>\n      <QuestionnaireChoice value=\"two-weeks\">Two weeks</QuestionnaireChoice>\n    </QuestionnaireChoices>\n  </QuestionnaireItem>\n  <QuestionnaireItem name=\"budget\">\n    <QuestionnaireTitle>What is your budget per night?</QuestionnaireTitle>\n    <QuestionnaireChoices>\n      <QuestionnaireChoice value=\"low\">Under €100</QuestionnaireChoice>\n      <QuestionnaireChoice value=\"mid\">€100–200</QuestionnaireChoice>\n      <QuestionnaireChoice value=\"high\">Over €200</QuestionnaireChoice>\n    </QuestionnaireChoices>\n  </QuestionnaireItem>\n  <QuestionnaireActions>\n    <QuestionnairePrevious />\n    <QuestionnaireSkip />\n    <QuestionnaireNext />\n    <QuestionnaireSubmit />\n  </QuestionnaireActions>\n</Questionnaire>;",
+          "template": [
+            "const Default = () => <Questionnaire",
+            {
+              "kind": "attr",
+              "arg": "onSubmit",
+              "text": "\n  onSubmit={fn((event: { preventDefault(): void }) => event.preventDefault())}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "onSubmit",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n  className=\"w-96\"\n>\n  <QuestionnaireProgress />\n  <QuestionnaireItem name=\"destination\">\n    <QuestionnaireTitle>Where do you want to go?</QuestionnaireTitle>\n    <QuestionnaireChoices>\n      <QuestionnaireChoice value=\"lisbon\">Lisbon</QuestionnaireChoice>\n      <QuestionnaireChoice value=\"kyoto\">Kyoto</QuestionnaireChoice>\n      <QuestionnaireChoice value=\"mexico-city\">\n        Mexico City\n      </QuestionnaireChoice>\n    </QuestionnaireChoices>\n  </QuestionnaireItem>\n  <QuestionnaireItem name=\"length\">\n    <QuestionnaireTitle>How long is the trip?</QuestionnaireTitle>\n    <QuestionnaireChoices>\n      <QuestionnaireChoice value=\"weekend\">A weekend</QuestionnaireChoice>\n      <QuestionnaireChoice value=\"week\">One week</QuestionnaireChoice>\n      <QuestionnaireChoice value=\"two-weeks\">Two weeks</QuestionnaireChoice>\n    </QuestionnaireChoices>\n  </QuestionnaireItem>\n  <QuestionnaireItem name=\"budget\">\n    <QuestionnaireTitle>What is your budget per night?</QuestionnaireTitle>\n    <QuestionnaireChoices>\n      <QuestionnaireChoice value=\"low\">Under €100</QuestionnaireChoice>\n      <QuestionnaireChoice value=\"mid\">€100–200</QuestionnaireChoice>\n      <QuestionnaireChoice value=\"high\">Over €200</QuestionnaireChoice>\n    </QuestionnaireChoices>\n  </QuestionnaireItem>\n  <QuestionnaireActions>\n    <QuestionnairePrevious />\n    <QuestionnaireSkip />\n    <QuestionnaireNext />\n    <QuestionnaireSubmit />\n  </QuestionnaireActions>\n</Questionnaire>;"
+          ],
+          "description": "The assistant needs a few answers before it plans a trip. Questions show one at a time; the last\nstep submits the form.",
+          "summary": "when the assistant needs a few answers before it can act"
+        },
+        "ui-questionnaire--multiple-choice": {
+          "id": "ui-questionnaire--multiple-choice",
+          "name": "Multiple Choice",
+          "snippet": "const MultipleChoice = () => <Questionnaire\n  className=\"w-96\"\n  onSubmit={(event) => event.preventDefault()}\n>\n  <QuestionnaireItem name=\"interests\" multiple>\n    <QuestionnaireTitle>What do you enjoy on a trip?</QuestionnaireTitle>\n    <QuestionnaireDescription>\n      Pick all that apply.\n    </QuestionnaireDescription>\n    <QuestionnaireChoices>\n      <QuestionnaireChoice value=\"food\">\n        Food and markets\n      </QuestionnaireChoice>\n      <QuestionnaireChoice value=\"museums\">Museums</QuestionnaireChoice>\n      <QuestionnaireChoice value=\"hiking\">Hiking</QuestionnaireChoice>\n      <QuestionnaireChoice value=\"nightlife\">Nightlife</QuestionnaireChoice>\n    </QuestionnaireChoices>\n  </QuestionnaireItem>\n  <QuestionnaireActions>\n    <QuestionnaireSkip />\n    <QuestionnaireSubmit />\n  </QuestionnaireActions>\n</Questionnaire>;",
+          "template": [
+            "const MultipleChoice = () => <Questionnaire",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "onSubmit",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n  className=\"w-96\"\n  onSubmit={(event) => event.preventDefault()}\n>\n  <QuestionnaireItem name=\"interests\" multiple>\n    <QuestionnaireTitle>What do you enjoy on a trip?</QuestionnaireTitle>\n    <QuestionnaireDescription>\n      Pick all that apply.\n    </QuestionnaireDescription>\n    <QuestionnaireChoices>\n      <QuestionnaireChoice value=\"food\">\n        Food and markets\n      </QuestionnaireChoice>\n      <QuestionnaireChoice value=\"museums\">Museums</QuestionnaireChoice>\n      <QuestionnaireChoice value=\"hiking\">Hiking</QuestionnaireChoice>\n      <QuestionnaireChoice value=\"nightlife\">Nightlife</QuestionnaireChoice>\n    </QuestionnaireChoices>\n  </QuestionnaireItem>\n  <QuestionnaireActions>\n    <QuestionnaireSkip />\n    <QuestionnaireSubmit />\n  </QuestionnaireActions>\n</Questionnaire>;"
+          ],
+          "description": "Let the user pick several answers with `multiple`; the choices become checkboxes.",
+          "summary": "when several answers can apply to one question"
+        },
+        "ui-questionnaire--with-choice-descriptions": {
+          "id": "ui-questionnaire--with-choice-descriptions",
+          "name": "With Choice Descriptions",
+          "snippet": "const WithChoiceDescriptions = () => <Questionnaire\n  className=\"w-96\"\n  onSubmit={(event) => event.preventDefault()}\n>\n  <QuestionnaireItem name=\"tone\">\n    <QuestionnaireTitle>\n      Which tone should the reply have?\n    </QuestionnaireTitle>\n    <QuestionnaireChoices>\n      <QuestionnaireChoice value=\"formal\">\n        Formal\n        <QuestionnaireChoiceDescription>\n          For clients and leadership.\n        </QuestionnaireChoiceDescription>\n      </QuestionnaireChoice>\n      <QuestionnaireChoice value=\"friendly\">\n        Friendly\n        <QuestionnaireChoiceDescription>\n          For teammates you work with every day.\n        </QuestionnaireChoiceDescription>\n      </QuestionnaireChoice>\n    </QuestionnaireChoices>\n  </QuestionnaireItem>\n  <QuestionnaireActions>\n    <QuestionnaireSubmit />\n  </QuestionnaireActions>\n</Questionnaire>;",
+          "template": [
+            "const WithChoiceDescriptions = () => <Questionnaire",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "onSubmit",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n  className=\"w-96\"\n  onSubmit={(event) => event.preventDefault()}\n>\n  <QuestionnaireItem name=\"tone\">\n    <QuestionnaireTitle>\n      Which tone should the reply have?\n    </QuestionnaireTitle>\n    <QuestionnaireChoices>\n      <QuestionnaireChoice value=\"formal\">\n        Formal\n        <QuestionnaireChoiceDescription>\n          For clients and leadership.\n        </QuestionnaireChoiceDescription>\n      </QuestionnaireChoice>\n      <QuestionnaireChoice value=\"friendly\">\n        Friendly\n        <QuestionnaireChoiceDescription>\n          For teammates you work with every day.\n        </QuestionnaireChoiceDescription>\n      </QuestionnaireChoice>\n    </QuestionnaireChoices>\n  </QuestionnaireItem>\n  <QuestionnaireActions>\n    <QuestionnaireSubmit />\n  </QuestionnaireActions>\n</Questionnaire>;"
+          ],
+          "description": "Explain each option in a second line when the label alone is not enough to choose.",
+          "summary": "when a label alone is not enough to choose"
+        },
+        "ui-questionnaire--text-input": {
+          "id": "ui-questionnaire--text-input",
+          "name": "Text Input",
+          "snippet": "const TextInput = () => <Questionnaire\n  className=\"w-96\"\n  onSubmit={(event) => event.preventDefault()}\n>\n  <QuestionnaireItem name=\"company\">\n    <QuestionnaireTitle>What is your company called?</QuestionnaireTitle>\n    <QuestionnaireInput aria-label=\"Company name\" placeholder=\"Acme Inc.\" />\n  </QuestionnaireItem>\n  <QuestionnaireActions>\n    <QuestionnaireSubmit />\n  </QuestionnaireActions>\n</Questionnaire>;",
+          "template": [
+            "const TextInput = () => <Questionnaire",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "onSubmit",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n  className=\"w-96\"\n  onSubmit={(event) => event.preventDefault()}\n>\n  <QuestionnaireItem name=\"company\">\n    <QuestionnaireTitle>What is your company called?</QuestionnaireTitle>\n    <QuestionnaireInput aria-label=\"Company name\" placeholder=\"Acme Inc.\" />\n  </QuestionnaireItem>\n  <QuestionnaireActions>\n    <QuestionnaireSubmit />\n  </QuestionnaireActions>\n</Questionnaire>;"
+          ],
+          "description": "A free-text answer when the options cannot be listed, such as a name or a date.",
+          "summary": "when the possible answers cannot be listed, such as a name"
+        },
+        "ui-questionnaire--required": {
+          "id": "ui-questionnaire--required",
+          "name": "Required",
+          "snippet": "const Required = () => <Questionnaire\n  className=\"w-96\"\n  onSubmit={(event) => event.preventDefault()}\n>\n  <QuestionnaireItem name=\"environment\" required>\n    <QuestionnaireTitle>\n      Which environment should I deploy to?\n    </QuestionnaireTitle>\n    <QuestionnaireChoices>\n      <QuestionnaireChoice value=\"staging\">Staging</QuestionnaireChoice>\n      <QuestionnaireChoice value=\"production\">\n        Production\n      </QuestionnaireChoice>\n    </QuestionnaireChoices>\n    <QuestionnaireError />\n  </QuestionnaireItem>\n  <QuestionnaireActions>\n    <QuestionnaireSkip />\n    <QuestionnaireSubmit />\n  </QuestionnaireActions>\n</Questionnaire>;",
+          "template": [
+            "const Required = () => <Questionnaire",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "onSubmit",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n  className=\"w-96\"\n  onSubmit={(event) => event.preventDefault()}\n>\n  <QuestionnaireItem name=\"environment\" required>\n    <QuestionnaireTitle>\n      Which environment should I deploy to?\n    </QuestionnaireTitle>\n    <QuestionnaireChoices>\n      <QuestionnaireChoice value=\"staging\">Staging</QuestionnaireChoice>\n      <QuestionnaireChoice value=\"production\">\n        Production\n      </QuestionnaireChoice>\n    </QuestionnaireChoices>\n    <QuestionnaireError />\n  </QuestionnaireItem>\n  <QuestionnaireActions>\n    <QuestionnaireSkip />\n    <QuestionnaireSubmit />\n  </QuestionnaireActions>\n</Questionnaire>;"
+          ],
+          "description": "An answer the assistant cannot work without. A `required` item hides Skip, and moving on without an\nanswer shows `QuestionnaireError`.",
+          "summary": "for an answer the assistant cannot work without"
+        },
+        "ui-questionnaire--shortcuts": {
+          "id": "ui-questionnaire--shortcuts",
+          "name": "Shortcuts",
+          "snippet": "const Shortcuts = () => <Questionnaire\n  shortcuts=\"letters\"\n  className=\"w-96\"\n  onSubmit={(event) => event.preventDefault()}\n>\n  <QuestionnaireItem name=\"format\">\n    <QuestionnaireTitle>How should I send the summary?</QuestionnaireTitle>\n    <QuestionnaireChoices>\n      <QuestionnaireChoice value=\"email\">Email</QuestionnaireChoice>\n      <QuestionnaireChoice value=\"slack\">Slack message</QuestionnaireChoice>\n      <QuestionnaireChoice value=\"doc\">Shared document</QuestionnaireChoice>\n    </QuestionnaireChoices>\n  </QuestionnaireItem>\n  <QuestionnaireActions>\n    <QuestionnaireSubmit />\n  </QuestionnaireActions>\n</Questionnaire>;",
+          "template": [
+            "const Shortcuts = () => <Questionnaire",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "shortcuts",
+                "className",
+                "onSubmit",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n  shortcuts=\"letters\"\n  className=\"w-96\"\n  onSubmit={(event) => event.preventDefault()}\n>\n  <QuestionnaireItem name=\"format\">\n    <QuestionnaireTitle>How should I send the summary?</QuestionnaireTitle>\n    <QuestionnaireChoices>\n      <QuestionnaireChoice value=\"email\">Email</QuestionnaireChoice>\n      <QuestionnaireChoice value=\"slack\">Slack message</QuestionnaireChoice>\n      <QuestionnaireChoice value=\"doc\">Shared document</QuestionnaireChoice>\n    </QuestionnaireChoices>\n  </QuestionnaireItem>\n  <QuestionnaireActions>\n    <QuestionnaireSubmit />\n  </QuestionnaireActions>\n</Questionnaire>;"
+          ],
+          "description": "Keyboard hints for fast answers: `shortcuts=\"letters\"` labels choices A, B, C and the keys pick them.",
+          "summary": "for keyboard users who answer quickly with letters"
+        },
+        "ui-questionnaire--disabled-choice": {
+          "id": "ui-questionnaire--disabled-choice",
+          "name": "Disabled Choice",
+          "snippet": "const DisabledChoice = () => <Questionnaire\n  className=\"w-96\"\n  onSubmit={(event) => event.preventDefault()}\n>\n  <QuestionnaireItem name=\"plan\">\n    <QuestionnaireTitle>Which plan should I quote?</QuestionnaireTitle>\n    <QuestionnaireChoices>\n      <QuestionnaireChoice value=\"starter\">Starter</QuestionnaireChoice>\n      <QuestionnaireChoice value=\"team\">Team</QuestionnaireChoice>\n      <QuestionnaireChoice value=\"enterprise\" disabled>\n        Enterprise\n        <QuestionnaireChoiceDescription>\n          Contact sales for a quote.\n        </QuestionnaireChoiceDescription>\n      </QuestionnaireChoice>\n    </QuestionnaireChoices>\n  </QuestionnaireItem>\n  <QuestionnaireActions>\n    <QuestionnaireSubmit />\n  </QuestionnaireActions>\n</Questionnaire>;",
+          "template": [
+            "const DisabledChoice = () => <Questionnaire",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "onSubmit",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n  className=\"w-96\"\n  onSubmit={(event) => event.preventDefault()}\n>\n  <QuestionnaireItem name=\"plan\">\n    <QuestionnaireTitle>Which plan should I quote?</QuestionnaireTitle>\n    <QuestionnaireChoices>\n      <QuestionnaireChoice value=\"starter\">Starter</QuestionnaireChoice>\n      <QuestionnaireChoice value=\"team\">Team</QuestionnaireChoice>\n      <QuestionnaireChoice value=\"enterprise\" disabled>\n        Enterprise\n        <QuestionnaireChoiceDescription>\n          Contact sales for a quote.\n        </QuestionnaireChoiceDescription>\n      </QuestionnaireChoice>\n    </QuestionnaireChoices>\n  </QuestionnaireItem>\n  <QuestionnaireActions>\n    <QuestionnaireSubmit />\n  </QuestionnaireActions>\n</Questionnaire>;"
+          ],
+          "description": "An option that does not apply right now stays visible but cannot be picked.",
+          "summary": "when an option does not apply right now"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

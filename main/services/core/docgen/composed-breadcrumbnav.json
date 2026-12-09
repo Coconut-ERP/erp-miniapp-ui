@@ -1,0 +1,162 @@
+{
+  "components": {
+    "composed-breadcrumbnav": {
+      "id": "composed-breadcrumbnav",
+      "path": "./src/components/composed/breadcrumb-nav.stories.tsx",
+      "name": "BreadcrumbNav",
+      "description": "BreadcrumbNav renders a Breadcrumb from an `items` list: separators go between the levels and\nthe last item is the current page. `maxItems` collapses the middle levels into an ellipsis and\n`renderLink` swaps the links for router links.\nUse when the path comes from data, such as route segments; for custom layouts use [Breadcrumb](?path=/docs/ui-breadcrumb--docs).",
+      "summary": "a breadcrumb built from an items list, with collapsing and router links",
+      "jsDocTags": {
+        "summary": [
+          "a breadcrumb built from an items list, with collapsing and router links"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "BreadcrumbNav",
+        "exportName": "BreadcrumbNav",
+        "filePath": "src/components/composed/breadcrumb-nav.tsx",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "readonly BreadcrumbNavItem[]",
+              "element": {
+                "name": "BreadcrumbNavItem"
+              }
+            },
+            "description": "Levels from the root to the current page; the last one is the current page.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BreadcrumbNavProps",
+              "fileName": "src/components/composed/breadcrumb-nav.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/breadcrumb-nav.tsx"
+              }
+            ]
+          },
+          "renderLink": {
+            "name": "renderLink",
+            "required": false,
+            "type": {
+              "name": "(item: BreadcrumbNavItem) => ReactElement<unknown, string | JSXElementConstructor<any>>"
+            },
+            "description": "Returns the link element for a parent, such as `<Link href={item.href} />` for client routing; it gets the link classes and label.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BreadcrumbNavProps",
+              "fileName": "src/components/composed/breadcrumb-nav.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/breadcrumb-nav.tsx"
+              }
+            ]
+          },
+          "maxItems": {
+            "name": "maxItems",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Most entries to show, the ellipsis included (at least 3: root, ellipsis, current page); the middle levels collapse into an ellipsis beyond it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BreadcrumbNavProps",
+              "fileName": "src/components/composed/breadcrumb-nav.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/breadcrumb-nav.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Classes for the root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BreadcrumbNavProps",
+              "fileName": "src/components/composed/breadcrumb-nav.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/breadcrumb-nav.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "Levels from the root to the current page; the last one is the current page.",
+          "type": {
+            "required": true,
+            "raw": "readonly BreadcrumbNavItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "BreadcrumbNavItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly BreadcrumbNavItem[]"
+            }
+          }
+        },
+        "renderLink": {
+          "name": "renderLink",
+          "description": "Returns the link element for a parent, such as `<Link href={item.href} />` for client routing; it gets the link classes and label.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(item: BreadcrumbNavItem) => ReactElement<unknown, string | JSXElementConstructor<any>>"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: BreadcrumbNavItem) => ReactElement<unknown, string | JSXElementConstructor<any>>"
+            }
+          }
+        },
+        "maxItems": {
+          "name": "maxItems",
+          "description": "Most entries to show, the ellipsis included (at least 3: root, ellipsis, current page); the middle levels collapse into an ellipsis beyond it.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Classes for the root element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

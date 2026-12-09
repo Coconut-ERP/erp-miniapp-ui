@@ -1,0 +1,98 @@
+{
+  "components": {
+    "ui-empty": {
+      "id": "ui-empty",
+      "name": "Empty",
+      "path": "./src/components/ui/empty.stories.tsx",
+      "import": "import { Button } from 'erp-miniapp-ui/button';\nimport { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from 'erp-miniapp-ui/empty';\nimport { FolderIcon, SearchXIcon } from 'lucide-react';",
+      "stories": {
+        "ui-empty--default": {
+          "id": "ui-empty--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Empty>\n  <EmptyHeader>\n    <EmptyMedia variant=\"icon\">\n      <FolderIcon />\n    </EmptyMedia>\n    <EmptyTitle>No projects yet</EmptyTitle>\n    <EmptyDescription>\n      Create your first project to start deploying.\n    </EmptyDescription>\n  </EmptyHeader>\n  <EmptyContent>\n    <div className=\"flex gap-2\">\n      <Button>Create project</Button>\n      <Button variant=\"outline\">Import project</Button>\n    </div>\n  </EmptyContent>\n</Empty>;",
+          "template": [
+            "const Default = () => <Empty",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <EmptyHeader>\n    <EmptyMedia variant=\"icon\">\n      <FolderIcon />\n    </EmptyMedia>\n    <EmptyTitle>No projects yet</EmptyTitle>\n    <EmptyDescription>\n      Create your first project to start deploying.\n    </EmptyDescription>\n  </EmptyHeader>\n  <EmptyContent>\n    <div className=\"flex gap-2\">\n      <Button>Create project</Button>\n      <Button variant=\"outline\">Import project</Button>\n    </div>\n  </EmptyContent>\n</Empty>;"
+          ],
+          "description": "The first visit before anything exists: explain the feature and offer the action that creates data.",
+          "summary": "for a first visit, before any data exists"
+        },
+        "ui-empty--no-results": {
+          "id": "ui-empty--no-results",
+          "name": "No Results",
+          "snippet": "const NoResults = () => <Empty>\n  <EmptyHeader>\n    <EmptyMedia variant=\"icon\">\n      <SearchXIcon />\n    </EmptyMedia>\n    <EmptyTitle>No results found</EmptyTitle>\n    <EmptyDescription>\n      No invoices match “acme”. Try another search term.\n    </EmptyDescription>\n  </EmptyHeader>\n  <EmptyContent>\n    <Button variant=\"outline\" size=\"sm\">\n      Clear search\n    </Button>\n  </EmptyContent>\n</Empty>;",
+          "template": [
+            "const NoResults = () => <Empty",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <EmptyHeader>\n    <EmptyMedia variant=\"icon\">\n      <SearchXIcon />\n    </EmptyMedia>\n    <EmptyTitle>No results found</EmptyTitle>\n    <EmptyDescription>\n      No invoices match “acme”. Try another search term.\n    </EmptyDescription>\n  </EmptyHeader>\n  <EmptyContent>\n    <Button variant=\"outline\" size=\"sm\">\n      Clear search\n    </Button>\n  </EmptyContent>\n</Empty>;"
+          ],
+          "description": "A search or filter matched nothing. Offer a way out, such as clearing the filters.",
+          "summary": "when a search or filter matched nothing"
+        },
+        "ui-empty--outline": {
+          "id": "ui-empty--outline",
+          "name": "Outline",
+          "snippet": "const Outline = () => <Empty className=\"border\">\n  <EmptyHeader>\n    <EmptyTitle>No files uploaded</EmptyTitle>\n    <EmptyDescription>\n      Drag files here or browse to upload.\n    </EmptyDescription>\n  </EmptyHeader>\n</Empty>;",
+          "template": [
+            "const Outline = () => <Empty",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"border\">\n  <EmptyHeader>\n    <EmptyTitle>No files uploaded</EmptyTitle>\n    <EmptyDescription>\n      Drag files here or browse to upload.\n    </EmptyDescription>\n  </EmptyHeader>\n</Empty>;"
+          ],
+          "description": "A dashed border marks the area where content will appear, such as a drop zone or an empty panel.",
+          "summary": "for an area where content will appear, such as a drop zone"
+        },
+        "ui-empty--with-image": {
+          "id": "ui-empty--with-image",
+          "name": "With Image",
+          "snippet": "const WithImage = () => <Empty>\n  <EmptyHeader>\n    <EmptyMedia>\n      <img\n        src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Ccircle cx='.5' cy='.5' r='.5' fill='%23d4d4d8'/%3E%3C/svg%3E\"\n        alt=\"\"\n        className=\"size-12 rounded-full\"\n      />\n    </EmptyMedia>\n    <EmptyTitle>No messages</EmptyTitle>\n    <EmptyDescription>\n      When teammates mention you, it shows up here.\n    </EmptyDescription>\n  </EmptyHeader>\n</Empty>;",
+          "template": [
+            "const WithImage = () => <Empty",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <EmptyHeader>\n    <EmptyMedia>\n      <img\n        src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Ccircle cx='.5' cy='.5' r='.5' fill='%23d4d4d8'/%3E%3C/svg%3E\"\n        alt=\"\"\n        className=\"size-12 rounded-full\"\n      />\n    </EmptyMedia>\n    <EmptyTitle>No messages</EmptyTitle>\n    <EmptyDescription>\n      When teammates mention you, it shows up here.\n    </EmptyDescription>\n  </EmptyHeader>\n</Empty>;"
+          ],
+          "description": "`EmptyMedia` with the default variant shows larger media, such as an avatar or illustration.",
+          "summary": "when a picture or avatar explains the empty state better than an icon"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

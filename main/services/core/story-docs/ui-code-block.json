@@ -1,0 +1,235 @@
+{
+  "components": {
+    "ui-code-block": {
+      "id": "ui-code-block",
+      "name": "CodeBlock",
+      "path": "./src/components/ui/code-block.stories.tsx",
+      "import": "import { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, CodeBlockFooter, CodeBlockHeader, CodeBlockLine, CodeBlockTitle } from 'erp-miniapp-ui/code-block';\nimport { FileCodeIcon, TerminalIcon } from 'lucide-react';",
+      "stories": {
+        "ui-code-block--default": {
+          "id": "ui-code-block--default",
+          "name": "Default",
+          "snippet": "const Default = () => <CodeBlock className=\"w-96\">\n  <CodeBlockHeader>\n    <CodeBlockTitle>\n      <FileCodeIcon />\n      greet.ts\n    </CodeBlockTitle>\n    <CodeBlockActions>\n      <CodeBlockCopyButton\n        value={\n          \"export function greet(name: string) {\\n  return `Hello, ${name}!`\\n}\"\n        }\n      />\n    </CodeBlockActions>\n  </CodeBlockHeader>\n  <CodeBlockContent>\n    {\"export function greet(name: string) {\\n  return `Hello, ${name}!`\\n}\"}\n  </CodeBlockContent>\n</CodeBlock>;",
+          "template": [
+            "const Default = () => <CodeBlock",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"w-96\">\n  <CodeBlockHeader>\n    <CodeBlockTitle>\n      <FileCodeIcon />\n      greet.ts\n    </CodeBlockTitle>\n    <CodeBlockActions>\n      <CodeBlockCopyButton\n        value={\n          \"export function greet(name: string) {\\n  return `Hello, ${name}!`\\n}\"\n        }\n      />\n    </CodeBlockActions>\n  </CodeBlockHeader>\n  <CodeBlockContent>\n    {\"export function greet(name: string) {\\n  return `Hello, ${name}!`\\n}\"}\n  </CodeBlockContent>\n</CodeBlock>;"
+          ],
+          "description": "A snippet in an answer, with its file name and a button to copy it.",
+          "summary": "for a snippet in an answer that users will copy"
+        },
+        "ui-code-block--highlighted": {
+          "id": "ui-code-block--highlighted",
+          "name": "Highlighted",
+          "snippet": "const Highlighted = () => {\n  const code =\n    'import { useState } from \"react\"\\n\\nexport function Counter() {\\n  const [count, setCount] = useState(0)\\n  return <button onClick={() => setCount(count + 1)}>{count}</button>\\n}'\n  const [lines, setLines] = useState<ReactNode[] | null>(null)\n\n  useEffect(() => {\n    highlightCode(code, \"tsx\").then(setLines)\n  }, [code])\n\n  return (\n    <CodeBlock className=\"w-[32rem]\">\n      <CodeBlockHeader>\n        <CodeBlockTitle>\n          <FileCodeIcon />\n          counter.tsx\n        </CodeBlockTitle>\n        <CodeBlockActions>\n          <CodeBlockCopyButton value={code} />\n        </CodeBlockActions>\n      </CodeBlockHeader>\n      <CodeBlockContent lineNumbers>\n        {lines\n          ? lines.map((line, index) => (\n              <CodeBlockLine key={index}>{line}</CodeBlockLine>\n            ))\n          : code}\n      </CodeBlockContent>\n    </CodeBlock>\n  )\n};",
+          "template": [
+            "const Highlighted = () => {\n  const code =\n    'import { useState } from \"react\"\\n\\nexport function Counter() {\\n  const [count, setCount] = useState(0)\\n  return <button onClick={() => setCount(count + 1)}>{count}</button>\\n}'\n  const [lines, setLines] = useState<ReactNode[] | null>(null)\n\n  useEffect(() => {\n    highlightCode(code, \"tsx\").then(setLines)\n  }, [code])\n\n  return (\n    <CodeBlock",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"w-[32rem]\">\n      <CodeBlockHeader>\n        <CodeBlockTitle>\n          <FileCodeIcon />\n          counter.tsx\n        </CodeBlockTitle>\n        <CodeBlockActions>\n          <CodeBlockCopyButton value={code} />\n        </CodeBlockActions>\n      </CodeBlockHeader>\n      <CodeBlockContent lineNumbers>\n        {lines\n          ? lines.map((line, index) => (\n              <CodeBlockLine key={index}>{line}</CodeBlockLine>\n            ))\n          : code}\n      </CodeBlockContent>\n    </CodeBlock>\n  )\n};"
+          ],
+          "description": "Syntax colors from shiki. `highlightCode(code, language)` resolves to one node per line; render the\nplain code until it resolves, then each line in a `CodeBlockLine`.",
+          "summary": "when syntax colors make longer code easier to read"
+        },
+        "ui-code-block--line-numbers": {
+          "id": "ui-code-block--line-numbers",
+          "name": "Line Numbers",
+          "snippet": "const LineNumbers = () => <CodeBlock className=\"w-96\">\n  <CodeBlockContent lineNumbers startLine={41}>\n    {'if (!user) {\\n  throw new Error(\"Not signed in\")\\n}\\nreturn user.id'}\n  </CodeBlockContent>\n</CodeBlock>;",
+          "template": [
+            "const LineNumbers = () => <CodeBlock",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"w-96\">\n  <CodeBlockContent lineNumbers startLine={41}>\n    {'if (!user) {\\n  throw new Error(\"Not signed in\")\\n}\\nreturn user.id'}\n  </CodeBlockContent>\n</CodeBlock>;"
+          ],
+          "description": "Line numbers help when the answer refers to a line. `startLine` continues the count for an excerpt\nfrom the middle of a file.",
+          "summary": "when the text refers to lines, or the code is an excerpt of a file"
+        },
+        "ui-code-block--diff": {
+          "id": "ui-code-block--diff",
+          "name": "Diff",
+          "snippet": "const Diff = () => <CodeBlock className=\"w-96\">\n  <CodeBlockHeader>\n    <CodeBlockTitle>config.ts</CodeBlockTitle>\n  </CodeBlockHeader>\n  <CodeBlockContent>\n    <CodeBlockLine>export const config = {\"{\"}</CodeBlockLine>\n    <CodeBlockLine variant=\"removed\"> retries: 1,</CodeBlockLine>\n    <CodeBlockLine variant=\"added\"> retries: 3,</CodeBlockLine>\n    <CodeBlockLine> timeout: 5000,</CodeBlockLine>\n    <CodeBlockLine>{\"}\"}</CodeBlockLine>\n  </CodeBlockContent>\n</CodeBlock>;",
+          "template": [
+            "const Diff = () => <CodeBlock",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"w-96\">\n  <CodeBlockHeader>\n    <CodeBlockTitle>config.ts</CodeBlockTitle>\n  </CodeBlockHeader>\n  <CodeBlockContent>\n    <CodeBlockLine>export const config = {\"{\"}</CodeBlockLine>\n    <CodeBlockLine variant=\"removed\"> retries: 1,</CodeBlockLine>\n    <CodeBlockLine variant=\"added\"> retries: 3,</CodeBlockLine>\n    <CodeBlockLine> timeout: 5000,</CodeBlockLine>\n    <CodeBlockLine>{\"}\"}</CodeBlockLine>\n  </CodeBlockContent>\n</CodeBlock>;"
+          ],
+          "description": "A proposed change. `added` and `removed` lines get a `+`/`−` marker and color, so the user sees what\nthe edit does before accepting it.",
+          "summary": "to show a proposed change before users accept it"
+        },
+        "ui-code-block--highlighted-lines": {
+          "id": "ui-code-block--highlighted-lines",
+          "name": "Highlighted Lines",
+          "snippet": "const HighlightedLines = () => <CodeBlock className=\"w-96\">\n  <CodeBlockContent lineNumbers>\n    <CodeBlockLine>const total = items.reduce(</CodeBlockLine>\n    <CodeBlockLine variant=\"highlighted\">\n      {\" \"}\n      (sum, item) =&gt; sum + item.price * item.qty,\n    </CodeBlockLine>\n    <CodeBlockLine> 0</CodeBlockLine>\n    <CodeBlockLine>)</CodeBlockLine>\n  </CodeBlockContent>\n</CodeBlock>;",
+          "template": [
+            "const HighlightedLines = () => <CodeBlock",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"w-96\">\n  <CodeBlockContent lineNumbers>\n    <CodeBlockLine>const total = items.reduce(</CodeBlockLine>\n    <CodeBlockLine variant=\"highlighted\">\n      {\" \"}\n      (sum, item) =&gt; sum + item.price * item.qty,\n    </CodeBlockLine>\n    <CodeBlockLine> 0</CodeBlockLine>\n    <CodeBlockLine>)</CodeBlockLine>\n  </CodeBlockContent>\n</CodeBlock>;"
+          ],
+          "description": "Draw attention to the lines an explanation talks about.",
+          "summary": "to point at the lines an explanation talks about"
+        },
+        "ui-code-block--with-footer": {
+          "id": "ui-code-block--with-footer",
+          "name": "With Footer",
+          "snippet": "const WithFooter = () => <CodeBlock className=\"w-96\">\n  <CodeBlockHeader>\n    <CodeBlockTitle>\n      <TerminalIcon />\n      npm run build\n    </CodeBlockTitle>\n  </CodeBlockHeader>\n  <CodeBlockContent>\n    {\n      \"vite v7.1.0 building for production...\\n✓ 412 modules transformed.\\n✓ built in 3.21s\"\n    }\n  </CodeBlockContent>\n  <CodeBlockFooter>Exited with code 0</CodeBlockFooter>\n</CodeBlock>;",
+          "template": [
+            "const WithFooter = () => <CodeBlock",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"w-96\">\n  <CodeBlockHeader>\n    <CodeBlockTitle>\n      <TerminalIcon />\n      npm run build\n    </CodeBlockTitle>\n  </CodeBlockHeader>\n  <CodeBlockContent>\n    {\n      \"vite v7.1.0 building for production...\\n✓ 412 modules transformed.\\n✓ built in 3.21s\"\n    }\n  </CodeBlockContent>\n  <CodeBlockFooter>Exited with code 0</CodeBlockFooter>\n</CodeBlock>;"
+          ],
+          "description": "Command output from a tool call, with the exit status in the footer.",
+          "summary": "for command output from a tool call, with its exit status"
+        },
+        "ui-code-block--destructive": {
+          "id": "ui-code-block--destructive",
+          "name": "Destructive",
+          "snippet": "const Destructive = () => <CodeBlock variant=\"destructive\" className=\"w-96\">\n  <CodeBlockHeader>\n    <CodeBlockTitle>\n      <TerminalIcon />\n      npm test\n    </CodeBlockTitle>\n  </CodeBlockHeader>\n  <CodeBlockContent>\n    {\n      \"TypeError: Cannot read properties of undefined (reading 'id')\\n    at getUser (src/user.ts:12:18)\"\n    }\n  </CodeBlockContent>\n  <CodeBlockFooter>Exited with code 1</CodeBlockFooter>\n</CodeBlock>;",
+          "template": [
+            "const Destructive = () => <CodeBlock",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"destructive\" className=\"w-96\">\n  <CodeBlockHeader>\n    <CodeBlockTitle>\n      <TerminalIcon />\n      npm test\n    </CodeBlockTitle>\n  </CodeBlockHeader>\n  <CodeBlockContent>\n    {\n      \"TypeError: Cannot read properties of undefined (reading 'id')\\n    at getUser (src/user.ts:12:18)\"\n    }\n  </CodeBlockContent>\n  <CodeBlockFooter>Exited with code 1</CodeBlockFooter>\n</CodeBlock>;"
+          ],
+          "description": "Output of a command that failed, such as a stack trace. The destructive variant colors the frame\nand text.",
+          "summary": "for the output of a command that failed, such as a stack trace"
+        },
+        "ui-code-block--small": {
+          "id": "ui-code-block--small",
+          "name": "Small",
+          "snippet": "const Small = () => <CodeBlock size=\"sm\" className=\"w-80\">\n  <CodeBlockHeader>\n    <CodeBlockTitle>.env.example</CodeBlockTitle>\n  </CodeBlockHeader>\n  <CodeBlockContent>\n    {\"DATABASE_URL=postgres://localhost:5432/app\\nPORT=3000\"}\n  </CodeBlockContent>\n</CodeBlock>;",
+          "template": [
+            "const Small = () => <CodeBlock",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"sm\" className=\"w-80\">\n  <CodeBlockHeader>\n    <CodeBlockTitle>.env.example</CodeBlockTitle>\n  </CodeBlockHeader>\n  <CodeBlockContent>\n    {\"DATABASE_URL=postgres://localhost:5432/app\\nPORT=3000\"}\n  </CodeBlockContent>\n</CodeBlock>;"
+          ],
+          "description": "A denser block for side panels and nested tool output.",
+          "summary": "for side panels and nested tool output"
+        },
+        "ui-code-block--wrap": {
+          "id": "ui-code-block--wrap",
+          "name": "Wrap",
+          "snippet": "const Wrap = () => <CodeBlock className=\"w-80\">\n  <CodeBlockContent wrap>\n    {\n      \"2025-03-04T10:21:07Z WARN request to https://api.example.com/v1/orders took 2412ms, above the 2000ms budget\"\n    }\n  </CodeBlockContent>\n</CodeBlock>;",
+          "template": [
+            "const Wrap = () => <CodeBlock",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"w-80\">\n  <CodeBlockContent wrap>\n    {\n      \"2025-03-04T10:21:07Z WARN request to https://api.example.com/v1/orders took 2412ms, above the 2000ms budget\"\n    }\n  </CodeBlockContent>\n</CodeBlock>;"
+          ],
+          "description": "Wrap long lines instead of scrolling sideways, for prose-like content such as logs or Markdown.",
+          "summary": "for logs or prose-like content that should not scroll sideways"
+        },
+        "ui-code-block--floating-copy": {
+          "id": "ui-code-block--floating-copy",
+          "name": "Floating Copy",
+          "snippet": "const FloatingCopy = () => <CodeBlock className=\"w-96\">\n  <CodeBlockActions>\n    <CodeBlockCopyButton value=\"npx shadcn@latest add code-block\" />\n  </CodeBlockActions>\n  <CodeBlockContent>npx shadcn@latest add code-block</CodeBlockContent>\n</CodeBlock>;",
+          "template": [
+            "const FloatingCopy = () => <CodeBlock",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"w-96\">\n  <CodeBlockActions>\n    <CodeBlockCopyButton value=\"npx shadcn@latest add code-block\" />\n  </CodeBlockActions>\n  <CodeBlockContent>npx shadcn@latest add code-block</CodeBlockContent>\n</CodeBlock>;"
+          ],
+          "description": "Without a header, put `CodeBlockActions` directly in the block: the copy button floats in the corner\nand shows on hover or focus. After a click it reads \"Copied\" for two seconds.",
+          "summary": "for a short command users copy, without a header"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

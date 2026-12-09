@@ -1,0 +1,79 @@
+{
+  "components": {
+    "ui-spinner": {
+      "id": "ui-spinner",
+      "name": "Spinner",
+      "path": "./src/components/ui/spinner.stories.tsx",
+      "import": "import { Button } from 'erp-miniapp-ui/button';\nimport { Spinner } from 'erp-miniapp-ui/spinner';",
+      "stories": {
+        "ui-spinner--default": {
+          "id": "ui-spinner--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Spinner />;",
+          "template": [
+            "const Default = () => <Spinner",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "A standalone indicator while a small region loads.",
+          "summary": "while a small region loads"
+        },
+        "ui-spinner--in-button": {
+          "id": "ui-spinner--in-button",
+          "name": "In Button",
+          "snippet": "const InButton = () => (\n  <Button disabled>\n    <Spinner data-icon=\"inline-start\" />\n    Saving\n  </Button>\n);",
+          "template": [
+            "const InButton = () => (\n  <Button disabled>\n    <Spinner data-icon=\"inline-start\" />\n    Saving\n  </Button>\n);"
+          ],
+          "description": "Inside a disabled button while its request runs, so it cannot be sent twice.",
+          "summary": "while a button's request runs"
+        },
+        "ui-spinner--sizes": {
+          "id": "ui-spinner--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n  <div className=\"flex items-center gap-4\">\n    <Spinner className=\"size-3\" />\n    <Spinner />\n    <Spinner className=\"size-6\" />\n    <Spinner className=\"size-8\" />\n  </div>\n);",
+          "template": [
+            "const Sizes = () => (\n  <div className=\"flex items-center gap-4\">\n    <Spinner className=\"size-3\" />\n    <Spinner />\n    <Spinner className=\"size-6\" />\n    <Spinner className=\"size-8\" />\n  </div>\n);"
+          ],
+          "description": "Size with `size-*` classes to match the text or area around it.",
+          "summary": "to match the text or area around the spinner"
+        },
+        "ui-spinner--custom-label": {
+          "id": "ui-spinner--custom-label",
+          "name": "Custom Label",
+          "snippet": "const CustomLabel = () => <Spinner aria-label=\"Loading messages\" />;",
+          "template": [
+            "const CustomLabel = () => <Spinner",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Loading messages\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "Give the spinner a specific label when the page shows more than one, so each is distinct.",
+          "summary": "when a page shows several spinners that must be told apart"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

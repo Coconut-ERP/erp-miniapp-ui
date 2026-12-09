@@ -1,0 +1,200 @@
+{
+  "components": {
+    "composed-questionnaireform": {
+      "id": "composed-questionnaireform",
+      "name": "QuestionnaireForm",
+      "path": "./src/components/composed/questionnaire-form.stories.tsx",
+      "import": "import { QuestionnaireForm } from 'erp-miniapp-ui/composed/questionnaire-form';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "composed-questionnaireform--default": {
+          "id": "composed-questionnaireform--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <QuestionnaireForm\n    questions={[\n      {\n        name: \"destination\",\n        title: \"Where do you want to go?\",\n        choices: [\n          { value: \"lisbon\", label: \"Lisbon\" },\n          { value: \"kyoto\", label: \"Kyoto\" },\n          { value: \"mexico-city\", label: \"Mexico City\" },\n        ],\n      },\n      {\n        name: \"length\",\n        title: \"How long is the trip?\",\n        choices: [\n          { value: \"weekend\", label: \"A weekend\" },\n          { value: \"week\", label: \"One week\" },\n          { value: \"two-weeks\", label: \"Two weeks\" },\n        ],\n      },\n      {\n        name: \"budget\",\n        title: \"What is your budget per night?\",\n        description: \"Per room, taxes included.\",\n        choices: [\n          { value: \"low\", label: \"Under €100\" },\n          {\n            value: \"mid\",\n            label: \"€100–200\",\n            description: \"Most hotels in the centre.\",\n          },\n          { value: \"high\", label: \"Over €200\" },\n        ],\n      },\n    ]}\n    className=\"w-96\"\n    onSubmit={fn()}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <QuestionnaireForm",
+            {
+              "kind": "attr",
+              "arg": "questions",
+              "text": "\n    questions={[\n      {\n        name: \"destination\",\n        title: \"Where do you want to go?\",\n        choices: [\n          { value: \"lisbon\", label: \"Lisbon\" },\n          { value: \"kyoto\", label: \"Kyoto\" },\n          { value: \"mexico-city\", label: \"Mexico City\" },\n        ],\n      },\n      {\n        name: \"length\",\n        title: \"How long is the trip?\",\n        choices: [\n          { value: \"weekend\", label: \"A weekend\" },\n          { value: \"week\", label: \"One week\" },\n          { value: \"two-weeks\", label: \"Two weeks\" },\n        ],\n      },\n      {\n        name: \"budget\",\n        title: \"What is your budget per night?\",\n        description: \"Per room, taxes included.\",\n        choices: [\n          { value: \"low\", label: \"Under €100\" },\n          {\n            value: \"mid\",\n            label: \"€100–200\",\n            description: \"Most hotels in the centre.\",\n          },\n          { value: \"high\", label: \"Over €200\" },\n        ],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-96\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSubmit",
+              "text": "\n    onSubmit={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "questions",
+                "className",
+                "onSubmit"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Three questions, one at a time; the last step submits and `onSubmit` gets the answers.",
+          "summary": "when the assistant needs a few answers before it can act"
+        },
+        "composed-questionnaireform--multiple-choice": {
+          "id": "composed-questionnaireform--multiple-choice",
+          "name": "Multiple Choice",
+          "snippet": "const MultipleChoice = () => (\n  <QuestionnaireForm\n    className=\"w-96\"\n    onSubmit={fn()}\n    questions={[\n      {\n        name: \"interests\",\n        title: \"What do you enjoy on a trip?\",\n        description: \"Pick all that apply.\",\n        multiple: true,\n        choices: [\n          { value: \"food\", label: \"Food and markets\" },\n          { value: \"museums\", label: \"Museums\" },\n          { value: \"hiking\", label: \"Hiking\" },\n          { value: \"nightlife\", label: \"Nightlife\", disabled: true },\n        ],\n      },\n    ]}\n  />\n);",
+          "template": [
+            "const MultipleChoice = () => (\n  <QuestionnaireForm",
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-96\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSubmit",
+              "text": "\n    onSubmit={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "questions",
+              "text": "\n    questions={[\n      {\n        name: \"interests\",\n        title: \"What do you enjoy on a trip?\",\n        description: \"Pick all that apply.\",\n        multiple: true,\n        choices: [\n          { value: \"food\", label: \"Food and markets\" },\n          { value: \"museums\", label: \"Museums\" },\n          { value: \"hiking\", label: \"Hiking\" },\n          { value: \"nightlife\", label: \"Nightlife\", disabled: true },\n        ],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "onSubmit",
+                "questions"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A `multiple` question shows checkboxes; its answer is a list.",
+          "summary": "when several answers can apply to one question"
+        },
+        "composed-questionnaireform--controlled": {
+          "id": "composed-questionnaireform--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = (args) => {\n  const [item, setItem] = useState(\"destination\")\n  return (\n    <div className=\"flex flex-col gap-2\">\n      <QuestionnaireForm\n        questions={[\n          {\n            name: \"destination\",\n            title: \"Where do you want to go?\",\n            choices: [\n              { value: \"lisbon\", label: \"Lisbon\" },\n              { value: \"kyoto\", label: \"Kyoto\" },\n              { value: \"mexico-city\", label: \"Mexico City\" },\n            ],\n          },\n          {\n            name: \"length\",\n            title: \"How long is the trip?\",\n            choices: [\n              { value: \"weekend\", label: \"A weekend\" },\n              { value: \"week\", label: \"One week\" },\n              { value: \"two-weeks\", label: \"Two weeks\" },\n            ],\n          },\n          {\n            name: \"budget\",\n            title: \"What is your budget per night?\",\n            description: \"Per room, taxes included.\",\n            choices: [\n              { value: \"low\", label: \"Under €100\" },\n              {\n                value: \"mid\",\n                label: \"€100–200\",\n                description: \"Most hotels in the centre.\",\n              },\n              { value: \"high\", label: \"Over €200\" },\n            ],\n          },\n        ]} className=\"w-96\" onSubmit={fn()}\n        item={item}\n        onItemChange={(next) => {\n          setItem(next)\n          args.onItemChange?.(next)\n        }}\n      />\n      <p className=\"text-sm text-muted-foreground\">Showing: {item}</p>\n    </div>\n  )\n};",
+          "template": [
+            "const Controlled = (args) => {\n  const [item, setItem] = useState(\"destination\")\n  return (\n    <div className=\"flex flex-col gap-2\">\n      <QuestionnaireForm",
+            {
+              "kind": "attr",
+              "arg": "questions",
+              "text": "\n        questions={[\n          {\n            name: \"destination\",\n            title: \"Where do you want to go?\",\n            choices: [\n              { value: \"lisbon\", label: \"Lisbon\" },\n              { value: \"kyoto\", label: \"Kyoto\" },\n              { value: \"mexico-city\", label: \"Mexico City\" },\n            ],\n          },\n          {\n            name: \"length\",\n            title: \"How long is the trip?\",\n            choices: [\n              { value: \"weekend\", label: \"A weekend\" },\n              { value: \"week\", label: \"One week\" },\n              { value: \"two-weeks\", label: \"Two weeks\" },\n            ],\n          },\n          {\n            name: \"budget\",\n            title: \"What is your budget per night?\",\n            description: \"Per room, taxes included.\",\n            choices: [\n              { value: \"low\", label: \"Under €100\" },\n              {\n                value: \"mid\",\n                label: \"€100–200\",\n                description: \"Most hotels in the centre.\",\n              },\n              { value: \"high\", label: \"Over €200\" },\n            ],\n          },\n        ]}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": " className=\"w-96\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSubmit",
+              "text": " onSubmit={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "item",
+                "onItemChange",
+                "questions",
+                "className",
+                "onSubmit"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        item={item}\n        onItemChange={(next) => {\n          setItem(next)\n          args.onItemChange?.(next)\n        }}\n      />\n      <p className=\"text-sm text-muted-foreground\">Showing: {item}</p>\n    </div>\n  )\n};"
+          ],
+          "description": "The parent owns the shown question through `item` and `onItemChange`, for example to jump back\nto a question from a summary.",
+          "summary": "when the parent owns which question is shown"
+        },
+        "composed-questionnaireform--custom-labels": {
+          "id": "composed-questionnaireform--custom-labels",
+          "name": "Custom Labels",
+          "snippet": "const CustomLabels = () => (\n  <QuestionnaireForm\n    questions={[\n      {\n        name: \"destination\",\n        title: \"Where do you want to go?\",\n        choices: [\n          { value: \"lisbon\", label: \"Lisbon\" },\n          { value: \"kyoto\", label: \"Kyoto\" },\n          { value: \"mexico-city\", label: \"Mexico City\" },\n        ],\n      },\n      {\n        name: \"length\",\n        title: \"How long is the trip?\",\n        choices: [\n          { value: \"weekend\", label: \"A weekend\" },\n          { value: \"week\", label: \"One week\" },\n          { value: \"two-weeks\", label: \"Two weeks\" },\n        ],\n      },\n      {\n        name: \"budget\",\n        title: \"What is your budget per night?\",\n        description: \"Per room, taxes included.\",\n        choices: [\n          { value: \"low\", label: \"Under €100\" },\n          {\n            value: \"mid\",\n            label: \"€100–200\",\n            description: \"Most hotels in the centre.\",\n          },\n          { value: \"high\", label: \"Over €200\" },\n        ],\n      },\n    ]}\n    className=\"w-96\"\n    previousLabel=\"Zurück\"\n    skipLabel=\"Überspringen\"\n    nextLabel=\"Weiter\"\n    submitLabel=\"Absenden\"\n  />\n);",
+          "template": [
+            "const CustomLabels = () => (\n  <QuestionnaireForm",
+            {
+              "kind": "attr",
+              "arg": "questions",
+              "text": "\n    questions={[\n      {\n        name: \"destination\",\n        title: \"Where do you want to go?\",\n        choices: [\n          { value: \"lisbon\", label: \"Lisbon\" },\n          { value: \"kyoto\", label: \"Kyoto\" },\n          { value: \"mexico-city\", label: \"Mexico City\" },\n        ],\n      },\n      {\n        name: \"length\",\n        title: \"How long is the trip?\",\n        choices: [\n          { value: \"weekend\", label: \"A weekend\" },\n          { value: \"week\", label: \"One week\" },\n          { value: \"two-weeks\", label: \"Two weeks\" },\n        ],\n      },\n      {\n        name: \"budget\",\n        title: \"What is your budget per night?\",\n        description: \"Per room, taxes included.\",\n        choices: [\n          { value: \"low\", label: \"Under €100\" },\n          {\n            value: \"mid\",\n            label: \"€100–200\",\n            description: \"Most hotels in the centre.\",\n          },\n          { value: \"high\", label: \"Over €200\" },\n        ],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-96\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "previousLabel",
+              "text": "\n    previousLabel=\"Zurück\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "skipLabel",
+              "text": "\n    skipLabel=\"Überspringen\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "nextLabel",
+              "text": "\n    nextLabel=\"Weiter\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "submitLabel",
+              "text": "\n    submitLabel=\"Absenden\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "questions",
+                "className",
+                "previousLabel",
+                "skipLabel",
+                "nextLabel",
+                "submitLabel"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`previousLabel`, `skipLabel`, `nextLabel` and `submitLabel` replace the button texts, such as for\nanother language.",
+          "summary": "when the button texts must change"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

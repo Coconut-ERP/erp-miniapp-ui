@@ -1,0 +1,235 @@
+{
+  "components": {
+    "composed-commandmenu": {
+      "id": "composed-commandmenu",
+      "name": "CommandMenu",
+      "path": "./src/components/composed/command-menu.stories.tsx",
+      "import": "import { Button } from 'erp-miniapp-ui/button';\nimport { CommandMenu } from 'erp-miniapp-ui/composed/command-menu';\nimport { Kbd, KbdGroup } from 'erp-miniapp-ui/kbd';\nimport { CalendarIcon, CreditCardIcon, LayoutDashboardIcon, SettingsIcon, UserIcon } from 'lucide-react';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "composed-commandmenu--inline": {
+          "id": "composed-commandmenu--inline",
+          "name": "Inline",
+          "snippet": "const Inline = () => (\n  <CommandMenu\n    groups={[\n      {\n        heading: \"Suggestions\",\n        items: [\n          {\n            value: \"calendar\",\n            label: \"Calendar\",\n            icon: <CalendarIcon />,\n            onSelect: () => {},\n          },\n          {\n            value: \"billing\",\n            label: \"Billing\",\n            icon: <CreditCardIcon />,\n            keywords: [\"invoice\", \"payment\"],\n            onSelect: () => {},\n          },\n        ],\n      },\n      {\n        heading: \"Settings\",\n        items: [\n          {\n            value: \"profile\",\n            label: \"Profile\",\n            icon: <UserIcon />,\n            shortcut: \"⌘P\",\n            onSelect: () => {},\n          },\n          {\n            value: \"settings\",\n            label: \"Settings\",\n            icon: <SettingsIcon />,\n            shortcut: \"⌘S\",\n            onSelect: fn(),\n          },\n        ],\n      },\n    ]}\n    placeholder=\"Type a command or search...\"\n    emptyText=\"No results found.\"\n    title=\"Command menu\"\n    className=\"w-80 rounded-lg border\"\n  />\n);",
+          "template": [
+            "const Inline = () => (\n  <CommandMenu",
+            {
+              "kind": "attr",
+              "arg": "groups",
+              "text": "\n    groups={[\n      {\n        heading: \"Suggestions\",\n        items: [\n          {\n            value: \"calendar\",\n            label: \"Calendar\",\n            icon: <CalendarIcon />,\n            onSelect: () => {},\n          },\n          {\n            value: \"billing\",\n            label: \"Billing\",\n            icon: <CreditCardIcon />,\n            keywords: [\"invoice\", \"payment\"],\n            onSelect: () => {},\n          },\n        ],\n      },\n      {\n        heading: \"Settings\",\n        items: [\n          {\n            value: \"profile\",\n            label: \"Profile\",\n            icon: <UserIcon />,\n            shortcut: \"⌘P\",\n            onSelect: () => {},\n          },\n          {\n            value: \"settings\",\n            label: \"Settings\",\n            icon: <SettingsIcon />,\n            shortcut: \"⌘S\",\n            onSelect: fn(),\n          },\n        ],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Type a command or search...\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "emptyText",
+              "text": "\n    emptyText=\"No results found.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Command menu\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-80 rounded-lg border\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "groups",
+                "placeholder",
+                "emptyText",
+                "title",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "An inline menu, such as a search panel in a sidebar. Typing filters the commands; Enter or a\nclick runs one through its `onSelect`.",
+          "summary": "for a search panel shown in the page"
+        },
+        "composed-commandmenu--dialog": {
+          "id": "composed-commandmenu--dialog",
+          "name": "Dialog",
+          "snippet": "const Dialog = (args) => {\n  const [open, setOpen] = useState(false)\n  return (\n    <>\n      <Button variant=\"outline\" onClick={() => setOpen(true)}>\n        Search\n        <KbdGroup>\n          <Kbd>⌘</Kbd>\n          <Kbd>K</Kbd>\n        </KbdGroup>\n      </Button>\n      <CommandMenu\n        groups={[\n          {\n            heading: \"Pages\",\n            items: [\n              {\n                value: \"dashboard\",\n                label: \"Dashboard\",\n                icon: <LayoutDashboardIcon />,\n                onSelect: () => {},\n              },\n              {\n                value: \"billing\",\n                label: \"Billing\",\n                icon: <CreditCardIcon />,\n                keywords: [\"invoice\"],\n                onSelect: fn(),\n              },\n            ],\n          },\n        ]} placeholder=\"Search pages...\" emptyText=\"No pages found.\" title=\"Command palette\" description=\"Search for a page to open\"\n        open={open}\n        onOpenChange={(next) => {\n          setOpen(next)\n          args.onOpenChange?.(next)\n        }}\n      />\n    </>\n  )\n};",
+          "template": [
+            "const Dialog = (args) => {\n  const [open, setOpen] = useState(false)\n  return (\n    <>\n      <Button variant=\"outline\" onClick={() => setOpen(true)}>\n        Search\n        <KbdGroup>\n          <Kbd>⌘</Kbd>\n          <Kbd>K</Kbd>\n        </KbdGroup>\n      </Button>\n      <CommandMenu",
+            {
+              "kind": "attr",
+              "arg": "groups",
+              "text": "\n        groups={[\n          {\n            heading: \"Pages\",\n            items: [\n              {\n                value: \"dashboard\",\n                label: \"Dashboard\",\n                icon: <LayoutDashboardIcon />,\n                onSelect: () => {},\n              },\n              {\n                value: \"billing\",\n                label: \"Billing\",\n                icon: <CreditCardIcon />,\n                keywords: [\"invoice\"],\n                onSelect: fn(),\n              },\n            ],\n          },\n        ]}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Search pages...\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "emptyText",
+              "text": " emptyText=\"No pages found.\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Command palette\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": " description=\"Search for a page to open\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "open",
+                "onOpenChange",
+                "groups",
+                "placeholder",
+                "emptyText",
+                "title",
+                "description"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        open={open}\n        onOpenChange={(next) => {\n          setOpen(next)\n          args.onOpenChange?.(next)\n        }}\n      />\n    </>\n  )\n};"
+          ],
+          "description": "The app-wide ⌘K palette: the parent owns `open` through `onOpenChange`; running a command calls\nits `onSelect` and closes the dialog. `keywords` find Billing by typing \"invoice\".",
+          "summary": "for an app-wide ⌘K palette"
+        },
+        "composed-commandmenu--empty-state": {
+          "id": "composed-commandmenu--empty-state",
+          "name": "Empty State",
+          "snippet": "const EmptyState = () => (\n  <CommandMenu\n    groups={[\n      {\n        heading: \"Recent files\",\n        items: [\n          { value: \"report.pdf\", label: \"report.pdf\", onSelect: () => {} },\n          { value: \"budget.xlsx\", label: \"budget.xlsx\", onSelect: () => {} },\n        ],\n      },\n    ]}\n    placeholder=\"Search files...\"\n    emptyText=\"No files found.\"\n    title=\"Search files\"\n    className=\"w-64 rounded-lg border\"\n  />\n);",
+          "template": [
+            "const EmptyState = () => (\n  <CommandMenu",
+            {
+              "kind": "attr",
+              "arg": "groups",
+              "text": "\n    groups={[\n      {\n        heading: \"Recent files\",\n        items: [\n          { value: \"report.pdf\", label: \"report.pdf\", onSelect: () => {} },\n          { value: \"budget.xlsx\", label: \"budget.xlsx\", onSelect: () => {} },\n        ],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Search files...\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "emptyText",
+              "text": "\n    emptyText=\"No files found.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Search files\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64 rounded-lg border\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "groups",
+                "placeholder",
+                "emptyText",
+                "title",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "When the search matches no command, `emptyText` replaces the list.",
+          "summary": "to tell users their search matched nothing"
+        },
+        "composed-commandmenu--disabled-item": {
+          "id": "composed-commandmenu--disabled-item",
+          "name": "Disabled Item",
+          "snippet": "const DisabledItem = () => (\n  <CommandMenu\n    groups={[\n      {\n        heading: \"Repository\",\n        items: [\n          { value: \"rename\", label: \"Rename repository\", onSelect: () => {} },\n          {\n            value: \"delete\",\n            label: \"Delete repository\",\n            disabled: true,\n            onSelect: fn(),\n          },\n        ],\n      },\n    ]}\n    placeholder=\"Search actions...\"\n    emptyText=\"No actions found.\"\n    title=\"Repository actions\"\n    className=\"w-72 rounded-lg border\"\n  />\n);",
+          "template": [
+            "const DisabledItem = () => (\n  <CommandMenu",
+            {
+              "kind": "attr",
+              "arg": "groups",
+              "text": "\n    groups={[\n      {\n        heading: \"Repository\",\n        items: [\n          { value: \"rename\", label: \"Rename repository\", onSelect: () => {} },\n          {\n            value: \"delete\",\n            label: \"Delete repository\",\n            disabled: true,\n            onSelect: fn(),\n          },\n        ],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Search actions...\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "emptyText",
+              "text": "\n    emptyText=\"No actions found.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Repository actions\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-72 rounded-lg border\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "groups",
+                "placeholder",
+                "emptyText",
+                "title",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A `disabled` command stays listed but cannot run, such as without permission.",
+          "summary": "when a command exists but cannot run now"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

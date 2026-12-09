@@ -1,0 +1,88 @@
+{
+  "components": {
+    "ui-toggle": {
+      "id": "ui-toggle",
+      "name": "Toggle",
+      "path": "./src/components/ui/toggle.stories.tsx",
+      "import": "import { BoldIcon, BookmarkIcon, ItalicIcon } from 'lucide-react';\nimport { Toggle } from 'erp-miniapp-ui/toggle';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "ui-toggle--default": {
+          "id": "ui-toggle--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Toggle aria-label=\"Bold\" onPressedChange={fn()}>\n  <BoldIcon />\n</Toggle>;",
+          "template": [
+            "const Default = () => <Toggle",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Bold\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPressedChange",
+              "text": " onPressedChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "onPressedChange",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <BoldIcon />\n</Toggle>;"
+          ],
+          "description": "An icon-only formatting toggle in a toolbar. The `aria-label` names it for screen readers.",
+          "summary": "for an on/off formatting option in a toolbar"
+        },
+        "ui-toggle--with-text": {
+          "id": "ui-toggle--with-text",
+          "name": "With Text",
+          "snippet": "const WithText = () => (\n  <Toggle defaultPressed>\n    <BookmarkIcon data-icon=\"inline-start\" />\n    Bookmark\n  </Toggle>\n);",
+          "template": [
+            "const WithText = () => (\n  <Toggle defaultPressed>\n    <BookmarkIcon data-icon=\"inline-start\" />\n    Bookmark\n  </Toggle>\n);"
+          ],
+          "description": "An icon with text when the meaning is not clear from the icon alone.",
+          "summary": "when the icon alone does not make the meaning clear"
+        },
+        "ui-toggle--outline": {
+          "id": "ui-toggle--outline",
+          "name": "Outline",
+          "snippet": "const Outline = () => (\n  <Toggle variant=\"outline\" aria-label=\"Italic\">\n    <ItalicIcon />\n  </Toggle>\n);",
+          "template": [
+            "const Outline = () => (\n  <Toggle variant=\"outline\" aria-label=\"Italic\">\n    <ItalicIcon />\n  </Toggle>\n);"
+          ],
+          "description": "`variant=\"outline\"` gives the toggle a border so it reads as a control outside a toolbar.",
+          "summary": "for a toggle outside a toolbar"
+        },
+        "ui-toggle--sizes": {
+          "id": "ui-toggle--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n  <div className=\"flex items-center gap-2\">\n    <Toggle size=\"sm\" variant=\"outline\" aria-label=\"Bold, small\">\n      <BoldIcon />\n    </Toggle>\n    <Toggle size=\"default\" variant=\"outline\" aria-label=\"Bold, default\">\n      <BoldIcon />\n    </Toggle>\n    <Toggle size=\"lg\" variant=\"outline\" aria-label=\"Bold, large\">\n      <BoldIcon />\n    </Toggle>\n  </div>\n);",
+          "template": [
+            "const Sizes = () => (\n  <div className=\"flex items-center gap-2\">\n    <Toggle size=\"sm\" variant=\"outline\" aria-label=\"Bold, small\">\n      <BoldIcon />\n    </Toggle>\n    <Toggle size=\"default\" variant=\"outline\" aria-label=\"Bold, default\">\n      <BoldIcon />\n    </Toggle>\n    <Toggle size=\"lg\" variant=\"outline\" aria-label=\"Bold, large\">\n      <BoldIcon />\n    </Toggle>\n  </div>\n);"
+          ],
+          "description": "Match the size to the surrounding controls: `sm` in dense toolbars, `lg` in touch layouts.",
+          "summary": "to match the controls around it: sm in toolbars, lg for touch"
+        },
+        "ui-toggle--disabled": {
+          "id": "ui-toggle--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Toggle aria-label=\"Italic\" disabled>\n    <ItalicIcon />\n  </Toggle>\n);",
+          "template": [
+            "const Disabled = () => (\n  <Toggle aria-label=\"Italic\" disabled>\n    <ItalicIcon />\n  </Toggle>\n);"
+          ],
+          "description": "An option that is unavailable in the current context, such as formatting in a code block.",
+          "summary": "when the option does not apply, such as formatting in a code block"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

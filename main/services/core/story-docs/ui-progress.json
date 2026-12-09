@@ -1,0 +1,84 @@
+{
+  "components": {
+    "ui-progress": {
+      "id": "ui-progress",
+      "name": "Progress",
+      "path": "./src/components/ui/progress.stories.tsx",
+      "import": "import { Progress, ProgressLabel, ProgressValue } from 'erp-miniapp-ui/progress';",
+      "stories": {
+        "ui-progress--default": {
+          "id": "ui-progress--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Progress value={60} className=\"w-72\">\n    <ProgressLabel>Uploading report.pdf</ProgressLabel>\n    <ProgressValue />\n  </Progress>\n);",
+          "template": [
+            "const Default = () => (\n  <Progress value={60} className=\"w-72\">\n    <ProgressLabel>Uploading report.pdf</ProgressLabel>\n    <ProgressValue />\n  </Progress>\n);"
+          ],
+          "description": "A bar with a visible label and percentage, such as a file upload.",
+          "summary": "to show how far a task has come, such as a file upload"
+        },
+        "ui-progress--bar-only": {
+          "id": "ui-progress--bar-only",
+          "name": "Bar Only",
+          "snippet": "const BarOnly = () => (\n  <Progress value={33} aria-label=\"Profile completion\" className=\"w-72\" />\n);",
+          "template": [
+            "const BarOnly = () => (\n  <Progress",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={33}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Profile completion\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": " className=\"w-72\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "aria-label",
+                "className"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "A compact bar where the context already says what it measures. Give it an `aria-label`.",
+          "summary": "when the context already says what the bar measures"
+        },
+        "ui-progress--indeterminate": {
+          "id": "ui-progress--indeterminate",
+          "name": "Indeterminate",
+          "snippet": "const Indeterminate = () => (\n  <Progress value={null} className=\"w-72\">\n    <ProgressLabel>Preparing export</ProgressLabel>\n  </Progress>\n);",
+          "template": [
+            "const Indeterminate = () => (\n  <Progress value={null} className=\"w-72\">\n    <ProgressLabel>Preparing export</ProgressLabel>\n  </Progress>\n);"
+          ],
+          "description": "When the end is known but the current amount is not yet, pass `value={null}`.",
+          "summary": "while the amount done is not known yet"
+        },
+        "ui-progress--complete": {
+          "id": "ui-progress--complete",
+          "name": "Complete",
+          "snippet": "const Complete = () => (\n  <Progress value={100} className=\"w-72\">\n    <ProgressLabel>Upload complete</ProgressLabel>\n    <ProgressValue />\n  </Progress>\n);",
+          "template": [
+            "const Complete = () => (\n  <Progress value={100} className=\"w-72\">\n    <ProgressLabel>Upload complete</ProgressLabel>\n    <ProgressValue />\n  </Progress>\n);"
+          ],
+          "description": "A finished task. Keep the bar briefly so the user sees it completed.",
+          "summary": "to confirm briefly that a task has finished"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

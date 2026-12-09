@@ -1,0 +1,257 @@
+{
+  "components": {
+    "ui-attachment": {
+      "id": "ui-attachment",
+      "name": "Attachment",
+      "path": "./src/components/ui/attachment.stories.tsx",
+      "import": "import { AlertCircleIcon, FileTextIcon, PaperclipIcon, XIcon } from 'lucide-react';\nimport { Attachment, AttachmentAction, AttachmentActions, AttachmentContent, AttachmentDescription, AttachmentGroup, AttachmentMedia, AttachmentTitle, AttachmentTrigger } from 'erp-miniapp-ui/attachment';\nimport { Spinner } from 'erp-miniapp-ui/spinner';",
+      "stories": {
+        "ui-attachment--default": {
+          "id": "ui-attachment--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const [attached, setAttached] = useState(true)\n  if (!attached)\n    return <p className=\"text-sm text-muted-foreground\">No files attached</p>\n  return (\n    <Attachment>\n      <AttachmentMedia>\n        <FileTextIcon />\n      </AttachmentMedia>\n      <AttachmentContent>\n        <AttachmentTitle>q3-report.pdf</AttachmentTitle>\n        <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>\n      </AttachmentContent>\n      <AttachmentActions>\n        <AttachmentAction\n          aria-label=\"Remove q3-report.pdf\"\n          onClick={() => setAttached(false)}\n        >\n          <XIcon />\n        </AttachmentAction>\n      </AttachmentActions>\n    </Attachment>\n  )\n};",
+          "template": [
+            "const Default = () => {\n  const [attached, setAttached] = useState(true)\n  if (!attached)\n    return <p className=\"text-sm text-muted-foreground\">No files attached</p>\n  return (\n    <Attachment",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n      <AttachmentMedia>\n        <FileTextIcon />\n      </AttachmentMedia>\n      <AttachmentContent>\n        <AttachmentTitle>q3-report.pdf</AttachmentTitle>\n        <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>\n      </AttachmentContent>\n      <AttachmentActions>\n        <AttachmentAction\n          aria-label=\"Remove q3-report.pdf\"\n          onClick={() => setAttached(false)}\n        >\n          <XIcon />\n        </AttachmentAction>\n      </AttachmentActions>\n    </Attachment>\n  )\n};"
+          ],
+          "description": "A file that finished uploading in the composer, with a button to remove it before sending.",
+          "summary": "for a file added to the composer that users may remove before sending"
+        },
+        "ui-attachment--image-attachment": {
+          "id": "ui-attachment--image-attachment",
+          "name": "Image",
+          "snippet": "const ImageAttachment = () => <Attachment orientation=\"vertical\">\n  <AttachmentMedia variant=\"image\">\n    <img src=\"/favicon.svg\" alt=\"\" />\n  </AttachmentMedia>\n  <AttachmentContent>\n    <AttachmentTitle>logo.svg</AttachmentTitle>\n    <AttachmentDescription>SVG · 4 KB</AttachmentDescription>\n  </AttachmentContent>\n</Attachment>;",
+          "template": [
+            "const ImageAttachment = () => <Attachment",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orientation",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " orientation=\"vertical\">\n  <AttachmentMedia variant=\"image\">\n    <img src=\"/favicon.svg\" alt=\"\" />\n  </AttachmentMedia>\n  <AttachmentContent>\n    <AttachmentTitle>logo.svg</AttachmentTitle>\n    <AttachmentDescription>SVG · 4 KB</AttachmentDescription>\n  </AttachmentContent>\n</Attachment>;"
+          ],
+          "description": "An image shown as a thumbnail. Vertical orientation gives the picture more room.",
+          "summary": "when the file is an image users recognise by its picture"
+        },
+        "ui-attachment--uploading": {
+          "id": "ui-attachment--uploading",
+          "name": "Uploading",
+          "snippet": "const Uploading = () => <Attachment state=\"uploading\">\n  <AttachmentMedia>\n    <Spinner />\n  </AttachmentMedia>\n  <AttachmentContent>\n    <AttachmentTitle>meeting-notes.docx</AttachmentTitle>\n    <AttachmentDescription>Uploading · 45%</AttachmentDescription>\n  </AttachmentContent>\n  <AttachmentActions>\n    <AttachmentAction aria-label=\"Cancel upload\">\n      <XIcon />\n    </AttachmentAction>\n  </AttachmentActions>\n</Attachment>;",
+          "template": [
+            "const Uploading = () => <Attachment",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "state",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " state=\"uploading\">\n  <AttachmentMedia>\n    <Spinner />\n  </AttachmentMedia>\n  <AttachmentContent>\n    <AttachmentTitle>meeting-notes.docx</AttachmentTitle>\n    <AttachmentDescription>Uploading · 45%</AttachmentDescription>\n  </AttachmentContent>\n  <AttachmentActions>\n    <AttachmentAction aria-label=\"Cancel upload\">\n      <XIcon />\n    </AttachmentAction>\n  </AttachmentActions>\n</Attachment>;"
+          ],
+          "description": "While the file uploads: a spinner replaces the icon and the title shimmers. Show progress in the\ndescription and let the user cancel.",
+          "summary": "while a file uploads, so users can follow progress or cancel"
+        },
+        "ui-attachment--processing": {
+          "id": "ui-attachment--processing",
+          "name": "Processing",
+          "snippet": "const Processing = () => <Attachment state=\"processing\">\n  <AttachmentMedia>\n    <Spinner />\n  </AttachmentMedia>\n  <AttachmentContent>\n    <AttachmentTitle>contract-v2.pdf</AttachmentTitle>\n    <AttachmentDescription>Reading document…</AttachmentDescription>\n  </AttachmentContent>\n</Attachment>;",
+          "template": [
+            "const Processing = () => <Attachment",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "state",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " state=\"processing\">\n  <AttachmentMedia>\n    <Spinner />\n  </AttachmentMedia>\n  <AttachmentContent>\n    <AttachmentTitle>contract-v2.pdf</AttachmentTitle>\n    <AttachmentDescription>Reading document…</AttachmentDescription>\n  </AttachmentContent>\n</Attachment>;"
+          ],
+          "description": "The upload is done but the server is still reading the file, for example extracting text before the\nassistant can use it.",
+          "summary": "when the server still reads the file before the assistant can use it"
+        },
+        "ui-attachment--error-state": {
+          "id": "ui-attachment--error-state",
+          "name": "Error",
+          "snippet": "const ErrorState = () => <Attachment state=\"error\">\n  <AttachmentMedia>\n    <AlertCircleIcon />\n  </AttachmentMedia>\n  <AttachmentContent>\n    <AttachmentTitle>recording.mov</AttachmentTitle>\n    <AttachmentDescription>File is larger than 25 MB</AttachmentDescription>\n  </AttachmentContent>\n  <AttachmentActions>\n    <AttachmentAction aria-label=\"Remove recording.mov\">\n      <XIcon />\n    </AttachmentAction>\n  </AttachmentActions>\n</Attachment>;",
+          "template": [
+            "const ErrorState = () => <Attachment",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "state",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " state=\"error\">\n  <AttachmentMedia>\n    <AlertCircleIcon />\n  </AttachmentMedia>\n  <AttachmentContent>\n    <AttachmentTitle>recording.mov</AttachmentTitle>\n    <AttachmentDescription>File is larger than 25 MB</AttachmentDescription>\n  </AttachmentContent>\n  <AttachmentActions>\n    <AttachmentAction aria-label=\"Remove recording.mov\">\n      <XIcon />\n    </AttachmentAction>\n  </AttachmentActions>\n</Attachment>;"
+          ],
+          "description": "The upload failed. Say why in the description and offer to remove the file.",
+          "summary": "when an upload failed, to say why and let users remove the file"
+        },
+        "ui-attachment--idle": {
+          "id": "ui-attachment--idle",
+          "name": "Idle",
+          "snippet": "const Idle = () => <Attachment state=\"idle\">\n  <AttachmentMedia>\n    <PaperclipIcon />\n  </AttachmentMedia>\n  <AttachmentContent>\n    <AttachmentTitle>No file selected</AttachmentTitle>\n    <AttachmentDescription>PDF or DOCX, up to 25 MB</AttachmentDescription>\n  </AttachmentContent>\n</Attachment>;",
+          "template": [
+            "const Idle = () => <Attachment",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "state",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " state=\"idle\">\n  <AttachmentMedia>\n    <PaperclipIcon />\n  </AttachmentMedia>\n  <AttachmentContent>\n    <AttachmentTitle>No file selected</AttachmentTitle>\n    <AttachmentDescription>PDF or DOCX, up to 25 MB</AttachmentDescription>\n  </AttachmentContent>\n</Attachment>;"
+          ],
+          "description": "A dashed placeholder before a file is chosen, such as a slot the assistant asked the user to fill.",
+          "summary": "for an empty slot the assistant asked the user to fill with a file"
+        },
+        "ui-attachment--sizes": {
+          "id": "ui-attachment--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => <div className=\"flex flex-col items-start gap-3\">\n  <Attachment size=\"default\">\n    <AttachmentMedia>\n      <FileTextIcon />\n    </AttachmentMedia>\n    <AttachmentContent>\n      <AttachmentTitle>brief.pdf</AttachmentTitle>\n      <AttachmentDescription>Default</AttachmentDescription>\n    </AttachmentContent>\n  </Attachment>\n  <Attachment size=\"sm\">\n    <AttachmentMedia>\n      <FileTextIcon />\n    </AttachmentMedia>\n    <AttachmentContent>\n      <AttachmentTitle>brief.pdf</AttachmentTitle>\n      <AttachmentDescription>Small</AttachmentDescription>\n    </AttachmentContent>\n  </Attachment>\n  <Attachment size=\"xs\">\n    <AttachmentMedia>\n      <FileTextIcon />\n    </AttachmentMedia>\n    <AttachmentContent>\n      <AttachmentTitle>brief.pdf</AttachmentTitle>\n    </AttachmentContent>\n  </Attachment>\n</div>;",
+          "template": [
+            "const Sizes = () => <div className=\"flex flex-col items-start gap-3\">\n  <Attachment",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"default\">\n    <AttachmentMedia>\n      <FileTextIcon />\n    </AttachmentMedia>\n    <AttachmentContent>\n      <AttachmentTitle>brief.pdf</AttachmentTitle>\n      <AttachmentDescription>Default</AttachmentDescription>\n    </AttachmentContent>\n  </Attachment>\n  <Attachment",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"sm\">\n    <AttachmentMedia>\n      <FileTextIcon />\n    </AttachmentMedia>\n    <AttachmentContent>\n      <AttachmentTitle>brief.pdf</AttachmentTitle>\n      <AttachmentDescription>Small</AttachmentDescription>\n    </AttachmentContent>\n  </Attachment>\n  <Attachment",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"xs\">\n    <AttachmentMedia>\n      <FileTextIcon />\n    </AttachmentMedia>\n    <AttachmentContent>\n      <AttachmentTitle>brief.pdf</AttachmentTitle>\n    </AttachmentContent>\n  </Attachment>\n</div>;"
+          ],
+          "description": "Smaller sizes for dense places: `sm` in the composer, `xs` inline in a sent message.",
+          "summary": "to fit dense places: sm in the composer, xs inline in a sent message"
+        },
+        "ui-attachment--group": {
+          "id": "ui-attachment--group",
+          "name": "Group",
+          "snippet": "const Group = () => <AttachmentGroup className=\"w-96\">\n  <Attachment orientation=\"vertical\">\n    <AttachmentMedia>\n      <FileTextIcon />\n    </AttachmentMedia>\n    <AttachmentContent>\n      <AttachmentTitle>invoice-001.pdf</AttachmentTitle>\n      <AttachmentDescription>120 KB</AttachmentDescription>\n    </AttachmentContent>\n  </Attachment>\n  <Attachment orientation=\"vertical\">\n    <AttachmentMedia>\n      <FileTextIcon />\n    </AttachmentMedia>\n    <AttachmentContent>\n      <AttachmentTitle>invoice-002.pdf</AttachmentTitle>\n      <AttachmentDescription>98 KB</AttachmentDescription>\n    </AttachmentContent>\n  </Attachment>\n  <Attachment orientation=\"vertical\">\n    <AttachmentMedia variant=\"image\">\n      <img src=\"/favicon.svg\" alt=\"\" />\n    </AttachmentMedia>\n    <AttachmentContent>\n      <AttachmentTitle>receipt.png</AttachmentTitle>\n      <AttachmentDescription>310 KB</AttachmentDescription>\n    </AttachmentContent>\n  </Attachment>\n</AttachmentGroup>;",
+          "template": [
+            "const Group = () => <AttachmentGroup className=\"w-96\">\n  <Attachment",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orientation",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " orientation=\"vertical\">\n    <AttachmentMedia>\n      <FileTextIcon />\n    </AttachmentMedia>\n    <AttachmentContent>\n      <AttachmentTitle>invoice-001.pdf</AttachmentTitle>\n      <AttachmentDescription>120 KB</AttachmentDescription>\n    </AttachmentContent>\n  </Attachment>\n  <Attachment",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orientation",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " orientation=\"vertical\">\n    <AttachmentMedia>\n      <FileTextIcon />\n    </AttachmentMedia>\n    <AttachmentContent>\n      <AttachmentTitle>invoice-002.pdf</AttachmentTitle>\n      <AttachmentDescription>98 KB</AttachmentDescription>\n    </AttachmentContent>\n  </Attachment>\n  <Attachment",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orientation",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " orientation=\"vertical\">\n    <AttachmentMedia variant=\"image\">\n      <img src=\"/favicon.svg\" alt=\"\" />\n    </AttachmentMedia>\n    <AttachmentContent>\n      <AttachmentTitle>receipt.png</AttachmentTitle>\n      <AttachmentDescription>310 KB</AttachmentDescription>\n    </AttachmentContent>\n  </Attachment>\n</AttachmentGroup>;"
+          ],
+          "description": "Several files in one message. `AttachmentGroup` lays them out in a row that scrolls sideways when it\noverflows.",
+          "summary": "when one message carries several files"
+        },
+        "ui-attachment--clickable": {
+          "id": "ui-attachment--clickable",
+          "name": "Clickable",
+          "snippet": "const Clickable = () => <Attachment>\n  <AttachmentTrigger aria-label=\"Open q3-report.pdf\" />\n  <AttachmentMedia>\n    <FileTextIcon />\n  </AttachmentMedia>\n  <AttachmentContent>\n    <AttachmentTitle>q3-report.pdf</AttachmentTitle>\n    <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>\n  </AttachmentContent>\n</Attachment>;",
+          "template": [
+            "const Clickable = () => <Attachment",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <AttachmentTrigger aria-label=\"Open q3-report.pdf\" />\n  <AttachmentMedia>\n    <FileTextIcon />\n  </AttachmentMedia>\n  <AttachmentContent>\n    <AttachmentTitle>q3-report.pdf</AttachmentTitle>\n    <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>\n  </AttachmentContent>\n</Attachment>;"
+          ],
+          "description": "The whole card opens a preview. `AttachmentTrigger` covers the card with one button; actions stay\nclickable above it. Give the trigger an `aria-label` that names the file.",
+          "summary": "when users should open a preview of the file"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

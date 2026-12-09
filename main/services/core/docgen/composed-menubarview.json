@@ -1,0 +1,97 @@
+{
+  "components": {
+    "composed-menubarview": {
+      "id": "composed-menubarview",
+      "path": "./src/components/composed/menubar-view.stories.tsx",
+      "name": "MenubarView",
+      "description": "MenubarView renders a Menubar from a `menus` list; each menu has a `label` for its trigger and the same\n`items` as [ActionMenu](?path=/docs/composed-actionmenu--docs). Once one menu is open, the arrow\nkeys and hover move between menus.\nUse when a desktop-style app needs a File/Edit/View bar; for custom layouts use\n[Menubar](?path=/docs/ui-menubar--docs).",
+      "summary": "a bar of File/Edit/View menus built from a menus list",
+      "jsDocTags": {
+        "summary": [
+          "a bar of File/Edit/View menus built from a menus list"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "MenubarView",
+        "exportName": "MenubarView",
+        "filePath": "src/components/composed/menubar-view.tsx",
+        "props": {
+          "menus": {
+            "name": "menus",
+            "required": true,
+            "type": {
+              "name": "readonly MenubarViewMenu[]",
+              "element": {
+                "name": "MenubarViewMenu"
+              }
+            },
+            "description": "Menus, left to right.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenubarViewProps",
+              "fileName": "src/components/composed/menubar-view.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/menubar-view.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Classes for the bar.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenubarViewProps",
+              "fileName": "src/components/composed/menubar-view.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/menubar-view.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "menus": {
+          "name": "menus",
+          "description": "Menus, left to right.",
+          "type": {
+            "required": true,
+            "raw": "readonly MenubarViewMenu[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "MenubarViewMenu"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly MenubarViewMenu[]"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Classes for the bar.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

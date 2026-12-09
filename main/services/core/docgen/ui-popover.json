@@ -1,0 +1,1316 @@
+{
+  "components": {
+    "ui-popover": {
+      "id": "ui-popover",
+      "path": "./src/components/ui/popover.stories.tsx",
+      "name": "Popover",
+      "description": "Popover shows interactive content in a floating panel anchored to its trigger: a small form, a\nshare box, extra options. It opens on click and closes on Escape or an outside click; the page stays\nusable. For a hint on hover use [Tooltip](?path=/docs/ui-tooltip--docs); for a preview of a link use\n[Hover Card](?path=/docs/ui-hover-card--docs); for a focused task that blocks the page use\n[Dialog](?path=/docs/ui-dialog--docs).",
+      "summary": "a floating panel of interactive content anchored to a trigger",
+      "jsDocTags": {
+        "summary": [
+          "a floating panel of interactive content anchored to a trigger"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Popover",
+        "exportName": "Popover",
+        "filePath": "src/components/ui/popover.tsx",
+        "props": {
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the popover is initially open.\n\nTo render a controlled popover, use the `open` prop instead.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PopoverRootProps",
+              "fileName": "node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverRootProps",
+                "fileName": "node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the popover is currently open.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverRootProps",
+              "fileName": "node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverRootProps",
+                "fileName": "node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean, eventDetails: PopoverRootChangeEventDetails) => void"
+            },
+            "description": "Event handler called when the popover is opened or closed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverRootProps",
+              "fileName": "node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverRootProps",
+                "fileName": "node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+              }
+            ]
+          },
+          "onOpenChangeComplete": {
+            "name": "onOpenChangeComplete",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Event handler called after any animations complete when the popover is opened or closed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverRootProps",
+              "fileName": "node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverRootProps",
+                "fileName": "node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+              }
+            ]
+          },
+          "actionsRef": {
+            "name": "actionsRef",
+            "required": false,
+            "type": {
+              "name": "RefObject<PopoverRootActions | null>"
+            },
+            "description": "A ref to imperative actions.\n- `unmount`: Ends the closing phase of the popover after an externally controlled closing animation finishes.\nCall `preventUnmountOnClose()` in `onOpenChange` first, otherwise the popover completes closing on its own.\nWhether it leaves the DOM is decided by `keepMounted` on the portal.\n- `close`: Closes the popover imperatively when called.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverRootProps",
+              "fileName": "node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverRootProps",
+                "fileName": "node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+              }
+            ]
+          },
+          "modal": {
+            "name": "modal",
+            "required": false,
+            "type": {
+              "name": "boolean | \"trap-focus\" | undefined"
+            },
+            "description": "Determines if the popover enters a modal state when open.\n- `true`: user interaction is limited to the popover: document page scroll is locked, and pointer interactions on outside elements are disabled.\n- `false`: user interaction with the rest of the document is allowed.\n- `'trap-focus'`: focus is trapped inside the popover, but document page scroll is not locked and pointer interactions outside of it remain enabled.\n\nOn touch devices, a `true` modal blocks outside taps but leaves the page scrollable unless the popup spans nearly the full viewport width, matching native iOS behavior.\n\nWhen `modal` is `true`, focus trapping is enabled only if `<Popover.Close>` is rendered\ninside `<Popover.Popup>`. It can be visually hidden with your own CSS if needed, such as\nTailwind's `sr-only` utility.\n\nWhen `modal` is `'trap-focus'`, render `<Popover.Close>` inside `<Popover.Popup>` so touch\nscreen readers can escape the popup.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PopoverRootProps",
+              "fileName": "node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverRootProps",
+                "fileName": "node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+              }
+            ]
+          },
+          "triggerId": {
+            "name": "triggerId",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "ID of the trigger that the popover is associated with.\nThis is useful in conjunction with the `open` prop to create a controlled popover.\nThere's no need to specify this prop when the popover is uncontrolled (that is, when the `open` prop is not set).",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverRootProps",
+              "fileName": "node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverRootProps",
+                "fileName": "node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+              }
+            ]
+          },
+          "defaultTriggerId": {
+            "name": "defaultTriggerId",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "ID of the trigger that the popover is associated with.\nThis is useful in conjunction with the `defaultOpen` prop to create an initially open popover.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverRootProps",
+              "fileName": "node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverRootProps",
+                "fileName": "node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+              }
+            ]
+          },
+          "handle": {
+            "name": "handle",
+            "required": false,
+            "type": {
+              "name": "PopoverHandle<unknown>"
+            },
+            "description": "A handle to associate the popover with a trigger.\nIf specified, allows external triggers to control the popover's open state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverRootProps",
+              "fileName": "node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverRootProps",
+                "fileName": "node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode | PayloadChildRenderFunction<unknown>"
+            },
+            "description": "The content of the popover.\nThis can be a regular React node or a render function that receives the `payload` of the active trigger.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverRootProps",
+              "fileName": "node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "PopoverRootProps",
+                "fileName": "node_modules/@base-ui/react/popover/root/PopoverRoot.d.mts"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "PopoverTrigger": {
+          "name": "PopoverTrigger",
+          "path": "./src/components/ui/popover.tsx",
+          "import": "import { PopoverTrigger } from 'erp-miniapp-ui/popover';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "PopoverTrigger",
+            "exportName": "PopoverTrigger",
+            "filePath": "src/components/ui/popover.tsx",
+            "props": {
+              "nativeButton": {
+                "name": "nativeButton",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `false` if the rendered element is not a button (for example, `<div>`).\nWhether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `false` if the rendered element is not a button (e.g. `<div>`).",
+                "defaultValue": {
+                  "value": "true"
+                },
+                "parent": {
+                  "name": "NativeButtonProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "NativeButtonProps",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  },
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/popover/trigger/PopoverTrigger.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: PopoverTriggerState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, PopoverTriggerState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: PopoverTriggerState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "handle": {
+                "name": "handle",
+                "required": false,
+                "type": {
+                  "name": "PopoverHandle<unknown>"
+                },
+                "description": "A handle to associate the trigger with a popover.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "PopoverTriggerProps",
+                  "fileName": "node_modules/@base-ui/react/popover/trigger/PopoverTrigger.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/popover/trigger/PopoverTrigger.d.mts"
+                  }
+                ]
+              },
+              "payload": {
+                "name": "payload",
+                "required": false,
+                "type": {
+                  "name": "unknown"
+                },
+                "description": "A payload to pass to the popover when it is opened.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "PopoverTriggerProps",
+                  "fileName": "node_modules/@base-ui/react/popover/trigger/PopoverTrigger.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/popover/trigger/PopoverTrigger.d.mts"
+                  }
+                ]
+              },
+              "openOnHover": {
+                "name": "openOnHover",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the popover should also open when the trigger is hovered.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "PopoverTriggerProps",
+                  "fileName": "node_modules/@base-ui/react/popover/trigger/PopoverTrigger.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/popover/trigger/PopoverTrigger.d.mts"
+                  }
+                ]
+              },
+              "delay": {
+                "name": "delay",
+                "required": false,
+                "type": {
+                  "name": "number"
+                },
+                "description": "How long to wait before the popover may be opened on hover. Specified in milliseconds.\n\nRequires the `openOnHover` prop.",
+                "defaultValue": {
+                  "value": "300"
+                },
+                "parent": {
+                  "name": "PopoverTriggerProps",
+                  "fileName": "node_modules/@base-ui/react/popover/trigger/PopoverTrigger.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/popover/trigger/PopoverTrigger.d.mts"
+                  }
+                ]
+              },
+              "closeDelay": {
+                "name": "closeDelay",
+                "required": false,
+                "type": {
+                  "name": "number"
+                },
+                "description": "How long to wait before closing the popover that was opened on hover.\nSpecified in milliseconds.\n\nRequires the `openOnHover` prop.",
+                "defaultValue": {
+                  "value": "0"
+                },
+                "parent": {
+                  "name": "PopoverTriggerProps",
+                  "fileName": "node_modules/@base-ui/react/popover/trigger/PopoverTrigger.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/popover/trigger/PopoverTrigger.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "nativeButton": {
+              "name": "nativeButton",
+              "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `false` if the rendered element is not a button (for example, `<div>`).\nWhether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `false` if the rendered element is not a button (e.g. `<div>`).",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "true"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: PopoverTriggerState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: PopoverTriggerState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, PopoverTriggerState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, PopoverTriggerState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: PopoverTriggerState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: PopoverTriggerState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            },
+            "handle": {
+              "name": "handle",
+              "description": "A handle to associate the trigger with a popover.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "PopoverHandle<unknown>"
+              },
+              "table": {
+                "type": {
+                  "summary": "PopoverHandle<unknown>"
+                }
+              }
+            },
+            "payload": {
+              "name": "payload",
+              "description": "A payload to pass to the popover when it is opened.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "unknown"
+              },
+              "table": {
+                "type": {
+                  "summary": "unknown"
+                }
+              }
+            },
+            "openOnHover": {
+              "name": "openOnHover",
+              "description": "Whether the popover should also open when the trigger is hovered.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "delay": {
+              "name": "delay",
+              "description": "How long to wait before the popover may be opened on hover. Specified in milliseconds.\n\nRequires the `openOnHover` prop.",
+              "type": {
+                "required": false,
+                "name": "number"
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "defaultValue": {
+                  "summary": "300"
+                }
+              }
+            },
+            "closeDelay": {
+              "name": "closeDelay",
+              "description": "How long to wait before closing the popover that was opened on hover.\nSpecified in milliseconds.\n\nRequires the `openOnHover` prop.",
+              "type": {
+                "required": false,
+                "name": "number"
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "defaultValue": {
+                  "summary": "0"
+                }
+              }
+            }
+          }
+        },
+        "PopoverContent": {
+          "name": "PopoverContent",
+          "path": "./src/components/ui/popover.tsx",
+          "import": "import { PopoverContent } from 'erp-miniapp-ui/popover';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "PopoverContent",
+            "exportName": "PopoverContent",
+            "filePath": "src/components/ui/popover.tsx",
+            "props": {
+              "initialFocus": {
+                "name": "initialFocus",
+                "required": false,
+                "type": {
+                  "name": "boolean | RefObject<HTMLElement | null> | ((openType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+                },
+                "description": "Determines the element to focus when the popover is opened.\nBy default, focus moves to the first tabbable element inside the popup, except when the popover\nis opened by touch — then the popup itself is focused to avoid opening the virtual keyboard.\n\n- `false`: Do not move focus.\n- `true`: Move focus based on the default behavior (first tabbable element or popup).\n- `RefObject`: Move focus to the ref element.\n- `function`: Called with the interaction type (`mouse`, `touch`, `pen`, or `keyboard`).\n  Return an element to focus, `true` to use the default behavior, `null` to fall back to the default behavior, or `false`/`undefined` to do nothing.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "PopoverPopupProps",
+                  "fileName": "node_modules/@base-ui/react/popover/popup/PopoverPopup.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "PopoverPopupProps",
+                    "fileName": "node_modules/@base-ui/react/popover/popup/PopoverPopup.d.mts"
+                  }
+                ]
+              },
+              "finalFocus": {
+                "name": "finalFocus",
+                "required": false,
+                "type": {
+                  "name": "boolean | RefObject<HTMLElement | null> | ((closeType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+                },
+                "description": "Determines the element to focus when the popover is closed.\n\n- `false`: Do not move focus.\n- `true`: Move focus based on the default behavior (trigger or previously focused element).\n- `RefObject`: Move focus to the ref element.\n- `function`: Called with the interaction type (`mouse`, `touch`, `pen`, or `keyboard`).\n  Return an element to focus, `true` to use the default behavior, `null` to fall back to the default behavior, or `false`/`undefined` to do nothing.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "PopoverPopupProps",
+                  "fileName": "node_modules/@base-ui/react/popover/popup/PopoverPopup.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "PopoverPopupProps",
+                    "fileName": "node_modules/@base-ui/react/popover/popup/PopoverPopup.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: PopoverPopupState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, PopoverPopupState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: PopoverPopupState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "side": {
+                "name": "side",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"inline-end\" | \"inline-start\"",
+                  "value": [
+                    {
+                      "value": "\"top\""
+                    },
+                    {
+                      "value": "\"bottom\""
+                    },
+                    {
+                      "value": "\"left\""
+                    },
+                    {
+                      "value": "\"right\""
+                    },
+                    {
+                      "value": "\"inline-end\""
+                    },
+                    {
+                      "value": "\"inline-start\""
+                    }
+                  ]
+                },
+                "description": "Which side of the anchor element to align the popup against.\nMay automatically change to avoid collisions.",
+                "defaultValue": {
+                  "value": "\"bottom\""
+                },
+                "parent": {
+                  "name": "UseAnchorPositioningSharedParameters",
+                  "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "UseAnchorPositioningSharedParameters",
+                    "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                  }
+                ]
+              },
+              "sideOffset": {
+                "name": "sideOffset",
+                "required": false,
+                "type": {
+                  "name": "number | OffsetFunction | undefined"
+                },
+                "description": "Distance between the anchor and the popup in pixels.\nAlso accepts a function that returns the distance to read the dimensions of the anchor\nand positioner elements, along with its side and alignment.\n\nThe function takes a `data` object parameter with the following properties:\n- `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.\n- `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.\n- `data.side`: which side of the anchor element the positioner is aligned against.\n- `data.align`: how the positioner is aligned relative to the specified side.",
+                "defaultValue": {
+                  "value": "4"
+                },
+                "parent": {
+                  "name": "UseAnchorPositioningSharedParameters",
+                  "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "UseAnchorPositioningSharedParameters",
+                    "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                  }
+                ]
+              },
+              "align": {
+                "name": "align",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"start\" | \"center\" | \"end\"",
+                  "value": [
+                    {
+                      "value": "\"start\""
+                    },
+                    {
+                      "value": "\"center\""
+                    },
+                    {
+                      "value": "\"end\""
+                    }
+                  ]
+                },
+                "description": "How to align the popup relative to the specified side.",
+                "defaultValue": {
+                  "value": "\"center\""
+                },
+                "parent": {
+                  "name": "UseAnchorPositioningSharedParameters",
+                  "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "UseAnchorPositioningSharedParameters",
+                    "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                  }
+                ]
+              },
+              "alignOffset": {
+                "name": "alignOffset",
+                "required": false,
+                "type": {
+                  "name": "number | OffsetFunction | undefined"
+                },
+                "description": "Additional offset along the alignment axis in pixels.\nAlso accepts a function that returns the offset to read the dimensions of the anchor\nand positioner elements, along with its side and alignment.\n\nThe function takes a `data` object parameter with the following properties:\n- `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.\n- `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.\n- `data.side`: which side of the anchor element the positioner is aligned against.\n- `data.align`: how the positioner is aligned relative to the specified side.",
+                "defaultValue": {
+                  "value": "0"
+                },
+                "parent": {
+                  "name": "UseAnchorPositioningSharedParameters",
+                  "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "UseAnchorPositioningSharedParameters",
+                    "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "initialFocus": {
+              "name": "initialFocus",
+              "description": "Determines the element to focus when the popover is opened.\nBy default, focus moves to the first tabbable element inside the popup, except when the popover\nis opened by touch — then the popup itself is focused to avoid opening the virtual keyboard.\n\n- `false`: Do not move focus.\n- `true`: Move focus based on the default behavior (first tabbable element or popup).\n- `RefObject`: Move focus to the ref element.\n- `function`: Called with the interaction type (`mouse`, `touch`, `pen`, or `keyboard`).\n  Return an element to focus, `true` to use the default behavior, `null` to fall back to the default behavior, or `false`/`undefined` to do nothing.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "boolean | RefObject<HTMLElement | null> | ((openType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean | RefObject<HTMLElement | null> | ((openType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+                }
+              }
+            },
+            "finalFocus": {
+              "name": "finalFocus",
+              "description": "Determines the element to focus when the popover is closed.\n\n- `false`: Do not move focus.\n- `true`: Move focus based on the default behavior (trigger or previously focused element).\n- `RefObject`: Move focus to the ref element.\n- `function`: Called with the interaction type (`mouse`, `touch`, `pen`, or `keyboard`).\n  Return an element to focus, `true` to use the default behavior, `null` to fall back to the default behavior, or `false`/`undefined` to do nothing.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "boolean | RefObject<HTMLElement | null> | ((closeType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean | RefObject<HTMLElement | null> | ((closeType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: PopoverPopupState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: PopoverPopupState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, PopoverPopupState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, PopoverPopupState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: PopoverPopupState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: PopoverPopupState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            },
+            "side": {
+              "name": "side",
+              "description": "Which side of the anchor element to align the popup against.\nMay automatically change to avoid collisions.",
+              "type": {
+                "required": false,
+                "raw": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"inline-end\" | \"inline-start\"",
+                "name": "enum",
+                "value": [
+                  "top",
+                  "bottom",
+                  "left",
+                  "right",
+                  "inline-end",
+                  "inline-start"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"inline-end\" | \"inline-start\""
+                },
+                "defaultValue": {
+                  "summary": "\"bottom\""
+                }
+              }
+            },
+            "sideOffset": {
+              "name": "sideOffset",
+              "description": "Distance between the anchor and the popup in pixels.\nAlso accepts a function that returns the distance to read the dimensions of the anchor\nand positioner elements, along with its side and alignment.\n\nThe function takes a `data` object parameter with the following properties:\n- `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.\n- `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.\n- `data.side`: which side of the anchor element the positioner is aligned against.\n- `data.align`: how the positioner is aligned relative to the specified side.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "number | OffsetFunction | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "number | OffsetFunction | undefined"
+                },
+                "defaultValue": {
+                  "summary": "4"
+                }
+              }
+            },
+            "align": {
+              "name": "align",
+              "description": "How to align the popup relative to the specified side.",
+              "type": {
+                "required": false,
+                "raw": "\"start\" | \"center\" | \"end\"",
+                "name": "enum",
+                "value": [
+                  "start",
+                  "center",
+                  "end"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"start\" | \"center\" | \"end\""
+                },
+                "defaultValue": {
+                  "summary": "\"center\""
+                }
+              }
+            },
+            "alignOffset": {
+              "name": "alignOffset",
+              "description": "Additional offset along the alignment axis in pixels.\nAlso accepts a function that returns the offset to read the dimensions of the anchor\nand positioner elements, along with its side and alignment.\n\nThe function takes a `data` object parameter with the following properties:\n- `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.\n- `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.\n- `data.side`: which side of the anchor element the positioner is aligned against.\n- `data.align`: how the positioner is aligned relative to the specified side.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "number | OffsetFunction | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "number | OffsetFunction | undefined"
+                },
+                "defaultValue": {
+                  "summary": "0"
+                }
+              }
+            }
+          }
+        },
+        "PopoverHeader": {
+          "name": "PopoverHeader",
+          "path": "./src/components/ui/popover.tsx",
+          "import": "import { PopoverHeader } from 'erp-miniapp-ui/popover';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "PopoverHeader",
+            "exportName": "PopoverHeader",
+            "filePath": "src/components/ui/popover.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "PopoverTitle": {
+          "name": "PopoverTitle",
+          "path": "./src/components/ui/popover.tsx",
+          "import": "import { PopoverTitle } from 'erp-miniapp-ui/popover';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "PopoverTitle",
+            "exportName": "PopoverTitle",
+            "filePath": "src/components/ui/popover.tsx",
+            "props": {
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: PopoverTitleState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, PopoverTitleState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: PopoverTitleState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: PopoverTitleState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: PopoverTitleState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, PopoverTitleState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, PopoverTitleState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: PopoverTitleState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: PopoverTitleState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "PopoverDescription": {
+          "name": "PopoverDescription",
+          "path": "./src/components/ui/popover.tsx",
+          "import": "import { PopoverDescription } from 'erp-miniapp-ui/popover';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "PopoverDescription",
+            "exportName": "PopoverDescription",
+            "filePath": "src/components/ui/popover.tsx",
+            "props": {
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: PopoverDescriptionState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, PopoverDescriptionState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: PopoverDescriptionState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: PopoverDescriptionState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: PopoverDescriptionState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, PopoverDescriptionState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, PopoverDescriptionState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: PopoverDescriptionState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: PopoverDescriptionState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Whether the popover is initially open.\n\nTo render a controlled popover, use the `open` prop instead.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "Whether the popover is currently open.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Event handler called when the popover is opened or closed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean, eventDetails: PopoverRootChangeEventDetails) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean, eventDetails: PopoverRootChangeEventDetails) => void"
+            }
+          }
+        },
+        "onOpenChangeComplete": {
+          "name": "onOpenChangeComplete",
+          "description": "Event handler called after any animations complete when the popover is opened or closed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "actionsRef": {
+          "name": "actionsRef",
+          "description": "A ref to imperative actions.\n- `unmount`: Ends the closing phase of the popover after an externally controlled closing animation finishes.\nCall `preventUnmountOnClose()` in `onOpenChange` first, otherwise the popover completes closing on its own.\nWhether it leaves the DOM is decided by `keepMounted` on the portal.\n- `close`: Closes the popover imperatively when called.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RefObject<PopoverRootActions | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "RefObject<PopoverRootActions | null>"
+            }
+          }
+        },
+        "modal": {
+          "name": "modal",
+          "description": "Determines if the popover enters a modal state when open.\n- `true`: user interaction is limited to the popover: document page scroll is locked, and pointer interactions on outside elements are disabled.\n- `false`: user interaction with the rest of the document is allowed.\n- `'trap-focus'`: focus is trapped inside the popover, but document page scroll is not locked and pointer interactions outside of it remain enabled.\n\nOn touch devices, a `true` modal blocks outside taps but leaves the page scrollable unless the popup spans nearly the full viewport width, matching native iOS behavior.\n\nWhen `modal` is `true`, focus trapping is enabled only if `<Popover.Close>` is rendered\ninside `<Popover.Popup>`. It can be visually hidden with your own CSS if needed, such as\nTailwind's `sr-only` utility.\n\nWhen `modal` is `'trap-focus'`, render `<Popover.Close>` inside `<Popover.Popup>` so touch\nscreen readers can escape the popup.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | \"trap-focus\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | \"trap-focus\" | undefined"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "triggerId": {
+          "name": "triggerId",
+          "description": "ID of the trigger that the popover is associated with.\nThis is useful in conjunction with the `open` prop to create a controlled popover.\nThere's no need to specify this prop when the popover is uncontrolled (that is, when the `open` prop is not set).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "defaultTriggerId": {
+          "name": "defaultTriggerId",
+          "description": "ID of the trigger that the popover is associated with.\nThis is useful in conjunction with the `defaultOpen` prop to create an initially open popover.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "handle": {
+          "name": "handle",
+          "description": "A handle to associate the popover with a trigger.\nIf specified, allows external triggers to control the popover's open state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "PopoverHandle<unknown>"
+          },
+          "table": {
+            "type": {
+              "summary": "PopoverHandle<unknown>"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The content of the popover.\nThis can be a regular React node or a render function that receives the `payload` of the active trigger.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode | PayloadChildRenderFunction<unknown>"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode | PayloadChildRenderFunction<unknown>"
+            }
+          }
+        }
+      }
+    }
+  }
+}

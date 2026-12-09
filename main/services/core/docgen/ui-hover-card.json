@@ -1,0 +1,893 @@
+{
+  "components": {
+    "ui-hover-card": {
+      "id": "ui-hover-card",
+      "path": "./src/components/ui/hover-card.stories.tsx",
+      "name": "HoverCard",
+      "description": "Hover Card previews what a link points to (a profile, a page, a ticket) when the pointer rests on it or\nit gets keyboard focus. The trigger is a link (`href`) and stays the main action; the card only adds\ncontext and must not hold anything the user needs, since touch users never see it. For a short label\nuse [Tooltip](?path=/docs/ui-tooltip--docs); for interactive content on click use\n[Popover](?path=/docs/ui-popover--docs).",
+      "summary": "a preview card for a link, shown on hover or focus",
+      "jsDocTags": {
+        "summary": [
+          "a preview card for a link, shown on hover or focus"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "HoverCard",
+        "exportName": "HoverCard",
+        "filePath": "src/components/ui/hover-card.tsx",
+        "props": {
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the preview card is initially open.\n\nTo render a controlled preview card, use the `open` prop instead.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PreviewCardRootProps",
+              "fileName": "node_modules/@base-ui/react/preview-card/root/PreviewCardRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "PreviewCardRootProps",
+                "fileName": "node_modules/@base-ui/react/preview-card/root/PreviewCardRoot.d.mts"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the preview card is currently open.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PreviewCardRootProps",
+              "fileName": "node_modules/@base-ui/react/preview-card/root/PreviewCardRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "PreviewCardRootProps",
+                "fileName": "node_modules/@base-ui/react/preview-card/root/PreviewCardRoot.d.mts"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean, eventDetails: PreviewCardRootChangeEventDetails) => void"
+            },
+            "description": "Event handler called when the preview card is opened or closed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PreviewCardRootProps",
+              "fileName": "node_modules/@base-ui/react/preview-card/root/PreviewCardRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "PreviewCardRootProps",
+                "fileName": "node_modules/@base-ui/react/preview-card/root/PreviewCardRoot.d.mts"
+              }
+            ]
+          },
+          "onOpenChangeComplete": {
+            "name": "onOpenChangeComplete",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Event handler called after any animations complete when the preview card is opened or closed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PreviewCardRootProps",
+              "fileName": "node_modules/@base-ui/react/preview-card/root/PreviewCardRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "PreviewCardRootProps",
+                "fileName": "node_modules/@base-ui/react/preview-card/root/PreviewCardRoot.d.mts"
+              }
+            ]
+          },
+          "actionsRef": {
+            "name": "actionsRef",
+            "required": false,
+            "type": {
+              "name": "RefObject<PreviewCardRootActions | null>"
+            },
+            "description": "A ref to imperative actions.\n- `unmount`: Ends the closing phase of the preview card after an externally controlled closing animation finishes.\nCall `preventUnmountOnClose()` in `onOpenChange` first, otherwise the preview card completes closing on its own.\nWhether it leaves the DOM is decided by `keepMounted` on the portal.\n- `close`: Closes the preview card imperatively when called.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PreviewCardRootProps",
+              "fileName": "node_modules/@base-ui/react/preview-card/root/PreviewCardRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "PreviewCardRootProps",
+                "fileName": "node_modules/@base-ui/react/preview-card/root/PreviewCardRoot.d.mts"
+              }
+            ]
+          },
+          "handle": {
+            "name": "handle",
+            "required": false,
+            "type": {
+              "name": "PreviewCardHandle<unknown>"
+            },
+            "description": "A handle to associate the preview card with a trigger.\nIf specified, allows external triggers to control the card's open state.\nCan be created with the PreviewCard.createHandle() method.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PreviewCardRootProps",
+              "fileName": "node_modules/@base-ui/react/preview-card/root/PreviewCardRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "PreviewCardRootProps",
+                "fileName": "node_modules/@base-ui/react/preview-card/root/PreviewCardRoot.d.mts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode | PayloadChildRenderFunction<unknown>"
+            },
+            "description": "The content of the preview card.\nThis can be a regular React node or a render function that receives the `payload` of the active trigger.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PreviewCardRootProps",
+              "fileName": "node_modules/@base-ui/react/preview-card/root/PreviewCardRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "PreviewCardRootProps",
+                "fileName": "node_modules/@base-ui/react/preview-card/root/PreviewCardRoot.d.mts"
+              }
+            ]
+          },
+          "triggerId": {
+            "name": "triggerId",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "ID of the trigger that the preview card is associated with.\nThis is useful in conjunction with the `open` prop to create a controlled preview card.\nThere's no need to specify this prop when the preview card is uncontrolled (that is, when the `open` prop is not set).",
+            "defaultValue": null,
+            "parent": {
+              "name": "PreviewCardRootProps",
+              "fileName": "node_modules/@base-ui/react/preview-card/root/PreviewCardRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "PreviewCardRootProps",
+                "fileName": "node_modules/@base-ui/react/preview-card/root/PreviewCardRoot.d.mts"
+              }
+            ]
+          },
+          "defaultTriggerId": {
+            "name": "defaultTriggerId",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "ID of the trigger that the preview card is associated with.\nThis is useful in conjunction with the `defaultOpen` prop to create an initially open preview card.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PreviewCardRootProps",
+              "fileName": "node_modules/@base-ui/react/preview-card/root/PreviewCardRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "PreviewCardRootProps",
+                "fileName": "node_modules/@base-ui/react/preview-card/root/PreviewCardRoot.d.mts"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "HoverCardTrigger": {
+          "name": "HoverCardTrigger",
+          "path": "./src/components/ui/hover-card.tsx",
+          "import": "import { HoverCardTrigger } from 'erp-miniapp-ui/hover-card';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "HoverCardTrigger",
+            "exportName": "HoverCardTrigger",
+            "filePath": "src/components/ui/hover-card.tsx",
+            "props": {
+              "handle": {
+                "name": "handle",
+                "required": false,
+                "type": {
+                  "name": "PreviewCardHandle<unknown>"
+                },
+                "description": "A handle to associate the trigger with a preview card.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "PreviewCardTriggerProps",
+                  "fileName": "node_modules/@base-ui/react/preview-card/trigger/PreviewCardTrigger.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "PreviewCardTriggerProps",
+                    "fileName": "node_modules/@base-ui/react/preview-card/trigger/PreviewCardTrigger.d.mts"
+                  }
+                ]
+              },
+              "payload": {
+                "name": "payload",
+                "required": false,
+                "type": {
+                  "name": "unknown"
+                },
+                "description": "A payload to pass to the preview card when it is opened.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "PreviewCardTriggerProps",
+                  "fileName": "node_modules/@base-ui/react/preview-card/trigger/PreviewCardTrigger.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "PreviewCardTriggerProps",
+                    "fileName": "node_modules/@base-ui/react/preview-card/trigger/PreviewCardTrigger.d.mts"
+                  }
+                ]
+              },
+              "delay": {
+                "name": "delay",
+                "required": false,
+                "type": {
+                  "name": "number"
+                },
+                "description": "How long to wait before the preview card opens. Specified in milliseconds.",
+                "defaultValue": {
+                  "value": "600"
+                },
+                "parent": {
+                  "name": "PreviewCardTriggerProps",
+                  "fileName": "node_modules/@base-ui/react/preview-card/trigger/PreviewCardTrigger.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "PreviewCardTriggerProps",
+                    "fileName": "node_modules/@base-ui/react/preview-card/trigger/PreviewCardTrigger.d.mts"
+                  }
+                ]
+              },
+              "closeDelay": {
+                "name": "closeDelay",
+                "required": false,
+                "type": {
+                  "name": "number"
+                },
+                "description": "How long to wait before closing the preview card. Specified in milliseconds.",
+                "defaultValue": {
+                  "value": "300"
+                },
+                "parent": {
+                  "name": "PreviewCardTriggerProps",
+                  "fileName": "node_modules/@base-ui/react/preview-card/trigger/PreviewCardTrigger.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "PreviewCardTriggerProps",
+                    "fileName": "node_modules/@base-ui/react/preview-card/trigger/PreviewCardTrigger.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: PreviewCardTriggerState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<DetailedHTMLProps<AnchorHTMLAttributes<HTMLAnchorElement>, HTMLAnchorElement>, PreviewCardTriggerState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: PreviewCardTriggerState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "handle": {
+              "name": "handle",
+              "description": "A handle to associate the trigger with a preview card.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "PreviewCardHandle<unknown>"
+              },
+              "table": {
+                "type": {
+                  "summary": "PreviewCardHandle<unknown>"
+                }
+              }
+            },
+            "payload": {
+              "name": "payload",
+              "description": "A payload to pass to the preview card when it is opened.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "unknown"
+              },
+              "table": {
+                "type": {
+                  "summary": "unknown"
+                }
+              }
+            },
+            "delay": {
+              "name": "delay",
+              "description": "How long to wait before the preview card opens. Specified in milliseconds.",
+              "type": {
+                "required": false,
+                "name": "number"
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "defaultValue": {
+                  "summary": "600"
+                }
+              }
+            },
+            "closeDelay": {
+              "name": "closeDelay",
+              "description": "How long to wait before closing the preview card. Specified in milliseconds.",
+              "type": {
+                "required": false,
+                "name": "number"
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "defaultValue": {
+                  "summary": "300"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: PreviewCardTriggerState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: PreviewCardTriggerState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<DetailedHTMLProps<AnchorHTMLAttributes<HTMLAnchorElement>, HTMLAnchorElement>, PreviewCardTriggerState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<DetailedHTMLProps<AnchorHTMLAttributes<HTMLAnchorElement>, HTMLAnchorElement>, PreviewCardTriggerState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: PreviewCardTriggerState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: PreviewCardTriggerState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "HoverCardContent": {
+          "name": "HoverCardContent",
+          "path": "./src/components/ui/hover-card.tsx",
+          "import": "import { HoverCardContent } from 'erp-miniapp-ui/hover-card';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "HoverCardContent",
+            "exportName": "HoverCardContent",
+            "filePath": "src/components/ui/hover-card.tsx",
+            "props": {
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: PreviewCardPopupState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, PreviewCardPopupState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: PreviewCardPopupState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "side": {
+                "name": "side",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"inline-end\" | \"inline-start\"",
+                  "value": [
+                    {
+                      "value": "\"top\""
+                    },
+                    {
+                      "value": "\"bottom\""
+                    },
+                    {
+                      "value": "\"left\""
+                    },
+                    {
+                      "value": "\"right\""
+                    },
+                    {
+                      "value": "\"inline-end\""
+                    },
+                    {
+                      "value": "\"inline-start\""
+                    }
+                  ]
+                },
+                "description": "Which side of the anchor element to align the popup against.\nMay automatically change to avoid collisions.",
+                "defaultValue": {
+                  "value": "\"bottom\""
+                },
+                "parent": {
+                  "name": "UseAnchorPositioningSharedParameters",
+                  "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "UseAnchorPositioningSharedParameters",
+                    "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                  }
+                ]
+              },
+              "sideOffset": {
+                "name": "sideOffset",
+                "required": false,
+                "type": {
+                  "name": "number | OffsetFunction | undefined"
+                },
+                "description": "Distance between the anchor and the popup in pixels.\nAlso accepts a function that returns the distance to read the dimensions of the anchor\nand positioner elements, along with its side and alignment.\n\nThe function takes a `data` object parameter with the following properties:\n- `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.\n- `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.\n- `data.side`: which side of the anchor element the positioner is aligned against.\n- `data.align`: how the positioner is aligned relative to the specified side.",
+                "defaultValue": {
+                  "value": "4"
+                },
+                "parent": {
+                  "name": "UseAnchorPositioningSharedParameters",
+                  "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "UseAnchorPositioningSharedParameters",
+                    "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                  }
+                ]
+              },
+              "align": {
+                "name": "align",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"start\" | \"center\" | \"end\"",
+                  "value": [
+                    {
+                      "value": "\"start\""
+                    },
+                    {
+                      "value": "\"center\""
+                    },
+                    {
+                      "value": "\"end\""
+                    }
+                  ]
+                },
+                "description": "How to align the popup relative to the specified side.",
+                "defaultValue": {
+                  "value": "\"center\""
+                },
+                "parent": {
+                  "name": "UseAnchorPositioningSharedParameters",
+                  "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "UseAnchorPositioningSharedParameters",
+                    "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                  }
+                ]
+              },
+              "alignOffset": {
+                "name": "alignOffset",
+                "required": false,
+                "type": {
+                  "name": "number | OffsetFunction | undefined"
+                },
+                "description": "Additional offset along the alignment axis in pixels.\nAlso accepts a function that returns the offset to read the dimensions of the anchor\nand positioner elements, along with its side and alignment.\n\nThe function takes a `data` object parameter with the following properties:\n- `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.\n- `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.\n- `data.side`: which side of the anchor element the positioner is aligned against.\n- `data.align`: how the positioner is aligned relative to the specified side.",
+                "defaultValue": {
+                  "value": "4"
+                },
+                "parent": {
+                  "name": "UseAnchorPositioningSharedParameters",
+                  "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "UseAnchorPositioningSharedParameters",
+                    "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: PreviewCardPopupState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: PreviewCardPopupState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, PreviewCardPopupState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, PreviewCardPopupState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: PreviewCardPopupState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: PreviewCardPopupState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            },
+            "side": {
+              "name": "side",
+              "description": "Which side of the anchor element to align the popup against.\nMay automatically change to avoid collisions.",
+              "type": {
+                "required": false,
+                "raw": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"inline-end\" | \"inline-start\"",
+                "name": "enum",
+                "value": [
+                  "top",
+                  "bottom",
+                  "left",
+                  "right",
+                  "inline-end",
+                  "inline-start"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"inline-end\" | \"inline-start\""
+                },
+                "defaultValue": {
+                  "summary": "\"bottom\""
+                }
+              }
+            },
+            "sideOffset": {
+              "name": "sideOffset",
+              "description": "Distance between the anchor and the popup in pixels.\nAlso accepts a function that returns the distance to read the dimensions of the anchor\nand positioner elements, along with its side and alignment.\n\nThe function takes a `data` object parameter with the following properties:\n- `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.\n- `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.\n- `data.side`: which side of the anchor element the positioner is aligned against.\n- `data.align`: how the positioner is aligned relative to the specified side.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "number | OffsetFunction | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "number | OffsetFunction | undefined"
+                },
+                "defaultValue": {
+                  "summary": "4"
+                }
+              }
+            },
+            "align": {
+              "name": "align",
+              "description": "How to align the popup relative to the specified side.",
+              "type": {
+                "required": false,
+                "raw": "\"start\" | \"center\" | \"end\"",
+                "name": "enum",
+                "value": [
+                  "start",
+                  "center",
+                  "end"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"start\" | \"center\" | \"end\""
+                },
+                "defaultValue": {
+                  "summary": "\"center\""
+                }
+              }
+            },
+            "alignOffset": {
+              "name": "alignOffset",
+              "description": "Additional offset along the alignment axis in pixels.\nAlso accepts a function that returns the offset to read the dimensions of the anchor\nand positioner elements, along with its side and alignment.\n\nThe function takes a `data` object parameter with the following properties:\n- `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.\n- `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.\n- `data.side`: which side of the anchor element the positioner is aligned against.\n- `data.align`: how the positioner is aligned relative to the specified side.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "number | OffsetFunction | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "number | OffsetFunction | undefined"
+                },
+                "defaultValue": {
+                  "summary": "4"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Whether the preview card is initially open.\n\nTo render a controlled preview card, use the `open` prop instead.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "Whether the preview card is currently open.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Event handler called when the preview card is opened or closed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean, eventDetails: PreviewCardRootChangeEventDetails) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean, eventDetails: PreviewCardRootChangeEventDetails) => void"
+            }
+          }
+        },
+        "onOpenChangeComplete": {
+          "name": "onOpenChangeComplete",
+          "description": "Event handler called after any animations complete when the preview card is opened or closed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "actionsRef": {
+          "name": "actionsRef",
+          "description": "A ref to imperative actions.\n- `unmount`: Ends the closing phase of the preview card after an externally controlled closing animation finishes.\nCall `preventUnmountOnClose()` in `onOpenChange` first, otherwise the preview card completes closing on its own.\nWhether it leaves the DOM is decided by `keepMounted` on the portal.\n- `close`: Closes the preview card imperatively when called.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RefObject<PreviewCardRootActions | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "RefObject<PreviewCardRootActions | null>"
+            }
+          }
+        },
+        "handle": {
+          "name": "handle",
+          "description": "A handle to associate the preview card with a trigger.\nIf specified, allows external triggers to control the card's open state.\nCan be created with the PreviewCard.createHandle() method.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "PreviewCardHandle<unknown>"
+          },
+          "table": {
+            "type": {
+              "summary": "PreviewCardHandle<unknown>"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The content of the preview card.\nThis can be a regular React node or a render function that receives the `payload` of the active trigger.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode | PayloadChildRenderFunction<unknown>"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode | PayloadChildRenderFunction<unknown>"
+            }
+          }
+        },
+        "triggerId": {
+          "name": "triggerId",
+          "description": "ID of the trigger that the preview card is associated with.\nThis is useful in conjunction with the `open` prop to create a controlled preview card.\nThere's no need to specify this prop when the preview card is uncontrolled (that is, when the `open` prop is not set).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "defaultTriggerId": {
+          "name": "defaultTriggerId",
+          "description": "ID of the trigger that the preview card is associated with.\nThis is useful in conjunction with the `defaultOpen` prop to create an initially open preview card.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{c as t,o as n}from"./shadowDom-CkIzfAS2.js";var r,i;function a(){return(a=e((()=>{n(),r=typeof CSS<`u`&&!!CSS.supports?.(`-webkit-backdrop-filter:none`),i=!r&&t.includes(`firefox`),!r&&t.includes(`chrom`)})))()}export{a as n,r,i as t};

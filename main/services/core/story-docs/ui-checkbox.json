@@ -1,0 +1,97 @@
+{
+  "components": {
+    "ui-checkbox": {
+      "id": "ui-checkbox",
+      "name": "Checkbox",
+      "path": "./src/components/ui/checkbox.stories.tsx",
+      "import": "import { Checkbox } from 'erp-miniapp-ui/checkbox';\nimport { Field, FieldContent, FieldDescription, FieldError, FieldLabel } from 'erp-miniapp-ui/field';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "ui-checkbox--default": {
+          "id": "ui-checkbox--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Field orientation=\"horizontal\">\n  <Checkbox id=\"checkbox-default-terms\" onCheckedChange={fn()} />\n  <FieldLabel htmlFor=\"checkbox-default-terms\">\n    Accept terms and conditions\n  </FieldLabel>\n</Field>;",
+          "template": [
+            "const Default = () => <Field orientation=\"horizontal\">\n  <Checkbox",
+            {
+              "kind": "attr",
+              "arg": "id",
+              "text": " id=\"checkbox-default-terms\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCheckedChange",
+              "text": " onCheckedChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "id",
+                "onCheckedChange"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n  <FieldLabel htmlFor=\"checkbox-default-terms\">\n    Accept terms and conditions\n  </FieldLabel>\n</Field>;"
+          ],
+          "description": "A single opt-in, such as accepting terms. Clicking the label toggles it too.",
+          "summary": "for a single opt-in, such as accepting the terms"
+        },
+        "ui-checkbox--checked": {
+          "id": "ui-checkbox--checked",
+          "name": "Checked",
+          "snippet": "const Checked = () => (\n  <Field orientation=\"horizontal\">\n    <Checkbox id=\"checkbox-checked-updates\" defaultChecked />\n    <FieldLabel htmlFor=\"checkbox-checked-updates\">\n      Email me product updates\n    </FieldLabel>\n  </Field>\n);",
+          "template": [
+            "const Checked = () => (\n  <Field orientation=\"horizontal\">\n    <Checkbox id=\"checkbox-checked-updates\" defaultChecked />\n    <FieldLabel htmlFor=\"checkbox-checked-updates\">\n      Email me product updates\n    </FieldLabel>\n  </Field>\n);"
+          ],
+          "description": "An option that is on by default, such as a recommended notification.",
+          "summary": "for an option that is on by default, such as a recommended setting"
+        },
+        "ui-checkbox--with-description": {
+          "id": "ui-checkbox--with-description",
+          "name": "With Description",
+          "snippet": "const WithDescription = () => (\n  <Field orientation=\"horizontal\" className=\"w-80\">\n    <Checkbox\n      id=\"checkbox-description-share\"\n      aria-describedby=\"checkbox-description-share-help\"\n    />\n    <FieldContent>\n      <FieldLabel htmlFor=\"checkbox-description-share\">\n        Share usage data\n      </FieldLabel>\n      <FieldDescription id=\"checkbox-description-share-help\">\n        Anonymous statistics help us improve the product.\n      </FieldDescription>\n    </FieldContent>\n  </Field>\n);",
+          "template": [
+            "const WithDescription = () => (\n  <Field orientation=\"horizontal\" className=\"w-80\">\n    <Checkbox\n      id=\"checkbox-description-share\"\n      aria-describedby=\"checkbox-description-share-help\"\n    />\n    <FieldContent>\n      <FieldLabel htmlFor=\"checkbox-description-share\">\n        Share usage data\n      </FieldLabel>\n      <FieldDescription id=\"checkbox-description-share-help\">\n        Anonymous statistics help us improve the product.\n      </FieldDescription>\n    </FieldContent>\n  </Field>\n);"
+          ],
+          "description": "When the label alone does not explain the consequence, add a description in a `FieldContent`.",
+          "summary": "when the label alone does not explain the consequence"
+        },
+        "ui-checkbox--invalid": {
+          "id": "ui-checkbox--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => (\n  <Field orientation=\"horizontal\" data-invalid className=\"w-80\">\n    <Checkbox\n      id=\"checkbox-invalid-terms\"\n      aria-invalid\n      aria-describedby=\"checkbox-invalid-terms-error\"\n    />\n    <FieldContent>\n      <FieldLabel htmlFor=\"checkbox-invalid-terms\">\n        Accept terms and conditions\n      </FieldLabel>\n      <FieldError id=\"checkbox-invalid-terms-error\">\n        You must accept the terms to continue.\n      </FieldError>\n    </FieldContent>\n  </Field>\n);",
+          "template": [
+            "const Invalid = () => (\n  <Field orientation=\"horizontal\" data-invalid className=\"w-80\">\n    <Checkbox\n      id=\"checkbox-invalid-terms\"\n      aria-invalid\n      aria-describedby=\"checkbox-invalid-terms-error\"\n    />\n    <FieldContent>\n      <FieldLabel htmlFor=\"checkbox-invalid-terms\">\n        Accept terms and conditions\n      </FieldLabel>\n      <FieldError id=\"checkbox-invalid-terms-error\">\n        You must accept the terms to continue.\n      </FieldError>\n    </FieldContent>\n  </Field>\n);"
+          ],
+          "description": "A required checkbox left unticked on submit: set `aria-invalid` and explain in a `FieldError`.",
+          "summary": "when a required checkbox was left unticked on submit"
+        },
+        "ui-checkbox--disabled": {
+          "id": "ui-checkbox--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Field orientation=\"horizontal\" data-disabled>\n    <Checkbox id=\"checkbox-disabled-backups\" defaultChecked disabled />\n    <FieldLabel htmlFor=\"checkbox-disabled-backups\">Daily backups</FieldLabel>\n  </Field>\n);",
+          "template": [
+            "const Disabled = () => (\n  <Field orientation=\"horizontal\" data-disabled>\n    <Checkbox id=\"checkbox-disabled-backups\" defaultChecked disabled />\n    <FieldLabel htmlFor=\"checkbox-disabled-backups\">Daily backups</FieldLabel>\n  </Field>\n);"
+          ],
+          "description": "An option the user cannot change, for example one included in every plan.",
+          "summary": "when an option is locked, such as one included in every plan"
+        },
+        "ui-checkbox--disabled-standalone": {
+          "id": "ui-checkbox--disabled-standalone",
+          "name": "Disabled Standalone",
+          "snippet": "const DisabledStandalone = () => <Checkbox aria-label=\"Select row\" disabled />;",
+          "template": [
+            "const DisabledStandalone = () => <Checkbox aria-label=\"Select row\" disabled />;"
+          ],
+          "description": "A disabled checkbox outside a `Field` is dimmed on its own, for example in a table row.",
+          "summary": "when a locked checkbox stands alone, such as in a table row"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

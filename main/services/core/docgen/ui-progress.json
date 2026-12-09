@@ -1,0 +1,625 @@
+{
+  "components": {
+    "ui-progress": {
+      "id": "ui-progress",
+      "path": "./src/components/ui/progress.stories.tsx",
+      "name": "Progress",
+      "description": "Progress shows how far a task with a known end has come (upload, setup steps, quota).\nPut `ProgressLabel` and `ProgressValue` inside as children; the track is built in.\nFor unknown duration use [Spinner](?path=/docs/ui-spinner--docs).",
+      "summary": "a bar for the progress of a task with a known end",
+      "jsDocTags": {
+        "summary": [
+          "a bar for the progress of a task with a known end"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Progress",
+        "exportName": "Progress",
+        "filePath": "src/components/ui/progress.tsx",
+        "props": {
+          "aria-valuetext": {
+            "name": "aria-valuetext",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "A string value that provides a user-friendly name for `aria-valuenow`, the current value of the progress bar.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgressRootProps",
+              "fileName": "node_modules/@base-ui/react/progress/root/ProgressRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ProgressRootProps",
+                "fileName": "node_modules/@base-ui/react/progress/root/ProgressRoot.d.mts"
+              }
+            ]
+          },
+          "format": {
+            "name": "format",
+            "required": false,
+            "type": {
+              "name": "NumberFormatOptions"
+            },
+            "description": "Options to format the value.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgressRootProps",
+              "fileName": "node_modules/@base-ui/react/progress/root/ProgressRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ProgressRootProps",
+                "fileName": "node_modules/@base-ui/react/progress/root/ProgressRoot.d.mts"
+              }
+            ]
+          },
+          "getAriaValueText": {
+            "name": "getAriaValueText",
+            "required": false,
+            "type": {
+              "name": "(formattedValue: string, value: number | null) => string"
+            },
+            "description": "Accepts a function which returns a string value that provides a human-readable text alternative for the current value of the progress bar.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgressRootProps",
+              "fileName": "node_modules/@base-ui/react/progress/root/ProgressRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ProgressRootProps",
+                "fileName": "node_modules/@base-ui/react/progress/root/ProgressRoot.d.mts"
+              }
+            ]
+          },
+          "locale": {
+            "name": "locale",
+            "required": false,
+            "type": {
+              "name": "LocalesArgument"
+            },
+            "description": "The locale used by `Intl.NumberFormat` when formatting the value.\nDefaults to the user's runtime locale.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgressRootProps",
+              "fileName": "node_modules/@base-ui/react/progress/root/ProgressRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ProgressRootProps",
+                "fileName": "node_modules/@base-ui/react/progress/root/ProgressRoot.d.mts"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The maximum value.",
+            "defaultValue": {
+              "value": "100"
+            },
+            "parent": {
+              "name": "ProgressRootProps",
+              "fileName": "node_modules/@base-ui/react/progress/root/ProgressRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ProgressRootProps",
+                "fileName": "node_modules/@base-ui/react/progress/root/ProgressRoot.d.mts"
+              }
+            ]
+          },
+          "min": {
+            "name": "min",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The minimum value.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "ProgressRootProps",
+              "fileName": "node_modules/@base-ui/react/progress/root/ProgressRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ProgressRootProps",
+                "fileName": "node_modules/@base-ui/react/progress/root/ProgressRoot.d.mts"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "number | null"
+            },
+            "description": "The current value. The component is indeterminate when value is `null`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgressRootProps",
+              "fileName": "node_modules/@base-ui/react/progress/root/ProgressRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ProgressRootProps",
+                "fileName": "node_modules/@base-ui/react/progress/root/ProgressRoot.d.mts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string | ((state: ProgressRootState) => string | undefined) | undefined"
+            },
+            "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "render": {
+            "name": "render",
+            "required": false,
+            "type": {
+              "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ProgressRootState> | undefined"
+            },
+            "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties | ((state: ProgressRootState) => CSSProperties | undefined) | undefined"
+            },
+            "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "ProgressLabel": {
+          "name": "ProgressLabel",
+          "path": "./src/components/ui/progress.tsx",
+          "import": "import { ProgressLabel } from 'erp-miniapp-ui/progress';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ProgressLabel",
+            "exportName": "ProgressLabel",
+            "filePath": "src/components/ui/progress.tsx",
+            "props": {
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: ProgressLabelState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ProgressLabelState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: ProgressLabelState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: ProgressLabelState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: ProgressLabelState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ProgressLabelState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ProgressLabelState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: ProgressLabelState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: ProgressLabelState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "ProgressValue": {
+          "name": "ProgressValue",
+          "path": "./src/components/ui/progress.tsx",
+          "import": "import { ProgressValue } from 'erp-miniapp-ui/progress';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ProgressValue",
+            "exportName": "ProgressValue",
+            "filePath": "src/components/ui/progress.tsx",
+            "props": {
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "((formattedValue: string | null, value: number | null) => ReactNode) | null | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ProgressValueProps",
+                  "fileName": "node_modules/@base-ui/react/progress/value/ProgressValue.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "ProgressValueProps",
+                    "fileName": "node_modules/@base-ui/react/progress/value/ProgressValue.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: ProgressValueState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ProgressValueState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: ProgressValueState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "children": {
+              "name": "children",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "((formattedValue: string | null, value: number | null) => ReactNode) | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "((formattedValue: string | null, value: number | null) => ReactNode) | null | undefined"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: ProgressValueState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: ProgressValueState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ProgressValueState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ProgressValueState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: ProgressValueState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: ProgressValueState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "aria-valuetext": {
+          "name": "aria-valuetext",
+          "description": "A string value that provides a user-friendly name for `aria-valuenow`, the current value of the progress bar.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "format": {
+          "name": "format",
+          "description": "Options to format the value.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "NumberFormatOptions"
+          },
+          "table": {
+            "type": {
+              "summary": "NumberFormatOptions"
+            }
+          }
+        },
+        "getAriaValueText": {
+          "name": "getAriaValueText",
+          "description": "Accepts a function which returns a string value that provides a human-readable text alternative for the current value of the progress bar.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(formattedValue: string, value: number | null) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(formattedValue: string, value: number | null) => string"
+            }
+          }
+        },
+        "locale": {
+          "name": "locale",
+          "description": "The locale used by `Intl.NumberFormat` when formatting the value.\nDefaults to the user's runtime locale.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "LocalesArgument"
+          },
+          "table": {
+            "type": {
+              "summary": "LocalesArgument"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "The maximum value.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "100"
+            }
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "The minimum value.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The current value. The component is indeterminate when value is `null`.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "number | null"
+          },
+          "table": {
+            "type": {
+              "summary": "number | null"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | ((state: ProgressRootState) => string | undefined) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | ((state: ProgressRootState) => string | undefined) | undefined"
+            }
+          }
+        },
+        "render": {
+          "name": "render",
+          "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ProgressRootState> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ProgressRootState> | undefined"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties | ((state: ProgressRootState) => CSSProperties | undefined) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties | ((state: ProgressRootState) => CSSProperties | undefined) | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

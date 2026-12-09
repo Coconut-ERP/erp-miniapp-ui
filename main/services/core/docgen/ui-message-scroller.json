@@ -1,0 +1,634 @@
+{
+  "components": {
+    "ui-message-scroller": {
+      "id": "ui-message-scroller",
+      "path": "./src/components/ui/message-scroller.stories.tsx",
+      "name": "MessageScroller",
+      "description": "Message Scroller is the scrolling area of a chat. `MessageScrollerProvider` holds the scroll state\n(`defaultScrollPosition`, `autoScroll`); inside it `MessageScroller` > `MessageScrollerViewport` (a\nfocusable region named \"Messages\") > `MessageScrollerContent` (a `log`) > one `MessageScrollerItem`\nper [Message](?path=/docs/ui-message--docs). `MessageScrollerButton` appears when there is more to\nsee and jumps to the end (or start). The `useMessageScroller` hook scrolls from code. For any other\nscrolling panel use [Scroll Area](?path=/docs/ui-scroll-area--docs).\n\nProps: those of `MessageScroller.Root` from `@shadcn/react`, plus `className`.",
+      "summary": "the scrolling area of a chat, opened at the latest message",
+      "jsDocTags": {
+        "summary": [
+          "the scrolling area of a chat, opened at the latest message"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "MessageScroller",
+        "exportName": "MessageScroller",
+        "filePath": "src/components/ui/message-scroller.tsx",
+        "props": {}
+      },
+      "subcomponents": {
+        "MessageScrollerProvider": {
+          "name": "MessageScrollerProvider",
+          "path": "./src/components/ui/message-scroller.tsx",
+          "import": "import { MessageScrollerProvider } from 'erp-miniapp-ui/message-scroller';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "MessageScrollerProvider",
+            "exportName": "MessageScrollerProvider",
+            "filePath": "src/components/ui/message-scroller.tsx",
+            "props": {
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MessageScrollerProviderProps",
+                  "fileName": "node_modules/@shadcn/react/dist/message-scroller/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/message-scroller/index.d.ts"
+                  }
+                ]
+              },
+              "autoScroll": {
+                "name": "autoScroll",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MessageScrollerProviderProps",
+                  "fileName": "node_modules/@shadcn/react/dist/message-scroller/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/message-scroller/index.d.ts"
+                  }
+                ]
+              },
+              "defaultScrollPosition": {
+                "name": "defaultScrollPosition",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"start\" | \"end\" | \"last-anchor\"",
+                  "value": [
+                    {
+                      "value": "\"start\""
+                    },
+                    {
+                      "value": "\"end\""
+                    },
+                    {
+                      "value": "\"last-anchor\""
+                    }
+                  ]
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MessageScrollerProviderProps",
+                  "fileName": "node_modules/@shadcn/react/dist/message-scroller/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/message-scroller/index.d.ts"
+                  }
+                ]
+              },
+              "scrollEdgeThreshold": {
+                "name": "scrollEdgeThreshold",
+                "required": false,
+                "type": {
+                  "name": "number"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MessageScrollerProviderProps",
+                  "fileName": "node_modules/@shadcn/react/dist/message-scroller/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/message-scroller/index.d.ts"
+                  }
+                ]
+              },
+              "scrollPreviousItemPeek": {
+                "name": "scrollPreviousItemPeek",
+                "required": false,
+                "type": {
+                  "name": "number"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MessageScrollerProviderProps",
+                  "fileName": "node_modules/@shadcn/react/dist/message-scroller/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/message-scroller/index.d.ts"
+                  }
+                ]
+              },
+              "scrollMargin": {
+                "name": "scrollMargin",
+                "required": false,
+                "type": {
+                  "name": "number"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MessageScrollerProviderProps",
+                  "fileName": "node_modules/@shadcn/react/dist/message-scroller/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/message-scroller/index.d.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "children": {
+              "name": "children",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "autoScroll": {
+              "name": "autoScroll",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "defaultScrollPosition": {
+              "name": "defaultScrollPosition",
+              "description": "",
+              "type": {
+                "required": false,
+                "raw": "\"start\" | \"end\" | \"last-anchor\"",
+                "name": "enum",
+                "value": [
+                  "start",
+                  "end",
+                  "last-anchor"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"start\" | \"end\" | \"last-anchor\""
+                }
+              }
+            },
+            "scrollEdgeThreshold": {
+              "name": "scrollEdgeThreshold",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "number"
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                }
+              }
+            },
+            "scrollPreviousItemPeek": {
+              "name": "scrollPreviousItemPeek",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "number"
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                }
+              }
+            },
+            "scrollMargin": {
+              "name": "scrollMargin",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "number"
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                }
+              }
+            }
+          }
+        },
+        "MessageScrollerViewport": {
+          "name": "MessageScrollerViewport",
+          "path": "./src/components/ui/message-scroller.tsx",
+          "import": "import { MessageScrollerViewport } from 'erp-miniapp-ui/message-scroller';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "MessageScrollerViewport",
+            "exportName": "MessageScrollerViewport",
+            "filePath": "src/components/ui/message-scroller.tsx",
+            "props": {
+              "preserveScrollOnPrepend": {
+                "name": "preserveScrollOnPrepend",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MessageScrollerViewportProps",
+                  "fileName": "node_modules/@shadcn/react/dist/message-scroller/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/message-scroller/index.d.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "preserveScrollOnPrepend": {
+              "name": "preserveScrollOnPrepend",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            }
+          }
+        },
+        "MessageScrollerContent": {
+          "name": "MessageScrollerContent",
+          "path": "./src/components/ui/message-scroller.tsx",
+          "import": "import { MessageScrollerContent } from 'erp-miniapp-ui/message-scroller';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "MessageScrollerContent",
+            "exportName": "MessageScrollerContent",
+            "filePath": "src/components/ui/message-scroller.tsx",
+            "props": {
+              "spacerClassName": {
+                "name": "spacerClassName",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MessageScrollerContentProps",
+                  "fileName": "node_modules/@shadcn/react/dist/message-scroller/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/message-scroller/index.d.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "spacerClassName": {
+              "name": "spacerClassName",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            }
+          }
+        },
+        "MessageScrollerItem": {
+          "name": "MessageScrollerItem",
+          "path": "./src/components/ui/message-scroller.tsx",
+          "import": "import { MessageScrollerItem } from 'erp-miniapp-ui/message-scroller';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "MessageScrollerItem",
+            "exportName": "MessageScrollerItem",
+            "filePath": "src/components/ui/message-scroller.tsx",
+            "props": {
+              "messageId": {
+                "name": "messageId",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MessageScrollerItemProps",
+                  "fileName": "node_modules/@shadcn/react/dist/message-scroller/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/message-scroller/index.d.ts"
+                  }
+                ]
+              },
+              "scrollAnchor": {
+                "name": "scrollAnchor",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "MessageScrollerItemProps",
+                  "fileName": "node_modules/@shadcn/react/dist/message-scroller/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/message-scroller/index.d.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "messageId": {
+              "name": "messageId",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "scrollAnchor": {
+              "name": "scrollAnchor",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            }
+          }
+        },
+        "MessageScrollerButton": {
+          "name": "MessageScrollerButton",
+          "path": "./src/components/ui/message-scroller.tsx",
+          "import": "import { MessageScrollerButton } from 'erp-miniapp-ui/message-scroller';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "MessageScrollerButton",
+            "exportName": "MessageScrollerButton",
+            "filePath": "src/components/ui/message-scroller.tsx",
+            "props": {
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "RenderProp<MessageScrollerButtonRenderState> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "UseRenderComponentProps",
+                  "fileName": "node_modules/@shadcn/react/dist/index-DoP2hiBu.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/index-DoP2hiBu.d.ts"
+                  }
+                ]
+              },
+              "behavior": {
+                "name": "behavior",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"auto\" | \"instant\" | \"smooth\"",
+                  "value": [
+                    {
+                      "value": "\"auto\""
+                    },
+                    {
+                      "value": "\"instant\""
+                    },
+                    {
+                      "value": "\"smooth\""
+                    }
+                  ]
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MessageScrollerButtonProps",
+                  "fileName": "node_modules/@shadcn/react/dist/message-scroller/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/message-scroller/index.d.ts"
+                  }
+                ]
+              },
+              "direction": {
+                "name": "direction",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"start\" | \"end\"",
+                  "value": [
+                    {
+                      "value": "\"start\""
+                    },
+                    {
+                      "value": "\"end\""
+                    }
+                  ]
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"end\""
+                },
+                "parent": {
+                  "name": "MessageScrollerButtonProps",
+                  "fileName": "node_modules/@shadcn/react/dist/message-scroller/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@shadcn/react/dist/message-scroller/index.d.ts"
+                  }
+                ]
+              },
+              "variant": {
+                "name": "variant",
+                "required": false,
+                "type": {
+                  "name": "\"outline\" | \"link\" | \"destructive\" | \"default\" | \"secondary\" | \"ghost\" | null | undefined"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"secondary\""
+                }
+              },
+              "size": {
+                "name": "size",
+                "required": false,
+                "type": {
+                  "name": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"icon-sm\""
+                }
+              }
+            }
+          },
+          "argTypes": {
+            "render": {
+              "name": "render",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderProp<MessageScrollerButtonRenderState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderProp<MessageScrollerButtonRenderState> | undefined"
+                }
+              }
+            },
+            "behavior": {
+              "name": "behavior",
+              "description": "",
+              "type": {
+                "required": false,
+                "raw": "\"auto\" | \"instant\" | \"smooth\"",
+                "name": "enum",
+                "value": [
+                  "auto",
+                  "instant",
+                  "smooth"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"auto\" | \"instant\" | \"smooth\""
+                }
+              }
+            },
+            "direction": {
+              "name": "direction",
+              "description": "",
+              "type": {
+                "required": false,
+                "raw": "\"start\" | \"end\"",
+                "name": "enum",
+                "value": [
+                  "start",
+                  "end"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"start\" | \"end\""
+                },
+                "defaultValue": {
+                  "summary": "\"end\""
+                }
+              }
+            },
+            "variant": {
+              "name": "variant",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "\"outline\" | \"link\" | \"destructive\" | \"default\" | \"secondary\" | \"ghost\" | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "\"outline\" | \"link\" | \"destructive\" | \"default\" | \"secondary\" | \"ghost\" | null | undefined"
+                },
+                "defaultValue": {
+                  "summary": "\"secondary\""
+                }
+              }
+            },
+            "size": {
+              "name": "size",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "\"icon\" | \"default\" | \"sm\" | \"lg\" | \"xs\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null | undefined"
+                },
+                "defaultValue": {
+                  "summary": "\"icon-sm\""
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {}
+    }
+  }
+}

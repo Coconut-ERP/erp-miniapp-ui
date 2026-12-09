@@ -1,0 +1,554 @@
+{
+  "components": {
+    "composed-selectfield": {
+      "id": "composed-selectfield",
+      "path": "./src/components/composed/select-field.stories.tsx",
+      "name": "SelectField",
+      "description": "SelectField renders a Select from an `items` list, so each option is declared once, with an\noptional `label` and `description` laid out by Field. It does not depend on react-hook-form:\npass `value`/`onValueChange`/`invalid`, or render it inside `FormField`.\nUse when the options come from data; for custom layouts use [Select](?path=/docs/ui-select--docs).",
+      "summary": "a select built from an items list, with label and help text",
+      "jsDocTags": {
+        "summary": [
+          "a select built from an items list, with label and help text"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "SelectField",
+        "exportName": "SelectField",
+        "filePath": "src/components/composed/select-field.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Label shown above the control and linked to it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposedFieldProps",
+              "fileName": "src/components/composed/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/shared.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Help text shown below the control.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposedFieldProps",
+              "fileName": "src/components/composed/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/shared.tsx"
+              }
+            ]
+          },
+          "invalid": {
+            "name": "invalid",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Marks the control invalid (red border, `aria-invalid`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposedFieldProps",
+              "fileName": "src/components/composed/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/shared.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Classes for the root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposedFieldProps",
+              "fileName": "src/components/composed/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/shared.tsx"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Id of the control; generated with `useId` when omitted.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposedFieldProps",
+              "fileName": "src/components/composed/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/shared.tsx"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "readonly ComposedItem<string>[]",
+              "element": {
+                "name": "ComposedItem<string>"
+              }
+            },
+            "description": "Options of the list, rendered in this order.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectFieldProps",
+              "fileName": "src/components/composed/select-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/select-field.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "Selected value. Use when controlled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectFieldProps",
+              "fileName": "src/components/composed/select-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/select-field.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "Value selected on first render. Use when uncontrolled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectFieldProps",
+              "fileName": "src/components/composed/select-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/select-field.tsx"
+              }
+            ]
+          },
+          "onValueChange": {
+            "name": "onValueChange",
+            "required": false,
+            "type": {
+              "name": "(value: string | null) => void"
+            },
+            "description": "Called with the new value when the user picks an item.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectFieldProps",
+              "fileName": "src/components/composed/select-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/select-field.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Text shown in the trigger while nothing is selected.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectFieldProps",
+              "fileName": "src/components/composed/select-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/select-field.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Blocks opening the list and changing the value.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectFieldProps",
+              "fileName": "src/components/composed/select-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/select-field.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name of the hidden input submitted with a native form.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectFieldProps",
+              "fileName": "src/components/composed/select-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/select-field.tsx"
+              }
+            ]
+          },
+          "onBlur": {
+            "name": "onBlur",
+            "required": false,
+            "type": {
+              "name": "FocusEventHandler<HTMLButtonElement>"
+            },
+            "description": "Called when the trigger loses focus (RHF `field.onBlur`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectFieldProps",
+              "fileName": "src/components/composed/select-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/select-field.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLButtonElement> | undefined"
+            },
+            "description": "Ref to the trigger button, so `field.ref` / `focus()` focuses the select.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectFieldProps",
+              "fileName": "src/components/composed/select-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/select-field.tsx"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Ids of extra elements that describe the select, such as a `FormField` description.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectFieldProps",
+              "fileName": "src/components/composed/select-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/select-field.tsx"
+              }
+            ]
+          },
+          "renderItem": {
+            "name": "renderItem",
+            "required": false,
+            "type": {
+              "name": "(item: ComposedItem<string>) => ReactNode"
+            },
+            "description": "Renders the content of one option; defaults to `item.label`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectFieldProps",
+              "fileName": "src/components/composed/select-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/select-field.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Label shown above the control and linked to it.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "Help text shown below the control.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "invalid": {
+          "name": "invalid",
+          "description": "Marks the control invalid (red border, `aria-invalid`).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Classes for the root element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "Id of the control; generated with `useId` when omitted.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "Options of the list, rendered in this order.",
+          "type": {
+            "required": true,
+            "raw": "readonly ComposedItem<string>[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ComposedItem<string>"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly ComposedItem<string>[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Selected value. Use when controlled.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "Value selected on first render. Use when uncontrolled.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "onValueChange": {
+          "name": "onValueChange",
+          "description": "Called with the new value when the user picks an item.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string | null) => void"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Text shown in the trigger while nothing is selected.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Blocks opening the list and changing the value.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Name of the hidden input submitted with a native form.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onBlur": {
+          "name": "onBlur",
+          "description": "Called when the trigger loses focus (RHF `field.onBlur`).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "FocusEventHandler<HTMLButtonElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "FocusEventHandler<HTMLButtonElement>"
+            }
+          }
+        },
+        "ref": {
+          "name": "ref",
+          "description": "Ref to the trigger button, so `field.ref` / `focus()` focuses the select.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLButtonElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLButtonElement> | undefined"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "Ids of extra elements that describe the select, such as a `FormField` description.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "renderItem": {
+          "name": "renderItem",
+          "description": "Renders the content of one option; defaults to `item.label`.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(item: ComposedItem<string>) => ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: ComposedItem<string>) => ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

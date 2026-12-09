@@ -1,0 +1,97 @@
+{
+  "components": {
+    "ui-dialog": {
+      "id": "ui-dialog",
+      "name": "Dialog",
+      "path": "./src/components/ui/dialog.stories.tsx",
+      "import": "import { Button } from 'erp-miniapp-ui/button';\nimport { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from 'erp-miniapp-ui/dialog';\nimport { Field, FieldGroup, FieldLabel } from 'erp-miniapp-ui/field';\nimport { Input } from 'erp-miniapp-ui/input';",
+      "stories": {
+        "ui-dialog--default": {
+          "id": "ui-dialog--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Dialog>\n  <DialogTrigger render={<Button variant=\"outline\" />}>\n    Share project\n  </DialogTrigger>\n  <DialogContent>\n    <DialogHeader>\n      <DialogTitle>Share project</DialogTitle>\n      <DialogDescription>\n        Anyone with the link can view this project.\n      </DialogDescription>\n    </DialogHeader>\n    <DialogFooter>\n      <DialogClose render={<Button variant=\"outline\" />}>\n        Cancel\n      </DialogClose>\n      <Button>Copy link</Button>\n    </DialogFooter>\n  </DialogContent>\n</Dialog>;",
+          "template": [
+            "const Default = () => <Dialog",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <DialogTrigger render={<Button variant=\"outline\" />}>\n    Share project\n  </DialogTrigger>\n  <DialogContent>\n    <DialogHeader>\n      <DialogTitle>Share project</DialogTitle>\n      <DialogDescription>\n        Anyone with the link can view this project.\n      </DialogDescription>\n    </DialogHeader>\n    <DialogFooter>\n      <DialogClose render={<Button variant=\"outline\" />}>\n        Cancel\n      </DialogClose>\n      <Button>Copy link</Button>\n    </DialogFooter>\n  </DialogContent>\n</Dialog>;"
+          ],
+          "description": "A short task in a modal, opened from a Button. The corner X and Escape close it without saving.",
+          "summary": "for a short task that needs the user's full attention"
+        },
+        "ui-dialog--with-form": {
+          "id": "ui-dialog--with-form",
+          "name": "With Form",
+          "snippet": "const WithForm = () => <Dialog>\n  <DialogTrigger render={<Button variant=\"outline\" />}>\n    Edit profile\n  </DialogTrigger>\n  <DialogContent>\n    <DialogHeader>\n      <DialogTitle>Edit profile</DialogTitle>\n      <DialogDescription>\n        Changes are visible to your team after you save.\n      </DialogDescription>\n    </DialogHeader>\n    <FieldGroup>\n      <Field>\n        <FieldLabel htmlFor=\"dialog-form-name\">Name</FieldLabel>\n        <Input id=\"dialog-form-name\" defaultValue=\"Ada Lovelace\" />\n      </Field>\n      <Field>\n        <FieldLabel htmlFor=\"dialog-form-username\">Username</FieldLabel>\n        <Input id=\"dialog-form-username\" defaultValue=\"@ada\" />\n      </Field>\n    </FieldGroup>\n    <DialogFooter>\n      <DialogClose render={<Button variant=\"outline\" />}>\n        Cancel\n      </DialogClose>\n      <Button type=\"submit\">Save changes</Button>\n    </DialogFooter>\n  </DialogContent>\n</Dialog>;",
+          "template": [
+            "const WithForm = () => <Dialog",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <DialogTrigger render={<Button variant=\"outline\" />}>\n    Edit profile\n  </DialogTrigger>\n  <DialogContent>\n    <DialogHeader>\n      <DialogTitle>Edit profile</DialogTitle>\n      <DialogDescription>\n        Changes are visible to your team after you save.\n      </DialogDescription>\n    </DialogHeader>\n    <FieldGroup>\n      <Field>\n        <FieldLabel htmlFor=\"dialog-form-name\">Name</FieldLabel>\n        <Input id=\"dialog-form-name\" defaultValue=\"Ada Lovelace\" />\n      </Field>\n      <Field>\n        <FieldLabel htmlFor=\"dialog-form-username\">Username</FieldLabel>\n        <Input id=\"dialog-form-username\" defaultValue=\"@ada\" />\n      </Field>\n    </FieldGroup>\n    <DialogFooter>\n      <DialogClose render={<Button variant=\"outline\" />}>\n        Cancel\n      </DialogClose>\n      <Button type=\"submit\">Save changes</Button>\n    </DialogFooter>\n  </DialogContent>\n</Dialog>;"
+          ],
+          "description": "Edit a few fields without leaving the page. Put the inputs in a `Field` with a `FieldLabel`.",
+          "summary": "to edit a few fields without leaving the page"
+        },
+        "ui-dialog--footer-close-button": {
+          "id": "ui-dialog--footer-close-button",
+          "name": "Footer Close Button",
+          "snippet": "const FooterCloseButton = () => <Dialog>\n  <DialogTrigger render={<Button variant=\"outline\" />}>\n    View release notes\n  </DialogTrigger>\n  <DialogContent>\n    <DialogHeader>\n      <DialogTitle>Release notes</DialogTitle>\n      <DialogDescription>\n        Version 2.4 adds dark mode and faster search.\n      </DialogDescription>\n    </DialogHeader>\n    <DialogFooter showCloseButton />\n  </DialogContent>\n</Dialog>;",
+          "template": [
+            "const FooterCloseButton = () => <Dialog",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <DialogTrigger render={<Button variant=\"outline\" />}>\n    View release notes\n  </DialogTrigger>\n  <DialogContent>\n    <DialogHeader>\n      <DialogTitle>Release notes</DialogTitle>\n      <DialogDescription>\n        Version 2.4 adds dark mode and faster search.\n      </DialogDescription>\n    </DialogHeader>\n    <DialogFooter showCloseButton />\n  </DialogContent>\n</Dialog>;"
+          ],
+          "description": "Read-only content needs no primary action: `showCloseButton` on `DialogFooter` adds a Close button.",
+          "summary": "for read-only content that needs no primary action"
+        },
+        "ui-dialog--without-close-button": {
+          "id": "ui-dialog--without-close-button",
+          "name": "Without Close Button",
+          "snippet": "const WithoutCloseButton = () => <Dialog>\n  <DialogTrigger render={<Button variant=\"outline\" />}>\n    Rename file\n  </DialogTrigger>\n  <DialogContent showCloseButton={false}>\n    <DialogHeader>\n      <DialogTitle>Rename file</DialogTitle>\n      <DialogDescription>\n        The new name applies to every shared link.\n      </DialogDescription>\n    </DialogHeader>\n    <Field>\n      <FieldLabel htmlFor=\"dialog-no-close-name\">File name</FieldLabel>\n      <Input id=\"dialog-no-close-name\" defaultValue=\"report.pdf\" />\n    </Field>\n    <DialogFooter>\n      <DialogClose render={<Button variant=\"outline\" />}>\n        Cancel\n      </DialogClose>\n      <Button>Rename</Button>\n    </DialogFooter>\n  </DialogContent>\n</Dialog>;",
+          "template": [
+            "const WithoutCloseButton = () => <Dialog",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <DialogTrigger render={<Button variant=\"outline\" />}>\n    Rename file\n  </DialogTrigger>\n  <DialogContent showCloseButton={false}>\n    <DialogHeader>\n      <DialogTitle>Rename file</DialogTitle>\n      <DialogDescription>\n        The new name applies to every shared link.\n      </DialogDescription>\n    </DialogHeader>\n    <Field>\n      <FieldLabel htmlFor=\"dialog-no-close-name\">File name</FieldLabel>\n      <Input id=\"dialog-no-close-name\" defaultValue=\"report.pdf\" />\n    </Field>\n    <DialogFooter>\n      <DialogClose render={<Button variant=\"outline\" />}>\n        Cancel\n      </DialogClose>\n      <Button>Rename</Button>\n    </DialogFooter>\n  </DialogContent>\n</Dialog>;"
+          ],
+          "description": "Hide the corner X with `showCloseButton={false}` when the footer already offers a way out.\nEscape still closes the dialog.",
+          "summary": "when the footer already offers the way out"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

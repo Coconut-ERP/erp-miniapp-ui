@@ -1,0 +1,702 @@
+{
+  "components": {
+    "charts-line-chart": {
+      "id": "charts-line-chart",
+      "path": "./src/components/charts/line-chart.stories.tsx",
+      "name": "LineChart",
+      "description": "LineChart draws a line chart from plain props: pass `data`, a `ChartConfig` (one key per series,\nwith label and color) and the `categoryKey` of the x-axis field. Series are the `config` keys except\n`categoryKey`, colored `var(--color-<key>)`. Use `curve` for the line shape, `showDots` to mark points,\n`showValueLabels` to print values, and the formatters for ticks, labels and tooltip. For anything the\nprops do not cover, pass Recharts elements as `children`, or compose\n[ChartContainer](?path=/docs/ui-chart--docs) by hand.",
+      "summary": "Line chart from data + config props; curve, dots, value labels, legend and formatters",
+      "jsDocTags": {
+        "summary": [
+          "Line chart from data + config props; curve, dots, value labels, legend and formatters"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "LineChart",
+        "exportName": "LineChart",
+        "filePath": "src/components/charts/line-chart.tsx",
+        "props": {
+          "data": {
+            "name": "data",
+            "required": true,
+            "type": {
+              "name": "Record<string, unknown>[]",
+              "element": {
+                "name": "Record<string, unknown>"
+              }
+            },
+            "description": "Rows to plot, one object per category (e.g. one per month).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChartBaseProps",
+              "fileName": "src/components/charts/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/shared.tsx"
+              }
+            ]
+          },
+          "config": {
+            "name": "config",
+            "required": true,
+            "type": {
+              "name": "ChartConfig"
+            },
+            "description": "Label and color per series; each key with a `color` or `theme` (except `categoryKey`) is drawn as `var(--color-<key>)`. Label-only keys only name things. Keys must be CSS-safe.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChartBaseProps",
+              "fileName": "src/components/charts/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/shared.tsx"
+              }
+            ]
+          },
+          "categoryKey": {
+            "name": "categoryKey",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Field in each row that holds the category (x-axis label).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChartBaseProps",
+              "fileName": "src/components/charts/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/shared.tsx"
+              }
+            ]
+          },
+          "showTooltip": {
+            "name": "showTooltip",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show the tooltip on hover.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "ChartBaseProps",
+              "fileName": "src/components/charts/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/shared.tsx"
+              }
+            ]
+          },
+          "showLegend": {
+            "name": "showLegend",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show the series legend below the chart.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ChartBaseProps",
+              "fileName": "src/components/charts/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/shared.tsx"
+              }
+            ]
+          },
+          "tooltipIndicator": {
+            "name": "tooltipIndicator",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"dot\" | \"line\" | \"dashed\" | \"none\"",
+              "value": [
+                {
+                  "value": "\"dot\""
+                },
+                {
+                  "value": "\"line\""
+                },
+                {
+                  "value": "\"dashed\""
+                },
+                {
+                  "value": "\"none\""
+                }
+              ]
+            },
+            "description": "Tooltip marker per series; `none` hides it.",
+            "defaultValue": {
+              "value": "\"dot\""
+            },
+            "parent": {
+              "name": "ChartBaseProps",
+              "fileName": "src/components/charts/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/shared.tsx"
+              }
+            ]
+          },
+          "categoryFormatter": {
+            "name": "categoryFormatter",
+            "required": false,
+            "type": {
+              "name": "(value: string) => string"
+            },
+            "description": "Formats category values in axis ticks and the tooltip label.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChartBaseProps",
+              "fileName": "src/components/charts/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/shared.tsx"
+              }
+            ]
+          },
+          "valueFormatter": {
+            "name": "valueFormatter",
+            "required": false,
+            "type": {
+              "name": "(value: number) => string"
+            },
+            "description": "Formats numbers in value-axis ticks (percent stacks show 0–100% instead) and tooltip values.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChartBaseProps",
+              "fileName": "src/components/charts/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/shared.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Classes for the chart container; give it a height or `aspect-*` class.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChartBaseProps",
+              "fileName": "src/components/charts/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/shared.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Extra Recharts elements rendered inside the chart, such as `<ReferenceLine />`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChartBaseProps",
+              "fileName": "src/components/charts/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/shared.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name of the chart (the svg's `<title>`), e.g. \"Visitors per month\". Screen readers announce it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChartBaseProps",
+              "fileName": "src/components/charts/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/shared.tsx"
+              }
+            ]
+          },
+          "desc": {
+            "name": "desc",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Longer accessible description of the chart (the svg's `<desc>`), e.g. the trend it shows.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChartBaseProps",
+              "fileName": "src/components/charts/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/shared.tsx"
+              }
+            ]
+          },
+          "showGrid": {
+            "name": "showGrid",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show horizontal grid lines.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "CartesianChartProps",
+              "fileName": "src/components/charts/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/shared.tsx"
+              }
+            ]
+          },
+          "showXAxis": {
+            "name": "showXAxis",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show the category axis.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "CartesianChartProps",
+              "fileName": "src/components/charts/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/shared.tsx"
+              }
+            ]
+          },
+          "showYAxis": {
+            "name": "showYAxis",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show the value axis.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CartesianChartProps",
+              "fileName": "src/components/charts/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/shared.tsx"
+              }
+            ]
+          },
+          "curve": {
+            "name": "curve",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"natural\" | \"linear\" | \"step\" | \"monotone\"",
+              "value": [
+                {
+                  "value": "\"natural\""
+                },
+                {
+                  "value": "\"linear\""
+                },
+                {
+                  "value": "\"step\""
+                },
+                {
+                  "value": "\"monotone\""
+                }
+              ]
+            },
+            "description": "Line shape between points.",
+            "defaultValue": {
+              "value": "\"natural\""
+            },
+            "parent": {
+              "name": "LineChartProps",
+              "fileName": "src/components/charts/line-chart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/line-chart.tsx"
+              }
+            ]
+          },
+          "showDots": {
+            "name": "showDots",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Mark each data point with a dot.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "LineChartProps",
+              "fileName": "src/components/charts/line-chart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/line-chart.tsx"
+              }
+            ]
+          },
+          "showValueLabels": {
+            "name": "showValueLabels",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Print each point's value above it (formatted with `valueFormatter`).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "LineChartProps",
+              "fileName": "src/components/charts/line-chart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/charts/line-chart.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "data": {
+          "name": "data",
+          "description": "Rows to plot, one object per category (e.g. one per month).",
+          "type": {
+            "required": true,
+            "raw": "Record<string, unknown>[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Record<string, unknown>"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "Record<string, unknown>[]"
+            }
+          }
+        },
+        "config": {
+          "name": "config",
+          "description": "Label and color per series; each key with a `color` or `theme` (except `categoryKey`) is drawn as `var(--color-<key>)`. Label-only keys only name things. Keys must be CSS-safe.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ChartConfig"
+          },
+          "table": {
+            "type": {
+              "summary": "ChartConfig"
+            }
+          }
+        },
+        "categoryKey": {
+          "name": "categoryKey",
+          "description": "Field in each row that holds the category (x-axis label).",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "showTooltip": {
+          "name": "showTooltip",
+          "description": "Show the tooltip on hover.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "showLegend": {
+          "name": "showLegend",
+          "description": "Show the series legend below the chart.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "tooltipIndicator": {
+          "name": "tooltipIndicator",
+          "description": "Tooltip marker per series; `none` hides it.",
+          "type": {
+            "required": false,
+            "raw": "\"dot\" | \"line\" | \"dashed\" | \"none\"",
+            "name": "enum",
+            "value": [
+              "dot",
+              "line",
+              "dashed",
+              "none"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"dot\" | \"line\" | \"dashed\" | \"none\""
+            },
+            "defaultValue": {
+              "summary": "\"dot\""
+            }
+          }
+        },
+        "categoryFormatter": {
+          "name": "categoryFormatter",
+          "description": "Formats category values in axis ticks and the tooltip label.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => string"
+            }
+          }
+        },
+        "valueFormatter": {
+          "name": "valueFormatter",
+          "description": "Formats numbers in value-axis ticks (percent stacks show 0–100% instead) and tooltip values.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number) => string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Classes for the chart container; give it a height or `aspect-*` class.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Extra Recharts elements rendered inside the chart, such as `<ReferenceLine />`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Accessible name of the chart (the svg's `<title>`), e.g. \"Visitors per month\". Screen readers announce it.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "desc": {
+          "name": "desc",
+          "description": "Longer accessible description of the chart (the svg's `<desc>`), e.g. the trend it shows.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "showGrid": {
+          "name": "showGrid",
+          "description": "Show horizontal grid lines.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "showXAxis": {
+          "name": "showXAxis",
+          "description": "Show the category axis.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "showYAxis": {
+          "name": "showYAxis",
+          "description": "Show the value axis.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "curve": {
+          "name": "curve",
+          "description": "Line shape between points.",
+          "type": {
+            "required": false,
+            "raw": "\"natural\" | \"linear\" | \"step\" | \"monotone\"",
+            "name": "enum",
+            "value": [
+              "natural",
+              "linear",
+              "step",
+              "monotone"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"natural\" | \"linear\" | \"step\" | \"monotone\""
+            },
+            "defaultValue": {
+              "summary": "\"natural\""
+            }
+          }
+        },
+        "showDots": {
+          "name": "showDots",
+          "description": "Mark each data point with a dot.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "showValueLabels": {
+          "name": "showValueLabels",
+          "description": "Print each point's value above it (formatted with `valueFormatter`).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

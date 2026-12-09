@@ -1,0 +1,101 @@
+{
+  "components": {
+    "ui-button-group": {
+      "id": "ui-button-group",
+      "name": "ButtonGroup",
+      "path": "./src/components/ui/button-group.stories.tsx",
+      "import": "import { ArchiveIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, SearchIcon } from 'lucide-react';\nimport { Button } from 'erp-miniapp-ui/button';\nimport { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from 'erp-miniapp-ui/button-group';\nimport { Input } from 'erp-miniapp-ui/input';\nimport { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from 'erp-miniapp-ui/select';",
+      "stories": {
+        "ui-button-group--default": {
+          "id": "ui-button-group--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ButtonGroup aria-label=\"Message actions\">\n  <Button variant=\"outline\">Archive</Button>\n  <Button variant=\"outline\">Report</Button>\n  <Button variant=\"outline\">Snooze</Button>\n</ButtonGroup>;",
+          "template": [
+            "const Default = () => <ButtonGroup",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Message actions\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Button variant=\"outline\">Archive</Button>\n  <Button variant=\"outline\">Report</Button>\n  <Button variant=\"outline\">Snooze</Button>\n</ButtonGroup>;"
+          ],
+          "description": "A toolbar of related actions on the same object, such as an email's Archive, Report and Snooze.",
+          "summary": "for a toolbar of related actions on one object, such as an email"
+        },
+        "ui-button-group--with-input": {
+          "id": "ui-button-group--with-input",
+          "name": "With Input",
+          "snippet": "const WithInput = () => (\n  <ButtonGroup aria-label=\"Search\">\n    <Input aria-label=\"Search query\" placeholder=\"Search...\" />\n    <Button variant=\"outline\" aria-label=\"Search\">\n      <SearchIcon />\n    </Button>\n  </ButtonGroup>\n);",
+          "template": [
+            "const WithInput = () => (\n  <ButtonGroup aria-label=\"Search\">\n    <Input aria-label=\"Search query\" placeholder=\"Search...\" />\n    <Button variant=\"outline\" aria-label=\"Search\">\n      <SearchIcon />\n    </Button>\n  </ButtonGroup>\n);"
+          ],
+          "description": "A text field with its action attached, such as a search box with a Search button.\nThe input stretches; the button keeps its size.",
+          "summary": "for a field with its action attached, such as search"
+        },
+        "ui-button-group--split-button": {
+          "id": "ui-button-group--split-button",
+          "name": "Split Button",
+          "snippet": "const SplitButton = () => (\n  <ButtonGroup aria-label=\"Archive\">\n    <Button variant=\"secondary\">\n      <ArchiveIcon data-icon=\"inline-start\" />\n      Archive\n    </Button>\n    <ButtonGroupSeparator />\n    <Button variant=\"secondary\" size=\"icon\" aria-label=\"More archive options\">\n      <ChevronDownIcon />\n    </Button>\n  </ButtonGroup>\n);",
+          "template": [
+            "const SplitButton = () => (\n  <ButtonGroup aria-label=\"Archive\">\n    <Button variant=\"secondary\">\n      <ArchiveIcon data-icon=\"inline-start\" />\n      Archive\n    </Button>\n    <ButtonGroupSeparator />\n    <Button variant=\"secondary\" size=\"icon\" aria-label=\"More archive options\">\n      <ChevronDownIcon />\n    </Button>\n  </ButtonGroup>\n);"
+          ],
+          "description": "A main action with a menu of related ones, such as Archive plus a dropdown. Filled buttons need a\n`ButtonGroupSeparator` because they have no border to divide them.",
+          "summary": "when a main action has related alternatives in a menu"
+        },
+        "ui-button-group--with-text": {
+          "id": "ui-button-group--with-text",
+          "name": "With Text",
+          "snippet": "const WithText = () => (\n  <ButtonGroup aria-label=\"Website\">\n    <ButtonGroupText>https://</ButtonGroupText>\n    <Input aria-label=\"Website domain\" placeholder=\"example.com\" />\n  </ButtonGroup>\n);",
+          "template": [
+            "const WithText = () => (\n  <ButtonGroup aria-label=\"Website\">\n    <ButtonGroupText>https://</ButtonGroupText>\n    <Input aria-label=\"Website domain\" placeholder=\"example.com\" />\n  </ButtonGroup>\n);"
+          ],
+          "description": "A label or unit attached to a control, such as a URL prefix before an input.",
+          "summary": "for a fixed prefix or unit attached to a field, such as a URL prefix"
+        },
+        "ui-button-group--with-select": {
+          "id": "ui-button-group--with-select",
+          "name": "With Select",
+          "snippet": "const WithSelect = () => (\n  <ButtonGroup aria-label=\"Price\">\n    <Select defaultValue=\"usd\" items={{ usd: \"USD\", eur: \"EUR\", vnd: \"VND\" }}>\n      <SelectTrigger aria-label=\"Currency\">\n        <SelectValue />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"usd\">USD</SelectItem>\n        <SelectItem value=\"eur\">EUR</SelectItem>\n        <SelectItem value=\"vnd\">VND</SelectItem>\n      </SelectContent>\n    </Select>\n    <Input aria-label=\"Amount\" placeholder=\"10.00\" />\n  </ButtonGroup>\n);",
+          "template": [
+            "const WithSelect = () => (\n  <ButtonGroup aria-label=\"Price\">\n    <Select defaultValue=\"usd\" items={{ usd: \"USD\", eur: \"EUR\", vnd: \"VND\" }}>\n      <SelectTrigger aria-label=\"Currency\">\n        <SelectValue />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"usd\">USD</SelectItem>\n        <SelectItem value=\"eur\">EUR</SelectItem>\n        <SelectItem value=\"vnd\">VND</SelectItem>\n      </SelectContent>\n    </Select>\n    <Input aria-label=\"Amount\" placeholder=\"10.00\" />\n  </ButtonGroup>\n);"
+          ],
+          "description": "A value picker attached to an input, such as a currency next to an amount.",
+          "summary": "when a value needs a unit picker, such as an amount and its currency"
+        },
+        "ui-button-group--nested": {
+          "id": "ui-button-group--nested",
+          "name": "Nested",
+          "snippet": "const Nested = () => (\n  <ButtonGroup aria-label=\"Pagination\">\n    <ButtonGroup aria-label=\"Pages\">\n      <Button variant=\"outline\" size=\"sm\">\n        1\n      </Button>\n      <Button variant=\"outline\" size=\"sm\">\n        2\n      </Button>\n      <Button variant=\"outline\" size=\"sm\">\n        3\n      </Button>\n    </ButtonGroup>\n    <ButtonGroup aria-label=\"Previous and next\">\n      <Button variant=\"outline\" size=\"icon-sm\" aria-label=\"Previous page\">\n        <ChevronLeftIcon />\n      </Button>\n      <Button variant=\"outline\" size=\"icon-sm\" aria-label=\"Next page\">\n        <ChevronRightIcon />\n      </Button>\n    </ButtonGroup>\n  </ButtonGroup>\n);",
+          "template": [
+            "const Nested = () => (\n  <ButtonGroup aria-label=\"Pagination\">\n    <ButtonGroup aria-label=\"Pages\">\n      <Button variant=\"outline\" size=\"sm\">\n        1\n      </Button>\n      <Button variant=\"outline\" size=\"sm\">\n        2\n      </Button>\n      <Button variant=\"outline\" size=\"sm\">\n        3\n      </Button>\n    </ButtonGroup>\n    <ButtonGroup aria-label=\"Previous and next\">\n      <Button variant=\"outline\" size=\"icon-sm\" aria-label=\"Previous page\">\n        <ChevronLeftIcon />\n      </Button>\n      <Button variant=\"outline\" size=\"icon-sm\" aria-label=\"Next page\">\n        <ChevronRightIcon />\n      </Button>\n    </ButtonGroup>\n  </ButtonGroup>\n);"
+          ],
+          "description": "Groups nested in a group sit apart with a gap, such as page numbers next to Previous/Next arrows.",
+          "summary": "to keep related groups apart in one toolbar, such as pages and arrows"
+        },
+        "ui-button-group--vertical": {
+          "id": "ui-button-group--vertical",
+          "name": "Vertical",
+          "snippet": "const Vertical = () => (\n  <ButtonGroup orientation=\"vertical\" aria-label=\"Zoom\">\n    <Button variant=\"outline\">Zoom in</Button>\n    <Button variant=\"outline\">Reset</Button>\n    <Button variant=\"outline\">Zoom out</Button>\n  </ButtonGroup>\n);",
+          "template": [
+            "const Vertical = () => (\n  <ButtonGroup orientation=\"vertical\" aria-label=\"Zoom\">\n    <Button variant=\"outline\">Zoom in</Button>\n    <Button variant=\"outline\">Reset</Button>\n    <Button variant=\"outline\">Zoom out</Button>\n  </ButtonGroup>\n);"
+          ],
+          "description": "A narrow side panel or a stepper that stacks controls: `orientation=\"vertical\"`.",
+          "summary": "for narrow side panels or steppers"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

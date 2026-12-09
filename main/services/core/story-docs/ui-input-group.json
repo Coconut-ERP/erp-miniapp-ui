@@ -1,0 +1,83 @@
+{
+  "components": {
+    "ui-input-group": {
+      "id": "ui-input-group",
+      "name": "InputGroup",
+      "path": "./src/components/ui/input-group.stories.tsx",
+      "import": "import { ArrowUpIcon, CopyIcon, SearchIcon } from 'lucide-react';\nimport { Field, FieldError, FieldLabel } from 'erp-miniapp-ui/field';\nimport { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText, InputGroupTextarea } from 'erp-miniapp-ui/input-group';\nimport { Kbd } from 'erp-miniapp-ui/kbd';",
+      "stories": {
+        "ui-input-group--default": {
+          "id": "ui-input-group--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <InputGroup className=\"w-72\">\n    <InputGroupInput placeholder=\"Search…\" aria-label=\"Search\" />\n    <InputGroupAddon>\n      <SearchIcon />\n    </InputGroupAddon>\n    <InputGroupAddon align=\"inline-end\">\n      <Kbd>⌘K</Kbd>\n    </InputGroupAddon>\n  </InputGroup>\n);",
+          "template": [
+            "const Default = () => (\n  <InputGroup className=\"w-72\">\n    <InputGroupInput placeholder=\"Search…\" aria-label=\"Search\" />\n    <InputGroupAddon>\n      <SearchIcon />\n    </InputGroupAddon>\n    <InputGroupAddon align=\"inline-end\">\n      <Kbd>⌘K</Kbd>\n    </InputGroupAddon>\n  </InputGroup>\n);"
+          ],
+          "description": "A search field with a leading icon and a keyboard shortcut hint.",
+          "summary": "for a search field with a shortcut hint"
+        },
+        "ui-input-group--with-text": {
+          "id": "ui-input-group--with-text",
+          "name": "With Text",
+          "snippet": "const WithText = () => (\n  <Field className=\"w-80\">\n    <FieldLabel htmlFor=\"input-group-text-subdomain\">Subdomain</FieldLabel>\n    <InputGroup>\n      <InputGroupInput id=\"input-group-text-subdomain\" placeholder=\"acme\" />\n      <InputGroupAddon>\n        <InputGroupText>https://</InputGroupText>\n      </InputGroupAddon>\n      <InputGroupAddon align=\"inline-end\">\n        <InputGroupText>.example.com</InputGroupText>\n      </InputGroupAddon>\n    </InputGroup>\n  </Field>\n);",
+          "template": [
+            "const WithText = () => (\n  <Field className=\"w-80\">\n    <FieldLabel htmlFor=\"input-group-text-subdomain\">Subdomain</FieldLabel>\n    <InputGroup>\n      <InputGroupInput id=\"input-group-text-subdomain\" placeholder=\"acme\" />\n      <InputGroupAddon>\n        <InputGroupText>https://</InputGroupText>\n      </InputGroupAddon>\n      <InputGroupAddon align=\"inline-end\">\n        <InputGroupText>.example.com</InputGroupText>\n      </InputGroupAddon>\n    </InputGroup>\n  </Field>\n);"
+          ],
+          "description": "Fixed text before or after the value, such as a protocol and domain, so the user types only\nthe variable part.",
+          "summary": "when users type only the variable part, such as a subdomain"
+        },
+        "ui-input-group--with-button": {
+          "id": "ui-input-group--with-button",
+          "name": "With Button",
+          "snippet": "const WithButton = () => (\n  <Field className=\"w-80\">\n    <FieldLabel htmlFor=\"input-group-button-key\">API key</FieldLabel>\n    <InputGroup>\n      <InputGroupInput\n        id=\"input-group-button-key\"\n        defaultValue=\"key_demo_8f2a9c41\"\n        readOnly\n      />\n      <InputGroupAddon align=\"inline-end\">\n        <InputGroupButton size=\"icon-xs\" aria-label=\"Copy API key\">\n          <CopyIcon />\n        </InputGroupButton>\n      </InputGroupAddon>\n    </InputGroup>\n  </Field>\n);",
+          "template": [
+            "const WithButton = () => (\n  <Field className=\"w-80\">\n    <FieldLabel htmlFor=\"input-group-button-key\">API key</FieldLabel>\n    <InputGroup>\n      <InputGroupInput\n        id=\"input-group-button-key\"\n        defaultValue=\"key_demo_8f2a9c41\"\n        readOnly\n      />\n      <InputGroupAddon align=\"inline-end\">\n        <InputGroupButton size=\"icon-xs\" aria-label=\"Copy API key\">\n          <CopyIcon />\n        </InputGroupButton>\n      </InputGroupAddon>\n    </InputGroup>\n  </Field>\n);"
+          ],
+          "description": "An action on the value, such as copy. Icon-only `InputGroupButton`s need an `aria-label`.",
+          "summary": "for an action on the value, such as copy"
+        },
+        "ui-input-group--with-textarea": {
+          "id": "ui-input-group--with-textarea",
+          "name": "With Textarea",
+          "snippet": "const WithTextarea = () => (\n  <InputGroup className=\"w-96\">\n    <InputGroupTextarea placeholder=\"Ask anything…\" aria-label=\"Message\" />\n    <InputGroupAddon align=\"block-end\">\n      <InputGroupText>Shift + Enter for a new line</InputGroupText>\n      <InputGroupButton\n        size=\"icon-xs\"\n        variant=\"default\"\n        className=\"ml-auto\"\n        aria-label=\"Send message\"\n      >\n        <ArrowUpIcon />\n      </InputGroupButton>\n    </InputGroupAddon>\n  </InputGroup>\n);",
+          "template": [
+            "const WithTextarea = () => (\n  <InputGroup className=\"w-96\">\n    <InputGroupTextarea placeholder=\"Ask anything…\" aria-label=\"Message\" />\n    <InputGroupAddon align=\"block-end\">\n      <InputGroupText>Shift + Enter for a new line</InputGroupText>\n      <InputGroupButton\n        size=\"icon-xs\"\n        variant=\"default\"\n        className=\"ml-auto\"\n        aria-label=\"Send message\"\n      >\n        <ArrowUpIcon />\n      </InputGroupButton>\n    </InputGroupAddon>\n  </InputGroup>\n);"
+          ],
+          "description": "A message composer: `InputGroupTextarea` with a `block-end` addon for the toolbar and send\nbutton below the text.",
+          "summary": "for a message composer with a toolbar and send button"
+        },
+        "ui-input-group--block-start": {
+          "id": "ui-input-group--block-start",
+          "name": "Block Start",
+          "snippet": "const BlockStart = () => (\n  <InputGroup className=\"w-80\">\n    <InputGroupInput\n      id=\"input-group-block-email\"\n      placeholder=\"you@example.com\"\n    />\n    <InputGroupAddon align=\"block-start\">\n      <label htmlFor=\"input-group-block-email\" className=\"text-foreground\">\n        Email\n      </label>\n    </InputGroupAddon>\n  </InputGroup>\n);",
+          "template": [
+            "const BlockStart = () => (\n  <InputGroup className=\"w-80\">\n    <InputGroupInput\n      id=\"input-group-block-email\"\n      placeholder=\"you@example.com\"\n    />\n    <InputGroupAddon align=\"block-start\">\n      <label htmlFor=\"input-group-block-email\" className=\"text-foreground\">\n        Email\n      </label>\n    </InputGroupAddon>\n  </InputGroup>\n);"
+          ],
+          "description": "A label above the value inside the border, using a `block-start` addon.",
+          "summary": "when the label belongs inside the field's border"
+        },
+        "ui-input-group--invalid": {
+          "id": "ui-input-group--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => (\n  <Field className=\"w-80\" data-invalid>\n    <FieldLabel htmlFor=\"input-group-invalid-subdomain\">Subdomain</FieldLabel>\n    <InputGroup>\n      <InputGroupInput\n        id=\"input-group-invalid-subdomain\"\n        defaultValue=\"acme inc\"\n        aria-invalid\n        aria-describedby=\"input-group-invalid-subdomain-error\"\n      />\n      <InputGroupAddon align=\"inline-end\">\n        <InputGroupText>.example.com</InputGroupText>\n      </InputGroupAddon>\n    </InputGroup>\n    <FieldError id=\"input-group-invalid-subdomain-error\">\n      Use letters, digits and dashes only.\n    </FieldError>\n  </Field>\n);",
+          "template": [
+            "const Invalid = () => (\n  <Field className=\"w-80\" data-invalid>\n    <FieldLabel htmlFor=\"input-group-invalid-subdomain\">Subdomain</FieldLabel>\n    <InputGroup>\n      <InputGroupInput\n        id=\"input-group-invalid-subdomain\"\n        defaultValue=\"acme inc\"\n        aria-invalid\n        aria-describedby=\"input-group-invalid-subdomain-error\"\n      />\n      <InputGroupAddon align=\"inline-end\">\n        <InputGroupText>.example.com</InputGroupText>\n      </InputGroupAddon>\n    </InputGroup>\n    <FieldError id=\"input-group-invalid-subdomain-error\">\n      Use letters, digits and dashes only.\n    </FieldError>\n  </Field>\n);"
+          ],
+          "description": "Set `aria-invalid` on the control: the whole group gets the error border.",
+          "summary": "when the grouped value fails validation"
+        },
+        "ui-input-group--disabled": {
+          "id": "ui-input-group--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <InputGroup className=\"w-72\">\n    <InputGroupInput placeholder=\"Search…\" aria-label=\"Search\" disabled />\n    <InputGroupAddon>\n      <SearchIcon />\n    </InputGroupAddon>\n  </InputGroup>\n);",
+          "template": [
+            "const Disabled = () => (\n  <InputGroup className=\"w-72\">\n    <InputGroupInput placeholder=\"Search…\" aria-label=\"Search\" disabled />\n    <InputGroupAddon>\n      <SearchIcon />\n    </InputGroupAddon>\n  </InputGroup>\n);"
+          ],
+          "description": "Disable the control and the whole group dims.",
+          "summary": "when the grouped field is locked, such as by plan or role"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

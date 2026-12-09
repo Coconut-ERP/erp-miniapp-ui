@@ -1,0 +1,298 @@
+{
+  "components": {
+    "ui-field": {
+      "id": "ui-field",
+      "path": "./src/components/ui/field.stories.tsx",
+      "name": "Field",
+      "description": "Field lays out one form control with its `FieldLabel`, `FieldDescription` and `FieldError`.\nSet `data-invalid` on the Field (and `aria-invalid` on the control) to turn the label red, and\n`data-disabled` to dim it. `orientation` is `vertical` (label above), `horizontal` (control\nbeside the label, for checkboxes and switches) or `responsive` (horizontal from the `md`\ncontainer width of a `FieldGroup`). Group fields with `FieldGroup`, and related controls with\n`FieldSet` + `FieldLegend`. For a bare label without layout use [Label](?path=/docs/ui-label--docs).",
+      "summary": "the layout of a form control with its label, description and error",
+      "jsDocTags": {
+        "summary": [
+          "the layout of a form control with its label, description and error"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Field",
+        "exportName": "Field",
+        "filePath": "src/components/ui/field.tsx",
+        "props": {
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "\"vertical\" | \"horizontal\" | \"responsive\" | null | undefined"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"vertical\""
+            }
+          }
+        }
+      },
+      "subcomponents": {
+        "FieldLabel": {
+          "name": "FieldLabel",
+          "path": "./src/components/ui/field.tsx",
+          "import": "import { FieldLabel } from 'erp-miniapp-ui/field';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "FieldLabel",
+            "exportName": "FieldLabel",
+            "filePath": "src/components/ui/field.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "FieldDescription": {
+          "name": "FieldDescription",
+          "path": "./src/components/ui/field.tsx",
+          "import": "import { FieldDescription } from 'erp-miniapp-ui/field';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "FieldDescription",
+            "exportName": "FieldDescription",
+            "filePath": "src/components/ui/field.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "FieldError": {
+          "name": "FieldError",
+          "path": "./src/components/ui/field.tsx",
+          "import": "import { FieldError } from 'erp-miniapp-ui/field';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "FieldError",
+            "exportName": "FieldError",
+            "filePath": "src/components/ui/field.tsx",
+            "props": {
+              "errors": {
+                "name": "errors",
+                "required": false,
+                "type": {
+                  "name": "({ message?: string | undefined; } | undefined)[]",
+                  "element": {
+                    "name": "{ message?: string | undefined; } | undefined"
+                  }
+                },
+                "description": "",
+                "defaultValue": null,
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/field.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "errors": {
+              "name": "errors",
+              "description": "",
+              "type": {
+                "required": false,
+                "raw": "({ message?: string | undefined; } | undefined)[]",
+                "name": "array",
+                "value": {
+                  "name": "other",
+                  "value": "{ message?: string | undefined; } | undefined"
+                }
+              },
+              "table": {
+                "type": {
+                  "summary": "({ message?: string | undefined; } | undefined)[]"
+                }
+              }
+            }
+          }
+        },
+        "FieldGroup": {
+          "name": "FieldGroup",
+          "path": "./src/components/ui/field.tsx",
+          "import": "import { FieldGroup } from 'erp-miniapp-ui/field';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "FieldGroup",
+            "exportName": "FieldGroup",
+            "filePath": "src/components/ui/field.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "FieldSet": {
+          "name": "FieldSet",
+          "path": "./src/components/ui/field.tsx",
+          "import": "import { FieldSet } from 'erp-miniapp-ui/field';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "FieldSet",
+            "exportName": "FieldSet",
+            "filePath": "src/components/ui/field.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "FieldLegend": {
+          "name": "FieldLegend",
+          "path": "./src/components/ui/field.tsx",
+          "import": "import { FieldLegend } from 'erp-miniapp-ui/field';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "FieldLegend",
+            "exportName": "FieldLegend",
+            "filePath": "src/components/ui/field.tsx",
+            "props": {
+              "variant": {
+                "name": "variant",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"legend\" | \"label\"",
+                  "value": [
+                    {
+                      "value": "\"legend\""
+                    },
+                    {
+                      "value": "\"label\""
+                    }
+                  ]
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"legend\""
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/field.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "variant": {
+              "name": "variant",
+              "description": "",
+              "type": {
+                "required": false,
+                "raw": "\"legend\" | \"label\"",
+                "name": "enum",
+                "value": [
+                  "legend",
+                  "label"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"legend\" | \"label\""
+                },
+                "defaultValue": {
+                  "summary": "\"legend\""
+                }
+              }
+            }
+          }
+        },
+        "FieldSeparator": {
+          "name": "FieldSeparator",
+          "path": "./src/components/ui/field.tsx",
+          "import": "import { FieldSeparator } from 'erp-miniapp-ui/field';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "FieldSeparator",
+            "exportName": "FieldSeparator",
+            "filePath": "src/components/ui/field.tsx",
+            "props": {
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DOMAttributes",
+                  "fileName": "node_modules/@types/react/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "DOMAttributes",
+                    "fileName": "node_modules/@types/react/index.d.ts"
+                  },
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/field.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "children": {
+              "name": "children",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            }
+          }
+        },
+        "FieldContent": {
+          "name": "FieldContent",
+          "path": "./src/components/ui/field.tsx",
+          "import": "import { FieldContent } from 'erp-miniapp-ui/field';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "FieldContent",
+            "exportName": "FieldContent",
+            "filePath": "src/components/ui/field.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "FieldTitle": {
+          "name": "FieldTitle",
+          "path": "./src/components/ui/field.tsx",
+          "import": "import { FieldTitle } from 'erp-miniapp-ui/field';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "FieldTitle",
+            "exportName": "FieldTitle",
+            "filePath": "src/components/ui/field.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        }
+      },
+      "argTypes": {
+        "orientation": {
+          "name": "orientation",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"vertical\" | \"horizontal\" | \"responsive\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\" | \"responsive\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"vertical\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

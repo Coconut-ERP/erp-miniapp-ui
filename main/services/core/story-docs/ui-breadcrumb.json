@@ -1,0 +1,97 @@
+{
+  "components": {
+    "ui-breadcrumb": {
+      "id": "ui-breadcrumb",
+      "name": "Breadcrumb",
+      "path": "./src/components/ui/breadcrumb.stories.tsx",
+      "import": "import { Breadcrumb, BreadcrumbEllipsis, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from 'erp-miniapp-ui/breadcrumb';\nimport { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from 'erp-miniapp-ui/dropdown-menu';\nimport { SlashIcon } from 'lucide-react';",
+      "stories": {
+        "ui-breadcrumb--default": {
+          "id": "ui-breadcrumb--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Breadcrumb>\n  <BreadcrumbList>\n    <BreadcrumbItem>\n      <BreadcrumbLink href=\"#\">Home</BreadcrumbLink>\n    </BreadcrumbItem>\n    <BreadcrumbSeparator />\n    <BreadcrumbItem>\n      <BreadcrumbLink href=\"#\">Projects</BreadcrumbLink>\n    </BreadcrumbItem>\n    <BreadcrumbSeparator />\n    <BreadcrumbItem>\n      <BreadcrumbPage>Settings</BreadcrumbPage>\n    </BreadcrumbItem>\n  </BreadcrumbList>\n</Breadcrumb>;",
+          "template": [
+            "const Default = () => <Breadcrumb",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <BreadcrumbList>\n    <BreadcrumbItem>\n      <BreadcrumbLink href=\"#\">Home</BreadcrumbLink>\n    </BreadcrumbItem>\n    <BreadcrumbSeparator />\n    <BreadcrumbItem>\n      <BreadcrumbLink href=\"#\">Projects</BreadcrumbLink>\n    </BreadcrumbItem>\n    <BreadcrumbSeparator />\n    <BreadcrumbItem>\n      <BreadcrumbPage>Settings</BreadcrumbPage>\n    </BreadcrumbItem>\n  </BreadcrumbList>\n</Breadcrumb>;"
+          ],
+          "description": "A short path where every parent fits. The current page is marked `aria-current=\"page\"`.",
+          "summary": "to show where a page sits when every parent fits on one line"
+        },
+        "ui-breadcrumb--with-dropdown": {
+          "id": "ui-breadcrumb--with-dropdown",
+          "name": "With Dropdown",
+          "snippet": "const WithDropdown = () => <Breadcrumb>\n  <BreadcrumbList>\n    <BreadcrumbItem>\n      <BreadcrumbLink href=\"#\">Home</BreadcrumbLink>\n    </BreadcrumbItem>\n    <BreadcrumbSeparator />\n    <BreadcrumbItem>\n      <DropdownMenu>\n        <DropdownMenuTrigger aria-label=\"Show hidden levels\">\n          <BreadcrumbEllipsis />\n        </DropdownMenuTrigger>\n        <DropdownMenuContent>\n          <DropdownMenuItem render={<a href=\"#\" />}>\n            Workspace\n          </DropdownMenuItem>\n          <DropdownMenuItem render={<a href=\"#\" />}>\n            Projects\n          </DropdownMenuItem>\n        </DropdownMenuContent>\n      </DropdownMenu>\n    </BreadcrumbItem>\n    <BreadcrumbSeparator />\n    <BreadcrumbItem>\n      <BreadcrumbPage>Settings</BreadcrumbPage>\n    </BreadcrumbItem>\n  </BreadcrumbList>\n</Breadcrumb>;",
+          "template": [
+            "const WithDropdown = () => <Breadcrumb",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <BreadcrumbList>\n    <BreadcrumbItem>\n      <BreadcrumbLink href=\"#\">Home</BreadcrumbLink>\n    </BreadcrumbItem>\n    <BreadcrumbSeparator />\n    <BreadcrumbItem>\n      <DropdownMenu>\n        <DropdownMenuTrigger aria-label=\"Show hidden levels\">\n          <BreadcrumbEllipsis />\n        </DropdownMenuTrigger>\n        <DropdownMenuContent>\n          <DropdownMenuItem render={<a href=\"#\" />}>\n            Workspace\n          </DropdownMenuItem>\n          <DropdownMenuItem render={<a href=\"#\" />}>\n            Projects\n          </DropdownMenuItem>\n        </DropdownMenuContent>\n      </DropdownMenu>\n    </BreadcrumbItem>\n    <BreadcrumbSeparator />\n    <BreadcrumbItem>\n      <BreadcrumbPage>Settings</BreadcrumbPage>\n    </BreadcrumbItem>\n  </BreadcrumbList>\n</Breadcrumb>;"
+          ],
+          "description": "Deep paths: collapse the middle levels into an ellipsis that opens a\n[Dropdown Menu](?path=/docs/ui-dropdown-menu--docs) of the hidden parents.",
+          "summary": "for deep paths where users still need to reach the hidden parents"
+        },
+        "ui-breadcrumb--collapsed": {
+          "id": "ui-breadcrumb--collapsed",
+          "name": "Collapsed",
+          "snippet": "const Collapsed = () => <Breadcrumb>\n  <BreadcrumbList>\n    <BreadcrumbItem>\n      <BreadcrumbLink href=\"#\">Home</BreadcrumbLink>\n    </BreadcrumbItem>\n    <BreadcrumbSeparator />\n    <BreadcrumbItem>\n      <BreadcrumbEllipsis />\n    </BreadcrumbItem>\n    <BreadcrumbSeparator />\n    <BreadcrumbItem>\n      <BreadcrumbLink href=\"#\">Billing</BreadcrumbLink>\n    </BreadcrumbItem>\n    <BreadcrumbSeparator />\n    <BreadcrumbItem>\n      <BreadcrumbPage>Invoices</BreadcrumbPage>\n    </BreadcrumbItem>\n  </BreadcrumbList>\n</Breadcrumb>;",
+          "template": [
+            "const Collapsed = () => <Breadcrumb",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <BreadcrumbList>\n    <BreadcrumbItem>\n      <BreadcrumbLink href=\"#\">Home</BreadcrumbLink>\n    </BreadcrumbItem>\n    <BreadcrumbSeparator />\n    <BreadcrumbItem>\n      <BreadcrumbEllipsis />\n    </BreadcrumbItem>\n    <BreadcrumbSeparator />\n    <BreadcrumbItem>\n      <BreadcrumbLink href=\"#\">Billing</BreadcrumbLink>\n    </BreadcrumbItem>\n    <BreadcrumbSeparator />\n    <BreadcrumbItem>\n      <BreadcrumbPage>Invoices</BreadcrumbPage>\n    </BreadcrumbItem>\n  </BreadcrumbList>\n</Breadcrumb>;"
+          ],
+          "description": "Collapse the middle levels into a static ellipsis when the hidden parents need not be reachable from here.",
+          "summary": "for deep paths where the hidden parents need not be reachable from here"
+        },
+        "ui-breadcrumb--custom-separator": {
+          "id": "ui-breadcrumb--custom-separator",
+          "name": "Custom Separator",
+          "snippet": "const CustomSeparator = () => <Breadcrumb>\n  <BreadcrumbList>\n    <BreadcrumbItem>\n      <BreadcrumbLink href=\"#\">acme</BreadcrumbLink>\n    </BreadcrumbItem>\n    <BreadcrumbSeparator>\n      <SlashIcon />\n    </BreadcrumbSeparator>\n    <BreadcrumbItem>\n      <BreadcrumbLink href=\"#\">web</BreadcrumbLink>\n    </BreadcrumbItem>\n    <BreadcrumbSeparator>\n      <SlashIcon />\n    </BreadcrumbSeparator>\n    <BreadcrumbItem>\n      <BreadcrumbPage>README.md</BreadcrumbPage>\n    </BreadcrumbItem>\n  </BreadcrumbList>\n</Breadcrumb>;",
+          "template": [
+            "const CustomSeparator = () => <Breadcrumb",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <BreadcrumbList>\n    <BreadcrumbItem>\n      <BreadcrumbLink href=\"#\">acme</BreadcrumbLink>\n    </BreadcrumbItem>\n    <BreadcrumbSeparator>\n      <SlashIcon />\n    </BreadcrumbSeparator>\n    <BreadcrumbItem>\n      <BreadcrumbLink href=\"#\">web</BreadcrumbLink>\n    </BreadcrumbItem>\n    <BreadcrumbSeparator>\n      <SlashIcon />\n    </BreadcrumbSeparator>\n    <BreadcrumbItem>\n      <BreadcrumbPage>README.md</BreadcrumbPage>\n    </BreadcrumbItem>\n  </BreadcrumbList>\n</Breadcrumb>;"
+          ],
+          "description": "Pass children to `BreadcrumbSeparator` to match the style of the product, such as a slash for file paths.",
+          "summary": "to match the product's style, such as slashes for file paths"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

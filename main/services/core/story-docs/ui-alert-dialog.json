@@ -1,0 +1,104 @@
+{
+  "components": {
+    "ui-alert-dialog": {
+      "id": "ui-alert-dialog",
+      "name": "AlertDialog",
+      "path": "./src/components/ui/alert-dialog.stories.tsx",
+      "import": "import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogMedia, AlertDialogTitle, AlertDialogTrigger } from 'erp-miniapp-ui/alert-dialog';\nimport { Button } from 'erp-miniapp-ui/button';\nimport { TrashIcon } from 'lucide-react';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "ui-alert-dialog--default": {
+          "id": "ui-alert-dialog--default",
+          "name": "Default",
+          "snippet": "const Default = () => <AlertDialog>\n  <AlertDialogTrigger render={<Button variant=\"outline\" />}>\n    Reset settings\n  </AlertDialogTrigger>\n  <AlertDialogContent>\n    <AlertDialogHeader>\n      <AlertDialogTitle>Reset all settings?</AlertDialogTitle>\n      <AlertDialogDescription>\n        Your preferences return to their defaults. Your projects are not\n        affected.\n      </AlertDialogDescription>\n    </AlertDialogHeader>\n    <AlertDialogFooter>\n      <AlertDialogCancel>Cancel</AlertDialogCancel>\n      <AlertDialogAction>Continue</AlertDialogAction>\n    </AlertDialogFooter>\n  </AlertDialogContent>\n</AlertDialog>;",
+          "template": [
+            "const Default = () => <AlertDialog",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <AlertDialogTrigger render={<Button variant=\"outline\" />}>\n    Reset settings\n  </AlertDialogTrigger>\n  <AlertDialogContent>\n    <AlertDialogHeader>\n      <AlertDialogTitle>Reset all settings?</AlertDialogTitle>\n      <AlertDialogDescription>\n        Your preferences return to their defaults. Your projects are not\n        affected.\n      </AlertDialogDescription>\n    </AlertDialogHeader>\n    <AlertDialogFooter>\n      <AlertDialogCancel>Cancel</AlertDialogCancel>\n      <AlertDialogAction>Continue</AlertDialogAction>\n    </AlertDialogFooter>\n  </AlertDialogContent>\n</AlertDialog>;"
+          ],
+          "description": "Confirm before an irreversible change. Say what will happen in the description; Cancel closes it.",
+          "summary": "to confirm before a change that cannot be undone"
+        },
+        "ui-alert-dialog--destructive": {
+          "id": "ui-alert-dialog--destructive",
+          "name": "Destructive",
+          "snippet": "const Destructive = () => <AlertDialog onOpenChange={fn()}>\n  <AlertDialogTrigger render={<Button variant=\"destructive\" />}>\n    Delete project\n  </AlertDialogTrigger>\n  <AlertDialogContent>\n    <AlertDialogHeader>\n      <AlertDialogTitle>Delete “Website redesign”?</AlertDialogTitle>\n      <AlertDialogDescription>\n        This permanently deletes the project and its 24 files. This cannot\n        be undone.\n      </AlertDialogDescription>\n    </AlertDialogHeader>\n    <AlertDialogFooter>\n      <AlertDialogCancel>Cancel</AlertDialogCancel>\n      <AlertDialogAction variant=\"destructive\">Delete</AlertDialogAction>\n    </AlertDialogFooter>\n  </AlertDialogContent>\n</AlertDialog>;",
+          "template": [
+            "const Destructive = () => <AlertDialog",
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": " onOpenChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onOpenChange",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <AlertDialogTrigger render={<Button variant=\"destructive\" />}>\n    Delete project\n  </AlertDialogTrigger>\n  <AlertDialogContent>\n    <AlertDialogHeader>\n      <AlertDialogTitle>Delete “Website redesign”?</AlertDialogTitle>\n      <AlertDialogDescription>\n        This permanently deletes the project and its 24 files. This cannot\n        be undone.\n      </AlertDialogDescription>\n    </AlertDialogHeader>\n    <AlertDialogFooter>\n      <AlertDialogCancel>Cancel</AlertDialogCancel>\n      <AlertDialogAction variant=\"destructive\">Delete</AlertDialogAction>\n    </AlertDialogFooter>\n  </AlertDialogContent>\n</AlertDialog>;"
+          ],
+          "description": "Deleting data: make the action `variant=\"destructive\"` and name what is lost in the title.",
+          "summary": "before deleting data, naming exactly what will be lost"
+        },
+        "ui-alert-dialog--with-media": {
+          "id": "ui-alert-dialog--with-media",
+          "name": "With Media",
+          "snippet": "const WithMedia = () => <AlertDialog>\n  <AlertDialogTrigger render={<Button variant=\"outline\" />}>\n    Remove member\n  </AlertDialogTrigger>\n  <AlertDialogContent>\n    <AlertDialogHeader>\n      <AlertDialogMedia>\n        <TrashIcon />\n      </AlertDialogMedia>\n      <AlertDialogTitle>Remove Ada from the team?</AlertDialogTitle>\n      <AlertDialogDescription>\n        She loses access to all team projects.\n      </AlertDialogDescription>\n    </AlertDialogHeader>\n    <AlertDialogFooter>\n      <AlertDialogCancel>Cancel</AlertDialogCancel>\n      <AlertDialogAction variant=\"destructive\">Remove</AlertDialogAction>\n    </AlertDialogFooter>\n  </AlertDialogContent>\n</AlertDialog>;",
+          "template": [
+            "const WithMedia = () => <AlertDialog",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <AlertDialogTrigger render={<Button variant=\"outline\" />}>\n    Remove member\n  </AlertDialogTrigger>\n  <AlertDialogContent>\n    <AlertDialogHeader>\n      <AlertDialogMedia>\n        <TrashIcon />\n      </AlertDialogMedia>\n      <AlertDialogTitle>Remove Ada from the team?</AlertDialogTitle>\n      <AlertDialogDescription>\n        She loses access to all team projects.\n      </AlertDialogDescription>\n    </AlertDialogHeader>\n    <AlertDialogFooter>\n      <AlertDialogCancel>Cancel</AlertDialogCancel>\n      <AlertDialogAction variant=\"destructive\">Remove</AlertDialogAction>\n    </AlertDialogFooter>\n  </AlertDialogContent>\n</AlertDialog>;"
+          ],
+          "description": "An icon in `AlertDialogMedia` makes the kind of risk recognisable before the text is read.",
+          "summary": "when an icon helps users recognise the kind of risk before reading"
+        },
+        "ui-alert-dialog--small": {
+          "id": "ui-alert-dialog--small",
+          "name": "Small",
+          "snippet": "const Small = () => <AlertDialog>\n  <AlertDialogTrigger render={<Button variant=\"outline\" />}>\n    Log out\n  </AlertDialogTrigger>\n  <AlertDialogContent size=\"sm\">\n    <AlertDialogHeader>\n      <AlertDialogTitle>Log out?</AlertDialogTitle>\n      <AlertDialogDescription>\n        You will need to sign in again.\n      </AlertDialogDescription>\n    </AlertDialogHeader>\n    <AlertDialogFooter>\n      <AlertDialogCancel>Cancel</AlertDialogCancel>\n      <AlertDialogAction>Log out</AlertDialogAction>\n    </AlertDialogFooter>\n  </AlertDialogContent>\n</AlertDialog>;",
+          "template": [
+            "const Small = () => <AlertDialog",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <AlertDialogTrigger render={<Button variant=\"outline\" />}>\n    Log out\n  </AlertDialogTrigger>\n  <AlertDialogContent size=\"sm\">\n    <AlertDialogHeader>\n      <AlertDialogTitle>Log out?</AlertDialogTitle>\n      <AlertDialogDescription>\n        You will need to sign in again.\n      </AlertDialogDescription>\n    </AlertDialogHeader>\n    <AlertDialogFooter>\n      <AlertDialogCancel>Cancel</AlertDialogCancel>\n      <AlertDialogAction>Log out</AlertDialogAction>\n    </AlertDialogFooter>\n  </AlertDialogContent>\n</AlertDialog>;"
+          ],
+          "description": "`size=\"sm\"` centers the text and puts the two actions side by side, for short questions.",
+          "summary": "for a short yes/no question that needs no long explanation"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

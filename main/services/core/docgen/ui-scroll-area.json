@@ -1,0 +1,366 @@
+{
+  "components": {
+    "ui-scroll-area": {
+      "id": "ui-scroll-area",
+      "path": "./src/components/ui/scroll-area.stories.tsx",
+      "name": "ScrollArea",
+      "description": "Scroll Area gives a fixed-size region a thin, themed scrollbar that looks the same on every OS.\nSet a height (or width) on it; the content scrolls inside. The vertical bar is built in; add\n`<ScrollBar orientation=\"horizontal\" />` for horizontal scrolling. For a whole page, let the browser\nscroll instead.",
+      "summary": "a fixed-size region with a themed scrollbar",
+      "jsDocTags": {
+        "summary": [
+          "a fixed-size region with a themed scrollbar"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "ScrollArea",
+        "exportName": "ScrollArea",
+        "filePath": "src/components/ui/scroll-area.tsx",
+        "props": {
+          "overflowEdgeThreshold": {
+            "name": "overflowEdgeThreshold",
+            "required": false,
+            "type": {
+              "name": "number | Partial<{ xStart: number; xEnd: number; yStart: number; yEnd: number; }> | undefined"
+            },
+            "description": "The threshold in pixels that must be passed before the overflow edge attributes are applied.\nAccepts a single number for all edges or an object to configure them individually.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "ScrollAreaRootProps",
+              "fileName": "node_modules/@base-ui/react/scroll-area/root/ScrollAreaRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "ScrollAreaRootProps",
+                "fileName": "node_modules/@base-ui/react/scroll-area/root/ScrollAreaRoot.d.mts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string | ((state: ScrollAreaRootState) => string | undefined) | undefined"
+            },
+            "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "render": {
+            "name": "render",
+            "required": false,
+            "type": {
+              "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ScrollAreaRootState> | undefined"
+            },
+            "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties | ((state: ScrollAreaRootState) => CSSProperties | undefined) | undefined"
+            },
+            "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseUIComponentProps",
+              "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "ScrollBar": {
+          "name": "ScrollBar",
+          "path": "./src/components/ui/scroll-area.tsx",
+          "import": "import { ScrollBar } from 'erp-miniapp-ui/scroll-area';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ScrollBar",
+            "exportName": "ScrollBar",
+            "filePath": "src/components/ui/scroll-area.tsx",
+            "props": {
+              "orientation": {
+                "name": "orientation",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"vertical\" | \"horizontal\"",
+                  "value": [
+                    {
+                      "value": "\"vertical\""
+                    },
+                    {
+                      "value": "\"horizontal\""
+                    }
+                  ]
+                },
+                "description": "Whether the scrollbar controls vertical or horizontal scroll.",
+                "defaultValue": {
+                  "value": "\"vertical\""
+                },
+                "parent": {
+                  "name": "ScrollAreaScrollbarProps",
+                  "fileName": "node_modules/@base-ui/react/scroll-area/scrollbar/ScrollAreaScrollbar.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "ScrollAreaScrollbarProps",
+                    "fileName": "node_modules/@base-ui/react/scroll-area/scrollbar/ScrollAreaScrollbar.d.mts"
+                  }
+                ]
+              },
+              "keepMounted": {
+                "name": "keepMounted",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether to keep the HTML element in the DOM when the viewport isn't scrollable.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "ScrollAreaScrollbarProps",
+                  "fileName": "node_modules/@base-ui/react/scroll-area/scrollbar/ScrollAreaScrollbar.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "ScrollAreaScrollbarProps",
+                    "fileName": "node_modules/@base-ui/react/scroll-area/scrollbar/ScrollAreaScrollbar.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: ScrollAreaScrollbarState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ScrollAreaScrollbarState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: ScrollAreaScrollbarState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "orientation": {
+              "name": "orientation",
+              "description": "Whether the scrollbar controls vertical or horizontal scroll.",
+              "type": {
+                "required": false,
+                "raw": "\"vertical\" | \"horizontal\"",
+                "name": "enum",
+                "value": [
+                  "vertical",
+                  "horizontal"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"vertical\" | \"horizontal\""
+                },
+                "defaultValue": {
+                  "summary": "\"vertical\""
+                }
+              }
+            },
+            "keepMounted": {
+              "name": "keepMounted",
+              "description": "Whether to keep the HTML element in the DOM when the viewport isn't scrollable.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: ScrollAreaScrollbarState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: ScrollAreaScrollbarState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ScrollAreaScrollbarState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ScrollAreaScrollbarState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: ScrollAreaScrollbarState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: ScrollAreaScrollbarState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "overflowEdgeThreshold": {
+          "name": "overflowEdgeThreshold",
+          "description": "The threshold in pixels that must be passed before the overflow edge attributes are applied.\nAccepts a single number for all edges or an object to configure them individually.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | Partial<{ xStart: number; xEnd: number; yStart: number; yEnd: number; }> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | Partial<{ xStart: number; xEnd: number; yStart: number; yEnd: number; }> | undefined"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | ((state: ScrollAreaRootState) => string | undefined) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | ((state: ScrollAreaRootState) => string | undefined) | undefined"
+            }
+          }
+        },
+        "render": {
+          "name": "render",
+          "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ScrollAreaRootState> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ScrollAreaRootState> | undefined"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties | ((state: ScrollAreaRootState) => CSSProperties | undefined) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties | ((state: ScrollAreaRootState) => CSSProperties | undefined) | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

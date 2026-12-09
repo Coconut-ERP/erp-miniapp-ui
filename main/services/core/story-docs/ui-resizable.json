@@ -1,0 +1,109 @@
+{
+  "components": {
+    "ui-resizable": {
+      "id": "ui-resizable",
+      "name": "ResizablePanelGroup",
+      "path": "./src/components/ui/resizable.stories.tsx",
+      "import": "import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from 'erp-miniapp-ui/resizable';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "ui-resizable--default": {
+          "id": "ui-resizable--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ResizablePanelGroup\n  onLayoutChanged={fn()}\n  className=\"min-h-48 max-w-md rounded-lg border\"\n>\n  <ResizablePanel defaultSize=\"50\">\n    <div className=\"flex h-full items-center justify-center p-6 font-medium\">\n      Files\n    </div>\n  </ResizablePanel>\n  <ResizableHandle aria-label=\"Resize files panel\" />\n  <ResizablePanel defaultSize=\"50\">\n    <div className=\"flex h-full items-center justify-center p-6 font-medium\">\n      Editor\n    </div>\n  </ResizablePanel>\n</ResizablePanelGroup>;",
+          "template": [
+            "const Default = () => <ResizablePanelGroup",
+            {
+              "kind": "attr",
+              "arg": "onLayoutChanged",
+              "text": "\n  onLayoutChanged={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "onLayoutChanged",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n  className=\"min-h-48 max-w-md rounded-lg border\"\n>\n  <ResizablePanel defaultSize=\"50\">\n    <div className=\"flex h-full items-center justify-center p-6 font-medium\">\n      Files\n    </div>\n  </ResizablePanel>\n  <ResizableHandle aria-label=\"Resize files panel\" />\n  <ResizablePanel defaultSize=\"50\">\n    <div className=\"flex h-full items-center justify-center p-6 font-medium\">\n      Editor\n    </div>\n  </ResizablePanel>\n</ResizablePanelGroup>;"
+          ],
+          "description": "Two side-by-side panes the user can rebalance. `onLayoutChanged` reports the new sizes, for example\nto save them; the arrow keys resize from a focused handle.",
+          "summary": "for two side-by-side panes users can rebalance"
+        },
+        "ui-resizable--with-handle": {
+          "id": "ui-resizable--with-handle",
+          "name": "With Handle",
+          "snippet": "const WithHandle = () => <ResizablePanelGroup\n  className=\"min-h-48 max-w-md rounded-lg border\"\n>\n  <ResizablePanel defaultSize=\"25\">\n    <div className=\"flex h-full items-center justify-center p-6 font-medium\">\n      Sidebar\n    </div>\n  </ResizablePanel>\n  <ResizableHandle withHandle aria-label=\"Resize sidebar\" />\n  <ResizablePanel defaultSize=\"75\">\n    <div className=\"flex h-full items-center justify-center p-6 font-medium\">\n      Content\n    </div>\n  </ResizablePanel>\n</ResizablePanelGroup>;",
+          "template": [
+            "const WithHandle = () => <ResizablePanelGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n  className=\"min-h-48 max-w-md rounded-lg border\"\n>\n  <ResizablePanel defaultSize=\"25\">\n    <div className=\"flex h-full items-center justify-center p-6 font-medium\">\n      Sidebar\n    </div>\n  </ResizablePanel>\n  <ResizableHandle withHandle aria-label=\"Resize sidebar\" />\n  <ResizablePanel defaultSize=\"75\">\n    <div className=\"flex h-full items-center justify-center p-6 font-medium\">\n      Content\n    </div>\n  </ResizablePanel>\n</ResizablePanelGroup>;"
+          ],
+          "description": "`withHandle` draws a grip on the divider so users see that it can be dragged.",
+          "summary": "to show users that the divider can be dragged"
+        },
+        "ui-resizable--vertical": {
+          "id": "ui-resizable--vertical",
+          "name": "Vertical",
+          "snippet": "const Vertical = () => <ResizablePanelGroup\n  orientation=\"vertical\"\n  className=\"min-h-64 max-w-md rounded-lg border\"\n>\n  <ResizablePanel defaultSize=\"70\">\n    <div className=\"flex h-full items-center justify-center p-6 font-medium\">\n      Editor\n    </div>\n  </ResizablePanel>\n  <ResizableHandle withHandle aria-label=\"Resize terminal\" />\n  <ResizablePanel defaultSize=\"30\">\n    <div className=\"flex h-full items-center justify-center p-6 font-medium\">\n      Terminal\n    </div>\n  </ResizablePanel>\n</ResizablePanelGroup>;",
+          "template": [
+            "const Vertical = () => <ResizablePanelGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orientation",
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n  orientation=\"vertical\"\n  className=\"min-h-64 max-w-md rounded-lg border\"\n>\n  <ResizablePanel defaultSize=\"70\">\n    <div className=\"flex h-full items-center justify-center p-6 font-medium\">\n      Editor\n    </div>\n  </ResizablePanel>\n  <ResizableHandle withHandle aria-label=\"Resize terminal\" />\n  <ResizablePanel defaultSize=\"30\">\n    <div className=\"flex h-full items-center justify-center p-6 font-medium\">\n      Terminal\n    </div>\n  </ResizablePanel>\n</ResizablePanelGroup>;"
+          ],
+          "description": "Stacked panels, such as an editor above a terminal.",
+          "summary": "for stacked panes, such as an editor above a terminal"
+        },
+        "ui-resizable--nested": {
+          "id": "ui-resizable--nested",
+          "name": "Nested",
+          "snippet": "const Nested = () => <ResizablePanelGroup\n  className=\"min-h-64 max-w-md rounded-lg border\"\n>\n  <ResizablePanel defaultSize=\"40\">\n    <div className=\"flex h-full items-center justify-center p-6 font-medium\">\n      Explorer\n    </div>\n  </ResizablePanel>\n  <ResizableHandle aria-label=\"Resize explorer\" />\n  <ResizablePanel defaultSize=\"60\">\n    <ResizablePanelGroup orientation=\"vertical\">\n      <ResizablePanel defaultSize=\"60\">\n        <div className=\"flex h-full items-center justify-center p-6 font-medium\">\n          Editor\n        </div>\n      </ResizablePanel>\n      <ResizableHandle aria-label=\"Resize output\" />\n      <ResizablePanel defaultSize=\"40\">\n        <div className=\"flex h-full items-center justify-center p-6 font-medium\">\n          Output\n        </div>\n      </ResizablePanel>\n    </ResizablePanelGroup>\n  </ResizablePanel>\n</ResizablePanelGroup>;",
+          "template": [
+            "const Nested = () => <ResizablePanelGroup",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n  className=\"min-h-64 max-w-md rounded-lg border\"\n>\n  <ResizablePanel defaultSize=\"40\">\n    <div className=\"flex h-full items-center justify-center p-6 font-medium\">\n      Explorer\n    </div>\n  </ResizablePanel>\n  <ResizableHandle aria-label=\"Resize explorer\" />\n  <ResizablePanel defaultSize=\"60\">\n    <ResizablePanelGroup orientation=\"vertical\">\n      <ResizablePanel defaultSize=\"60\">\n        <div className=\"flex h-full items-center justify-center p-6 font-medium\">\n          Editor\n        </div>\n      </ResizablePanel>\n      <ResizableHandle aria-label=\"Resize output\" />\n      <ResizablePanel defaultSize=\"40\">\n        <div className=\"flex h-full items-center justify-center p-6 font-medium\">\n          Output\n        </div>\n      </ResizablePanel>\n    </ResizablePanelGroup>\n  </ResizablePanel>\n</ResizablePanelGroup>;"
+          ],
+          "description": "Groups nest: a vertical split inside one side of a horizontal split, as in an IDE layout.",
+          "summary": "for IDE-like layouts that split in both directions"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,152 @@
+{
+  "components": {
+    "ui-card": {
+      "id": "ui-card",
+      "path": "./src/components/ui/card.stories.tsx",
+      "name": "Card",
+      "description": "Card groups one piece of content and its actions on a raised surface: a settings section, a plan,\na summary tile on a dashboard. Compose `CardHeader` (title, description, optional `CardAction`),\n`CardContent` and `CardFooter`. For a row in a list use [Item](?path=/docs/ui-item--docs); for a\nmessage that interrupts the flow use [Alert](?path=/docs/ui-alert--docs).",
+      "summary": "a surface that groups related content and its actions",
+      "jsDocTags": {
+        "summary": [
+          "a surface that groups related content and its actions"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Card",
+        "exportName": "Card",
+        "filePath": "src/components/ui/card.tsx",
+        "props": {
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"sm\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"sm\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"default\""
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/ui/card.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "CardHeader": {
+          "name": "CardHeader",
+          "path": "./src/components/ui/card.tsx",
+          "import": "import { CardHeader } from 'erp-miniapp-ui/card';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "CardHeader",
+            "exportName": "CardHeader",
+            "filePath": "src/components/ui/card.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "CardTitle": {
+          "name": "CardTitle",
+          "path": "./src/components/ui/card.tsx",
+          "import": "import { CardTitle } from 'erp-miniapp-ui/card';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "CardTitle",
+            "exportName": "CardTitle",
+            "filePath": "src/components/ui/card.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "CardDescription": {
+          "name": "CardDescription",
+          "path": "./src/components/ui/card.tsx",
+          "import": "import { CardDescription } from 'erp-miniapp-ui/card';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "CardDescription",
+            "exportName": "CardDescription",
+            "filePath": "src/components/ui/card.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "CardAction": {
+          "name": "CardAction",
+          "path": "./src/components/ui/card.tsx",
+          "import": "import { CardAction } from 'erp-miniapp-ui/card';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "CardAction",
+            "exportName": "CardAction",
+            "filePath": "src/components/ui/card.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "CardContent": {
+          "name": "CardContent",
+          "path": "./src/components/ui/card.tsx",
+          "import": "import { CardContent } from 'erp-miniapp-ui/card';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "CardContent",
+            "exportName": "CardContent",
+            "filePath": "src/components/ui/card.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        },
+        "CardFooter": {
+          "name": "CardFooter",
+          "path": "./src/components/ui/card.tsx",
+          "import": "import { CardFooter } from 'erp-miniapp-ui/card';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "CardFooter",
+            "exportName": "CardFooter",
+            "filePath": "src/components/ui/card.tsx",
+            "props": {}
+          },
+          "argTypes": {}
+        }
+      },
+      "argTypes": {
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"sm\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "sm"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"sm\""
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

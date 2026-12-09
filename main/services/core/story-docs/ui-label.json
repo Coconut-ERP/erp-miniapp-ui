@@ -1,0 +1,43 @@
+{
+  "components": {
+    "ui-label": {
+      "id": "ui-label",
+      "name": "Label",
+      "path": "./src/components/ui/label.stories.tsx",
+      "import": "import { Checkbox } from 'erp-miniapp-ui/checkbox';\nimport { Input } from 'erp-miniapp-ui/input';\nimport { Label } from 'erp-miniapp-ui/label';",
+      "stories": {
+        "ui-label--default": {
+          "id": "ui-label--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <div className=\"grid w-64 gap-2\">\n    <Label htmlFor=\"label-default-email\">Email</Label>\n    <Input\n      id=\"label-default-email\"\n      type=\"email\"\n      placeholder=\"you@example.com\"\n    />\n  </div>\n);",
+          "template": [
+            "const Default = () => (\n  <div className=\"grid w-64 gap-2\">\n    <Label htmlFor=\"label-default-email\">Email</Label>\n    <Input\n      id=\"label-default-email\"\n      type=\"email\"\n      placeholder=\"you@example.com\"\n    />\n  </div>\n);"
+          ],
+          "description": "A label above a text input, the most common form pattern.",
+          "summary": "to name a text input in a form"
+        },
+        "ui-label--with-checkbox": {
+          "id": "ui-label--with-checkbox",
+          "name": "With Checkbox",
+          "snippet": "const WithCheckbox = () => (\n  <div className=\"flex items-center gap-2\">\n    <Checkbox id=\"label-checkbox-terms\" />\n    <Label htmlFor=\"label-checkbox-terms\">Accept terms and conditions</Label>\n  </div>\n);",
+          "template": [
+            "const WithCheckbox = () => (\n  <div className=\"flex items-center gap-2\">\n    <Checkbox id=\"label-checkbox-terms\" />\n    <Label htmlFor=\"label-checkbox-terms\">Accept terms and conditions</Label>\n  </div>\n);"
+          ],
+          "description": "Next to a checkbox the label sits after the control and enlarges the click target.",
+          "summary": "to name a checkbox and enlarge its click target"
+        },
+        "ui-label--disabled": {
+          "id": "ui-label--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <div className=\"grid w-64 gap-2\">\n    <Input\n      id=\"label-disabled-name\"\n      className=\"peer\"\n      disabled\n      defaultValue=\"Acme Inc.\"\n    />\n    <Label htmlFor=\"label-disabled-name\">Company</Label>\n  </div>\n);",
+          "template": [
+            "const Disabled = () => (\n  <div className=\"grid w-64 gap-2\">\n    <Input\n      id=\"label-disabled-name\"\n      className=\"peer\"\n      disabled\n      defaultValue=\"Acme Inc.\"\n    />\n    <Label htmlFor=\"label-disabled-name\">Company</Label>\n  </div>\n);"
+          ],
+          "description": "When the control is disabled the label dims too (via the `peer` class on the input).",
+          "summary": "when the control is locked, such as by plan or role"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

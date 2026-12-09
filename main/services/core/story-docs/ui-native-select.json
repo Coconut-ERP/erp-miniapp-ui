@@ -1,0 +1,105 @@
+{
+  "components": {
+    "ui-native-select": {
+      "id": "ui-native-select",
+      "name": "NativeSelect",
+      "path": "./src/components/ui/native-select.stories.tsx",
+      "import": "import { Field, FieldError, FieldLabel } from 'erp-miniapp-ui/field';\nimport { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from 'erp-miniapp-ui/native-select';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "ui-native-select--default": {
+          "id": "ui-native-select--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Field className=\"w-64\">\n  <FieldLabel htmlFor=\"native-select-default-role\">Role</FieldLabel>\n  <NativeSelect\n    id=\"native-select-default-role\"\n    defaultValue=\"viewer\"\n    onChange={fn()}\n  >\n    <NativeSelectOption value=\"viewer\">Viewer</NativeSelectOption>\n    <NativeSelectOption value=\"editor\">Editor</NativeSelectOption>\n    <NativeSelectOption value=\"admin\">Admin</NativeSelectOption>\n  </NativeSelect>\n</Field>;",
+          "template": [
+            "const Default = () => <Field className=\"w-64\">\n  <FieldLabel htmlFor=\"native-select-default-role\">Role</FieldLabel>\n  <NativeSelect",
+            {
+              "kind": "attr",
+              "arg": "id",
+              "text": "\n    id=\"native-select-default-role\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"viewer\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "id",
+                "defaultValue",
+                "onChange",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n  >\n    <NativeSelectOption value=\"viewer\">Viewer</NativeSelectOption>\n    <NativeSelectOption value=\"editor\">Editor</NativeSelectOption>\n    <NativeSelectOption value=\"admin\">Admin</NativeSelectOption>\n  </NativeSelect>\n</Field>;"
+          ],
+          "description": "One value from a list, such as a country or a role.",
+          "summary": "for one value from a short list in a plain form, such as a role"
+        },
+        "ui-native-select--with-groups": {
+          "id": "ui-native-select--with-groups",
+          "name": "With Groups",
+          "snippet": "const WithGroups = () => (\n  <Field className=\"w-64\">\n    <FieldLabel htmlFor=\"native-select-groups-timezone\">Time zone</FieldLabel>\n    <NativeSelect\n      id=\"native-select-groups-timezone\"\n      defaultValue=\"europe-berlin\"\n    >\n      <NativeSelectOptGroup label=\"Europe\">\n        <NativeSelectOption value=\"europe-london\">London</NativeSelectOption>\n        <NativeSelectOption value=\"europe-berlin\">Berlin</NativeSelectOption>\n      </NativeSelectOptGroup>\n      <NativeSelectOptGroup label=\"America\">\n        <NativeSelectOption value=\"america-new-york\">\n          New York\n        </NativeSelectOption>\n        <NativeSelectOption value=\"america-los-angeles\">\n          Los Angeles\n        </NativeSelectOption>\n      </NativeSelectOptGroup>\n    </NativeSelect>\n  </Field>\n);",
+          "template": [
+            "const WithGroups = () => (\n  <Field className=\"w-64\">\n    <FieldLabel htmlFor=\"native-select-groups-timezone\">Time zone</FieldLabel>\n    <NativeSelect\n      id=\"native-select-groups-timezone\"\n      defaultValue=\"europe-berlin\"\n    >\n      <NativeSelectOptGroup label=\"Europe\">\n        <NativeSelectOption value=\"europe-london\">London</NativeSelectOption>\n        <NativeSelectOption value=\"europe-berlin\">Berlin</NativeSelectOption>\n      </NativeSelectOptGroup>\n      <NativeSelectOptGroup label=\"America\">\n        <NativeSelectOption value=\"america-new-york\">\n          New York\n        </NativeSelectOption>\n        <NativeSelectOption value=\"america-los-angeles\">\n          Los Angeles\n        </NativeSelectOption>\n      </NativeSelectOptGroup>\n    </NativeSelect>\n  </Field>\n);"
+          ],
+          "description": "`NativeSelectOptGroup` groups a long list under headings, such as time zones by region.",
+          "summary": "when a long list falls into groups, such as time zones by region"
+        },
+        "ui-native-select--with-placeholder": {
+          "id": "ui-native-select--with-placeholder",
+          "name": "With Placeholder",
+          "snippet": "const WithPlaceholder = () => (\n  <Field className=\"w-64\">\n    <FieldLabel htmlFor=\"native-select-placeholder-size\">Size</FieldLabel>\n    <NativeSelect id=\"native-select-placeholder-size\" defaultValue=\"\">\n      <NativeSelectOption value=\"\" disabled>\n        Choose a size\n      </NativeSelectOption>\n      <NativeSelectOption value=\"s\">Small</NativeSelectOption>\n      <NativeSelectOption value=\"m\">Medium</NativeSelectOption>\n      <NativeSelectOption value=\"l\">Large</NativeSelectOption>\n    </NativeSelect>\n  </Field>\n);",
+          "template": [
+            "const WithPlaceholder = () => (\n  <Field className=\"w-64\">\n    <FieldLabel htmlFor=\"native-select-placeholder-size\">Size</FieldLabel>\n    <NativeSelect id=\"native-select-placeholder-size\" defaultValue=\"\">\n      <NativeSelectOption value=\"\" disabled>\n        Choose a size\n      </NativeSelectOption>\n      <NativeSelectOption value=\"s\">Small</NativeSelectOption>\n      <NativeSelectOption value=\"m\">Medium</NativeSelectOption>\n      <NativeSelectOption value=\"l\">Large</NativeSelectOption>\n    </NativeSelect>\n  </Field>\n);"
+          ],
+          "description": "A placeholder option with an empty value forces an explicit choice instead of a default.",
+          "summary": "when users must make an explicit choice instead of a default"
+        },
+        "ui-native-select--sizes": {
+          "id": "ui-native-select--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n  <div className=\"flex items-end gap-4\">\n    <Field className=\"w-40\">\n      <FieldLabel htmlFor=\"native-select-sizes-sm\">Small</FieldLabel>\n      <NativeSelect id=\"native-select-sizes-sm\" size=\"sm\">\n        <NativeSelectOption value=\"10\">10 per page</NativeSelectOption>\n        <NativeSelectOption value=\"25\">25 per page</NativeSelectOption>\n      </NativeSelect>\n    </Field>\n    <Field className=\"w-40\">\n      <FieldLabel htmlFor=\"native-select-sizes-default\">Default</FieldLabel>\n      <NativeSelect id=\"native-select-sizes-default\" size=\"default\">\n        <NativeSelectOption value=\"10\">10 per page</NativeSelectOption>\n        <NativeSelectOption value=\"25\">25 per page</NativeSelectOption>\n      </NativeSelect>\n    </Field>\n  </div>\n);",
+          "template": [
+            "const Sizes = () => (\n  <div className=\"flex items-end gap-4\">\n    <Field className=\"w-40\">\n      <FieldLabel htmlFor=\"native-select-sizes-sm\">Small</FieldLabel>\n      <NativeSelect id=\"native-select-sizes-sm\" size=\"sm\">\n        <NativeSelectOption value=\"10\">10 per page</NativeSelectOption>\n        <NativeSelectOption value=\"25\">25 per page</NativeSelectOption>\n      </NativeSelect>\n    </Field>\n    <Field className=\"w-40\">\n      <FieldLabel htmlFor=\"native-select-sizes-default\">Default</FieldLabel>\n      <NativeSelect id=\"native-select-sizes-default\" size=\"default\">\n        <NativeSelectOption value=\"10\">10 per page</NativeSelectOption>\n        <NativeSelectOption value=\"25\">25 per page</NativeSelectOption>\n      </NativeSelect>\n    </Field>\n  </div>\n);"
+          ],
+          "description": "`size=\"sm\"` for dense filters and toolbars; `default` in forms.",
+          "summary": "to match the density: sm in filters and toolbars"
+        },
+        "ui-native-select--invalid": {
+          "id": "ui-native-select--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => (\n  <Field className=\"w-64\" data-invalid>\n    <FieldLabel htmlFor=\"native-select-invalid-country\">Country</FieldLabel>\n    <NativeSelect\n      id=\"native-select-invalid-country\"\n      defaultValue=\"\"\n      aria-invalid\n      aria-describedby=\"native-select-invalid-country-error\"\n    >\n      <NativeSelectOption value=\"\" disabled>\n        Choose a country\n      </NativeSelectOption>\n      <NativeSelectOption value=\"de\">Germany</NativeSelectOption>\n      <NativeSelectOption value=\"fr\">France</NativeSelectOption>\n    </NativeSelect>\n    <FieldError id=\"native-select-invalid-country-error\">\n      Choose your country.\n    </FieldError>\n  </Field>\n);",
+          "template": [
+            "const Invalid = () => (\n  <Field className=\"w-64\" data-invalid>\n    <FieldLabel htmlFor=\"native-select-invalid-country\">Country</FieldLabel>\n    <NativeSelect\n      id=\"native-select-invalid-country\"\n      defaultValue=\"\"\n      aria-invalid\n      aria-describedby=\"native-select-invalid-country-error\"\n    >\n      <NativeSelectOption value=\"\" disabled>\n        Choose a country\n      </NativeSelectOption>\n      <NativeSelectOption value=\"de\">Germany</NativeSelectOption>\n      <NativeSelectOption value=\"fr\">France</NativeSelectOption>\n    </NativeSelect>\n    <FieldError id=\"native-select-invalid-country-error\">\n      Choose your country.\n    </FieldError>\n  </Field>\n);"
+          ],
+          "description": "No valid choice on submit: set `aria-invalid` and explain in a `FieldError`.",
+          "summary": "when no valid choice was made on submit"
+        },
+        "ui-native-select--disabled": {
+          "id": "ui-native-select--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Field className=\"w-64\" data-disabled>\n    <FieldLabel htmlFor=\"native-select-disabled-currency\">\n      Currency\n    </FieldLabel>\n    <NativeSelect\n      id=\"native-select-disabled-currency\"\n      defaultValue=\"eur\"\n      disabled\n    >\n      <NativeSelectOption value=\"eur\">EUR</NativeSelectOption>\n      <NativeSelectOption value=\"usd\">USD</NativeSelectOption>\n    </NativeSelect>\n  </Field>\n);",
+          "template": [
+            "const Disabled = () => (\n  <Field className=\"w-64\" data-disabled>\n    <FieldLabel htmlFor=\"native-select-disabled-currency\">\n      Currency\n    </FieldLabel>\n    <NativeSelect\n      id=\"native-select-disabled-currency\"\n      defaultValue=\"eur\"\n      disabled\n    >\n      <NativeSelectOption value=\"eur\">EUR</NativeSelectOption>\n      <NativeSelectOption value=\"usd\">USD</NativeSelectOption>\n    </NativeSelect>\n  </Field>\n);"
+          ],
+          "description": "A choice that is fixed right now, for example a currency set by the account.",
+          "summary": "when the choice is locked, such as a currency set by the account"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

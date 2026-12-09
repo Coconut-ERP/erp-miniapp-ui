@@ -1,0 +1,286 @@
+{
+  "components": {
+    "composed-selectfield": {
+      "id": "composed-selectfield",
+      "name": "SelectField",
+      "path": "./src/components/composed/select-field.stories.tsx",
+      "import": "import { Button } from 'erp-miniapp-ui/button';\nimport { FieldGroup } from 'erp-miniapp-ui/field';\nimport { FormField } from 'erp-miniapp-ui/composed/form-field';\nimport { SelectField } from 'erp-miniapp-ui/composed/select-field';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "composed-selectfield--default": {
+          "id": "composed-selectfield--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <SelectField\n    items={[\n      { value: \"viewer\", label: \"Viewer\" },\n      { value: \"editor\", label: \"Editor\" },\n      { value: \"admin\", label: \"Admin\" },\n    ]}\n    label=\"Role\"\n    description=\"Editors can change content.\"\n    placeholder=\"Select a role\"\n    className=\"w-64\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <SelectField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"viewer\", label: \"Viewer\" },\n      { value: \"editor\", label: \"Editor\" },\n      { value: \"admin\", label: \"Admin\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Role\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Editors can change content.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Select a role\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "description",
+                "placeholder",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A labelled select with help text; the trigger shows the placeholder until the user picks.",
+          "summary": "for one value from a short list"
+        },
+        "composed-selectfield--controlled": {
+          "id": "composed-selectfield--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = (args) => {\n  const [role, setRole] = useState<string | null>(\"viewer\")\n  return (\n    <div className=\"flex flex-col gap-2\">\n      <SelectField\n        items={[\n          { value: \"viewer\", label: \"Viewer\" },\n          { value: \"editor\", label: \"Editor\" },\n          { value: \"admin\", label: \"Admin\" },\n        ]} label=\"Role\" className=\"w-64\"\n        value={role}\n        onValueChange={(value) => {\n          setRole(value)\n          args.onValueChange?.(value)\n        }}\n      />\n      <p className=\"text-sm text-muted-foreground\">Selected: {role}</p>\n    </div>\n  )\n};",
+          "template": [
+            "const Controlled = (args) => {\n  const [role, setRole] = useState<string | null>(\"viewer\")\n  return (\n    <div className=\"flex flex-col gap-2\">\n      <SelectField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n        items={[\n          { value: \"viewer\", label: \"Viewer\" },\n          { value: \"editor\", label: \"Editor\" },\n          { value: \"admin\", label: \"Admin\" },\n        ]}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Role\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": " className=\"w-64\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onValueChange",
+                "items",
+                "label",
+                "className"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        value={role}\n        onValueChange={(value) => {\n          setRole(value)\n          args.onValueChange?.(value)\n        }}\n      />\n      <p className=\"text-sm text-muted-foreground\">Selected: {role}</p>\n    </div>\n  )\n};"
+          ],
+          "description": "The parent owns the value through `value` and `onValueChange`, such as a filter in a toolbar.",
+          "summary": "when the parent owns the selected value"
+        },
+        "composed-selectfield--invalid": {
+          "id": "composed-selectfield--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => (\n  <SelectField\n    items={[\n      { value: \"viewer\", label: \"Viewer\" },\n      { value: \"editor\", label: \"Editor\" },\n      { value: \"admin\", label: \"Admin\" },\n    ]}\n    label=\"Role\"\n    placeholder=\"Select a role\"\n    invalid\n    className=\"w-64\"\n  />\n);",
+          "template": [
+            "const Invalid = () => (\n  <SelectField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"viewer\", label: \"Viewer\" },\n      { value: \"editor\", label: \"Editor\" },\n      { value: \"admin\", label: \"Admin\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Role\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Select a role\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "invalid",
+              "text": "\n    invalid",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "placeholder",
+                "invalid",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A required choice left empty: `invalid` turns the label and trigger red.",
+          "summary": "when a required choice was left empty"
+        },
+        "composed-selectfield--disabled": {
+          "id": "composed-selectfield--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <SelectField\n    items={[\n      { value: \"viewer\", label: \"Viewer\" },\n      { value: \"editor\", label: \"Editor\" },\n      { value: \"admin\", label: \"Admin\" },\n    ]}\n    label=\"Role\"\n    defaultValue=\"editor\"\n    disabled\n    className=\"w-64\"\n  />\n);",
+          "template": [
+            "const Disabled = () => (\n  <SelectField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"viewer\", label: \"Viewer\" },\n      { value: \"editor\", label: \"Editor\" },\n      { value: \"admin\", label: \"Admin\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Role\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"editor\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "defaultValue",
+                "disabled",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The value cannot change right now, such as while saving.",
+          "summary": "when the value cannot change right now"
+        },
+        "composed-selectfield--custom-item": {
+          "id": "composed-selectfield--custom-item",
+          "name": "Custom Item",
+          "snippet": "const CustomItem = () => (\n  <SelectField\n    items={[\n      { value: \"free\", label: \"Free\" },\n      { value: \"pro\", label: \"Pro\" },\n      { value: \"enterprise\", label: \"Enterprise\", disabled: true },\n    ]}\n    label=\"Plan\"\n    defaultValue=\"free\"\n    className=\"w-64\"\n    renderItem={(item) => {\n      const prices: Record<string, string> = {\n        free: \"$0\",\n        pro: \"$12 / mo\",\n        enterprise: \"Contact sales\",\n      }\n      return (\n        <span className=\"flex w-full justify-between gap-4\">\n          {item.label}\n          <span className=\"text-muted-foreground\">{prices[item.value]}</span>\n        </span>\n      )\n    }}\n  />\n);",
+          "template": [
+            "const CustomItem = () => (\n  <SelectField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"free\", label: \"Free\" },\n      { value: \"pro\", label: \"Pro\" },\n      { value: \"enterprise\", label: \"Enterprise\", disabled: true },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Plan\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"free\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "renderItem",
+              "text": "\n    renderItem={(item) => {\n      const prices: Record<string, string> = {\n        free: \"$0\",\n        pro: \"$12 / mo\",\n        enterprise: \"Contact sales\",\n      }\n      return (\n        <span className=\"flex w-full justify-between gap-4\">\n          {item.label}\n          <span className=\"text-muted-foreground\">{prices[item.value]}</span>\n        </span>\n      )\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "defaultValue",
+                "className",
+                "renderItem"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`renderItem` customises each option, here with a price beside the plan name; a `disabled`\nitem stays visible but cannot be picked.",
+          "summary": "when options need more than their label"
+        },
+        "composed-selectfield--in-form-field": {
+          "id": "composed-selectfield--in-form-field",
+          "name": "In Form Field",
+          "snippet": "const InFormField = () => <RoleForm />;",
+          "template": [
+            "const InFormField = () => <RoleForm />;"
+          ],
+          "description": "Inside `FormField`, leave `label` to FormField and pass `id`, `invalid`, `describedBy`, `onBlur` and `ref` through; RHF and zod\nown the value and the error.",
+          "summary": "inside a react-hook-form form via FormField"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

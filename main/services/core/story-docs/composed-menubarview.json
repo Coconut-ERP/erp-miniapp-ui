@@ -1,0 +1,115 @@
+{
+  "components": {
+    "composed-menubarview": {
+      "id": "composed-menubarview",
+      "name": "MenubarView",
+      "path": "./src/components/composed/menubar-view.stories.tsx",
+      "import": "import { MenubarView } from 'erp-miniapp-ui/composed/menubar-view';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "composed-menubarview--default": {
+          "id": "composed-menubarview--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <MenubarView\n    menus={[\n      {\n        label: \"File\",\n        items: [\n          { label: \"New file\", shortcut: \"⌘N\", onSelect: fn() },\n          { label: \"Open…\", shortcut: \"⌘O\" },\n          { type: \"separator\" },\n          { label: \"Save\", shortcut: \"⌘S\" },\n        ],\n      },\n      {\n        label: \"Edit\",\n        items: [\n          { label: \"Undo\", shortcut: \"⌘Z\" },\n          { label: \"Redo\", shortcut: \"⇧⌘Z\", disabled: true },\n        ],\n      },\n    ]}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <MenubarView",
+            {
+              "kind": "attr",
+              "arg": "menus",
+              "text": "\n    menus={[\n      {\n        label: \"File\",\n        items: [\n          { label: \"New file\", shortcut: \"⌘N\", onSelect: fn() },\n          { label: \"Open…\", shortcut: \"⌘O\" },\n          { type: \"separator\" },\n          { label: \"Save\", shortcut: \"⌘S\" },\n        ],\n      },\n      {\n        label: \"Edit\",\n        items: [\n          { label: \"Undo\", shortcut: \"⌘Z\" },\n          { label: \"Redo\", shortcut: \"⇧⌘Z\", disabled: true },\n        ],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "menus"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A File and an Edit menu with shortcut hints. Picking a command calls its `onSelect` and closes the menu.",
+          "summary": "for the top bar of a desktop-style editor"
+        },
+        "composed-menubarview--checkbox-and-radio": {
+          "id": "composed-menubarview--checkbox-and-radio",
+          "name": "Checkbox And Radio",
+          "snippet": "const CheckboxAndRadio = () => {\n  const [statusBar, setStatusBar] = useState(true)\n  const [profile, setProfile] = useState(\"work\")\n  return (\n    <MenubarView\n      menus={[\n        {\n          label: \"View\",\n          items: [\n            {\n              type: \"checkbox\",\n              label: \"Status bar\",\n              checked: statusBar,\n              onCheckedChange: setStatusBar,\n            },\n            { type: \"separator\" },\n            {\n              type: \"group\",\n              heading: \"Profile\",\n              items: [\n                {\n                  type: \"radio-group\",\n                  value: profile,\n                  onValueChange: setProfile,\n                  items: [\n                    { value: \"work\", label: \"Work\" },\n                    { value: \"personal\", label: \"Personal\" },\n                  ],\n                },\n              ],\n            },\n          ],\n        },\n      ]}\n    />\n  )\n};",
+          "template": [
+            "const CheckboxAndRadio = () => {\n  const [statusBar, setStatusBar] = useState(true)\n  const [profile, setProfile] = useState(\"work\")\n  return (\n    <MenubarView",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "menus"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      menus={[\n        {\n          label: \"View\",\n          items: [\n            {\n              type: \"checkbox\",\n              label: \"Status bar\",\n              checked: statusBar,\n              onCheckedChange: setStatusBar,\n            },\n            { type: \"separator\" },\n            {\n              type: \"group\",\n              heading: \"Profile\",\n              items: [\n                {\n                  type: \"radio-group\",\n                  value: profile,\n                  onValueChange: setProfile,\n                  items: [\n                    { value: \"work\", label: \"Work\" },\n                    { value: \"personal\", label: \"Personal\" },\n                  ],\n                },\n              ],\n            },\n          ],\n        },\n      ]}\n    />\n  )\n};"
+          ],
+          "description": "A View menu with `checkbox` toggles and a `radio-group`; the menu stays open and the parent holds\nthe state.",
+          "summary": "for view toggles and a single choice"
+        },
+        "composed-menubarview--submenu": {
+          "id": "composed-menubarview--submenu",
+          "name": "Submenu",
+          "snippet": "const Submenu = () => (\n  <MenubarView\n    menus={[\n      {\n        label: \"File\",\n        items: [\n          { label: \"Save\" },\n          {\n            type: \"submenu\",\n            label: \"Export as\",\n            items: [{ label: \"PDF\", onSelect: fn() }, { label: \"HTML\" }],\n          },\n        ],\n      },\n    ]}\n  />\n);",
+          "template": [
+            "const Submenu = () => (\n  <MenubarView",
+            {
+              "kind": "attr",
+              "arg": "menus",
+              "text": "\n    menus={[\n      {\n        label: \"File\",\n        items: [\n          { label: \"Save\" },\n          {\n            type: \"submenu\",\n            label: \"Export as\",\n            items: [{ label: \"PDF\", onSelect: fn() }, { label: \"HTML\" }],\n          },\n        ],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "menus"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A `submenu` entry nests related commands, such as export formats.",
+          "summary": "to nest related commands"
+        },
+        "composed-menubarview--destructive": {
+          "id": "composed-menubarview--destructive",
+          "name": "Destructive",
+          "snippet": "const Destructive = () => (\n  <MenubarView\n    menus={[\n      {\n        label: \"Project\",\n        items: [\n          { label: \"Rename…\" },\n          { type: \"separator\" },\n          { label: \"Delete project\", destructive: true, onSelect: fn() },\n        ],\n      },\n    ]}\n  />\n);",
+          "template": [
+            "const Destructive = () => (\n  <MenubarView",
+            {
+              "kind": "attr",
+              "arg": "menus",
+              "text": "\n    menus={[\n      {\n        label: \"Project\",\n        items: [\n          { label: \"Rename…\" },\n          { type: \"separator\" },\n          { label: \"Delete project\", destructive: true, onSelect: fn() },\n        ],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "menus"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Mark delete and other irreversible commands `destructive`, last and after a separator.",
+          "summary": "for an irreversible command in a menu"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

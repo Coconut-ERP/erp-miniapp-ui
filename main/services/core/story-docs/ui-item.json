@@ -1,0 +1,248 @@
+{
+  "components": {
+    "ui-item": {
+      "id": "ui-item",
+      "name": "Item",
+      "path": "./src/components/ui/item.stories.tsx",
+      "import": "import { Avatar, AvatarFallback } from 'erp-miniapp-ui/avatar';\nimport { Button } from 'erp-miniapp-ui/button';\nimport { Item, ItemActions, ItemContent, ItemDescription, ItemFooter, ItemGroup, ItemHeader, ItemMedia, ItemSeparator, ItemTitle } from 'erp-miniapp-ui/item';\nimport { BadgeCheckIcon, ChevronRightIcon, FileTextIcon } from 'lucide-react';",
+      "stories": {
+        "ui-item--default": {
+          "id": "ui-item--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Item variant=\"outline\" className=\"w-96\">\n  <ItemContent>\n    <ItemTitle>Two-factor authentication</ItemTitle>\n    <ItemDescription>\n      Require a code from your phone when you sign in.\n    </ItemDescription>\n  </ItemContent>\n  <ItemActions>\n    <Button variant=\"outline\" size=\"sm\">\n      Enable\n    </Button>\n  </ItemActions>\n</Item>;",
+          "template": [
+            "const Default = () => <Item",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"outline\" className=\"w-96\">\n  <ItemContent>\n    <ItemTitle>Two-factor authentication</ItemTitle>\n    <ItemDescription>\n      Require a code from your phone when you sign in.\n    </ItemDescription>\n  </ItemContent>\n  <ItemActions>\n    <Button variant=\"outline\" size=\"sm\">\n      Enable\n    </Button>\n  </ItemActions>\n</Item>;"
+          ],
+          "description": "A single row with text and an action, such as a setting that links to its detail.",
+          "summary": "for a row with text and one action, such as a setting"
+        },
+        "ui-item--group": {
+          "id": "ui-item--group",
+          "name": "Group",
+          "snippet": "const Group = () => <ItemGroup className=\"w-96\">\n  <Item role=\"listitem\">\n    <ItemMedia>\n      <Avatar>\n        <AvatarFallback>OM</AvatarFallback>\n      </Avatar>\n    </ItemMedia>\n    <ItemContent>\n      <ItemTitle>Olivia Martin</ItemTitle>\n      <ItemDescription>olivia@example.com</ItemDescription>\n    </ItemContent>\n  </Item>\n  <ItemSeparator />\n  <Item role=\"listitem\">\n    <ItemMedia>\n      <Avatar>\n        <AvatarFallback>JL</AvatarFallback>\n      </Avatar>\n    </ItemMedia>\n    <ItemContent>\n      <ItemTitle>Jackson Lee</ItemTitle>\n      <ItemDescription>jackson@example.com</ItemDescription>\n    </ItemContent>\n  </Item>\n</ItemGroup>;",
+          "template": [
+            "const Group = () => <ItemGroup className=\"w-96\">\n  <Item",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "role",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " role=\"listitem\">\n    <ItemMedia>\n      <Avatar>\n        <AvatarFallback>OM</AvatarFallback>\n      </Avatar>\n    </ItemMedia>\n    <ItemContent>\n      <ItemTitle>Olivia Martin</ItemTitle>\n      <ItemDescription>olivia@example.com</ItemDescription>\n    </ItemContent>\n  </Item>\n  <ItemSeparator />\n  <Item",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "role",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " role=\"listitem\">\n    <ItemMedia>\n      <Avatar>\n        <AvatarFallback>JL</AvatarFallback>\n      </Avatar>\n    </ItemMedia>\n    <ItemContent>\n      <ItemTitle>Jackson Lee</ItemTitle>\n      <ItemDescription>jackson@example.com</ItemDescription>\n    </ItemContent>\n  </Item>\n</ItemGroup>;"
+          ],
+          "description": "A list of people. `ItemGroup` is a list, so give each row `role=\"listitem\"`.",
+          "summary": "for a list of people or records with the same layout"
+        },
+        "ui-item--as-link": {
+          "id": "ui-item--as-link",
+          "name": "As Link",
+          "snippet": "const AsLink = () => <Item\n  variant=\"outline\"\n  size=\"sm\"\n  className=\"w-96\"\n  render={<a href=\"#profile\" />}\n>\n  <ItemMedia variant=\"icon\">\n    <BadgeCheckIcon />\n  </ItemMedia>\n  <ItemContent>\n    <ItemTitle>Your profile is verified</ItemTitle>\n  </ItemContent>\n  <ItemActions>\n    <ChevronRightIcon className=\"size-4\" />\n  </ItemActions>\n</Item>;",
+          "template": [
+            "const AsLink = () => <Item",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size",
+                "className",
+                "render",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n  variant=\"outline\"\n  size=\"sm\"\n  className=\"w-96\"\n  render={<a href=\"#profile\" />}\n>\n  <ItemMedia variant=\"icon\">\n    <BadgeCheckIcon />\n  </ItemMedia>\n  <ItemContent>\n    <ItemTitle>Your profile is verified</ItemTitle>\n  </ItemContent>\n  <ItemActions>\n    <ChevronRightIcon className=\"size-4\" />\n  </ItemActions>\n</Item>;"
+          ],
+          "description": "When the whole row navigates, render it as a link so it is one focus stop.",
+          "summary": "when the whole row navigates to a detail page"
+        },
+        "ui-item--outline": {
+          "id": "ui-item--outline",
+          "name": "Outline",
+          "snippet": "const Outline = () => <Item variant=\"outline\" className=\"w-96\">\n  <ItemContent>\n    <ItemTitle>GitHub</ItemTitle>\n    <ItemDescription>Connected as @olivia</ItemDescription>\n  </ItemContent>\n</Item>;",
+          "template": [
+            "const Outline = () => <Item",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"outline\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"w-96\">\n  <ItemContent>\n    <ItemTitle>GitHub</ItemTitle>\n    <ItemDescription>Connected as @olivia</ItemDescription>\n  </ItemContent>\n</Item>;"
+          ],
+          "description": "A standalone row on the page background, such as a connected account or a file, where the\nborder marks its edges.",
+          "summary": "for a standalone row that sits directly on the page"
+        },
+        "ui-item--muted": {
+          "id": "ui-item--muted",
+          "name": "Muted",
+          "snippet": "const Muted = () => <Item variant=\"muted\" className=\"w-96\">\n  <ItemContent>\n    <ItemTitle>Pinned: Release checklist</ItemTitle>\n    <ItemDescription>Updated 2 days ago</ItemDescription>\n  </ItemContent>\n</Item>;",
+          "template": [
+            "const Muted = () => <Item",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"muted\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"w-96\">\n  <ItemContent>\n    <ItemTitle>Pinned: Release checklist</ItemTitle>\n    <ItemDescription>Updated 2 days ago</ItemDescription>\n  </ItemContent>\n</Item>;"
+          ],
+          "description": "A filled row that stands apart from the content around it, such as a tip or a pinned entry.",
+          "summary": "to set one row apart from the content around it"
+        },
+        "ui-item--sizes": {
+          "id": "ui-item--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => <div className=\"flex w-96 flex-col gap-2\">\n  <Item variant=\"outline\" size=\"default\">\n    <ItemMedia variant=\"icon\">\n      <FileTextIcon />\n    </ItemMedia>\n    <ItemContent>\n      <ItemTitle>Default</ItemTitle>\n      <ItemDescription>report-2026.pdf</ItemDescription>\n    </ItemContent>\n  </Item>\n  <Item variant=\"outline\" size=\"sm\">\n    <ItemMedia variant=\"icon\">\n      <FileTextIcon />\n    </ItemMedia>\n    <ItemContent>\n      <ItemTitle>Small</ItemTitle>\n      <ItemDescription>report-2026.pdf</ItemDescription>\n    </ItemContent>\n  </Item>\n  <Item variant=\"outline\" size=\"xs\">\n    <ItemMedia variant=\"icon\">\n      <FileTextIcon />\n    </ItemMedia>\n    <ItemContent>\n      <ItemTitle>Extra small</ItemTitle>\n      <ItemDescription>report-2026.pdf</ItemDescription>\n    </ItemContent>\n  </Item>\n</div>;",
+          "template": [
+            "const Sizes = () => <div className=\"flex w-96 flex-col gap-2\">\n  <Item",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"outline\" size=\"default\">\n    <ItemMedia variant=\"icon\">\n      <FileTextIcon />\n    </ItemMedia>\n    <ItemContent>\n      <ItemTitle>Default</ItemTitle>\n      <ItemDescription>report-2026.pdf</ItemDescription>\n    </ItemContent>\n  </Item>\n  <Item",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"outline\" size=\"sm\">\n    <ItemMedia variant=\"icon\">\n      <FileTextIcon />\n    </ItemMedia>\n    <ItemContent>\n      <ItemTitle>Small</ItemTitle>\n      <ItemDescription>report-2026.pdf</ItemDescription>\n    </ItemContent>\n  </Item>\n  <Item",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"outline\" size=\"xs\">\n    <ItemMedia variant=\"icon\">\n      <FileTextIcon />\n    </ItemMedia>\n    <ItemContent>\n      <ItemTitle>Extra small</ItemTitle>\n      <ItemDescription>report-2026.pdf</ItemDescription>\n    </ItemContent>\n  </Item>\n</div>;"
+          ],
+          "description": "Pick the size by density: `xs` inside menus, `sm` for compact lists, `default` elsewhere.",
+          "summary": "to match the density: xs in menus, sm in compact lists"
+        },
+        "ui-item--with-image": {
+          "id": "ui-item--with-image",
+          "name": "With Image",
+          "snippet": "const WithImage = () => <Item variant=\"outline\" className=\"w-96\">\n  <ItemMedia variant=\"image\">\n    <img\n      src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23d4d4d8'/%3E%3C/svg%3E\"\n      alt=\"Album cover of Midnight City\"\n    />\n  </ItemMedia>\n  <ItemContent>\n    <ItemTitle>Midnight City</ItemTitle>\n    <ItemDescription>M83 · 4:03</ItemDescription>\n  </ItemContent>\n</Item>;",
+          "template": [
+            "const WithImage = () => <Item",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"outline\" className=\"w-96\">\n  <ItemMedia variant=\"image\">\n    <img\n      src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23d4d4d8'/%3E%3C/svg%3E\"\n      alt=\"Album cover of Midnight City\"\n    />\n  </ItemMedia>\n  <ItemContent>\n    <ItemTitle>Midnight City</ItemTitle>\n    <ItemDescription>M83 · 4:03</ItemDescription>\n  </ItemContent>\n</Item>;"
+          ],
+          "description": "`ItemMedia variant=\"image\"` crops a thumbnail to a square that follows the row size.",
+          "summary": "for rows led by a picture, such as albums or products"
+        },
+        "ui-item--with-header-and-footer": {
+          "id": "ui-item--with-header-and-footer",
+          "name": "With Header and Footer",
+          "snippet": "const WithHeaderAndFooter = () => <Item variant=\"outline\" className=\"w-96\">\n  <ItemHeader>\n    <span className=\"text-xs text-muted-foreground\">Deployment #1024</span>\n    <span className=\"text-xs text-muted-foreground\">2 min ago</span>\n  </ItemHeader>\n  <ItemContent>\n    <ItemTitle>Production build succeeded</ItemTitle>\n    <ItemDescription>main · fix: retry failed uploads</ItemDescription>\n  </ItemContent>\n  <ItemFooter>\n    <Button variant=\"link\" size=\"sm\" className=\"px-0\">\n      View logs\n    </Button>\n  </ItemFooter>\n</Item>;",
+          "template": [
+            "const WithHeaderAndFooter = () => <Item",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"outline\" className=\"w-96\">\n  <ItemHeader>\n    <span className=\"text-xs text-muted-foreground\">Deployment #1024</span>\n    <span className=\"text-xs text-muted-foreground\">2 min ago</span>\n  </ItemHeader>\n  <ItemContent>\n    <ItemTitle>Production build succeeded</ItemTitle>\n    <ItemDescription>main · fix: retry failed uploads</ItemDescription>\n  </ItemContent>\n  <ItemFooter>\n    <Button variant=\"link\" size=\"sm\" className=\"px-0\">\n      View logs\n    </Button>\n  </ItemFooter>\n</Item>;"
+          ],
+          "description": "`ItemHeader` and `ItemFooter` span the full width above and below the content, for metadata rows.",
+          "summary": "for rows with metadata above and below the content"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

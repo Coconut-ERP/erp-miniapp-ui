@@ -1,0 +1,97 @@
+{
+  "components": {
+    "ui-pagination": {
+      "id": "ui-pagination",
+      "name": "Pagination",
+      "path": "./src/components/ui/pagination.stories.tsx",
+      "import": "import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from 'erp-miniapp-ui/pagination';",
+      "stories": {
+        "ui-pagination--default": {
+          "id": "ui-pagination--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Pagination>\n  <PaginationContent>\n    <PaginationItem>\n      <PaginationPrevious href=\"#\" />\n    </PaginationItem>\n    <PaginationItem>\n      <PaginationLink href=\"#\">1</PaginationLink>\n    </PaginationItem>\n    <PaginationItem>\n      <PaginationLink href=\"#\" isActive>\n        2\n      </PaginationLink>\n    </PaginationItem>\n    <PaginationItem>\n      <PaginationLink href=\"#\">3</PaginationLink>\n    </PaginationItem>\n    <PaginationItem>\n      <PaginationEllipsis />\n    </PaginationItem>\n    <PaginationItem>\n      <PaginationLink href=\"#\">10</PaginationLink>\n    </PaginationItem>\n    <PaginationItem>\n      <PaginationNext href=\"#\" />\n    </PaginationItem>\n  </PaginationContent>\n</Pagination>;",
+          "template": [
+            "const Default = () => <Pagination",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <PaginationContent>\n    <PaginationItem>\n      <PaginationPrevious href=\"#\" />\n    </PaginationItem>\n    <PaginationItem>\n      <PaginationLink href=\"#\">1</PaginationLink>\n    </PaginationItem>\n    <PaginationItem>\n      <PaginationLink href=\"#\" isActive>\n        2\n      </PaginationLink>\n    </PaginationItem>\n    <PaginationItem>\n      <PaginationLink href=\"#\">3</PaginationLink>\n    </PaginationItem>\n    <PaginationItem>\n      <PaginationEllipsis />\n    </PaginationItem>\n    <PaginationItem>\n      <PaginationLink href=\"#\">10</PaginationLink>\n    </PaginationItem>\n    <PaginationItem>\n      <PaginationNext href=\"#\" />\n    </PaginationItem>\n  </PaginationContent>\n</Pagination>;"
+          ],
+          "description": "Previous/next, the pages around the current one, and an ellipsis for the gap to the last page.",
+          "summary": "for a list or table with a known number of pages"
+        },
+        "ui-pagination--previous-and-next": {
+          "id": "ui-pagination--previous-and-next",
+          "name": "Previous and Next",
+          "snippet": "const PreviousAndNext = () => <Pagination>\n  <PaginationContent>\n    <PaginationItem>\n      <PaginationPrevious href=\"#\" />\n    </PaginationItem>\n    <PaginationItem>\n      <PaginationNext href=\"#\" />\n    </PaginationItem>\n  </PaginationContent>\n</Pagination>;",
+          "template": [
+            "const PreviousAndNext = () => <Pagination",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <PaginationContent>\n    <PaginationItem>\n      <PaginationPrevious href=\"#\" />\n    </PaginationItem>\n    <PaginationItem>\n      <PaginationNext href=\"#\" />\n    </PaginationItem>\n  </PaginationContent>\n</Pagination>;"
+          ],
+          "description": "Feeds and cursor-based APIs where the total page count is unknown: only previous and next.",
+          "summary": "for feeds and cursor-based APIs with an unknown page count"
+        },
+        "ui-pagination--custom-text": {
+          "id": "ui-pagination--custom-text",
+          "name": "Custom Text",
+          "snippet": "const CustomText = () => <Pagination>\n  <PaginationContent>\n    <PaginationItem>\n      <PaginationPrevious href=\"#\" text=\"Newer\" aria-label=\"Newer posts\" />\n    </PaginationItem>\n    <PaginationItem>\n      <PaginationNext href=\"#\" text=\"Older\" aria-label=\"Older posts\" />\n    </PaginationItem>\n  </PaginationContent>\n</Pagination>;",
+          "template": [
+            "const CustomText = () => <Pagination",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <PaginationContent>\n    <PaginationItem>\n      <PaginationPrevious href=\"#\" text=\"Newer\" aria-label=\"Newer posts\" />\n    </PaginationItem>\n    <PaginationItem>\n      <PaginationNext href=\"#\" text=\"Older\" aria-label=\"Older posts\" />\n    </PaginationItem>\n  </PaginationContent>\n</Pagination>;"
+          ],
+          "description": "Change the visible label with `text`, for example to translate it or say \"Older\" and \"Newer\". The label\nis hidden on small screens; pass an `aria-label` that contains it.",
+          "summary": "to translate the labels or say \"Older\" and \"Newer\""
+        },
+        "ui-pagination--small": {
+          "id": "ui-pagination--small",
+          "name": "Small",
+          "snippet": "const Small = () => <Pagination>\n  <PaginationContent>\n    <PaginationItem>\n      <PaginationLink href=\"#\" size=\"icon-sm\">\n        1\n      </PaginationLink>\n    </PaginationItem>\n    <PaginationItem>\n      <PaginationLink href=\"#\" size=\"icon-sm\" isActive>\n        2\n      </PaginationLink>\n    </PaginationItem>\n    <PaginationItem>\n      <PaginationLink href=\"#\" size=\"icon-sm\">\n        3\n      </PaginationLink>\n    </PaginationItem>\n  </PaginationContent>\n</Pagination>;",
+          "template": [
+            "const Small = () => <Pagination",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <PaginationContent>\n    <PaginationItem>\n      <PaginationLink href=\"#\" size=\"icon-sm\">\n        1\n      </PaginationLink>\n    </PaginationItem>\n    <PaginationItem>\n      <PaginationLink href=\"#\" size=\"icon-sm\" isActive>\n        2\n      </PaginationLink>\n    </PaginationItem>\n    <PaginationItem>\n      <PaginationLink href=\"#\" size=\"icon-sm\">\n        3\n      </PaginationLink>\n    </PaginationItem>\n  </PaginationContent>\n</Pagination>;"
+          ],
+          "description": "`size=\"icon-sm\"` on page links for dense layouts such as a table footer.",
+          "summary": "for dense layouts such as a table footer"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

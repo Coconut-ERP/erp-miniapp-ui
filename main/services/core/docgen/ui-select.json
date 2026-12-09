@@ -1,0 +1,2381 @@
+{
+  "components": {
+    "ui-select": {
+      "id": "ui-select",
+      "path": "./src/components/ui/select.stories.tsx",
+      "name": "Select",
+      "description": "Select picks one value from a list in a styled popup that matches the rest of the UI.\nCompose `Select` > `SelectTrigger` (with `SelectValue`) + `SelectContent` > `SelectItem`, and pass\n`items` to `Select` so the trigger shows the label instead of the raw value.\nFor the browser's own picker (best on mobile, works without JavaScript) use\n[Native Select](?path=/docs/ui-native-select--docs); for a long list the user should type to filter\nuse [Combobox](?path=/docs/ui-combobox--docs); for 2–5 always-visible options use\n[Radio Group](?path=/docs/ui-radio-group--docs).",
+      "summary": "a styled dropdown to pick one value from a list",
+      "jsDocTags": {
+        "summary": [
+          "a styled dropdown to pick one value from a list"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Select",
+        "exportName": "Select",
+        "filePath": "src/components/ui/select.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectRootProps",
+              "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SelectRootProps",
+                "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+              }
+            ]
+          },
+          "inputRef": {
+            "name": "inputRef",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLInputElement> | undefined"
+            },
+            "description": "A ref to access the hidden input element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectRootProps",
+              "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SelectRootProps",
+                "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the field when a form is submitted.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectRootProps",
+              "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SelectRootProps",
+                "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+              }
+            ]
+          },
+          "form": {
+            "name": "form",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the form that owns the hidden input.\nUseful when the select is rendered outside the form.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectRootProps",
+              "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SelectRootProps",
+                "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+              }
+            ]
+          },
+          "autoComplete": {
+            "name": "autoComplete",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Provides a hint to the browser for autofill.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectRootProps",
+              "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SelectRootProps",
+                "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The id of the Select.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectRootProps",
+              "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SelectRootProps",
+                "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the user must choose a value before submitting a form.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SelectRootProps",
+              "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SelectRootProps",
+                "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+              }
+            ]
+          },
+          "readOnly": {
+            "name": "readOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the user should be unable to choose a different option from the select popup.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SelectRootProps",
+              "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SelectRootProps",
+                "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the component should ignore user interaction.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SelectRootProps",
+              "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SelectRootProps",
+                "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+              }
+            ]
+          },
+          "multiple": {
+            "name": "multiple",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether multiple items can be selected.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SelectRootProps",
+              "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SelectRootProps",
+                "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+              }
+            ]
+          },
+          "highlightItemOnHover": {
+            "name": "highlightItemOnHover",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether moving the pointer over items should highlight them.\nDisabling this prop allows CSS `:hover` to be differentiated from the `:focus` (`data-highlighted`) state.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "SelectRootProps",
+              "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SelectRootProps",
+                "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the select popup is initially open.\n\nTo render a controlled select popup, use the `open` prop instead.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SelectRootProps",
+              "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SelectRootProps",
+                "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean, eventDetails: SelectRootOpenChangeEventDetails) => void"
+            },
+            "description": "Event handler called when the select popup is opened or closed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectRootProps",
+              "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SelectRootProps",
+                "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+              }
+            ]
+          },
+          "onOpenChangeComplete": {
+            "name": "onOpenChangeComplete",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Event handler called after any animations complete when the select popup is opened or closed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectRootProps",
+              "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SelectRootProps",
+                "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the select popup is currently open.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectRootProps",
+              "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SelectRootProps",
+                "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+              }
+            ]
+          },
+          "modal": {
+            "name": "modal",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Determines if the select enters a modal state when open.\n- `true`: user interaction is limited to the select: document page scroll is locked and pointer interactions on outside elements are disabled.\n- `false`: user interaction with the rest of the document is allowed.\n\nOn touch devices, a `true` modal blocks outside taps but leaves the page scrollable unless the popup spans nearly the full viewport width, matching native iOS behavior.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "SelectRootProps",
+              "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SelectRootProps",
+                "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+              }
+            ]
+          },
+          "actionsRef": {
+            "name": "actionsRef",
+            "required": false,
+            "type": {
+              "name": "RefObject<SelectRootActions | null>"
+            },
+            "description": "A ref to imperative actions.\n- `unmount`: Ends the closing phase of the select after an externally controlled closing animation finishes.\nCall `preventUnmountOnClose()` in `onOpenChange` first, otherwise the select completes closing on its own.\nWhether it leaves the DOM is decided by `keepMounted` on the portal.\n- `close`: Closes the select imperatively when called.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectRootProps",
+              "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SelectRootProps",
+                "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": false,
+            "type": {
+              "name": "readonly Group<any>[] | Record<string, ReactNode> | readonly { label: ReactNode; value: any; }[] | undefined"
+            },
+            "description": "Data structure of the items rendered in the select popup.\nWhen specified, `<Select.Value>` renders the label of the selected item instead of the raw value.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectRootProps",
+              "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SelectRootProps",
+                "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+              }
+            ]
+          },
+          "itemToStringLabel": {
+            "name": "itemToStringLabel",
+            "required": false,
+            "type": {
+              "name": "(itemValue: unknown) => string"
+            },
+            "description": "When the item values are objects (`<Select.Item value={object}>`), this function converts the object value to a string representation for display in the trigger.\nIf the shape of the object is `{ value, label }`, the label will be used automatically without needing to specify this prop.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectRootProps",
+              "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SelectRootProps",
+                "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+              }
+            ]
+          },
+          "itemToStringValue": {
+            "name": "itemToStringValue",
+            "required": false,
+            "type": {
+              "name": "(itemValue: unknown) => string"
+            },
+            "description": "When the item values are objects (`<Select.Item value={object}>`), this function converts the object value to a string representation for form submission.\nIf the shape of the object is `{ value, label }`, the value will be used automatically without needing to specify this prop.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectRootProps",
+              "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SelectRootProps",
+                "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+              }
+            ]
+          },
+          "isItemEqualToValue": {
+            "name": "isItemEqualToValue",
+            "required": false,
+            "type": {
+              "name": "(itemValue: unknown, value: unknown) => boolean"
+            },
+            "description": "Custom comparison logic used to determine if a select item value matches the current selected value. Useful when item values are objects without matching referentially.\nDefaults to `Object.is` comparison.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectRootProps",
+              "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SelectRootProps",
+                "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "unknown"
+            },
+            "description": "The uncontrolled value of the select when it's initially rendered.\n\nTo render a controlled select, use the `value` prop instead.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectRootProps",
+              "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SelectRootProps",
+                "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "unknown"
+            },
+            "description": "The value of the select. Use when controlled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectRootProps",
+              "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SelectRootProps",
+                "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+              }
+            ]
+          },
+          "onValueChange": {
+            "name": "onValueChange",
+            "required": false,
+            "type": {
+              "name": "(value: unknown, eventDetails: SelectRootChangeEventDetails) => void"
+            },
+            "description": "Event handler called when the value of the select changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectRootProps",
+              "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+            },
+            "declarations": [
+              {
+                "name": "SelectRootProps",
+                "fileName": "node_modules/@base-ui/react/select/root/SelectRoot.d.mts"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "SelectTrigger": {
+          "name": "SelectTrigger",
+          "path": "./src/components/ui/select.tsx",
+          "import": "import { SelectTrigger } from 'erp-miniapp-ui/select';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "SelectTrigger",
+            "exportName": "SelectTrigger",
+            "filePath": "src/components/ui/select.tsx",
+            "props": {
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SelectTriggerProps",
+                  "fileName": "node_modules/@base-ui/react/select/trigger/SelectTrigger.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "SelectTriggerProps",
+                    "fileName": "node_modules/@base-ui/react/select/trigger/SelectTrigger.d.mts"
+                  }
+                ]
+              },
+              "disabled": {
+                "name": "disabled",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component should ignore user interaction.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SelectTriggerProps",
+                  "fileName": "node_modules/@base-ui/react/select/trigger/SelectTrigger.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "SelectTriggerProps",
+                    "fileName": "node_modules/@base-ui/react/select/trigger/SelectTrigger.d.mts"
+                  }
+                ]
+              },
+              "nativeButton": {
+                "name": "nativeButton",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `false` if the rendered element is not a button (for example, `<div>`).",
+                "defaultValue": {
+                  "value": "true"
+                },
+                "parent": {
+                  "name": "NativeButtonProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "NativeButtonProps",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: SelectTriggerState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SelectTriggerState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: SelectTriggerState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "size": {
+                "name": "size",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"sm\" | \"default\"",
+                  "value": [
+                    {
+                      "value": "\"sm\""
+                    },
+                    {
+                      "value": "\"default\""
+                    }
+                  ]
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"default\""
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/select.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "children": {
+              "name": "children",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "disabled": {
+              "name": "disabled",
+              "description": "Whether the component should ignore user interaction.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "nativeButton": {
+              "name": "nativeButton",
+              "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `false` if the rendered element is not a button (for example, `<div>`).",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "true"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: SelectTriggerState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: SelectTriggerState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SelectTriggerState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SelectTriggerState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: SelectTriggerState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: SelectTriggerState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            },
+            "size": {
+              "name": "size",
+              "description": "",
+              "type": {
+                "required": false,
+                "raw": "\"sm\" | \"default\"",
+                "name": "enum",
+                "value": [
+                  "sm",
+                  "default"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"sm\" | \"default\""
+                },
+                "defaultValue": {
+                  "summary": "\"default\""
+                }
+              }
+            }
+          }
+        },
+        "SelectValue": {
+          "name": "SelectValue",
+          "path": "./src/components/ui/select.tsx",
+          "import": "import { SelectValue } from 'erp-miniapp-ui/select';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "SelectValue",
+            "exportName": "SelectValue",
+            "filePath": "src/components/ui/select.tsx",
+            "props": {
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode | ((value: any) => ReactNode)"
+                },
+                "description": "Accepts a function that returns a `ReactNode` to format the selected value.\nTreat the value as read-only: in `multiple` mode it may be a shared frozen array\nwhen nothing is selected.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SelectValueProps",
+                  "fileName": "node_modules/@base-ui/react/select/value/SelectValue.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "SelectValueProps",
+                    "fileName": "node_modules/@base-ui/react/select/value/SelectValue.d.mts"
+                  }
+                ]
+              },
+              "placeholder": {
+                "name": "placeholder",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The placeholder value to display when no value is selected.\nThis is overridden by `children` if specified, or by a null item's label in `items`.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SelectValueProps",
+                  "fileName": "node_modules/@base-ui/react/select/value/SelectValue.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "SelectValueProps",
+                    "fileName": "node_modules/@base-ui/react/select/value/SelectValue.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: SelectValueState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SelectValueState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: SelectValueState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "children": {
+              "name": "children",
+              "description": "Accepts a function that returns a `ReactNode` to format the selected value.\nTreat the value as read-only: in `multiple` mode it may be a shared frozen array\nwhen nothing is selected.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode | ((value: any) => ReactNode)"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode | ((value: any) => ReactNode)"
+                }
+              }
+            },
+            "placeholder": {
+              "name": "placeholder",
+              "description": "The placeholder value to display when no value is selected.\nThis is overridden by `children` if specified, or by a null item's label in `items`.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: SelectValueState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: SelectValueState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SelectValueState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SelectValueState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: SelectValueState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: SelectValueState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "SelectContent": {
+          "name": "SelectContent",
+          "path": "./src/components/ui/select.tsx",
+          "import": "import { SelectContent } from 'erp-miniapp-ui/select';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "SelectContent",
+            "exportName": "SelectContent",
+            "filePath": "src/components/ui/select.tsx",
+            "props": {
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SelectPopupProps",
+                  "fileName": "node_modules/@base-ui/react/select/popup/SelectPopup.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "SelectPopupProps",
+                    "fileName": "node_modules/@base-ui/react/select/popup/SelectPopup.d.mts"
+                  }
+                ]
+              },
+              "finalFocus": {
+                "name": "finalFocus",
+                "required": false,
+                "type": {
+                  "name": "boolean | RefObject<HTMLElement | null> | ((closeType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+                },
+                "description": "Determines the element to focus when the select popup is closed.\n\n- `false`: Do not move focus.\n- `true`: Move focus based on the default behavior (trigger or previously focused element).\n- `RefObject`: Move focus to the ref element.\n- `function`: Called with the interaction type (`mouse`, `touch`, `pen`, or `keyboard`).\n  Return an element to focus, `true` to use the default behavior, or `false`/`undefined` to do nothing.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SelectPopupProps",
+                  "fileName": "node_modules/@base-ui/react/select/popup/SelectPopup.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "SelectPopupProps",
+                    "fileName": "node_modules/@base-ui/react/select/popup/SelectPopup.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: SelectPopupState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SelectPopupState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: SelectPopupState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "side": {
+                "name": "side",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"inline-end\" | \"inline-start\"",
+                  "value": [
+                    {
+                      "value": "\"top\""
+                    },
+                    {
+                      "value": "\"bottom\""
+                    },
+                    {
+                      "value": "\"left\""
+                    },
+                    {
+                      "value": "\"right\""
+                    },
+                    {
+                      "value": "\"inline-end\""
+                    },
+                    {
+                      "value": "\"inline-start\""
+                    }
+                  ]
+                },
+                "description": "Which side of the anchor element to align the popup against.\nMay automatically change to avoid collisions.",
+                "defaultValue": {
+                  "value": "\"bottom\""
+                },
+                "parent": {
+                  "name": "UseAnchorPositioningSharedParameters",
+                  "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "UseAnchorPositioningSharedParameters",
+                    "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                  }
+                ]
+              },
+              "sideOffset": {
+                "name": "sideOffset",
+                "required": false,
+                "type": {
+                  "name": "number | OffsetFunction | undefined"
+                },
+                "description": "Distance between the anchor and the popup in pixels.\nAlso accepts a function that returns the distance to read the dimensions of the anchor\nand positioner elements, along with its side and alignment.\n\nThe function takes a `data` object parameter with the following properties:\n- `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.\n- `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.\n- `data.side`: which side of the anchor element the positioner is aligned against.\n- `data.align`: how the positioner is aligned relative to the specified side.",
+                "defaultValue": {
+                  "value": "4"
+                },
+                "parent": {
+                  "name": "UseAnchorPositioningSharedParameters",
+                  "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "UseAnchorPositioningSharedParameters",
+                    "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                  }
+                ]
+              },
+              "align": {
+                "name": "align",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"start\" | \"center\" | \"end\"",
+                  "value": [
+                    {
+                      "value": "\"start\""
+                    },
+                    {
+                      "value": "\"center\""
+                    },
+                    {
+                      "value": "\"end\""
+                    }
+                  ]
+                },
+                "description": "How to align the popup relative to the specified side.",
+                "defaultValue": {
+                  "value": "\"center\""
+                },
+                "parent": {
+                  "name": "UseAnchorPositioningSharedParameters",
+                  "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "UseAnchorPositioningSharedParameters",
+                    "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                  }
+                ]
+              },
+              "alignOffset": {
+                "name": "alignOffset",
+                "required": false,
+                "type": {
+                  "name": "number | OffsetFunction | undefined"
+                },
+                "description": "Additional offset along the alignment axis in pixels.\nAlso accepts a function that returns the offset to read the dimensions of the anchor\nand positioner elements, along with its side and alignment.\n\nThe function takes a `data` object parameter with the following properties:\n- `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.\n- `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.\n- `data.side`: which side of the anchor element the positioner is aligned against.\n- `data.align`: how the positioner is aligned relative to the specified side.",
+                "defaultValue": {
+                  "value": "0"
+                },
+                "parent": {
+                  "name": "UseAnchorPositioningSharedParameters",
+                  "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "UseAnchorPositioningSharedParameters",
+                    "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
+                  }
+                ]
+              },
+              "alignItemWithTrigger": {
+                "name": "alignItemWithTrigger",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the positioner overlaps the trigger so the selected item's text is aligned with the trigger's value text. This only applies to mouse input and is automatically disabled if there is not enough space.",
+                "defaultValue": {
+                  "value": "true"
+                },
+                "parent": {
+                  "name": "SelectPositionerProps",
+                  "fileName": "node_modules/@base-ui/react/select/positioner/SelectPositioner.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "SelectPositionerProps",
+                    "fileName": "node_modules/@base-ui/react/select/positioner/SelectPositioner.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "children": {
+              "name": "children",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "finalFocus": {
+              "name": "finalFocus",
+              "description": "Determines the element to focus when the select popup is closed.\n\n- `false`: Do not move focus.\n- `true`: Move focus based on the default behavior (trigger or previously focused element).\n- `RefObject`: Move focus to the ref element.\n- `function`: Called with the interaction type (`mouse`, `touch`, `pen`, or `keyboard`).\n  Return an element to focus, `true` to use the default behavior, or `false`/`undefined` to do nothing.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "boolean | RefObject<HTMLElement | null> | ((closeType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean | RefObject<HTMLElement | null> | ((closeType: InteractionType) => boolean | void | HTMLElement | null) | undefined"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: SelectPopupState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: SelectPopupState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SelectPopupState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SelectPopupState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: SelectPopupState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: SelectPopupState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            },
+            "side": {
+              "name": "side",
+              "description": "Which side of the anchor element to align the popup against.\nMay automatically change to avoid collisions.",
+              "type": {
+                "required": false,
+                "raw": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"inline-end\" | \"inline-start\"",
+                "name": "enum",
+                "value": [
+                  "top",
+                  "bottom",
+                  "left",
+                  "right",
+                  "inline-end",
+                  "inline-start"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"inline-end\" | \"inline-start\""
+                },
+                "defaultValue": {
+                  "summary": "\"bottom\""
+                }
+              }
+            },
+            "sideOffset": {
+              "name": "sideOffset",
+              "description": "Distance between the anchor and the popup in pixels.\nAlso accepts a function that returns the distance to read the dimensions of the anchor\nand positioner elements, along with its side and alignment.\n\nThe function takes a `data` object parameter with the following properties:\n- `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.\n- `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.\n- `data.side`: which side of the anchor element the positioner is aligned against.\n- `data.align`: how the positioner is aligned relative to the specified side.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "number | OffsetFunction | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "number | OffsetFunction | undefined"
+                },
+                "defaultValue": {
+                  "summary": "4"
+                }
+              }
+            },
+            "align": {
+              "name": "align",
+              "description": "How to align the popup relative to the specified side.",
+              "type": {
+                "required": false,
+                "raw": "\"start\" | \"center\" | \"end\"",
+                "name": "enum",
+                "value": [
+                  "start",
+                  "center",
+                  "end"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"start\" | \"center\" | \"end\""
+                },
+                "defaultValue": {
+                  "summary": "\"center\""
+                }
+              }
+            },
+            "alignOffset": {
+              "name": "alignOffset",
+              "description": "Additional offset along the alignment axis in pixels.\nAlso accepts a function that returns the offset to read the dimensions of the anchor\nand positioner elements, along with its side and alignment.\n\nThe function takes a `data` object parameter with the following properties:\n- `data.anchor`: the dimensions of the anchor element with properties `width` and `height`.\n- `data.positioner`: the dimensions of the positioner element with properties `width` and `height`.\n- `data.side`: which side of the anchor element the positioner is aligned against.\n- `data.align`: how the positioner is aligned relative to the specified side.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "number | OffsetFunction | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "number | OffsetFunction | undefined"
+                },
+                "defaultValue": {
+                  "summary": "0"
+                }
+              }
+            },
+            "alignItemWithTrigger": {
+              "name": "alignItemWithTrigger",
+              "description": "Whether the positioner overlaps the trigger so the selected item's text is aligned with the trigger's value text. This only applies to mouse input and is automatically disabled if there is not enough space.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "true"
+                }
+              }
+            }
+          }
+        },
+        "SelectItem": {
+          "name": "SelectItem",
+          "path": "./src/components/ui/select.tsx",
+          "import": "import { SelectItem } from 'erp-miniapp-ui/select';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "SelectItem",
+            "exportName": "SelectItem",
+            "filePath": "src/components/ui/select.tsx",
+            "props": {
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SelectItemProps",
+                  "fileName": "node_modules/@base-ui/react/select/item/SelectItem.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "SelectItemProps",
+                    "fileName": "node_modules/@base-ui/react/select/item/SelectItem.d.mts"
+                  }
+                ]
+              },
+              "value": {
+                "name": "value",
+                "required": false,
+                "type": {
+                  "name": "any"
+                },
+                "description": "A unique value that identifies this select item.",
+                "defaultValue": {
+                  "value": "null"
+                },
+                "parent": {
+                  "name": "SelectItemProps",
+                  "fileName": "node_modules/@base-ui/react/select/item/SelectItem.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "SelectItemProps",
+                    "fileName": "node_modules/@base-ui/react/select/item/SelectItem.d.mts"
+                  }
+                ]
+              },
+              "disabled": {
+                "name": "disabled",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component should ignore user interaction.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "SelectItemProps",
+                  "fileName": "node_modules/@base-ui/react/select/item/SelectItem.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "SelectItemProps",
+                    "fileName": "node_modules/@base-ui/react/select/item/SelectItem.d.mts"
+                  }
+                ]
+              },
+              "label": {
+                "name": "label",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Specifies the text label to use when the item is matched during keyboard text navigation.\n\nDefaults to the item text content if not provided.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SelectItemProps",
+                  "fileName": "node_modules/@base-ui/react/select/item/SelectItem.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "SelectItemProps",
+                    "fileName": "node_modules/@base-ui/react/select/item/SelectItem.d.mts"
+                  }
+                ]
+              },
+              "nativeButton": {
+                "name": "nativeButton",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `true` if the rendered element is a native button.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "NonNativeButtonProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "NonNativeButtonProps",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: SelectItemState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SelectItemState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: SelectItemState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "children": {
+              "name": "children",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "value": {
+              "name": "value",
+              "description": "A unique value that identifies this select item.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "any"
+              },
+              "table": {
+                "type": {
+                  "summary": "any"
+                }
+              }
+            },
+            "disabled": {
+              "name": "disabled",
+              "description": "Whether the component should ignore user interaction.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "label": {
+              "name": "label",
+              "description": "Specifies the text label to use when the item is matched during keyboard text navigation.\n\nDefaults to the item text content if not provided.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "nativeButton": {
+              "name": "nativeButton",
+              "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `true` if the rendered element is a native button.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: SelectItemState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: SelectItemState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SelectItemState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SelectItemState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: SelectItemState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: SelectItemState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "SelectGroup": {
+          "name": "SelectGroup",
+          "path": "./src/components/ui/select.tsx",
+          "import": "import { SelectGroup } from 'erp-miniapp-ui/select';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "SelectGroup",
+            "exportName": "SelectGroup",
+            "filePath": "src/components/ui/select.tsx",
+            "props": {
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: SelectGroupState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SelectGroupState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: SelectGroupState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: SelectGroupState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: SelectGroupState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SelectGroupState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SelectGroupState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: SelectGroupState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: SelectGroupState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "SelectLabel": {
+          "name": "SelectLabel",
+          "path": "./src/components/ui/select.tsx",
+          "import": "import { SelectLabel } from 'erp-miniapp-ui/select';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "SelectLabel",
+            "exportName": "SelectLabel",
+            "filePath": "src/components/ui/select.tsx",
+            "props": {
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: SelectGroupLabelState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SelectGroupLabelState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: SelectGroupLabelState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: SelectGroupLabelState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: SelectGroupLabelState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SelectGroupLabelState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SelectGroupLabelState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: SelectGroupLabelState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: SelectGroupLabelState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        },
+        "SelectSeparator": {
+          "name": "SelectSeparator",
+          "path": "./src/components/ui/select.tsx",
+          "import": "import { SelectSeparator } from 'erp-miniapp-ui/select';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "SelectSeparator",
+            "exportName": "SelectSeparator",
+            "filePath": "src/components/ui/select.tsx",
+            "props": {
+              "orientation": {
+                "name": "orientation",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"horizontal\" | \"vertical\"",
+                  "value": [
+                    {
+                      "value": "\"horizontal\""
+                    },
+                    {
+                      "value": "\"vertical\""
+                    }
+                  ]
+                },
+                "description": "The orientation of the separator.",
+                "defaultValue": {
+                  "value": "'horizontal'"
+                },
+                "parent": {
+                  "name": "SelectSeparatorProps",
+                  "fileName": "node_modules/@base-ui/react/select/separator/SelectSeparator.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "SelectSeparatorProps",
+                    "fileName": "node_modules/@base-ui/react/select/separator/SelectSeparator.d.mts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "string | ((state: SelectSeparatorState) => string | undefined) | undefined"
+                },
+                "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "render": {
+                "name": "render",
+                "required": false,
+                "type": {
+                  "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SelectSeparatorState> | undefined"
+                },
+                "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "CSSProperties | ((state: SelectSeparatorState) => CSSProperties | undefined) | undefined"
+                },
+                "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "BaseUIComponentProps",
+                  "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "orientation": {
+              "name": "orientation",
+              "description": "The orientation of the separator.",
+              "type": {
+                "required": false,
+                "raw": "\"horizontal\" | \"vertical\"",
+                "name": "enum",
+                "value": [
+                  "horizontal",
+                  "vertical"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"horizontal\" | \"vertical\""
+                },
+                "defaultValue": {
+                  "summary": "'horizontal'"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "CSS class applied to the element, or a function that\nreturns a class based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | ((state: SelectSeparatorState) => string | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | ((state: SelectSeparatorState) => string | undefined) | undefined"
+                }
+              }
+            },
+            "render": {
+              "name": "render",
+              "description": "Allows you to replace the component's HTML element\nwith a different tag, or compose it with another component.\n\nAccepts a `ReactElement` or a function that returns the element to render.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SelectSeparatorState> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SelectSeparatorState> | undefined"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Style applied to the element, or a function that\nreturns a style object based on the component's state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "CSSProperties | ((state: SelectSeparatorState) => CSSProperties | undefined) | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "CSSProperties | ((state: SelectSeparatorState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "inputRef": {
+          "name": "inputRef",
+          "description": "A ref to access the hidden input element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLInputElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLInputElement> | undefined"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Identifies the field when a form is submitted.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "form": {
+          "name": "form",
+          "description": "Identifies the form that owns the hidden input.\nUseful when the select is rendered outside the form.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "autoComplete": {
+          "name": "autoComplete",
+          "description": "Provides a hint to the browser for autofill.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "The id of the Select.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Whether the user must choose a value before submitting a form.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "readOnly": {
+          "name": "readOnly",
+          "description": "Whether the user should be unable to choose a different option from the select popup.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the component should ignore user interaction.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "multiple": {
+          "name": "multiple",
+          "description": "Whether multiple items can be selected.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "highlightItemOnHover": {
+          "name": "highlightItemOnHover",
+          "description": "Whether moving the pointer over items should highlight them.\nDisabling this prop allows CSS `:hover` to be differentiated from the `:focus` (`data-highlighted`) state.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Whether the select popup is initially open.\n\nTo render a controlled select popup, use the `open` prop instead.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Event handler called when the select popup is opened or closed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean, eventDetails: SelectRootOpenChangeEventDetails) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean, eventDetails: SelectRootOpenChangeEventDetails) => void"
+            }
+          }
+        },
+        "onOpenChangeComplete": {
+          "name": "onOpenChangeComplete",
+          "description": "Event handler called after any animations complete when the select popup is opened or closed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "Whether the select popup is currently open.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "modal": {
+          "name": "modal",
+          "description": "Determines if the select enters a modal state when open.\n- `true`: user interaction is limited to the select: document page scroll is locked and pointer interactions on outside elements are disabled.\n- `false`: user interaction with the rest of the document is allowed.\n\nOn touch devices, a `true` modal blocks outside taps but leaves the page scrollable unless the popup spans nearly the full viewport width, matching native iOS behavior.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "actionsRef": {
+          "name": "actionsRef",
+          "description": "A ref to imperative actions.\n- `unmount`: Ends the closing phase of the select after an externally controlled closing animation finishes.\nCall `preventUnmountOnClose()` in `onOpenChange` first, otherwise the select completes closing on its own.\nWhether it leaves the DOM is decided by `keepMounted` on the portal.\n- `close`: Closes the select imperatively when called.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RefObject<SelectRootActions | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "RefObject<SelectRootActions | null>"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "Data structure of the items rendered in the select popup.\nWhen specified, `<Select.Value>` renders the label of the selected item instead of the raw value.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "readonly Group<any>[] | Record<string, ReactNode> | readonly { label: ReactNode; value: any; }[] | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "readonly Group<any>[] | Record<string, ReactNode> | readonly { label: ReactNode; value: any; }[] | undefined"
+            }
+          }
+        },
+        "itemToStringLabel": {
+          "name": "itemToStringLabel",
+          "description": "When the item values are objects (`<Select.Item value={object}>`), this function converts the object value to a string representation for display in the trigger.\nIf the shape of the object is `{ value, label }`, the label will be used automatically without needing to specify this prop.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(itemValue: unknown) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(itemValue: unknown) => string"
+            }
+          }
+        },
+        "itemToStringValue": {
+          "name": "itemToStringValue",
+          "description": "When the item values are objects (`<Select.Item value={object}>`), this function converts the object value to a string representation for form submission.\nIf the shape of the object is `{ value, label }`, the value will be used automatically without needing to specify this prop.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(itemValue: unknown) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(itemValue: unknown) => string"
+            }
+          }
+        },
+        "isItemEqualToValue": {
+          "name": "isItemEqualToValue",
+          "description": "Custom comparison logic used to determine if a select item value matches the current selected value. Useful when item values are objects without matching referentially.\nDefaults to `Object.is` comparison.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(itemValue: unknown, value: unknown) => boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "(itemValue: unknown, value: unknown) => boolean"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The uncontrolled value of the select when it's initially rendered.\n\nTo render a controlled select, use the `value` prop instead.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "unknown"
+          },
+          "table": {
+            "type": {
+              "summary": "unknown"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The value of the select. Use when controlled.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "unknown"
+          },
+          "table": {
+            "type": {
+              "summary": "unknown"
+            }
+          }
+        },
+        "onValueChange": {
+          "name": "onValueChange",
+          "description": "Event handler called when the value of the select changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: unknown, eventDetails: SelectRootChangeEventDetails) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: unknown, eventDetails: SelectRootChangeEventDetails) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "components": {
+    "ui-marker": {
+      "id": "ui-marker",
+      "name": "Marker",
+      "path": "./src/components/ui/marker.stories.tsx",
+      "import": "import { InfoIcon } from 'lucide-react';\nimport { Marker, MarkerContent, MarkerIcon } from 'erp-miniapp-ui/marker';",
+      "stories": {
+        "ui-marker--default": {
+          "id": "ui-marker--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Marker className=\"w-80\">\n  <MarkerIcon>\n    <InfoIcon />\n  </MarkerIcon>\n  <MarkerContent>Ada changed the status to In review</MarkerContent>\n</Marker>;",
+          "template": [
+            "const Default = () => <Marker",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"w-80\">\n  <MarkerIcon>\n    <InfoIcon />\n  </MarkerIcon>\n  <MarkerContent>Ada changed the status to In review</MarkerContent>\n</Marker>;"
+          ],
+          "description": "A short system note in a feed, such as a status change.",
+          "summary": "for a short system note in a feed, such as a status change"
+        },
+        "ui-marker--separator-variant": {
+          "id": "ui-marker--separator-variant",
+          "name": "Separator",
+          "snippet": "const SeparatorVariant = () => <Marker variant=\"separator\" className=\"w-80\">\n  <MarkerContent>Today</MarkerContent>\n</Marker>;",
+          "template": [
+            "const SeparatorVariant = () => <Marker",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"separator\" className=\"w-80\">\n  <MarkerContent>Today</MarkerContent>\n</Marker>;"
+          ],
+          "description": "A labelled divider centred between lines, such as a date between chat messages.",
+          "summary": "to separate a feed by date or between alternatives (\"or\")"
+        },
+        "ui-marker--border": {
+          "id": "ui-marker--border",
+          "name": "Border",
+          "snippet": "const Border = () => <Marker variant=\"border\" className=\"w-80\">\n  <MarkerContent>Earlier this week</MarkerContent>\n</Marker>;",
+          "template": [
+            "const Border = () => <Marker",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " variant=\"border\" className=\"w-80\">\n  <MarkerContent>Earlier this week</MarkerContent>\n</Marker>;"
+          ],
+          "description": "A section heading in a list, underlined to set it off from the items below.",
+          "summary": "to head a section in a list, such as \"Earlier\""
+        },
+        "ui-marker--with-link": {
+          "id": "ui-marker--with-link",
+          "name": "With Link",
+          "snippet": "const WithLink = () => <Marker className=\"w-80\">\n  <MarkerContent>\n    This conversation was summarised.{\" \"}\n    <a href=\"#history\">View full history</a>\n  </MarkerContent>\n</Marker>;",
+          "template": [
+            "const WithLink = () => <Marker",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"w-80\">\n  <MarkerContent>\n    This conversation was summarised.{\" \"}\n    <a href=\"#history\">View full history</a>\n  </MarkerContent>\n</Marker>;"
+          ],
+          "description": "A note with a link to more detail. Links inside are underlined automatically.",
+          "summary": "when a note should lead to more detail"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

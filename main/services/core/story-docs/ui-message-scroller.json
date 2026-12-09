@@ -1,0 +1,101 @@
+{
+  "components": {
+    "ui-message-scroller": {
+      "id": "ui-message-scroller",
+      "name": "MessageScroller",
+      "path": "./src/components/ui/message-scroller.stories.tsx",
+      "import": "import { Bubble, BubbleContent } from 'erp-miniapp-ui/bubble';\nimport { Button } from 'erp-miniapp-ui/button';\nimport { Message, MessageContent } from 'erp-miniapp-ui/message';\nimport { MessageScroller, MessageScrollerButton, MessageScrollerContent, MessageScrollerItem, MessageScrollerProvider, MessageScrollerViewport } from 'erp-miniapp-ui/message-scroller';",
+      "stories": {
+        "ui-message-scroller--default": {
+          "id": "ui-message-scroller--default",
+          "name": "Default",
+          "snippet": "const Default = () => <MessageScrollerProvider>\n  <MessageScroller className=\"h-80 w-96 rounded-lg border\">\n    <MessageScrollerViewport className=\"p-4\">\n      <MessageScrollerContent>\n        {[\n          {\n            id: \"m1\",\n            align: \"end\",\n            text: \"Can you help me plan a weekend in Lisbon?\",\n          },\n          {\n            id: \"m2\",\n            align: \"start\",\n            text: \"Of course. Are you more into food, history or beaches?\",\n          },\n          {\n            id: \"m3\",\n            align: \"end\",\n            text: \"Food, mostly. And a bit of history.\",\n          },\n          {\n            id: \"m4\",\n            align: \"start\",\n            text: \"Start Saturday at Time Out Market, then walk up to Alfama.\",\n          },\n          {\n            id: \"m5\",\n            align: \"start\",\n            text: \"Castelo de São Jorge is at the top, with the best view.\",\n          },\n          { id: \"m6\", align: \"end\", text: \"And Sunday?\" },\n          {\n            id: \"m7\",\n            align: \"start\",\n            text: \"Take the 15E tram to Belém for pastéis and the monastery.\",\n          },\n          { id: \"m8\", align: \"end\", text: \"Perfect, thanks!\" },\n        ].map((message) => (\n          <MessageScrollerItem key={message.id} messageId={message.id}>\n            <Message align={message.align as \"start\" | \"end\"}>\n              <MessageContent>\n                <Bubble\n                  variant={message.align === \"end\" ? \"default\" : \"muted\"}\n                >\n                  <BubbleContent>{message.text}</BubbleContent>\n                </Bubble>\n              </MessageContent>\n            </Message>\n          </MessageScrollerItem>\n        ))}\n      </MessageScrollerContent>\n    </MessageScrollerViewport>\n    <MessageScrollerButton />\n  </MessageScroller>\n</MessageScrollerProvider>;",
+          "template": [
+            "const Default = () => <MessageScrollerProvider>\n  <MessageScroller",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"h-80 w-96 rounded-lg border\">\n    <MessageScrollerViewport className=\"p-4\">\n      <MessageScrollerContent>\n        {[\n          {\n            id: \"m1\",\n            align: \"end\",\n            text: \"Can you help me plan a weekend in Lisbon?\",\n          },\n          {\n            id: \"m2\",\n            align: \"start\",\n            text: \"Of course. Are you more into food, history or beaches?\",\n          },\n          {\n            id: \"m3\",\n            align: \"end\",\n            text: \"Food, mostly. And a bit of history.\",\n          },\n          {\n            id: \"m4\",\n            align: \"start\",\n            text: \"Start Saturday at Time Out Market, then walk up to Alfama.\",\n          },\n          {\n            id: \"m5\",\n            align: \"start\",\n            text: \"Castelo de São Jorge is at the top, with the best view.\",\n          },\n          { id: \"m6\", align: \"end\", text: \"And Sunday?\" },\n          {\n            id: \"m7\",\n            align: \"start\",\n            text: \"Take the 15E tram to Belém for pastéis and the monastery.\",\n          },\n          { id: \"m8\", align: \"end\", text: \"Perfect, thanks!\" },\n        ].map((message) => (\n          <MessageScrollerItem key={message.id} messageId={message.id}>\n            <Message align={message.align as \"start\" | \"end\"}>\n              <MessageContent>\n                <Bubble\n                  variant={message.align === \"end\" ? \"default\" : \"muted\"}\n                >\n                  <BubbleContent>{message.text}</BubbleContent>\n                </Bubble>\n              </MessageContent>\n            </Message>\n          </MessageScrollerItem>\n        ))}\n      </MessageScrollerContent>\n    </MessageScrollerViewport>\n    <MessageScrollerButton />\n  </MessageScroller>\n</MessageScrollerProvider>;"
+          ],
+          "description": "A conversation longer than its box. It opens at the latest message; scrolling up shows a button to\njump back to the end.",
+          "summary": "for a chat that opens at the latest message"
+        },
+        "ui-message-scroller--start-at-top": {
+          "id": "ui-message-scroller--start-at-top",
+          "name": "Start at Top",
+          "snippet": "const StartAtTop = () => <MessageScrollerProvider defaultScrollPosition=\"start\">\n  <MessageScroller className=\"h-64 w-96 rounded-lg border\">\n    <MessageScrollerViewport className=\"p-4\">\n      <MessageScrollerContent>\n        {[\n          \"Kickoff: the team agreed to ship the beta on May 2.\",\n          \"Design shared the final onboarding screens.\",\n          \"Backend flagged a risk with the billing migration.\",\n          \"QA asked for two extra days of regression testing.\",\n          \"Product moved the launch to May 6.\",\n          \"Marketing will update the announcement post.\",\n          \"Next sync is Thursday at 10:00.\",\n        ].map((text, index) => (\n          <MessageScrollerItem key={index}>\n            <Message>\n              <MessageContent>\n                <Bubble variant=\"muted\">\n                  <BubbleContent>{text}</BubbleContent>\n                </Bubble>\n              </MessageContent>\n            </Message>\n          </MessageScrollerItem>\n        ))}\n      </MessageScrollerContent>\n    </MessageScrollerViewport>\n    <MessageScrollerButton />\n  </MessageScroller>\n</MessageScrollerProvider>;",
+          "template": [
+            "const StartAtTop = () => <MessageScrollerProvider defaultScrollPosition=\"start\">\n  <MessageScroller",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"h-64 w-96 rounded-lg border\">\n    <MessageScrollerViewport className=\"p-4\">\n      <MessageScrollerContent>\n        {[\n          \"Kickoff: the team agreed to ship the beta on May 2.\",\n          \"Design shared the final onboarding screens.\",\n          \"Backend flagged a risk with the billing migration.\",\n          \"QA asked for two extra days of regression testing.\",\n          \"Product moved the launch to May 6.\",\n          \"Marketing will update the announcement post.\",\n          \"Next sync is Thursday at 10:00.\",\n        ].map((text, index) => (\n          <MessageScrollerItem key={index}>\n            <Message>\n              <MessageContent>\n                <Bubble variant=\"muted\">\n                  <BubbleContent>{text}</BubbleContent>\n                </Bubble>\n              </MessageContent>\n            </Message>\n          </MessageScrollerItem>\n        ))}\n      </MessageScrollerContent>\n    </MessageScrollerViewport>\n    <MessageScrollerButton />\n  </MessageScroller>\n</MessageScrollerProvider>;"
+          ],
+          "description": "A history the user reads from the top, such as a shared transcript. It opens at the start and the\nbutton jumps to the end.",
+          "summary": "for a history users read from the start, such as a shared transcript"
+        },
+        "ui-message-scroller--auto-scroll": {
+          "id": "ui-message-scroller--auto-scroll",
+          "name": "Auto Scroll",
+          "snippet": "const AutoScroll = () => {\n  const [messages, setMessages] = useState([\n    \"Hi! How can I help?\",\n    \"Ask me anything about your account.\",\n  ])\n\n  return (\n    <MessageScrollerProvider autoScroll>\n      <div className=\"flex w-96 flex-col gap-2\">\n        <MessageScroller className=\"h-64 rounded-lg border\">\n          <MessageScrollerViewport className=\"p-4\">\n            <MessageScrollerContent>\n              {messages.map((text, index) => (\n                <MessageScrollerItem key={index}>\n                  <Message>\n                    <MessageContent>\n                      <Bubble variant=\"muted\">\n                        <BubbleContent>{text}</BubbleContent>\n                      </Bubble>\n                    </MessageContent>\n                  </Message>\n                </MessageScrollerItem>\n              ))}\n            </MessageScrollerContent>\n          </MessageScrollerViewport>\n          <MessageScrollerButton />\n        </MessageScroller>\n        <Button\n          variant=\"outline\"\n          onClick={() =>\n            setMessages((current) => [\n              ...current,\n              `Update ${current.length - 1}: your order has shipped.`,\n            ])\n          }\n        >\n          Receive message\n        </Button>\n      </div>\n    </MessageScrollerProvider>\n  )\n};",
+          "template": [
+            "const AutoScroll = () => {\n  const [messages, setMessages] = useState([\n    \"Hi! How can I help?\",\n    \"Ask me anything about your account.\",\n  ])\n\n  return (\n    <MessageScrollerProvider autoScroll>\n      <div className=\"flex w-96 flex-col gap-2\">\n        <MessageScroller",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"h-64 rounded-lg border\">\n          <MessageScrollerViewport className=\"p-4\">\n            <MessageScrollerContent>\n              {messages.map((text, index) => (\n                <MessageScrollerItem key={index}>\n                  <Message>\n                    <MessageContent>\n                      <Bubble variant=\"muted\">\n                        <BubbleContent>{text}</BubbleContent>\n                      </Bubble>\n                    </MessageContent>\n                  </Message>\n                </MessageScrollerItem>\n              ))}\n            </MessageScrollerContent>\n          </MessageScrollerViewport>\n          <MessageScrollerButton />\n        </MessageScroller>\n        <Button\n          variant=\"outline\"\n          onClick={() =>\n            setMessages((current) => [\n              ...current,\n              `Update ${current.length - 1}: your order has shipped.`,\n            ])\n          }\n        >\n          Receive message\n        </Button>\n      </div>\n    </MessageScrollerProvider>\n  )\n};"
+          ],
+          "description": "While the assistant streams or new messages arrive, `autoScroll` keeps the view pinned to the end,\nunless the user has scrolled up to read.",
+          "summary": "while the assistant streams or new messages arrive"
+        },
+        "ui-message-scroller--last-anchor": {
+          "id": "ui-message-scroller--last-anchor",
+          "name": "Last Anchor",
+          "snippet": "const LastAnchor = () => <MessageScrollerProvider defaultScrollPosition=\"last-anchor\">\n  <MessageScroller className=\"h-64 w-96 rounded-lg border\">\n    <MessageScrollerViewport className=\"p-4\">\n      <MessageScrollerContent>\n        <MessageScrollerItem>\n          <Message align=\"end\">\n            <MessageContent>\n              <Bubble>\n                <BubbleContent>\n                  What does our refund policy say?\n                </BubbleContent>\n              </Bubble>\n            </MessageContent>\n          </Message>\n        </MessageScrollerItem>\n        <MessageScrollerItem>\n          <Message>\n            <MessageContent>\n              <Bubble variant=\"muted\">\n                <BubbleContent>\n                  Customers can ask for a full refund within 30 days of\n                  purchase.\n                </BubbleContent>\n              </Bubble>\n            </MessageContent>\n          </Message>\n        </MessageScrollerItem>\n        <MessageScrollerItem scrollAnchor>\n          <Message align=\"end\">\n            <MessageContent>\n              <Bubble>\n                <BubbleContent>And for annual plans?</BubbleContent>\n              </Bubble>\n            </MessageContent>\n          </Message>\n        </MessageScrollerItem>\n        <MessageScrollerItem>\n          <Message>\n            <MessageContent>\n              <Bubble variant=\"ghost\">\n                <BubbleContent>\n                  Annual plans are refunded pro rata for the unused months.\n                  The request has to come from an account owner, and the\n                  refund goes back to the original payment method within\n                  5–10 business days. Discounts from the first year are not\n                  refunded. If the plan was bought through a reseller, the\n                  reseller handles the refund under their own terms, which\n                  may differ from ours.\n                </BubbleContent>\n              </Bubble>\n            </MessageContent>\n          </Message>\n        </MessageScrollerItem>\n      </MessageScrollerContent>\n    </MessageScrollerViewport>\n    <MessageScrollerButton />\n  </MessageScroller>\n</MessageScrollerProvider>;",
+          "template": [
+            "const LastAnchor = () => <MessageScrollerProvider defaultScrollPosition=\"last-anchor\">\n  <MessageScroller",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"h-64 w-96 rounded-lg border\">\n    <MessageScrollerViewport className=\"p-4\">\n      <MessageScrollerContent>\n        <MessageScrollerItem>\n          <Message align=\"end\">\n            <MessageContent>\n              <Bubble>\n                <BubbleContent>\n                  What does our refund policy say?\n                </BubbleContent>\n              </Bubble>\n            </MessageContent>\n          </Message>\n        </MessageScrollerItem>\n        <MessageScrollerItem>\n          <Message>\n            <MessageContent>\n              <Bubble variant=\"muted\">\n                <BubbleContent>\n                  Customers can ask for a full refund within 30 days of\n                  purchase.\n                </BubbleContent>\n              </Bubble>\n            </MessageContent>\n          </Message>\n        </MessageScrollerItem>\n        <MessageScrollerItem scrollAnchor>\n          <Message align=\"end\">\n            <MessageContent>\n              <Bubble>\n                <BubbleContent>And for annual plans?</BubbleContent>\n              </Bubble>\n            </MessageContent>\n          </Message>\n        </MessageScrollerItem>\n        <MessageScrollerItem>\n          <Message>\n            <MessageContent>\n              <Bubble variant=\"ghost\">\n                <BubbleContent>\n                  Annual plans are refunded pro rata for the unused months.\n                  The request has to come from an account owner, and the\n                  refund goes back to the original payment method within\n                  5–10 business days. Discounts from the first year are not\n                  refunded. If the plan was bought through a reseller, the\n                  reseller handles the refund under their own terms, which\n                  may differ from ours.\n                </BubbleContent>\n              </Bubble>\n            </MessageContent>\n          </Message>\n        </MessageScrollerItem>\n      </MessageScrollerContent>\n    </MessageScrollerViewport>\n    <MessageScrollerButton />\n  </MessageScroller>\n</MessageScrollerProvider>;"
+          ],
+          "description": "Open at the user's last question instead of the very end, so a long answer is read from its start.\nMark the question's item with `scrollAnchor` and use `defaultScrollPosition=\"last-anchor\"`.",
+          "summary": "so a long answer is read from its start, not its end"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

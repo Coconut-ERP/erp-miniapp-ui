@@ -1,0 +1,1074 @@
+{
+  "components": {
+    "ui-resizable": {
+      "id": "ui-resizable",
+      "path": "./src/components/ui/resizable.stories.tsx",
+      "name": "ResizablePanelGroup",
+      "description": "Resizable splits an area into panels the user can resize by dragging, or with the arrow keys on a\nfocused handle, such as a file tree beside an editor. Sizes given as strings are percentages\n(`defaultSize=\"25\"`); numbers are pixels. Use `orientation=\"vertical\"` on the group to stack panels.\nFor a panel that slides over the page use [Sheet](?path=/docs/ui-sheet--docs).",
+      "summary": "panels the user resizes by dragging a handle between them",
+      "jsDocTags": {
+        "summary": [
+          "panels the user resizes by dragging a handle between them"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "ResizablePanelGroup",
+        "exportName": "ResizablePanelGroup",
+        "filePath": "src/components/ui/resizable.tsx",
+        "props": {
+          "defaultLayout": {
+            "name": "defaultLayout",
+            "required": false,
+            "type": {
+              "name": "Layout"
+            },
+            "description": "Default layout for the Group.\r\n\r\nℹ️ This value allows layouts to be remembered between page reloads.\r\n\r\n⚠️ Slight layout shift may occur when server-rendering panels with percentage-based default sizes.\r\nRefer to the documentation for suggestions on how to minimize the impact of this.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GroupProps",
+              "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+              }
+            ]
+          },
+          "disableCursor": {
+            "name": "disableCursor",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "This library sets custom mouse cursor styles to indicate drag state.\r\nUse this prop to disable that behavior for Panels and Separators in this group.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GroupProps",
+              "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disable resize functionality.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GroupProps",
+              "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+              }
+            ]
+          },
+          "elementRef": {
+            "name": "elementRef",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLDivElement | null> | undefined"
+            },
+            "description": "Ref attached to the root `HTMLDivElement`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GroupProps",
+              "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+              }
+            ]
+          },
+          "groupRef": {
+            "name": "groupRef",
+            "required": false,
+            "type": {
+              "name": "Ref<GroupImperativeHandle | null> | undefined"
+            },
+            "description": "Exposes the following imperative API:\r\n- `getLayout(): Layout`\r\n- `setLayout(layout: Layout): Layout`\r\n\r\nℹ️ The `useGroupRef` and `useGroupCallbackRef` hooks are exported for convenience in TypeScript projects.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GroupProps",
+              "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+              }
+            ]
+          },
+          "onLayoutChange": {
+            "name": "onLayoutChange",
+            "required": false,
+            "type": {
+              "name": "(layout: Layout) => void | undefined"
+            },
+            "description": "Called when the Group's layout is changing.\r\n\r\n⚠️ For layout changes caused by pointer events, this method is called each time the pointer is moved.\r\nFor most cases, it is recommended to use the `onLayoutChanged` callback instead.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GroupProps",
+              "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+              }
+            ]
+          },
+          "onLayoutChanged": {
+            "name": "onLayoutChanged",
+            "required": false,
+            "type": {
+              "name": "(layout: Layout, meta: LayoutChangedMeta<Layout>) => void"
+            },
+            "description": "Called after the Group's layout has been changed.\r\n\r\nℹ️ For layout changes caused by pointer events, this callback is not called until the pointer has been released.\r\nThis callback is recommended for saving layouts to storage.\r\n\r\nℹ️ The second argument contains meta information about the layout change.\r\nThe `isUserInteraction` attribute signals whether the resize was caused by direct user input.\r\nIt is true for resizes caused by pointer or keyboard input\r\nand false for other triggers (e.g. imperative API calls, initial mount, etc.)\r\nThe `requestedLayout` attribute is the layout before constraints were applied for the current Group size;\r\nprefer it when persisting layouts.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GroupProps",
+              "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+              }
+            ]
+          },
+          "resizePreviewMode": {
+            "name": "resizePreviewMode",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"panel\" | \"separator\"",
+              "value": [
+                {
+                  "value": "\"panel\""
+                },
+                {
+                  "value": "\"separator\""
+                }
+              ]
+            },
+            "description": "Controls whether pointer dragging updates `Panel` sizes immediately,\r\nor renders overlay separator previews until the pointer is released.\r\n\r\nDefaults to `\"panel\"` (immediate resizing); `\"separator\"` defers resizing until release.\r\n\r\nCustomize previews using the `SeparatorOverlay` component.",
+            "defaultValue": {
+              "value": "\"panel\""
+            },
+            "parent": {
+              "name": "GroupProps",
+              "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+              }
+            ]
+          },
+          "resizeTargetMinimumSize": {
+            "name": "resizeTargetMinimumSize",
+            "required": false,
+            "type": {
+              "name": "{ coarse: number; fine: number; }"
+            },
+            "description": "Minimum size of the resizable hit target area (either `Separator` or `Panel` edge).\r\nThis threshold ensures targets are large enough to avoid mis-clicks.\r\n\r\n- Coarse inputs (typically a finger on a touchscreen) have reduced accuracy;\r\nto ensure accessibility and ease of use, hit targets should be larger to prevent mis-clicks.\r\n- Fine inputs (typically a mouse) can be smaller\r\n\r\nℹ️ [Apple interface guidelines](https://developer.apple.com/design/human-interface-guidelines/accessibility) suggest `20pt` (`27px`) on desktops and `28pt` (`37px`) for touch devices.\r\nIn practice this seems to be much larger than many of their own applications use though.",
+            "defaultValue": {
+              "value": "{ coarse: 20, fine: 10 }"
+            },
+            "parent": {
+              "name": "GroupProps",
+              "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+              }
+            ]
+          },
+          "snapBehavior": {
+            "name": "snapBehavior",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"on-drag\" | \"on-release\"",
+              "value": [
+                {
+                  "value": "\"on-drag\""
+                },
+                {
+                  "value": "\"on-release\""
+                }
+              ]
+            },
+            "description": "When dragged separators snap to the `snapSizes` of their neighboring panels:\r\n- \"on-drag\": separators snap to the nearest snap size while they're dragged\r\n- \"on-release\": separators move freely, then snap to the nearest snap size when the pointer is released",
+            "defaultValue": {
+              "value": "\"on-drag\""
+            },
+            "parent": {
+              "name": "GroupProps",
+              "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+              }
+            ]
+          },
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"horizontal\" | \"vertical\"",
+              "value": [
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"vertical\""
+                }
+              ]
+            },
+            "description": "Specifies the resizable orientation (\"horizontal\" or \"vertical\"); defaults to \"horizontal\"",
+            "defaultValue": {
+              "value": "\"horizontal\""
+            },
+            "parent": {
+              "name": "GroupProps",
+              "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "ResizablePanel": {
+          "name": "ResizablePanel",
+          "path": "./src/components/ui/resizable.tsx",
+          "import": "import { ResizablePanel } from 'erp-miniapp-ui/resizable';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ResizablePanel",
+            "exportName": "ResizablePanel",
+            "filePath": "src/components/ui/resizable.tsx",
+            "props": {
+              "collapsedSize": {
+                "name": "collapsedSize",
+                "required": false,
+                "type": {
+                  "name": "string | number | undefined"
+                },
+                "description": "Panel size when collapsed; defaults to 0%.",
+                "defaultValue": {
+                  "value": "\"0%\""
+                },
+                "parent": {
+                  "name": "PanelProps",
+                  "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                  }
+                ]
+              },
+              "collapsedThreshold": {
+                "name": "collapsedThreshold",
+                "required": false,
+                "type": {
+                  "name": "string | number | undefined"
+                },
+                "description": "Distance a collapsible panel must be resized past its `minSize` to collapse,\r\nor past its `collapsedSize` to expand.\r\nDefaults to half the distance between `collapsedSize` and `minSize`.\r\n\r\nFor example if a panel declares `collapsedSize=\"5%\"`, `collapsedThreshold=\"5%\"`, and `minSize=\"25%\"`,\r\nit will collapse when resized below 20% and expand when resized above 10%.\r\n\r\nℹ️ Interpretation rules:\r\n- Numbers are interpreted as pixels (e.g. `minSize={200}` is 200 pixels)\r\n- Strings without explicit units are interpreted as percentage (e.g. `minSize=\"50\"` is 50 percent)\r\n- Use explicit units (e.g. \"px\", \"%\", \"em\", \"rem\", \"vh\", or \"vw\") to change interpretation",
+                "defaultValue": null,
+                "parent": {
+                  "name": "PanelProps",
+                  "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                  }
+                ]
+              },
+              "collapsible": {
+                "name": "collapsible",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "This panel can be collapsed.\r\n\r\nℹ️ A collapsible panel will collapse when its size is less than the specified `minSize`",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "PanelProps",
+                  "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                  }
+                ]
+              },
+              "defaultSize": {
+                "name": "defaultSize",
+                "required": false,
+                "type": {
+                  "name": "string | number | undefined"
+                },
+                "description": "Default size of Panel within its parent group; default is auto-assigned based on the total number of Panels.\r\n\r\nℹ️ Interpretation rules:\r\n- Numbers are interpreted as pixels (e.g. `defaultSize={200}` is 200 pixels)\r\n- Strings without explicit units are interpreted as percentage (e.g. `defaultSize=\"50\"` is 50 percent)\r\n- Use explicit units (e.g. \"px\", \"%\", \"em\", \"rem\", \"vh\", or \"vw\") to change interpretation\r\n\r\n⚠️ Percentage based sizes may cause slight layout shift when server-rendering.\r\nFor more information see the documentation.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "PanelProps",
+                  "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                  }
+                ]
+              },
+              "disabled": {
+                "name": "disabled",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "When disabled, a panel cannot be resized either directly or indirectly (by resizing another panel).",
+                "defaultValue": null,
+                "parent": {
+                  "name": "PanelProps",
+                  "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                  }
+                ]
+              },
+              "elementRef": {
+                "name": "elementRef",
+                "required": false,
+                "type": {
+                  "name": "Ref<HTMLDivElement | null> | undefined"
+                },
+                "description": "Ref attached to the root `HTMLDivElement`.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "PanelProps",
+                  "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                  }
+                ]
+              },
+              "groupResizeBehavior": {
+                "name": "groupResizeBehavior",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"preserve-relative-size\" | \"preserve-pixel-size\"",
+                  "value": [
+                    {
+                      "value": "\"preserve-relative-size\""
+                    },
+                    {
+                      "value": "\"preserve-pixel-size\""
+                    }
+                  ]
+                },
+                "description": "How should this Panel behave if the parent Group is resized?\r\nDefaults to `preserve-relative-size`.\r\n\r\n- `preserve-relative-size`: Retain the current relative size (as a percentage of the Group)\r\n- `preserve-pixel-size`: Retain its current size (in pixels)\r\n\r\nℹ️ Panel min/max size constraints may impact this behavior.\r\n\r\n⚠️ A Group must contain at least one Panel with `preserve-relative-size` resize behavior.",
+                "defaultValue": {
+                  "value": "\"preserve-relative-size\""
+                },
+                "parent": {
+                  "name": "PanelProps",
+                  "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                  }
+                ]
+              },
+              "maxSize": {
+                "name": "maxSize",
+                "required": false,
+                "type": {
+                  "name": "string | number | undefined"
+                },
+                "description": "Maximum size of Panel within its parent group; defaults to `\"100%\"`.\r\n\r\nℹ️ Interpretation rules:\r\n- Numbers are interpreted as pixels (e.g. `maxSize={200}` is 200 pixels)\r\n- Strings without explicit units are interpreted as percentage (e.g. `maxSize=\"50\"` is 50 percent)\r\n- Use explicit units (e.g. \"px\", \"%\", \"em\", \"rem\", \"vh\", or \"vw\") to change interpretation",
+                "defaultValue": {
+                  "value": "\"100%\""
+                },
+                "parent": {
+                  "name": "PanelProps",
+                  "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                  }
+                ]
+              },
+              "minSize": {
+                "name": "minSize",
+                "required": false,
+                "type": {
+                  "name": "string | number | undefined"
+                },
+                "description": "Minimum size of Panel within its parent group; defaults to 0%.\r\n\r\nℹ️ Interpretation rules:\r\n- Numbers are interpreted as pixels (e.g. `minSize={200}` is 200 pixels)\r\n- Strings without explicit units are interpreted as percentage (e.g. `minSize=\"50\"` is 50 percent)\r\n- Use explicit units (e.g. \"px\", \"%\", \"em\", \"rem\", \"vh\", or \"vw\") to change interpretation",
+                "defaultValue": {
+                  "value": "\"0%\""
+                },
+                "parent": {
+                  "name": "PanelProps",
+                  "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                  }
+                ]
+              },
+              "onResize": {
+                "name": "onResize",
+                "required": false,
+                "type": {
+                  "name": "(panelSize: PanelSize, id: string | number | undefined, prevPanelSize: PanelSize | undefined) => void"
+                },
+                "description": "Called when panel sizes change.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "PanelProps",
+                  "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                  }
+                ]
+              },
+              "panelRef": {
+                "name": "panelRef",
+                "required": false,
+                "type": {
+                  "name": "Ref<PanelImperativeHandle | null> | undefined"
+                },
+                "description": "Exposes the following imperative API:\r\n- `collapse(): void`\r\n- `expand(): void`\r\n- `getSize(): PanelSize`\r\n- `isCollapsed(): boolean`\r\n- `resize(size: number | string): void`\r\n\r\nℹ️ The `usePanelRef` and `usePanelCallbackRef` hooks are exported for convenience in TypeScript projects.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "PanelProps",
+                  "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                  }
+                ]
+              },
+              "snapSizes": {
+                "name": "snapSizes",
+                "required": false,
+                "type": {
+                  "name": "readonly (string | number)[]",
+                  "element": {
+                    "name": "string | number"
+                  }
+                },
+                "description": "Sizes this Panel can be resized to (it can also be collapsed, if it's collapsible).\r\nDragged separators snap to the nearest one (see the parent Group's or Grid's `snapBehavior` prop),\r\narrow keys move to the next one, and the imperative `resize` API resizes to the nearest one.\r\nA collapsed panel expands to the smallest one (unless it's restoring a previous size).\r\n\r\nℹ️ Default layouts and layouts set with the imperative `setLayout` API are also snapped (as closely as other constraints allow),\r\nas are fixed snap sizes (e.g. pixels) when the parent is resized.\r\n\r\nℹ️ Panels are only snapped by the separators next to them;\r\na panel that is pushed by a separator it isn't adjacent to may be resized to any size,\r\nunless a snap size would prevent the separator from moving that far.\r\n\r\nℹ️ Interpretation rules are the same as for `minSize` and `maxSize`;\r\nsizes outside of those constraints are ignored.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "PanelProps",
+                  "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "collapsedSize": {
+              "name": "collapsedSize",
+              "description": "Panel size when collapsed; defaults to 0%.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | number | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | number | undefined"
+                },
+                "defaultValue": {
+                  "summary": "\"0%\""
+                }
+              }
+            },
+            "collapsedThreshold": {
+              "name": "collapsedThreshold",
+              "description": "Distance a collapsible panel must be resized past its `minSize` to collapse,\r\nor past its `collapsedSize` to expand.\r\nDefaults to half the distance between `collapsedSize` and `minSize`.\r\n\r\nFor example if a panel declares `collapsedSize=\"5%\"`, `collapsedThreshold=\"5%\"`, and `minSize=\"25%\"`,\r\nit will collapse when resized below 20% and expand when resized above 10%.\r\n\r\nℹ️ Interpretation rules:\r\n- Numbers are interpreted as pixels (e.g. `minSize={200}` is 200 pixels)\r\n- Strings without explicit units are interpreted as percentage (e.g. `minSize=\"50\"` is 50 percent)\r\n- Use explicit units (e.g. \"px\", \"%\", \"em\", \"rem\", \"vh\", or \"vw\") to change interpretation",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | number | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | number | undefined"
+                }
+              }
+            },
+            "collapsible": {
+              "name": "collapsible",
+              "description": "This panel can be collapsed.\r\n\r\nℹ️ A collapsible panel will collapse when its size is less than the specified `minSize`",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "defaultSize": {
+              "name": "defaultSize",
+              "description": "Default size of Panel within its parent group; default is auto-assigned based on the total number of Panels.\r\n\r\nℹ️ Interpretation rules:\r\n- Numbers are interpreted as pixels (e.g. `defaultSize={200}` is 200 pixels)\r\n- Strings without explicit units are interpreted as percentage (e.g. `defaultSize=\"50\"` is 50 percent)\r\n- Use explicit units (e.g. \"px\", \"%\", \"em\", \"rem\", \"vh\", or \"vw\") to change interpretation\r\n\r\n⚠️ Percentage based sizes may cause slight layout shift when server-rendering.\r\nFor more information see the documentation.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | number | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | number | undefined"
+                }
+              }
+            },
+            "disabled": {
+              "name": "disabled",
+              "description": "When disabled, a panel cannot be resized either directly or indirectly (by resizing another panel).",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "elementRef": {
+              "name": "elementRef",
+              "description": "Ref attached to the root `HTMLDivElement`.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "Ref<HTMLDivElement | null> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "Ref<HTMLDivElement | null> | undefined"
+                }
+              }
+            },
+            "groupResizeBehavior": {
+              "name": "groupResizeBehavior",
+              "description": "How should this Panel behave if the parent Group is resized?\r\nDefaults to `preserve-relative-size`.\r\n\r\n- `preserve-relative-size`: Retain the current relative size (as a percentage of the Group)\r\n- `preserve-pixel-size`: Retain its current size (in pixels)\r\n\r\nℹ️ Panel min/max size constraints may impact this behavior.\r\n\r\n⚠️ A Group must contain at least one Panel with `preserve-relative-size` resize behavior.",
+              "type": {
+                "required": false,
+                "raw": "\"preserve-relative-size\" | \"preserve-pixel-size\"",
+                "name": "enum",
+                "value": [
+                  "preserve-relative-size",
+                  "preserve-pixel-size"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"preserve-relative-size\" | \"preserve-pixel-size\""
+                },
+                "defaultValue": {
+                  "summary": "\"preserve-relative-size\""
+                }
+              }
+            },
+            "maxSize": {
+              "name": "maxSize",
+              "description": "Maximum size of Panel within its parent group; defaults to `\"100%\"`.\r\n\r\nℹ️ Interpretation rules:\r\n- Numbers are interpreted as pixels (e.g. `maxSize={200}` is 200 pixels)\r\n- Strings without explicit units are interpreted as percentage (e.g. `maxSize=\"50\"` is 50 percent)\r\n- Use explicit units (e.g. \"px\", \"%\", \"em\", \"rem\", \"vh\", or \"vw\") to change interpretation",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | number | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | number | undefined"
+                },
+                "defaultValue": {
+                  "summary": "\"100%\""
+                }
+              }
+            },
+            "minSize": {
+              "name": "minSize",
+              "description": "Minimum size of Panel within its parent group; defaults to 0%.\r\n\r\nℹ️ Interpretation rules:\r\n- Numbers are interpreted as pixels (e.g. `minSize={200}` is 200 pixels)\r\n- Strings without explicit units are interpreted as percentage (e.g. `minSize=\"50\"` is 50 percent)\r\n- Use explicit units (e.g. \"px\", \"%\", \"em\", \"rem\", \"vh\", or \"vw\") to change interpretation",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | number | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | number | undefined"
+                },
+                "defaultValue": {
+                  "summary": "\"0%\""
+                }
+              }
+            },
+            "onResize": {
+              "name": "onResize",
+              "description": "Called when panel sizes change.",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(panelSize: PanelSize, id: string | number | undefined, prevPanelSize: PanelSize | undefined) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(panelSize: PanelSize, id: string | number | undefined, prevPanelSize: PanelSize | undefined) => void"
+                }
+              }
+            },
+            "panelRef": {
+              "name": "panelRef",
+              "description": "Exposes the following imperative API:\r\n- `collapse(): void`\r\n- `expand(): void`\r\n- `getSize(): PanelSize`\r\n- `isCollapsed(): boolean`\r\n- `resize(size: number | string): void`\r\n\r\nℹ️ The `usePanelRef` and `usePanelCallbackRef` hooks are exported for convenience in TypeScript projects.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "Ref<PanelImperativeHandle | null> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "Ref<PanelImperativeHandle | null> | undefined"
+                }
+              }
+            },
+            "snapSizes": {
+              "name": "snapSizes",
+              "description": "Sizes this Panel can be resized to (it can also be collapsed, if it's collapsible).\r\nDragged separators snap to the nearest one (see the parent Group's or Grid's `snapBehavior` prop),\r\narrow keys move to the next one, and the imperative `resize` API resizes to the nearest one.\r\nA collapsed panel expands to the smallest one (unless it's restoring a previous size).\r\n\r\nℹ️ Default layouts and layouts set with the imperative `setLayout` API are also snapped (as closely as other constraints allow),\r\nas are fixed snap sizes (e.g. pixels) when the parent is resized.\r\n\r\nℹ️ Panels are only snapped by the separators next to them;\r\na panel that is pushed by a separator it isn't adjacent to may be resized to any size,\r\nunless a snap size would prevent the separator from moving that far.\r\n\r\nℹ️ Interpretation rules are the same as for `minSize` and `maxSize`;\r\nsizes outside of those constraints are ignored.",
+              "type": {
+                "required": false,
+                "raw": "readonly (string | number)[]",
+                "name": "array",
+                "value": {
+                  "name": "other",
+                  "value": "string | number"
+                }
+              },
+              "table": {
+                "type": {
+                  "summary": "readonly (string | number)[]"
+                }
+              }
+            }
+          }
+        },
+        "ResizableHandle": {
+          "name": "ResizableHandle",
+          "path": "./src/components/ui/resizable.tsx",
+          "import": "import { ResizableHandle } from 'erp-miniapp-ui/resizable';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ResizableHandle",
+            "exportName": "ResizableHandle",
+            "filePath": "src/components/ui/resizable.tsx",
+            "props": {
+              "disabled": {
+                "name": "disabled",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "When disabled, the separator cannot be used to resize its neighboring panels.\r\n\r\nℹ️ The panels may still be resized indirectly (while other panels are being resized).\r\nTo prevent a panel from being resized at all, it needs to also be disabled.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SeparatorProps",
+                  "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                  }
+                ]
+              },
+              "disableDoubleClick": {
+                "name": "disableDoubleClick",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "When true, double-clicking this `Separator` will not reset its `Panel` to its default size.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SeparatorProps",
+                  "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                  }
+                ]
+              },
+              "elementRef": {
+                "name": "elementRef",
+                "required": false,
+                "type": {
+                  "name": "Ref<HTMLDivElement> | undefined"
+                },
+                "description": "Ref attached to the root `HTMLDivElement`.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SeparatorProps",
+                  "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                  }
+                ]
+              },
+              "preview": {
+                "name": "preview",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "Overrides the `Group` default preview for this `Separator` when `resizePreviewMode` is \"separator\".",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SeparatorProps",
+                  "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "node_modules/react-resizable-panels/dist/react-resizable-panels.d.ts"
+                  }
+                ]
+              },
+              "withHandle": {
+                "name": "withHandle",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "",
+                "defaultValue": null,
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/resizable.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "disabled": {
+              "name": "disabled",
+              "description": "When disabled, the separator cannot be used to resize its neighboring panels.\r\n\r\nℹ️ The panels may still be resized indirectly (while other panels are being resized).\r\nTo prevent a panel from being resized at all, it needs to also be disabled.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "disableDoubleClick": {
+              "name": "disableDoubleClick",
+              "description": "When true, double-clicking this `Separator` will not reset its `Panel` to its default size.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "elementRef": {
+              "name": "elementRef",
+              "description": "Ref attached to the root `HTMLDivElement`.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "Ref<HTMLDivElement> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "Ref<HTMLDivElement> | undefined"
+                }
+              }
+            },
+            "preview": {
+              "name": "preview",
+              "description": "Overrides the `Group` default preview for this `Separator` when `resizePreviewMode` is \"separator\".",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "withHandle": {
+              "name": "withHandle",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "defaultLayout": {
+          "name": "defaultLayout",
+          "description": "Default layout for the Group.\r\n\r\nℹ️ This value allows layouts to be remembered between page reloads.\r\n\r\n⚠️ Slight layout shift may occur when server-rendering panels with percentage-based default sizes.\r\nRefer to the documentation for suggestions on how to minimize the impact of this.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Layout"
+          },
+          "table": {
+            "type": {
+              "summary": "Layout"
+            }
+          }
+        },
+        "disableCursor": {
+          "name": "disableCursor",
+          "description": "This library sets custom mouse cursor styles to indicate drag state.\r\nUse this prop to disable that behavior for Panels and Separators in this group.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Disable resize functionality.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "elementRef": {
+          "name": "elementRef",
+          "description": "Ref attached to the root `HTMLDivElement`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLDivElement | null> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLDivElement | null> | undefined"
+            }
+          }
+        },
+        "groupRef": {
+          "name": "groupRef",
+          "description": "Exposes the following imperative API:\r\n- `getLayout(): Layout`\r\n- `setLayout(layout: Layout): Layout`\r\n\r\nℹ️ The `useGroupRef` and `useGroupCallbackRef` hooks are exported for convenience in TypeScript projects.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<GroupImperativeHandle | null> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<GroupImperativeHandle | null> | undefined"
+            }
+          }
+        },
+        "onLayoutChange": {
+          "name": "onLayoutChange",
+          "description": "Called when the Group's layout is changing.\r\n\r\n⚠️ For layout changes caused by pointer events, this method is called each time the pointer is moved.\r\nFor most cases, it is recommended to use the `onLayoutChanged` callback instead.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(layout: Layout) => void | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "(layout: Layout) => void | undefined"
+            }
+          }
+        },
+        "onLayoutChanged": {
+          "name": "onLayoutChanged",
+          "description": "Called after the Group's layout has been changed.\r\n\r\nℹ️ For layout changes caused by pointer events, this callback is not called until the pointer has been released.\r\nThis callback is recommended for saving layouts to storage.\r\n\r\nℹ️ The second argument contains meta information about the layout change.\r\nThe `isUserInteraction` attribute signals whether the resize was caused by direct user input.\r\nIt is true for resizes caused by pointer or keyboard input\r\nand false for other triggers (e.g. imperative API calls, initial mount, etc.)\r\nThe `requestedLayout` attribute is the layout before constraints were applied for the current Group size;\r\nprefer it when persisting layouts.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(layout: Layout, meta: LayoutChangedMeta<Layout>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(layout: Layout, meta: LayoutChangedMeta<Layout>) => void"
+            }
+          }
+        },
+        "resizePreviewMode": {
+          "name": "resizePreviewMode",
+          "description": "Controls whether pointer dragging updates `Panel` sizes immediately,\r\nor renders overlay separator previews until the pointer is released.\r\n\r\nDefaults to `\"panel\"` (immediate resizing); `\"separator\"` defers resizing until release.\r\n\r\nCustomize previews using the `SeparatorOverlay` component.",
+          "type": {
+            "required": false,
+            "raw": "\"panel\" | \"separator\"",
+            "name": "enum",
+            "value": [
+              "panel",
+              "separator"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"panel\" | \"separator\""
+            },
+            "defaultValue": {
+              "summary": "\"panel\""
+            }
+          }
+        },
+        "resizeTargetMinimumSize": {
+          "name": "resizeTargetMinimumSize",
+          "description": "Minimum size of the resizable hit target area (either `Separator` or `Panel` edge).\r\nThis threshold ensures targets are large enough to avoid mis-clicks.\r\n\r\n- Coarse inputs (typically a finger on a touchscreen) have reduced accuracy;\r\nto ensure accessibility and ease of use, hit targets should be larger to prevent mis-clicks.\r\n- Fine inputs (typically a mouse) can be smaller\r\n\r\nℹ️ [Apple interface guidelines](https://developer.apple.com/design/human-interface-guidelines/accessibility) suggest `20pt` (`27px`) on desktops and `28pt` (`37px`) for touch devices.\r\nIn practice this seems to be much larger than many of their own applications use though.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ coarse: number; fine: number; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ coarse: number; fine: number; }"
+            },
+            "defaultValue": {
+              "summary": "{ coarse: 20, fine: 10 }"
+            }
+          }
+        },
+        "snapBehavior": {
+          "name": "snapBehavior",
+          "description": "When dragged separators snap to the `snapSizes` of their neighboring panels:\r\n- \"on-drag\": separators snap to the nearest snap size while they're dragged\r\n- \"on-release\": separators move freely, then snap to the nearest snap size when the pointer is released",
+          "type": {
+            "required": false,
+            "raw": "\"on-drag\" | \"on-release\"",
+            "name": "enum",
+            "value": [
+              "on-drag",
+              "on-release"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"on-drag\" | \"on-release\""
+            },
+            "defaultValue": {
+              "summary": "\"on-drag\""
+            }
+          }
+        },
+        "orientation": {
+          "name": "orientation",
+          "description": "Specifies the resizable orientation (\"horizontal\" or \"vertical\"); defaults to \"horizontal\"",
+          "type": {
+            "required": false,
+            "raw": "\"horizontal\" | \"vertical\"",
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"horizontal\" | \"vertical\""
+            },
+            "defaultValue": {
+              "summary": "\"horizontal\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,570 @@
+{
+  "components": {
+    "composed-multiselect": {
+      "id": "composed-multiselect",
+      "path": "./src/components/composed/multi-select.stories.tsx",
+      "name": "MultiSelect",
+      "description": "MultiSelect renders a Combobox in `multiple` mode from an `items` list: the user types to filter,\npicks several values, and each shows as a removable chip. It shows an optional `label` and\n`description` laid out by Field and does not depend on react-hook-form: pass\n`value`/`onValueChange`/`invalid`, or render it inside `FormField`.\nUse when the user picks several values, such as labels or assignees; for custom layouts use\n[Combobox](?path=/docs/ui-combobox--docs).",
+      "summary": "a searchable multi-select with chips, built from an items list",
+      "jsDocTags": {
+        "summary": [
+          "a searchable multi-select with chips, built from an items list"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "MultiSelect",
+        "exportName": "MultiSelect",
+        "filePath": "src/components/composed/multi-select.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Label shown above the control and linked to it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposedFieldProps",
+              "fileName": "src/components/composed/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/shared.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Help text shown below the control.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposedFieldProps",
+              "fileName": "src/components/composed/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/shared.tsx"
+              }
+            ]
+          },
+          "invalid": {
+            "name": "invalid",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Marks the control invalid (red border, `aria-invalid`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposedFieldProps",
+              "fileName": "src/components/composed/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/shared.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Classes for the root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposedFieldProps",
+              "fileName": "src/components/composed/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/shared.tsx"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Id of the control; generated with `useId` when omitted.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposedFieldProps",
+              "fileName": "src/components/composed/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/shared.tsx"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "readonly ComposedTextItem<string>[]",
+              "element": {
+                "name": "ComposedTextItem<string>"
+              }
+            },
+            "description": "Options of the list, rendered in this order.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/composed/multi-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/multi-select.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "readonly string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Selected values. Use when controlled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/composed/multi-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/multi-select.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "readonly string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Values selected on first render. Use when uncontrolled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/composed/multi-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/multi-select.tsx"
+              }
+            ]
+          },
+          "onValueChange": {
+            "name": "onValueChange",
+            "required": false,
+            "type": {
+              "name": "(value: string[]) => void"
+            },
+            "description": "Called with all selected values when the user adds or removes one.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/composed/multi-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/multi-select.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Text shown in the input while nothing is typed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/composed/multi-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/multi-select.tsx"
+              }
+            ]
+          },
+          "emptyText": {
+            "name": "emptyText",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Text shown when no item matches.",
+            "defaultValue": {
+              "value": "\"No results.\""
+            },
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/composed/multi-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/multi-select.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Blocks typing, adding and removing values.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/composed/multi-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/multi-select.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name of the hidden inputs submitted with a native form.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/composed/multi-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/multi-select.tsx"
+              }
+            ]
+          },
+          "onBlur": {
+            "name": "onBlur",
+            "required": false,
+            "type": {
+              "name": "FocusEventHandler<HTMLInputElement>"
+            },
+            "description": "Called when the text input loses focus (RHF `field.onBlur`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/composed/multi-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/multi-select.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLInputElement> | undefined"
+            },
+            "description": "Ref to the text input, so `field.ref` / `focus()` focuses the multi-select.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/composed/multi-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/multi-select.tsx"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Ids of extra elements that describe the multi-select, such as a `FormField` description.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/composed/multi-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/multi-select.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Label shown above the control and linked to it.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "Help text shown below the control.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "invalid": {
+          "name": "invalid",
+          "description": "Marks the control invalid (red border, `aria-invalid`).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Classes for the root element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "Id of the control; generated with `useId` when omitted.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "Options of the list, rendered in this order.",
+          "type": {
+            "required": true,
+            "raw": "readonly ComposedTextItem<string>[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ComposedTextItem<string>"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly ComposedTextItem<string>[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Selected values. Use when controlled.",
+          "type": {
+            "required": false,
+            "raw": "readonly string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly string[]"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "Values selected on first render. Use when uncontrolled.",
+          "type": {
+            "required": false,
+            "raw": "readonly string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly string[]"
+            }
+          }
+        },
+        "onValueChange": {
+          "name": "onValueChange",
+          "description": "Called with all selected values when the user adds or removes one.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string[]) => void"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Text shown in the input while nothing is typed.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "emptyText": {
+          "name": "emptyText",
+          "description": "Text shown when no item matches.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "\"No results.\""
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Blocks typing, adding and removing values.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Name of the hidden inputs submitted with a native form.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onBlur": {
+          "name": "onBlur",
+          "description": "Called when the text input loses focus (RHF `field.onBlur`).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "FocusEventHandler<HTMLInputElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "FocusEventHandler<HTMLInputElement>"
+            }
+          }
+        },
+        "ref": {
+          "name": "ref",
+          "description": "Ref to the text input, so `field.ref` / `focus()` focuses the multi-select.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLInputElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLInputElement> | undefined"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "Ids of extra elements that describe the multi-select, such as a `FormField` description.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

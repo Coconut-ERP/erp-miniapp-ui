@@ -1,0 +1,303 @@
+{
+  "components": {
+    "composed-comboboxfield": {
+      "id": "composed-comboboxfield",
+      "name": "ComboboxField",
+      "path": "./src/components/composed/combobox-field.stories.tsx",
+      "import": "import { Button } from 'erp-miniapp-ui/button';\nimport { ComboboxField } from 'erp-miniapp-ui/composed/combobox-field';\nimport { FieldGroup } from 'erp-miniapp-ui/field';\nimport { FormField } from 'erp-miniapp-ui/composed/form-field';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "composed-comboboxfield--default": {
+          "id": "composed-comboboxfield--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <ComboboxField\n    items={[\n      { value: \"london\", label: \"London\" },\n      { value: \"berlin\", label: \"Berlin\" },\n      { value: \"paris\", label: \"Paris\" },\n      { value: \"tokyo\", label: \"Tokyo\" },\n      { value: \"hanoi\", label: \"Hanoi\" },\n    ]}\n    label=\"City\"\n    description=\"Where the office is.\"\n    placeholder=\"Search cities\"\n    className=\"w-64\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <ComboboxField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"london\", label: \"London\" },\n      { value: \"berlin\", label: \"Berlin\" },\n      { value: \"paris\", label: \"Paris\" },\n      { value: \"tokyo\", label: \"Tokyo\" },\n      { value: \"hanoi\", label: \"Hanoi\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"City\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Where the office is.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Search cities\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "description",
+                "placeholder",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A labelled combobox with help text; typing narrows the list.",
+          "summary": "for one value from a long list"
+        },
+        "composed-comboboxfield--controlled": {
+          "id": "composed-comboboxfield--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = (args) => {\n  const [city, setCity] = useState<string | null>(\"london\")\n  return (\n    <div className=\"flex flex-col gap-2\">\n      <ComboboxField\n        items={[\n          { value: \"london\", label: \"London\" },\n          { value: \"berlin\", label: \"Berlin\" },\n          { value: \"paris\", label: \"Paris\" },\n          { value: \"tokyo\", label: \"Tokyo\" },\n          { value: \"hanoi\", label: \"Hanoi\" },\n        ]} label=\"City\" className=\"w-64\"\n        value={city}\n        onValueChange={(value) => {\n          setCity(value)\n          args.onValueChange?.(value)\n        }}\n      />\n      <p className=\"text-sm text-muted-foreground\">Selected: {city}</p>\n    </div>\n  )\n};",
+          "template": [
+            "const Controlled = (args) => {\n  const [city, setCity] = useState<string | null>(\"london\")\n  return (\n    <div className=\"flex flex-col gap-2\">\n      <ComboboxField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n        items={[\n          { value: \"london\", label: \"London\" },\n          { value: \"berlin\", label: \"Berlin\" },\n          { value: \"paris\", label: \"Paris\" },\n          { value: \"tokyo\", label: \"Tokyo\" },\n          { value: \"hanoi\", label: \"Hanoi\" },\n        ]}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"City\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": " className=\"w-64\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onValueChange",
+                "items",
+                "label",
+                "className"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        value={city}\n        onValueChange={(value) => {\n          setCity(value)\n          args.onValueChange?.(value)\n        }}\n      />\n      <p className=\"text-sm text-muted-foreground\">Selected: {city}</p>\n    </div>\n  )\n};"
+          ],
+          "description": "The parent owns the value through `value` and `onValueChange`, such as a filter in a toolbar.",
+          "summary": "when the parent owns the selected value"
+        },
+        "composed-comboboxfield--async-search": {
+          "id": "composed-comboboxfield--async-search",
+          "name": "Async Search",
+          "snippet": "const AsyncSearch = () => <AsyncCityField onValueChange={fn()} />;",
+          "template": [
+            "const AsyncSearch = () => <AsyncCityField",
+            {
+              "kind": "attr",
+              "arg": "onValueChange",
+              "text": " onValueChange={fn()}",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "A search on the server: `onInputValueChange` starts it, `loading` shows a spinner, and the\nresults come back as new `items`. The picked city keeps its label when later results no longer\ncontain it.",
+          "summary": "when the options come from a server search"
+        },
+        "composed-comboboxfield--invalid": {
+          "id": "composed-comboboxfield--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => (\n  <ComboboxField\n    items={[\n      { value: \"london\", label: \"London\" },\n      { value: \"berlin\", label: \"Berlin\" },\n      { value: \"paris\", label: \"Paris\" },\n      { value: \"tokyo\", label: \"Tokyo\" },\n      { value: \"hanoi\", label: \"Hanoi\" },\n    ]}\n    label=\"City\"\n    placeholder=\"Search cities\"\n    invalid\n    className=\"w-64\"\n  />\n);",
+          "template": [
+            "const Invalid = () => (\n  <ComboboxField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"london\", label: \"London\" },\n      { value: \"berlin\", label: \"Berlin\" },\n      { value: \"paris\", label: \"Paris\" },\n      { value: \"tokyo\", label: \"Tokyo\" },\n      { value: \"hanoi\", label: \"Hanoi\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"City\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Search cities\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "invalid",
+              "text": "\n    invalid",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "placeholder",
+                "invalid",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A required choice left empty: `invalid` turns the label and input red.",
+          "summary": "when a required choice was left empty"
+        },
+        "composed-comboboxfield--disabled": {
+          "id": "composed-comboboxfield--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <ComboboxField\n    items={[\n      { value: \"london\", label: \"London\" },\n      { value: \"berlin\", label: \"Berlin\" },\n      { value: \"paris\", label: \"Paris\" },\n      { value: \"tokyo\", label: \"Tokyo\" },\n      { value: \"hanoi\", label: \"Hanoi\" },\n    ]}\n    label=\"City\"\n    defaultValue=\"paris\"\n    disabled\n    className=\"w-64\"\n  />\n);",
+          "template": [
+            "const Disabled = () => (\n  <ComboboxField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"london\", label: \"London\" },\n      { value: \"berlin\", label: \"Berlin\" },\n      { value: \"paris\", label: \"Paris\" },\n      { value: \"tokyo\", label: \"Tokyo\" },\n      { value: \"hanoi\", label: \"Hanoi\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"City\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"paris\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "defaultValue",
+                "disabled",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The value cannot change right now, such as while saving.",
+          "summary": "when the value cannot change right now"
+        },
+        "composed-comboboxfield--custom-item": {
+          "id": "composed-comboboxfield--custom-item",
+          "name": "Custom Item",
+          "snippet": "const CustomItem = () => (\n  <ComboboxField\n    items={[\n      { value: \"ada\", label: \"Ada Lovelace\" },\n      { value: \"alan\", label: \"Alan Turing\" },\n      { value: \"grace\", label: \"Grace Hopper\", disabled: true },\n    ]}\n    label=\"Assignee\"\n    placeholder=\"Search people\"\n    className=\"w-64\"\n    renderItem={(item) => {\n      const emails: Record<string, string> = {\n        ada: \"ada@example.com\",\n        alan: \"alan@example.com\",\n        grace: \"grace@example.com\",\n      }\n      return (\n        <span className=\"flex flex-col\">\n          {item.label}\n          <span className=\"text-xs text-muted-foreground\">\n            {emails[item.value]}\n          </span>\n        </span>\n      )\n    }}\n  />\n);",
+          "template": [
+            "const CustomItem = () => (\n  <ComboboxField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"ada\", label: \"Ada Lovelace\" },\n      { value: \"alan\", label: \"Alan Turing\" },\n      { value: \"grace\", label: \"Grace Hopper\", disabled: true },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Assignee\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Search people\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "renderItem",
+              "text": "\n    renderItem={(item) => {\n      const emails: Record<string, string> = {\n        ada: \"ada@example.com\",\n        alan: \"alan@example.com\",\n        grace: \"grace@example.com\",\n      }\n      return (\n        <span className=\"flex flex-col\">\n          {item.label}\n          <span className=\"text-xs text-muted-foreground\">\n            {emails[item.value]}\n          </span>\n        </span>\n      )\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "placeholder",
+                "className",
+                "renderItem"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`renderItem` customises each option, here with an email under the name; a `disabled` item stays\nvisible but cannot be picked.",
+          "summary": "when options need more than their label"
+        },
+        "composed-comboboxfield--in-form-field": {
+          "id": "composed-comboboxfield--in-form-field",
+          "name": "In Form Field",
+          "snippet": "const InFormField = () => <OfficeForm />;",
+          "template": [
+            "const InFormField = () => <OfficeForm />;"
+          ],
+          "description": "Inside `FormField`, leave `label` to FormField and pass `id`, `invalid`, `describedBy`, `onBlur`\nand `ref` through; RHF and zod own the value and the error.",
+          "summary": "inside a react-hook-form form via FormField"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,111 @@
+{
+  "components": {
+    "ui-calendar": {
+      "id": "ui-calendar",
+      "name": "Calendar",
+      "path": "./src/components/ui/calendar.stories.tsx",
+      "import": "import { Calendar } from 'erp-miniapp-ui/calendar';",
+      "stories": {
+        "ui-calendar--default": {
+          "id": "ui-calendar--default",
+          "name": "Default",
+          "snippet": "const Default = function DefaultRender() {\n  const [date, setDate] = useState<Date | undefined>(new Date(2026, 0, 15))\n  return (\n    <Calendar\n      mode=\"single\"\n      selected={date}\n      onSelect={setDate}\n      defaultMonth={new Date(2026, 0, 1)}\n      className=\"rounded-lg border\"\n    />\n  )\n};",
+          "template": [
+            "const Default = function DefaultRender() {\n  const [date, setDate] = useState<Date | undefined>(new Date(2026, 0, 15))\n  return (\n    <Calendar\n      mode=\"single\"\n      selected={date}\n      onSelect={setDate}\n      defaultMonth={new Date(2026, 0, 1)}\n      className=\"rounded-lg border\"\n    />\n  )\n};"
+          ],
+          "description": "Pick one date, such as a due date. Start on the month of the current value with `defaultMonth`.",
+          "summary": "to pick one date, such as a due date"
+        },
+        "ui-calendar--range": {
+          "id": "ui-calendar--range",
+          "name": "Range",
+          "snippet": "const Range = function RangeRender() {\n  const [range, setRange] = useState<DateRange | undefined>({\n    from: new Date(2026, 0, 12),\n    to: new Date(2026, 0, 16),\n  })\n  return (\n    <Calendar\n      mode=\"range\"\n      selected={range}\n      onSelect={setRange}\n      defaultMonth={new Date(2026, 0, 1)}\n      numberOfMonths={2}\n      className=\"rounded-lg border\"\n    />\n  )\n};",
+          "template": [
+            "const Range = function RangeRender() {\n  const [range, setRange] = useState<DateRange | undefined>({\n    from: new Date(2026, 0, 12),\n    to: new Date(2026, 0, 16),\n  })\n  return (\n    <Calendar\n      mode=\"range\"\n      selected={range}\n      onSelect={setRange}\n      defaultMonth={new Date(2026, 0, 1)}\n      numberOfMonths={2}\n      className=\"rounded-lg border\"\n    />\n  )\n};"
+          ],
+          "description": "Pick a start and end date, such as a booking or a report period. Two months side by side make\nranges across a month boundary easy.",
+          "summary": "to pick a start and end date, such as a booking or report period"
+        },
+        "ui-calendar--disabled-dates": {
+          "id": "ui-calendar--disabled-dates",
+          "name": "Disabled Dates",
+          "snippet": "const DisabledDates = function DisabledDatesRender() {\n  const [date, setDate] = useState<Date | undefined>()\n  return (\n    <Calendar\n      mode=\"single\"\n      selected={date}\n      onSelect={setDate}\n      defaultMonth={new Date(2026, 0, 1)}\n      disabled={[{ before: new Date(2026, 0, 15) }, { dayOfWeek: [0, 6] }]}\n      className=\"rounded-lg border\"\n    />\n  )\n};",
+          "template": [
+            "const DisabledDates = function DisabledDatesRender() {\n  const [date, setDate] = useState<Date | undefined>()\n  return (\n    <Calendar\n      mode=\"single\"\n      selected={date}\n      onSelect={setDate}\n      defaultMonth={new Date(2026, 0, 1)}\n      disabled={[{ before: new Date(2026, 0, 15) }, { dayOfWeek: [0, 6] }]}\n      className=\"rounded-lg border\"\n    />\n  )\n};"
+          ],
+          "description": "Block days that cannot be chosen, such as weekends and past dates for a delivery slot.\n`disabled` takes dates, ranges, `{ before }` / `{ after }` or `{ dayOfWeek }` matchers.",
+          "summary": "when some days cannot be chosen, such as weekends for a delivery slot"
+        },
+        "ui-calendar--multiple": {
+          "id": "ui-calendar--multiple",
+          "name": "Multiple",
+          "snippet": "const Multiple = function MultipleRender() {\n  const [dates, setDates] = useState<Date[] | undefined>([\n    new Date(2026, 0, 15),\n  ])\n  return (\n    <Calendar\n      mode=\"multiple\"\n      selected={dates}\n      onSelect={setDates}\n      defaultMonth={new Date(2026, 0, 1)}\n      className=\"rounded-lg border\"\n    />\n  )\n};",
+          "template": [
+            "const Multiple = function MultipleRender() {\n  const [dates, setDates] = useState<Date[] | undefined>([\n    new Date(2026, 0, 15),\n  ])\n  return (\n    <Calendar\n      mode=\"multiple\"\n      selected={dates}\n      onSelect={setDates}\n      defaultMonth={new Date(2026, 0, 1)}\n      className=\"rounded-lg border\"\n    />\n  )\n};"
+          ],
+          "description": "Pick several separate dates, such as the days of a recurring shift. Click a date again to remove it.",
+          "summary": "to pick several separate dates, such as the days of a shift"
+        },
+        "ui-calendar--dropdown-caption": {
+          "id": "ui-calendar--dropdown-caption",
+          "name": "Dropdown Caption",
+          "snippet": "const DropdownCaption = function DropdownCaptionRender() {\n  const [date, setDate] = useState<Date | undefined>(new Date(2026, 0, 15))\n  return (\n    <Calendar\n      mode=\"single\"\n      selected={date}\n      onSelect={setDate}\n      defaultMonth={new Date(2026, 0, 1)}\n      captionLayout=\"dropdown\"\n      startMonth={new Date(1950, 0, 1)}\n      endMonth={new Date(2030, 11, 1)}\n      className=\"rounded-lg border\"\n    />\n  )\n};",
+          "template": [
+            "const DropdownCaption = function DropdownCaptionRender() {\n  const [date, setDate] = useState<Date | undefined>(new Date(2026, 0, 15))\n  return (\n    <Calendar\n      mode=\"single\"\n      selected={date}\n      onSelect={setDate}\n      defaultMonth={new Date(2026, 0, 1)}\n      captionLayout=\"dropdown\"\n      startMonth={new Date(1950, 0, 1)}\n      endMonth={new Date(2030, 11, 1)}\n      className=\"rounded-lg border\"\n    />\n  )\n};"
+          ],
+          "description": "Jump across years quickly, such as for a date of birth: `captionLayout=\"dropdown\"` adds month\nand year dropdowns. Bound the years with `startMonth` and `endMonth`.",
+          "summary": "for dates far away, such as a date of birth"
+        },
+        "ui-calendar--week-numbers": {
+          "id": "ui-calendar--week-numbers",
+          "name": "Week Numbers",
+          "snippet": "const WeekNumbers = () => (\n  <Calendar\n    mode=\"single\"\n    showWeekNumber\n    defaultMonth={new Date(2026, 0, 1)}\n    className=\"rounded-lg border\"\n  />\n);",
+          "template": [
+            "const WeekNumbers = () => (\n  <Calendar",
+            {
+              "kind": "attr",
+              "arg": "mode",
+              "text": "\n    mode=\"single\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showWeekNumber",
+              "text": "\n    showWeekNumber",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultMonth",
+              "text": "\n    defaultMonth={new Date(2026, 0, 1)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"rounded-lg border\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "mode",
+                "showWeekNumber",
+                "defaultMonth",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Planning tools that talk in week numbers, such as sprints or shift rotas: `showWeekNumber` adds\nan ISO-style week column.",
+          "summary": "for planning tools that talk in week numbers, such as sprints"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
