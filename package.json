@@ -1,6 +1,6 @@
 {
   "name": "erp-miniapp-ui",
-  "version": "1.0.0-rc.0",
+  "version": "1.0.0-rc.1",
   "license": "UNLICENSED",
   "publishConfig": {
     "access": "restricted"
@@ -57,7 +57,7 @@
     "build-storybook": "storybook build && node scripts/fix-manifest-imports.mjs storybook-static",
     "build:lib": "tsdown && (echo '/* Includes shadcn/tailwind.css (MIT, github.com/shadcn-ui/ui) */' && test -f node_modules/shadcn/dist/tailwind.css && cat node_modules/shadcn/dist/tailwind.css src/styles.css) > dist/styles.css",
     "pack:check": "publint",
-    "prepack": "npm run build:lib"
+    "prepack": "npm run build:lib && npm run build-storybook && node scripts/build-agent-docs.mjs storybook-static"
   },
   "peerDependencies": {
     "@base-ui/react": "^1.9.0",

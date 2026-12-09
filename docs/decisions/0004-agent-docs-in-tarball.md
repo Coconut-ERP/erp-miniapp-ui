@@ -1,0 +1,26 @@
+# 0004. Ship agent docs in the tarball
+
+Status: accepted · Date: 2026-12-09
+
+## Context
+
+Agents in consumer apps only had the JSDoc in the `.d.ts` files, or a network ref to the hosted Storybook.
+
+## Decision
+
+`scripts/build-agent-docs.mjs` generates the docs at pack time from the Storybook manifest into `dist/docs`: an
+`llms.txt` index and one page per component. The idea comes from the Next.js bundled docs
+(https://nextjs.org/docs/app/guides/ai-agents). The README has an `AGENTS.md` block, wrapped in markers, for consumers
+to paste.
+
+## Why
+
+- No server to host, and it works offline.
+- The docs match the installed version.
+- No hand-written docs to drift from the code.
+
+## Consequences
+
+- `npm pack` also builds Storybook, so it is slower.
+- The script reads Storybook's internal layout. Recheck it after a Storybook upgrade.
+- Component descriptions and stories are now consumer docs, so write them for that reader.
