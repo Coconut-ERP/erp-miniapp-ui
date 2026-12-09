@@ -1,0 +1,6 @@
+import{n as e}from"./rolldown-runtime-DkW27tQK.js";import{t}from"./jsx-runtime-DeHZSEgm.js";import{i as n,r}from"./react-BH_1_7GR.js";import{a as i,o as a}from"./blocks-BgenbRM4.js";function o(e){let t={code:`code`,h1:`h1`,h2:`h2`,p:`p`,...n(),...e.components};return(0,c.jsxs)(c.Fragment,{children:[(0,c.jsx)(i,{title:`Patterns/Upload`}),`
+`,(0,c.jsx)(t.h1,{id:`upload`,children:`Upload`}),`
+`,(0,c.jsx)(t.h2,{id:`composition`,children:`Composition`}),`
+`,(0,c.jsxs)(t.p,{children:[`Native `,(0,c.jsx)(t.code,{children:`input type="file"`}),` styled via `,(0,c.jsx)(t.code,{children:`Button asChild`}),` + `,(0,c.jsx)(t.code,{children:`Label`}),`, or dropzone in the app.`]}),`
+`,(0,c.jsxs)(t.p,{children:[`Show progress with `,(0,c.jsx)(t.code,{children:`Skeleton`}),`/`,(0,c.jsx)(t.code,{children:`Spinner`}),`; success via toast; errors via `,(0,c.jsx)(t.code,{children:`ErrorState`}),` or field error.`]}),`
+`,(0,c.jsx)(t.p,{children:`File storage remains app/ERP concern — UI only.`})]})}function s(e={}){let{wrapper:t}={...n(),...e.components};return t?(0,c.jsx)(t,{...e,children:(0,c.jsx)(o,{...e})}):o(e)}var c;function l(){return(l=e((()=>{c=t(),r(),a()})))()}l();export{s as default};

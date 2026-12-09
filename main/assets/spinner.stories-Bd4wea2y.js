@@ -1,0 +1,3 @@
+import{n as e}from"./rolldown-runtime-DkW27tQK.js";import{t}from"./jsx-runtime-DeHZSEgm.js";import{n,t as r}from"./spinner-CZ3VA3a4.js";var i,a,o,s,c;function l(){return(l=e((()=>{n(),i=t(),a={title:`UI/Spinner`,component:r,tags:[`autodocs`]},o={},s={render:()=>(0,i.jsx)(r,{className:`size-8`})},c=[`Default`,`Large`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{}`,...o.parameters?.docs?.source}}},s.parameters={...s.parameters,docs:{...s.parameters?.docs,source:{originalSource:`{
+  render: () => <Spinner className="size-8" />
+}`,...s.parameters?.docs?.source}}}})))()}l();export{o as Default,s as Large,c as __namedExportsOrder,a as default};

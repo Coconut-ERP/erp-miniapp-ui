@@ -1,0 +1,197 @@
+{
+  "v": 0,
+  "docs": {
+    "foundations-accessibility--docs": {
+      "id": "foundations-accessibility--docs",
+      "name": "Docs",
+      "path": "./docs/foundations/accessibility.mdx",
+      "title": "Foundations/Accessibility",
+      "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Foundations/Accessibility\" />\n\n# Accessibility\n\n## Purpose\n\nMini apps must be usable with a keyboard, a screen reader, and sufficient contrast in a\nlight-only portal.\n\n## Rules (mandatory)\n\n### Keyboard\n\n- Every interactive control is focusable in a sensible order.\n- Dialogs / menus use Radix focus trap + Esc to dismiss.\n- Do not remove focus outlines — library uses `focus-visible:ring-*`.\n\n### Labels\n\n- Inputs have visible `<Label>` or `aria-label`.\n- Icon-only buttons require `aria-label`.\n- Error text is linked via `aria-invalid` / describedby patterns (Field component).\n\n### Contrast\n\n- Prefer token pairs (`primary` + `primary-foreground`, `muted-foreground` on `background`).\n- Do not place `muted-foreground` on `muted` for critical information.\n\n### Semantics\n\n- Use correct elements (`button`, `a`, headings) — don't fake buttons with `div` + onClick.\n- Status messages: `role=\"status\"` / `role=\"alert\"` where appropriate (Alert, toast).\n\n### Motion\n\n- Respect `prefers-reduced-motion` for decorative motion.\n\n## Component expectations\n\nEvery component doc must include an **Accessibility** section covering keyboard, ARIA, and focus.\n\n## Do\n\n- Keep hit areas adequate on mobile.\n- Announce async results via toast/live regions when the UI changes out of view.\n\n## Don't\n\n- Don't use `outline-none` without a visible replacement ring.\n- Don't rely on color alone for status (pair with text/icon).\n- Don't disable scrolling on `body` without restoring it after overlays close (Radix handles this when used correctly).\n",
+      "summary": "# Accessibility ## Purpose Mini apps must be usable with a keyboard, a screen reader, and ..."
+    },
+    "foundations-animation--docs": {
+      "id": "foundations-animation--docs",
+      "name": "Docs",
+      "path": "./docs/foundations/animation.mdx",
+      "title": "Foundations/Animation",
+      "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Foundations/Animation\" />\n\n# Animation\n\n## Purpose\n\nMotion supports hierarchy and feedback, not decoration.\n\n## Principles\n\n1. **Short** — micro-interactions 150–250ms; overlays 200–300ms.\n2. **Purposeful** — open/close, state change, progress — not perpetual decoration.\n3. **Respect reduced motion** — honor `prefers-reduced-motion` for non-essential animation.\n\n## Library defaults\n\nComponents from the shadcn/Radix lineage use:\n\n- `transition-all` / `transition-colors` on controls\n- Focus ring transitions\n- Dialog/overlay enter-exit via Radix + CSS\n\n## Do\n\n- Animate opacity/transform on overlays.\n- Keep button press feedback subtle (`active:translate-y-px` pattern already in Button).\n\n## Don't\n\n- Don't add looping ambient animations on data screens.\n- Don't block interaction waiting for long entrance animations.\n- Don't animate layout width/height when transform/opacity suffice.\n",
+      "summary": "# Animation ## Purpose Motion supports hierarchy and feedback, not decoration. ## Principl..."
+    },
+    "foundations-colors--docs": {
+      "id": "foundations-colors--docs",
+      "name": "Docs",
+      "path": "./docs/foundations/colors.mdx",
+      "title": "Foundations/Colors",
+      "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Foundations/Colors\" />\n\n# Colors\n\n## Purpose\n\nSemantic color tokens for surface, text, action, status. All map through `:root` → `@theme inline` → Tailwind utilities (`bg-primary`, `text-destructive`, …).\n\n## Source of truth\n\n`src/styles/globals.css` — `:root` block.\n\n## Palette\n\n| Token | CSS variable | Typical use |\n| --- | --- | --- |\n| Background | `--background` | Page / elevated white panels |\n| Surface | `--surface` | App canvas (`body` default) |\n| Foreground | `--foreground` | Primary text |\n| Card | `--card` / `--card-foreground` | Card surfaces |\n| Popover | `--popover` / `--popover-foreground` | Menus, popovers |\n| Primary | `--primary` / `--primary-foreground` | Main CTA, links, focus ring |\n| Secondary | `--secondary` / `--secondary-foreground` | Secondary actions |\n| Muted | `--muted` / `--muted-foreground` | Subtle fills, helper text |\n| Accent | `--accent` / `--accent-foreground` | Soft highlight |\n| Destructive | `--destructive` | Errors, dangerous actions |\n| Success | `--success` / `--success-foreground` | Positive status |\n| Warning | `--warning` / `--warning-foreground` | Caution status |\n| Border | `--border` | Dividers, card edges |\n| Input | `--input` | Form control borders |\n| Ring | `--ring` | Focus rings |\n| Sidebar | `--sidebar` / `--sidebar-foreground` | Sidebar surface |\n| Sidebar primary | `--sidebar-primary` / `--sidebar-primary-foreground` | Active / brand in sidebar |\n| Sidebar accent | `--sidebar-accent` / `--sidebar-accent-foreground` | Hover / selected menu |\n| Sidebar border | `--sidebar-border` | Sidebar dividers |\n| Sidebar ring | `--sidebar-ring` | Sidebar focus rings |\n\nValues are hex aligned to ERP shell (`#0284c7` ocean primary, `#2f3a4b` title). **Default = light**. Add `class=\"dark\"` on `<html>` for dark surfaces — theme toggle only; component sizes stay the same.\n\nLayout tokens: `--shell-inset` (12px), `--sidenav-width` (242px), `--topbar-height` (56px), `--radius` (6px / `rounded-md`).\n\n## Tailwind usage\n\n```tsx\n<div className=\"bg-surface text-foreground\">\n  <button className=\"bg-primary text-primary-foreground\">Save</button>\n  <p className=\"text-muted-foreground\">Helper</p>\n  <span className=\"text-destructive\">Error</span>\n</div>\n```\n\n## Do\n\n- Prefer semantic tokens (`primary`, `muted-foreground`) over raw color utilities.\n- Pair foreground tokens with their background (`bg-primary` + `text-primary-foreground`).\n\n## Don't\n\n- Don't introduce new brand colors in a single mini app without adding a token.\n- Don't use `dark:` as the primary theming path — light portal only.\n- Don't hard-code `oklch(...)` or hex in component class strings.\n- Don't add mini-app shell variables (`--app-sidebar`, …) or `bg-[var(--…)]`.\n\n## Dark mode\n\nLocked off. `@custom-variant dark` only matches `.dark` ancestors, which mini apps must not set unless long-term dark mode is approved.\n",
+      "summary": "# Colors ## Purpose Semantic color tokens for surface, text, action, status. All map throu..."
+    },
+    "foundations-elevation--docs": {
+      "id": "foundations-elevation--docs",
+      "name": "Docs",
+      "path": "./docs/foundations/elevation.mdx",
+      "title": "Foundations/Elevation",
+      "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Foundations/Elevation\" />\n\n# Elevation\n\n## Purpose\n\nLayer surfaces with color + border first; use shadow sparingly, for overlays only.\n\n## Layers\n\n| Level | Treatment | Use |\n| --- | --- | --- |\n| 0 Canvas | `bg-surface` | App background |\n| 1 Panel | `bg-background` / `bg-card` + `border-border` | Cards, sections |\n| 2 Overlay | `bg-popover` + border + soft shadow | Menus, popovers, dialogs |\n\n## Shadow guideline\n\nERP mini apps favor **flat + border** (the portal already provides its own chrome).\n\nRecommended utilities when needed:\n\n| Context | Class hint |\n| --- | --- |\n| Dropdown / popover | `shadow-md` |\n| Modal dialog | `shadow-lg` |\n| Sticky header | `shadow-sm` optional |\n\nNo custom shadow tokens defined yet — use Tailwind defaults until there's a real brand need.\n\n## Do\n\n- Separate surfaces with `border` and background tokens first.\n- Reserve stronger shadows for floating layers only.\n\n## Don't\n\n- Don't stack multi-layer glow shadows on cards in lists.\n- Don't use elevation to fake hierarchy that typography/spacing should provide.\n",
+      "summary": "# Elevation ## Purpose Layer surfaces with color + border first; use shadow sparingly, for..."
+    },
+    "foundations-radius--docs": {
+      "id": "foundations-radius--docs",
+      "name": "Docs",
+      "path": "./docs/foundations/radius.mdx",
+      "title": "Foundations/Radius",
+      "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Foundations/Radius\" />\n\n# Radius\n\n## Purpose\n\nConsistent corner radius for controls, cards, and overlays.\n\n## Tokens\n\nBase: `--radius: 0.7rem`.\n\n| Token | Formula | Tailwind |\n| --- | --- | --- |\n| `--radius-sm` | `calc(var(--radius) * 0.6)` | `rounded-sm` |\n| `--radius-md` | `calc(var(--radius) * 0.8)` | `rounded-md` |\n| `--radius-lg` | `var(--radius)` | `rounded-lg` |\n| `--radius-xl` | `calc(var(--radius) * 1.4)` | `rounded-xl` |\n| `--radius-2xl` … `4xl` | stepped multiples | `rounded-2xl` … |\n\n## Defaults\n\n| Element | Radius |\n| --- | --- |\n| Button / Input | `rounded-lg` (with size-specific mins for xs/sm) |\n| Card | `rounded-xl` typical |\n| Dialog | `rounded-xl` / `2xl` |\n| Badge / Avatar | component-defined (often fuller) |\n\n## Do\n\n- Use theme radius utilities so a future token tweak cascades.\n- Keep controls in the same family (`lg`) for dense forms.\n\n## Don't\n\n- Don't mix `rounded-none` chrome with heavily rounded controls on the same surface.\n- Don't use `rounded-full` for large containers (pills for chips/avatars only).\n",
+      "summary": "# Radius ## Purpose Consistent corner radius for controls, cards, and overlays. ## Tokens ..."
+    },
+    "foundations-responsive--docs": {
+      "id": "foundations-responsive--docs",
+      "name": "Docs",
+      "path": "./docs/foundations/responsive.mdx",
+      "title": "Foundations/Responsive",
+      "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Foundations/Responsive\" />\n\n# Responsive\n\n## Purpose\n\nLibrary components run inside the ERP shell across both a desktop sidebar layout and a\nmobile webview, so they share one consistent breakpoint scale.\n\n## Breakpoints\n\nUses Tailwind defaults:\n\n| Prefix | Min width | Typical |\n| --- | --- | --- |\n| (none) | 0 | Mobile webview |\n| `sm` | 640px | Large phone / small tablet |\n| `md` | 768px | Tablet / narrow desktop embed |\n| `lg` | 1024px | Desktop shell content |\n| `xl` | 1280px | Wide desktop |\n\n## Component defaults\n\n1. **Mobile first** — base styles for narrow; enhance at `md`/`lg`.\n2. **Touch targets** — controls ≥ 32px height (`h-8` library default); prefer larger on primary mobile CTAs when needed.\n",
+      "summary": "# Responsive ## Purpose Library components run inside the ERP shell across both a desktop ..."
+    },
+    "foundations-spacing--docs": {
+      "id": "foundations-spacing--docs",
+      "name": "Docs",
+      "path": "./docs/foundations/spacing.mdx",
+      "title": "Foundations/Spacing",
+      "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Foundations/Spacing\" />\n\n# Spacing\n\n## Purpose\n\nConsistent spacing rhythm across layout, forms, and lists.\n\n## Scale\n\nUses the Tailwind spacing scale (4px base):\n\n| Token | Rem | Use |\n| --- | --- | --- |\n| `1` | 0.25rem | Icon gaps inside controls |\n| `1.5` / `2` | 0.375–0.5rem | Tight control padding |\n| `3` / `4` | 0.75–1rem | Field gaps, card padding start |\n| `6` | 1.5rem | Section padding |\n| `8` | 2rem | Page gutters (mobile) |\n| `10`+ | ≥2.5rem | Large layout regions |\n\n## Layout conventions\n\n| Context | Recommendation |\n| --- | --- |\n| Page padding | `p-4` mobile → `p-6` md+ |\n| Stack of fields | `space-y-4` or `gap-4` |\n| Inline control groups | `gap-2` |\n| Card body | `p-4` or `p-6` |\n| List row | `px-4 py-3` |\n\n## Do\n\n- Prefer `gap-*` on flex/grid over margin soup.\n- Align form fields to a single vertical rhythm (`space-y-4`).\n\n## Don't\n\n- Don't invent one-off spacings (`p-[13px]`) without reason.\n- Don't nest multiple large paddings that waste mobile viewport.\n",
+      "summary": "# Spacing ## Purpose Consistent spacing rhythm across layout, forms, and lists. ## Scale U..."
+    },
+    "foundations-styling--docs": {
+      "id": "foundations-styling--docs",
+      "name": "Docs",
+      "path": "./docs/foundations/styling.mdx",
+      "title": "Foundations/Styling",
+      "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Foundations/Styling\" />\n\n# Styling\n\nHow `@erp/miniapp-ui` components use design tokens. Library internals follow the same\ntoken rules documented in [foundations/colors](/docs/foundations-colors--docs).\n\n## Library components\n\nUse semantic Tailwind tokens mapped from the design system:\n\n| Use | Classes |\n| --- | --- |\n| Page canvas | `bg-surface`, `bg-background` |\n| Text | `text-foreground`, `text-muted-foreground` |\n| Cards / panels | `bg-card`, `border-border` |\n| Actions | `bg-primary text-primary-foreground`, `variant=\"outline\"` on `Button` |\n| Status | `text-destructive`, `text-success`, `Badge` variants |\n\nDo **not** reference design tokens via arbitrary CSS variable syntax in JSX\n(`bg-[var(--primary)]`). The utilities `bg-primary`, `text-muted-foreground`, etc.\nalready wrap those variables.\n\nDo **not** add hex / oklch literals in component `className` strings.\n",
+      "summary": "# Styling How `@erp/miniapp-ui` components use design tokens. Library internals follow the..."
+    },
+    "foundations-typography--docs": {
+      "id": "foundations-typography--docs",
+      "name": "Docs",
+      "path": "./docs/foundations/typography.mdx",
+      "title": "Foundations/Typography",
+      "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Foundations/Typography\" />\n\n# Typography\n\n## Purpose\n\nA unified type system that reads well across the ERP portal (desktop + mobile webview).\n\n## Font stack\n\n```css\n--font-sans: ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto,\n  \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif;\n--font-heading: var(--font-sans);\n```\n\nMapped as Tailwind `font-sans` / heading via `--font-heading`. Base: `antialiased` on `html`.\n\n## Scale (recommended)\n\n| Role | Classes | Notes |\n| --- | --- | --- |\n| Page title | `text-xl font-semibold tracking-tight` | One per view |\n| Section title | `text-base font-semibold` | Card / panel headers |\n| Body | `text-sm` | Default UI text (controls use `text-sm`) |\n| Helper | `text-xs text-muted-foreground` | Hints, captions |\n| Label | `text-sm font-medium` | Form labels |\n\nButtons / inputs in the library default to `text-sm` (and smaller for `xs`/`sm` sizes).\n\n## Do\n\n- Keep body UI at `text-sm` unless the screen is content-heavy reading.\n- Use `text-muted-foreground` for secondary copy.\n- Prefer weight `medium` / `semibold` for hierarchy instead of oversized display fonts.\n\n## Don't\n\n- Don't load decorative display fonts that break ERP shell consistency.\n- Don't mix more than two weights in one dense form.\n- Don't use all-caps for long labels (hurts scanability).\n",
+      "summary": "# Typography ## Purpose A unified type system that reads well across the ERP portal (deskt..."
+    },
+    "patterns-crud--docs": {
+      "id": "patterns-crud--docs",
+      "name": "Docs",
+      "path": "./docs/patterns/crud.mdx",
+      "title": "Patterns/CRUD",
+      "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Patterns/CRUD\" />\n\n# CRUD\n\n## When\n\nList → create/edit/delete domain records.\n\n## Flow\n\n1. List with `Table` or cards + `SearchField` + primary Create `Button`.\n2. Create/Edit in `Dialog` or dedicated page with `FormStack`.\n3. Delete via `ConfirmDialog` (`destructive`).\n4. States: `LoadingRows` → data | `EmptyState` | `ErrorState`.\n",
+      "summary": "# CRUD ## When List → create/edit/delete domain records. ## Flow 1. List with `Table` or c..."
+    },
+    "patterns-dashboard--docs": {
+      "id": "patterns-dashboard--docs",
+      "name": "Docs",
+      "path": "./docs/patterns/dashboard.mdx",
+      "title": "Patterns/Dashboard",
+      "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Patterns/Dashboard\" />\n\n# Dashboard\n\n## Composition\n\nGrid of `StatisticCard` + `DashboardCard` panels. Charts: `BarChart` / `DonutChart` / `LineChart` — pass data only.\n\n```tsx\nimport { BarChart, Button, DashboardCard, StatisticCard } from \"@erp/miniapp-ui\";\nimport { InboxIcon } from \"lucide-react\";\n\n<div className=\"grid gap-4 md:grid-cols-3\">\n  <StatisticCard label=\"Open\" value={12} hint=\"This week\" icon={<InboxIcon />} />\n  <DashboardCard\n    title=\"Leads\"\n    description=\"Generated vs expected\"\n  >\n    <BarChart\n      categories={[\"Jan\", \"Feb\", \"Mar\"]}\n      series={[\n        { name: \"Expected\", data: [40, 55, 48], className: \"bg-muted-foreground/30\" },\n        { name: \"Generated\", data: [32, 61, 50], className: \"bg-primary\" },\n      ]}\n      showLegend\n    />\n  </DashboardCard>\n</div>\n```",
+      "summary": "# Dashboard ## Composition Grid of `StatisticCard` + `DashboardCard` panels. Charts: `BarC..."
+    },
+    "patterns-dialog--docs": {
+      "id": "patterns-dialog--docs",
+      "name": "Docs",
+      "path": "./docs/patterns/dialog.mdx",
+      "title": "Patterns/Dialog",
+      "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Patterns/Dialog\" />\n\n# Dialog flow\n\n## When\n\nShort, focused tasks without leaving the page.\n\n## Composition\n\n`Dialog` for forms; `AlertDialog` / `ConfirmDialog` for decisions; `Drawer` for filters on small screens.\n\n## Do\n\n- Set `DialogTitle` / description for screen readers.\n- Close on success after mutation settles.\n\n## Don't\n\n- Don't nest dialogs.\n",
+      "summary": "# Dialog flow ## When Short, focused tasks without leaving the page. ## Composition `Dialo..."
+    },
+    "patterns-empty--docs": {
+      "id": "patterns-empty--docs",
+      "name": "Docs",
+      "path": "./docs/patterns/empty.mdx",
+      "title": "Patterns/Empty",
+      "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Patterns/Empty\" />\n\n# Empty\n\n## Strategy\n\n`EmptyState` when the collection is legitimately empty (not an error).\n\nProvide a primary action (Create) when the user can fix emptiness.\n",
+      "summary": "# Empty ## Strategy `EmptyState` when the collection is legitimately empty (not an error)...."
+    },
+    "patterns-error--docs": {
+      "id": "patterns-error--docs",
+      "name": "Docs",
+      "path": "./docs/patterns/error.mdx",
+      "title": "Patterns/Error",
+      "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Patterns/Error\" />\n\n# Error\n\n## Strategy\n\nUse `ErrorState` with optional `onRetry`. Toast (`sonner`) for mutation failures that keep the form mounted.\n\n## Do\n\n- Show actionable message, not only status codes.\n- Retry only when idempotent/safe.\n",
+      "summary": "# Error ## Strategy Use `ErrorState` with optional `onRetry`. Toast (`sonner`) for mutatio..."
+    },
+    "patterns-filter--docs": {
+      "id": "patterns-filter--docs",
+      "name": "Docs",
+      "path": "./docs/patterns/filter.mdx",
+      "title": "Patterns/Filter",
+      "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Patterns/Filter\" />\n\n# Filter\n\n## When\n\nMulti-field filters that would crowd the toolbar.\n\n## Composition\n\n- Desktop: inline filters or `Popover`.\n- Mobile: `Drawer` (`side=\"bottom\"` or `right`) with `FormStack` + Apply/Reset.\n\n## Do\n\n- Show active filter count on the trigger badge.\n- Reset should clear query state, not only UI.\n",
+      "summary": "# Filter ## When Multi-field filters that would crowd the toolbar. ## Composition - Deskto..."
+    },
+    "patterns-forms--docs": {
+      "id": "patterns-forms--docs",
+      "name": "Docs",
+      "path": "./docs/patterns/forms.mdx",
+      "title": "Patterns/Forms",
+      "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Patterns/Forms\" />\n\n# Forms\n\n## When\n\nCollecting or editing structured data.\n\n## Composition\n\n`PageHeader` + `FormStack` + `Field` / `Label` + controls + primary/secondary `Button`s.\n\n```tsx\nimport { Button, Field, FieldLabel, FormStack, Input, PageHeader } from \"@erp/miniapp-ui\";\n\n<>\n  <PageHeader title=\"Edit profile\" description=\"Update contact details\" />\n  <FormStack>\n    <Field>\n      <FieldLabel htmlFor=\"email\">Email</FieldLabel>\n      <Input id=\"email\" type=\"email\" />\n    </Field>\n    <div className=\"flex gap-2\">\n      <Button type=\"submit\">Save</Button>\n      <Button type=\"button\" variant=\"outline\">Cancel</Button>\n    </div>\n  </FormStack>\n</>\n```\n\n## Do\n\n- One vertical rhythm (`FormStack` / `gap-4`).\n- Surface validation with `FieldError` + `aria-invalid`.\n\n## Don't\n\n- Don't invent a parallel form kit outside `Field`.\n",
+      "summary": "# Forms ## When Collecting or editing structured data. ## Composition `PageHeader` + `Form..."
+    },
+    "patterns-list-detail--docs": {
+      "id": "patterns-list-detail--docs",
+      "name": "Docs",
+      "path": "./docs/patterns/list-detail.mdx",
+      "title": "Patterns/List Detail",
+      "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Patterns/List Detail\" />\n\n# List / master detail\n\n## Composition\n\n- Mobile: list page → detail page/route.\n- Desktop: split pane — list (`ScrollArea`) + detail panel (`Card` or route outlet).\n\nUse `PageHeader` on both; keep selection highlighted in the list.\n",
+      "summary": "# List / master detail ## Composition - Mobile: list page → detail page/route. - Desktop: ..."
+    },
+    "patterns-loading--docs": {
+      "id": "patterns-loading--docs",
+      "name": "Docs",
+      "path": "./docs/patterns/loading.mdx",
+      "title": "Patterns/Loading",
+      "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Patterns/Loading\" />\n\n# Loading\n\n## Strategy\n\n| Situation | Pattern |\n| --- | --- |\n| List/card placeholders | `LoadingRows` / `Skeleton` |\n| Whole panel | `LoadingBlock` |\n| Button pending | disable + `Spinner` inside button |\n\n## Do\n\n- Reserve layout height to avoid jump.\n- Prefer skeletons that mirror final structure.\n",
+      "summary": "# Loading ## Strategy | Situation | Pattern | | --- | --- | | List/card placeholders | `Lo..."
+    },
+    "patterns-not-found--docs": {
+      "id": "patterns-not-found--docs",
+      "name": "Docs",
+      "path": "./docs/patterns/not-found.mdx",
+      "title": "Patterns/Not Found",
+      "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Patterns/Not Found\" />\n\n# Not found\n\n## Strategy\n\n`NotFoundState` for missing ids / deep links.\n\nLink back to the parent list.\n",
+      "summary": "# Not found ## Strategy `NotFoundState` for missing ids / deep links. Link back to the par..."
+    },
+    "patterns-pagination--docs": {
+      "id": "patterns-pagination--docs",
+      "name": "Docs",
+      "path": "./docs/patterns/pagination.mdx",
+      "title": "Patterns/Pagination",
+      "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Patterns/Pagination\" />\n\n# Pagination\n\n## When\n\nServer- or client-paged collections.\n\n## Composition\n\n`Pagination` under the list/table; wire `href` or `onClick` in the app.\n\n## Do\n\n- Keep Previous/Next available on mobile; hide page numbers if needed.\n- Reflect `isActive` for the current page.\n",
+      "summary": "# Pagination ## When Server- or client-paged collections. ## Composition `Pagination` unde..."
+    },
+    "patterns-permission--docs": {
+      "id": "patterns-permission--docs",
+      "name": "Docs",
+      "path": "./docs/patterns/permission.mdx",
+      "title": "Patterns/Permission",
+      "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Patterns/Permission\" />\n\n# Permission\n\n## Strategy\n\n`PermissionState` when IAM/scopes deny the view or action.\n\nDo not pretend the resource is empty.\n",
+      "summary": "# Permission ## Strategy `PermissionState` when IAM/scopes deny the view or action. Do not..."
+    },
+    "patterns-table--docs": {
+      "id": "patterns-table--docs",
+      "name": "Docs",
+      "path": "./docs/patterns/table.mdx",
+      "title": "Patterns/Table",
+      "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Patterns/Table\" />\n\n# Table\n\n## When\n\nDense tabular data with clear columns.\n\n## Composition\n\n`Table` primitives + optional `Pagination` below.\n\n## Do\n\n- Keep header sticky only when the scroll container is intentional (`ScrollArea`).\n- Align numeric columns right with `tabular-nums`.\n\n## Don't\n\n- Don't put primary navigation inside table cells without clear affordance.\n\n## Sorting\n\n`TableHead` is controlled: pass `sortable`, `sortDirection` (`\"asc\" | \"desc\" | null`) and\n`onSortChange`. The library keeps no state, so the app can sort on the server. Whitelist the\nsortable fields server-side — never put a client string into `ORDER BY`.\n\n```tsx\n<TableHead sortable sortDirection={sort.field === \"date\" ? sort.dir : null} onSortChange={() => onSort(\"date\")}>\n  Ngày\n</TableHead>\n```\n\n## Cells and rows\n\n- `numeric` on `TableHead`/`TableCell` — right-aligned, tabular figures.\n- `fallback=\"—\"` on `TableCell` — shown for `null`/`undefined`/`\"\"` (not for `0`).\n- `truncate` on `TableCell` — one line, full text in `title`.\n- `pinned=\"left|right\"` + `pinOffset` — freeze a column; set it on header and body cells alike.\n- `state=\"warning|error|selected\"` on `TableRow` — flag a row; pair with text, not colour alone.\n  Prefer it over a `bg-*` class: pinned cells repaint with it and it beats the zebra stripe.\n\n## Row styles\n\nSet on `Table` or `DataTable` — the library paints rows and pinned cells, so don't\nstripe rows or make pinned cells opaque yourself.\n\n- `division=\"lines\"` (default) — a border under each row. `\"zebra\"` — no borders,\n  every other row striped, hover in primary. `\"cards\"` — each row a rounded card with a\n  4px gap on a muted backdrop. `\"plain\"` — no separators.\n  `DataTable` stripes by position in the row model (holds through sorting and\n  `virtualize`); with bare `Table`, set `striped` on every other body `TableRow`.\n- `density=\"compact\"` (32px rows) or `\"default\"` (40px), per Carbon. Omitted: rows are\n  sized by padding (about 37px with `text-sm`). Font size stays the app's choice.\n- `stickyFooter` — the totals row stays at the bottom of the scroll area. Like\n  `stickyHeader`, give the table a height-bounded parent. Don't add `sticky bottom-0`\n  to footer cells.\n\n```tsx\n<DataTable\n  table={table}\n  stickyHeader\n  stickyFooter\n  division=\"zebra\"\n  density=\"compact\"\n  getRowProps={(row) => ({ state: row.original.mismatch ? \"error\" : undefined })}\n/>\n```\n\n## Large tables (`DataTable`)\n\nFrom about 1,000 rows, rendering every row makes first paint and scrolling sluggish —\nworse with many columns. Pass `virtualize` to `DataTable`: above `threshold` rows\n(default `100`) only the rows near the viewport are in the DOM and spacer rows keep the\nscroll height. The viewport is the nearest scrolling ancestor (the `stickyHeader`\ncontainer when its height is bounded), else the window. Each row is memoised, so\nscrolling only mounts the rows that come into view.\n\nWide tables (more than `columnThreshold` unpinned columns, default `40`, with\n`columnSizingFeature`) also render only the unpinned columns near the visible width;\nthe rest of each body row collapses into spacer cells. Header and footer keep every\ncolumn, so their cells stay reachable.\n\n```tsx\nconst api = useRef<DataTableApi>(null);\n<DataTable table={table} stickyHeader virtualize={{ estimateRowHeight: 33 }} apiRef={api} />;\napi.current?.scrollToRow(rowId, { align: \"center\" });\n```\n\n- Rows off screen aren't in the DOM: browser find (Ctrl+F) and `getElementById` don't\n  reach them — offer a search field, and scroll with `apiRef.scrollToRow` first.\n- The same goes for body cells of columns scrolled out horizontally: scroll the column's\n  header into view first, then look the cell up on the next frame.\n- Rows are measured as they render, so mixed heights work; a close `estimateRowHeight`\n  keeps the scrollbar steady.\n- Keep `columns` and `data` stable (module scope or `useMemo`), as for resizing.\n",
+      "summary": "# Table ## When Dense tabular data with clear columns. ## Composition `Table` primitives +..."
+    },
+    "patterns-upload--docs": {
+      "id": "patterns-upload--docs",
+      "name": "Docs",
+      "path": "./docs/patterns/upload.mdx",
+      "title": "Patterns/Upload",
+      "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Patterns/Upload\" />\n\n# Upload\n\n## Composition\n\nNative `input type=\"file\"` styled via `Button asChild` + `Label`, or dropzone in the app.\n\nShow progress with `Skeleton`/`Spinner`; success via toast; errors via `ErrorState` or field error.\n\nFile storage remains app/ERP concern — UI only.\n",
+      "summary": "# Upload ## Composition Native `input type=\"file\"` styled via `Button asChild` + `Label`, ..."
+    },
+    "patterns-wizard--docs": {
+      "id": "patterns-wizard--docs",
+      "name": "Docs",
+      "path": "./docs/patterns/wizard.mdx",
+      "title": "Patterns/Wizard",
+      "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Patterns/Wizard\" />\n\n# Wizard\n\n## Composition\n\n`Tabs` (controlled step index) or numbered header + `FormStack` per step + Back/Next `Button`s.\n\nValidate per step before advancing; confirm on last step.\n",
+      "summary": "# Wizard ## Composition `Tabs` (controlled step index) or numbered header + `FormStack` pe..."
+    }
+  }
+}
