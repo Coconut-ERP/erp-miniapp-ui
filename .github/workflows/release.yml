@@ -53,4 +53,6 @@ jobs:
           case "$GITHUB_REF_NAME" in *-*) flags="--prerelease" ;; esac
           # The release notes are this version's section of CHANGELOG.md.
           awk -v v="[${GITHUB_REF_NAME#v}]" '/^## \[/{p = index($0, v) > 0; next} p' CHANGELOG.md > notes.md
-          gh release create "$GITHUB_REF_NAME" *.tgz --notes-file notes.md $flags
+          # a fixed asset name: the version is already in the release tag (and its download URL)
+          mv erp-miniapp-ui-*.tgz erp-miniapp-ui.tgz
+          gh release create "$GITHUB_REF_NAME" erp-miniapp-ui.tgz --notes-file notes.md $flags

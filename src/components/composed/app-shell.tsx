@@ -120,16 +120,16 @@ function AppShellHeader({
   )
 }
 
+// mirrors the primitive's inset margins (left sidebar only) for a right sidebar
+const insetRightClass =
+  "md:peer-data-[side=right]:peer-data-[variant=inset]:ml-2 md:peer-data-[side=right]:peer-data-[variant=inset]:mr-0 md:peer-data-[side=right]:peer-data-[variant=inset]:peer-data-[state=collapsed]:mr-0.5 md:peer-data-[side=right]:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2"
+
 /**
  * Page frame: `SidebarProvider` with the `sidebar` slot beside a `SidebarInset`, above the page
  * body (`children`). The header holds a menu button on mobile, and the `breadcrumb` and `actions`;
  * on desktop it shows only with `breadcrumb` or `actions`, as the collapse trigger is in AppSidebar,
  * or while an offcanvas sidebar is collapsed, so its menu button can reopen it.
  */
-// mirrors the primitive's inset margins (left sidebar only) for a right sidebar
-const insetRightClass =
-  "md:peer-data-[side=right]:peer-data-[variant=inset]:ml-2 md:peer-data-[side=right]:peer-data-[variant=inset]:mr-0 md:peer-data-[side=right]:peer-data-[variant=inset]:peer-data-[state=collapsed]:mr-0.5 md:peer-data-[side=right]:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2"
-
 export function AppShell({
   sidebar,
   breadcrumb,

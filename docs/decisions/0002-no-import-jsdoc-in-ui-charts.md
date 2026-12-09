@@ -21,7 +21,7 @@ A review run (uirv-6) added option 1 to `ui/` and `charts/`: 375 tags and 5 wrap
 `src/components/ui/*` and `src/components/charts/*` carry **no** `@import` tags. Bare re-exports stay aliases. The
 built docs get correct paths from `scripts/fix-manifest-imports.mjs` alone.
 
-`src/components/composed/*` keeps its `@import` tags, as ADR 0001 requires.
+`src/components/composed/*` carries none either (ADR 0001, amended): the same script fixes its paths.
 
 ## Why
 

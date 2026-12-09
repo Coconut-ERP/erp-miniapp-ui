@@ -35,4 +35,4 @@ npm run lint && npm run format:check && npm run typecheck && npm run build:lib &
 
 ## Decisions
 
-Read `docs/decisions/` before changing conventions. In particular: no `@import` JSDoc tags in `src/components/ui/` or `src/components/charts/` (ADR 0002); only `src/components/composed/` carries them (ADR 0001). Format with `oxfmt`, not Prettier (ADR 0003).
+Read `docs/decisions/` before changing conventions. In particular: no `@import` JSDoc tags in `src/components/ui/` or `src/components/charts/` (ADR 0002); `src/components/composed/` carries none either (ADR 0001). Format with `oxfmt`, not Prettier (ADR 0003).

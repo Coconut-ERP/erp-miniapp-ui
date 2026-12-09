@@ -14,7 +14,7 @@ Internal library (UNLICENSED).
 The package is not on a registry: each version is a tarball attached to its GitHub Release.
 
 ```sh
-npm i https://github.com/Coconut-ERP/erp-miniapp-ui/releases/download/vX.Y.Z/erp-miniapp-ui-X.Y.Z.tgz
+npm i https://github.com/Coconut-ERP/erp-miniapp-ui/releases/download/vX.Y.Z/erp-miniapp-ui.tgz
 ```
 
 Then the peers:
@@ -98,6 +98,6 @@ npx storybook tools docs show --id ui-button --storybookId erp-miniapp-ui
 
 1. `npm version X.Y.Z` on a clean working tree (bumps `package.json` and `package-lock.json`, commits, and creates the `vX.Y.Z` tag).
 2. `git push --follow-tags`.
-3. The Release workflow runs CI, checks the tag matches `package.json`, and creates a GitHub Release with `erp-miniapp-ui-X.Y.Z.tgz` attached (tags containing `-` are marked prerelease).
+3. The Release workflow runs CI, checks the tag matches `package.json`, and creates a GitHub Release with `erp-miniapp-ui.tgz` attached (tags containing `-` are marked prerelease).
 
 Storybook deploys to gh-pages on every push to `main` (`/main/`) and `release/*` (`/<name>/`).

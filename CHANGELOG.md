@@ -28,12 +28,13 @@ Rewrite of the library on Base UI and the current shadcn components. **No API co
 
 - `ui/`: `attachment`, `bubble`, `button-group`, `carousel`, `chart`, `code-block`, `combobox`, `command`, `context-menu`, `direction`, `input-group`, `input-otp`, `item`, `kbd`, `marker`, `menubar`, `message`, `message-scroller`, `native-select`, `navigation-menu`, `questionnaire`, `resizable`, `toast`, `trace`.
 - `composed/`, components that take data props (`items`) instead of markup: `accordion-view`, `action-menu`, `breadcrumb-nav`, `combobox-field`, `command-menu`, `confirm-dialog`, `context-action-menu`, `form-field`, `menubar-view`, `multi-select`, `page-nav`, `questionnaire-form`, `radio-group-field`, `select-field`, `tabs-view`, `toggle-group-view`.
+- `composed/` layouts: `app-sidebar` (grouped navigation with submenus, badges, icon-rail collapse and a built-in collapse trigger), `app-shell` (page frame with `SidebarProvider`, a mobile menu header and optional `breadcrumb` / `actions`), `section-dialog` (dialog with a section list, such as settings; a select on mobile).
 - `charts/`: `area-chart`, `pie-chart`, `radar-chart`, `radial-chart`; `bar-chart` and `line-chart` rewritten on `ui/chart`.
 - `hooks/use-highlighted-code` and `lib/highlighter` (Shiki).
 
 ### Removed
 
-- `patterns/`: `AppSidebar`, `Combobox`, `ConfirmDialog`, `DataTable`, `DatePicker` (and the range, month, year and week pickers), `Layout`, `SearchField`, `SortableList`, the state components. Use `composed/` or build them from `ui/`.
+- `patterns/`: `AppSidebar` and `Layout` (replaced by `composed/app-sidebar` and `composed/app-shell`, with a new API), `Combobox`, `ConfirmDialog`, `DataTable`, `DatePicker` (and the range, month, year and week pickers), `SearchField`, `SortableList`, the state components. Use `composed/` or build them from `ui/`.
 - `Toaster` (Sonner) → `toast`. `DonutChart` → `charts/pie-chart`.
 - 0.10.x behaviour not carried over: Vietnamese `Calendar` default locale and Monday week start (pass `locale`), `Table` `division` / `density` / `stickyHeader` / `stickyFooter` / `stickyHorizontalScrollbar`, `Combobox` list virtualization, thin global scrollbars, and the 0.10.3 motion tokens.
 - The Next.js docs site, `llms.txt` and the docs shipped in the package; component docs are in Storybook.
