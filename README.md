@@ -88,7 +88,8 @@ npx storybook tools docs show --id ui-button --storybookId erp-miniapp-ui
 | `npm run lint`                 | `oxlint`                                                |
 | `npm run format[:check]`       | `oxfmt`                                                 |
 | `npm run build:lib`            | Build `dist` with tsdown and assemble `dist/styles.css` |
-| `npm run check:pack`           | `publint` and `attw` on the packed tarball              |
+| `npm run pack:check`           | `publint` on the packed tarball (run `build:lib` first) |
+| `npm pack`                     | Build (via `prepack`) and pack the tarball              |
 | `npx storybook tools test run` | Story tests                                             |
 
 `tsc` is TypeScript 7 (`@typescript/native`). Tools that `require("typescript")` (Storybook docgen, tsdown dts) get TypeScript 6 via the `typescript` alias.

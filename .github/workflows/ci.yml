@@ -23,11 +23,10 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm run typecheck
-      - run: npm run build:lib
-      - run: npm run check:pack
+      - run: npm pack # prepack builds dist; pack:check reuses it
+      - run: npm run pack:check
       - run: npx playwright install --with-deps chromium
       - run: npx storybook tools test run
-      - run: npm pack
       - uses: actions/upload-artifact@v4
         with:
           name: package

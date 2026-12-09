@@ -30,7 +30,7 @@ A new file in `ui/`, `composed/`, `charts/`, `hooks/` or `lib/` gets its subpath
 Run what CI runs:
 
 ```sh
-npm run lint && npm run format:check && npm run typecheck && npm run build:lib && npm run check:pack
+npm run lint && npm run format:check && npm run typecheck && npm run build:lib && npm run pack:check
 ```
 
 ## Decisions
