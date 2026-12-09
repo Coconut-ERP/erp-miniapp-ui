@@ -31,7 +31,8 @@ Add `src/components/composed/`, a layer of data-driven components built only fro
 - Escape hatches: `className` goes to the root element, a render prop for items where customizing makes sense,
   `children` for free slots. Components without a root element of their own (`ActionMenu`, `ConfirmDialog`,
   `CommandMenu` in dialog mode) put `className` on the popup.
-- Composed components add no styles of their own. Every prop has a one-line JSDoc and the source carries an `@import` tag.
+- Composed components add no styles of their own. Every prop has a one-line JSDoc; the source carries no
+  `@import` JSDoc tag (`scripts/fix-manifest-imports.mjs` sets the subpath imports in the built docs).
 - Shared public types live in `composed/shared.tsx` (types only); `cn` is imported from `"cn"`, as in `ui/`.
 - Runtime helpers shared by components (hooks, menu rendering, the page window) live in `composed/internal/`. They
   are not public API: package.json maps `./composed/internal/*` to `null`, tsdown emits them only because the

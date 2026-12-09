@@ -7,7 +7,7 @@ import PreviewExample from "./preview"
  * Switch light and dark with the theme toolbar.
  */
 const meta = preview.meta({
-  title: "Overview/Create",
+  title: "Overview/Showcase",
   component: PreviewExample,
   parameters: { layout: "fullscreen" },
   // Storybook showcase only, not in the package: keep it out of the agent manifest
