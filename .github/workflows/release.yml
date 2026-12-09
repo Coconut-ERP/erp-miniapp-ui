@@ -150,5 +150,6 @@ jobs:
           EOF
           gh release create "$GITHUB_REF_NAME" "$tgz" \
             --title "@erp/miniapp-ui ${GITHUB_REF_NAME}" \
+            --latest=false \
             --notes-file notes.md
           echo "published $url"
