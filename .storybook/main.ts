@@ -5,6 +5,7 @@ export default defineMain({
     "../src/components/**/*.mdx",
     "../src/components/**/*.stories.@(js|jsx|mjs|ts|tsx)",
   ],
+  storySorts: [{ order: ["Overview", "*"] }],
   addons: [
     "@chromatic-com/storybook",
     "@storybook/addon-vitest",
