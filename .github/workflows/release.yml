@@ -22,6 +22,12 @@ jobs:
             echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $v. Run 'npm version <x.y.z>' before tagging."
             exit 1
           fi
+      - name: Check CHANGELOG has notes for this version
+        run: |
+          awk -v v="[${GITHUB_REF_NAME#v}]" '/^## \[/{p = index($0, v) > 0; next} p' CHANGELOG.md | grep -q '[^[:space:]]' || {
+            echo "::error::CHANGELOG.md has no '## [${GITHUB_REF_NAME#v}]' section. Write the release notes there before tagging."
+            exit 1
+          }
 
   ci:
     needs: verify
@@ -45,4 +51,6 @@ jobs:
         run: |
           flags=""
           case "$GITHUB_REF_NAME" in *-*) flags="--prerelease" ;; esac
-          gh release create "$GITHUB_REF_NAME" *.tgz --generate-notes $flags
+          # The release notes are this version's section of CHANGELOG.md.
+          awk -v v="[${GITHUB_REF_NAME#v}]" '/^## \[/{p = index($0, v) > 0; next} p' CHANGELOG.md > notes.md
+          gh release create "$GITHUB_REF_NAME" *.tgz --notes-file notes.md $flags
