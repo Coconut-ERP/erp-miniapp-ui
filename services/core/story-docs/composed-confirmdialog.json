@@ -71,68 +71,70 @@
         "composed-confirmdialog--destructive": {
           "id": "composed-confirmdialog--destructive",
           "name": "Destructive",
-          "snippet": "const Destructive = () => <DeleteProject\n  trigger={<Button variant=\"destructive\">Delete project</Button>}\n  title=\"Delete “website”?\"\n  description=\"This permanently deletes the project and its 24 files. Type its name to confirm.\"\n  confirmLabel=\"Delete\"\n  cancelLabel=\"Cancel\"\n  destructive\n  onConfirm={fn()}\n/>;",
+          "snippet": "const Destructive = () => {\n  const [name, setName] = useState(\"\")\n  return (\n    <ConfirmDialog\n      trigger={<Button variant=\"destructive\">Delete project</Button>}\n      title=\"Delete “website”?\"\n      description=\"This permanently deletes the project and its 24 files. Type its name to confirm.\"\n      confirmLabel=\"Delete\"\n      cancelLabel=\"Cancel\"\n      destructive\n      onConfirm={fn()}\n      confirmDisabled={name !== \"website\"}\n    >\n      <Input\n        aria-label=\"Project name\"\n        placeholder=\"website\"\n        value={name}\n        onChange={(e) => setName(e.target.value)}\n      />\n    </ConfirmDialog>\n  )\n};",
           "template": [
-            "const Destructive = () => <DeleteProject",
+            "const Destructive = () => {\n  const [name, setName] = useState(\"\")\n  return (\n    <ConfirmDialog",
             {
               "kind": "attr",
               "arg": "trigger",
-              "text": "\n  trigger={<Button variant=\"destructive\">Delete project</Button>}",
-              "space": "\n  "
+              "text": "\n      trigger={<Button variant=\"destructive\">Delete project</Button>}",
+              "space": "\n      "
             },
             {
               "kind": "attr",
               "arg": "title",
-              "text": "\n  title=\"Delete “website”?\"",
-              "space": "\n  "
+              "text": "\n      title=\"Delete “website”?\"",
+              "space": "\n      "
             },
             {
               "kind": "attr",
               "arg": "description",
-              "text": "\n  description=\"This permanently deletes the project and its 24 files. Type its name to confirm.\"",
-              "space": "\n  "
+              "text": "\n      description=\"This permanently deletes the project and its 24 files. Type its name to confirm.\"",
+              "space": "\n      "
             },
             {
               "kind": "attr",
               "arg": "confirmLabel",
-              "text": "\n  confirmLabel=\"Delete\"",
-              "space": "\n  "
+              "text": "\n      confirmLabel=\"Delete\"",
+              "space": "\n      "
             },
             {
               "kind": "attr",
               "arg": "cancelLabel",
-              "text": "\n  cancelLabel=\"Cancel\"",
-              "space": "\n  "
+              "text": "\n      cancelLabel=\"Cancel\"",
+              "space": "\n      "
             },
             {
               "kind": "attr",
               "arg": "destructive",
-              "text": "\n  destructive",
-              "space": "\n  "
+              "text": "\n      destructive",
+              "space": "\n      "
             },
             {
               "kind": "attr",
               "arg": "onConfirm",
-              "text": "\n  onConfirm={fn()}",
-              "space": "\n  "
+              "text": "\n      onConfirm={fn()}",
+              "space": "\n      "
             },
             {
               "kind": "attrs",
               "spread": true,
               "except": [
+                "confirmDisabled",
                 "trigger",
                 "title",
                 "description",
                 "confirmLabel",
                 "cancelLabel",
                 "destructive",
-                "onConfirm"
+                "onConfirm",
+                "children"
               ],
-              "separator": "\n  ",
+              "separator": "\n      ",
               "text": "",
-              "space": "\n  "
+              "space": "\n      "
             },
-            "\n/>;"
+            "\n      confirmDisabled={name !== \"website\"}\n    >\n      <Input\n        aria-label=\"Project name\"\n        placeholder=\"website\"\n        value={name}\n        onChange={(e) => setName(e.target.value)}\n      />\n    </ConfirmDialog>\n  )\n};"
           ],
           "description": "`destructive` makes Confirm red. Here `children` adds a name field and `confirmDisabled` blocks\nDelete until it matches; Cancel closes without calling `onConfirm`.",
           "summary": "when the action deletes data"

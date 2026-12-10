@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{a as t,r as n}from"./ReactStore-DSFDpm6r.js";import{a as r,o as i}from"./DialogTrigger-I2z3YT3p.js";var a;function o(){return(o=e((()=>{t(),r(),a=n(function(e){return i(`dialog`,e)})})))()}export{o as n,a as t};

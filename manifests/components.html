@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">88 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">14/88 without API description</a><span class="filter-pill ok" aria-disabled="true">479 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">14/479 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">88 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">14/88 without API description</a><span class="filter-pill ok" aria-disabled="true">479 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">2/479 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -3685,8 +3685,8 @@ submenu starts open.</div>
               <div>when the current page changes from outside the sidebar</div>
               <div class="hint">When `activeValue` changes to a page of a closed submenu, such as after browser back, that
 submenu opens.</div>
-              <pre><code>const ActiveItemChange = (args) =&gt; {
-  const [activeValue, setActiveValue] = useState(args.activeValue)
+              <pre><code>const ActiveItemChange = () =&gt; {
+  const [activeValue, setActiveValue] = useState(&quot;dashboard&quot;)
   return (
     &lt;AppSidebar
       groups={[
@@ -6180,7 +6180,7 @@ import { BadgeCheckIcon } from 'lucide-react';</code></pre>
   no-error
   no-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -6191,7 +6191,7 @@ import { BadgeCheckIcon } from 'lucide-react';</code></pre>
       <div class="badges">
         <label for="c-12-charts-bar-chart-props" class="badge ok as-toggle">19 prop types</label>
         
-        <label for="c-12-charts-bar-chart-stories" class="badge ok as-toggle">6 stories · 3 incomplete</label>
+        <label for="c-12-charts-bar-chart-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -6340,7 +6340,7 @@ valueFormatter?: (value: number) =&gt; string</code></pre>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Default</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               <div>one series of vertical bars</div>
               <div class="hint">Compare one amount across categories, such as visitors per month.</div>
@@ -6354,13 +6354,15 @@ valueFormatter?: (value: number) =&gt; string</code></pre>
       { month: &quot;May&quot;, desktop: 209, mobile: 130 },
       { month: &quot;June&quot;, desktop: 214, mobile: 140 },
     ]}
-    config={{ desktop: config.desktop }}
+    config={{
+      desktop: { label: &quot;Desktop&quot;, color: &quot;var(--chart-1)&quot; },
+    }}
     categoryKey=&quot;month&quot;
     categoryFormatter={(value) =&gt; value.slice(0, 3)}
     className=&quot;max-w-lg&quot;
   /&gt;
 );</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `config` could not be resolved statically.</div>
+              
             </div>
             <div class="note ok">
               <div class="row">
@@ -6394,7 +6396,7 @@ valueFormatter?: (value: number) =&gt; string</code></pre>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Horizontal</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               <div>horizontal bars with the categories on the y-axis</div>
               <div class="hint">Lay bars horizontally when category names are long or there are many categories; the categories move
@@ -6409,14 +6411,16 @@ to the y-axis, which is shown by default while the value axis is hidden.</div>
       { month: &quot;May&quot;, desktop: 209, mobile: 130 },
       { month: &quot;June&quot;, desktop: 214, mobile: 140 },
     ]}
-    config={{ desktop: config.desktop }}
+    config={{
+      desktop: { label: &quot;Desktop&quot;, color: &quot;var(--chart-1)&quot; },
+    }}
     categoryKey=&quot;month&quot;
     categoryFormatter={(value) =&gt; value.slice(0, 3)}
     className=&quot;max-w-lg&quot;
     orientation=&quot;horizontal&quot;
   /&gt;
 );</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `config` could not be resolved statically.</div>
+              
             </div>
             <div class="note ok">
               <div class="row">
@@ -6481,7 +6485,7 @@ to the y-axis, which is shown by default while the value axis is hidden.</div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Value Labels</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               <div>values printed above each bar</div>
               <div class="hint">Print each value at the end of its bar when exact numbers matter; `valueFormatter` formats them.</div>
@@ -6495,7 +6499,9 @@ to the y-axis, which is shown by default while the value axis is hidden.</div>
       { month: &quot;May&quot;, desktop: 209, mobile: 130 },
       { month: &quot;June&quot;, desktop: 214, mobile: 140 },
     ]}
-    config={{ desktop: config.desktop }}
+    config={{
+      desktop: { label: &quot;Desktop&quot;, color: &quot;var(--chart-1)&quot; },
+    }}
     categoryKey=&quot;month&quot;
     categoryFormatter={(value) =&gt; value.slice(0, 3)}
     className=&quot;max-w-lg&quot;
@@ -6503,7 +6509,7 @@ to the y-axis, which is shown by default while the value axis is hidden.</div>
     valueFormatter={(value) =&gt; `${value} visits`}
   /&gt;
 );</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `config` could not be resolved statically.</div>
+              
             </div>
         </div>
     
@@ -11821,7 +11827,47 @@ import { fn } from 'storybook/test';</code></pre>
               <div class="hint">A search on the server: `onInputValueChange` starts it, `loading` shows a spinner, and the
 results come back as new `items`. The picked city keeps its label when later results no longer
 contain it.</div>
-              <pre><code>const AsyncSearch = () =&gt; &lt;AsyncCityField onValueChange={fn()} /&gt;;</code></pre>
+              <pre><code>const AsyncSearch = function AsyncSearchRender() {
+  const cities = [
+    { value: &quot;london&quot;, label: &quot;London&quot; },
+    { value: &quot;berlin&quot;, label: &quot;Berlin&quot; },
+    { value: &quot;paris&quot;, label: &quot;Paris&quot; },
+    { value: &quot;tokyo&quot;, label: &quot;Tokyo&quot; },
+    { value: &quot;hanoi&quot;, label: &quot;Hanoi&quot; },
+  ]
+  const [results, setResults] = useState(cities)
+  const [value, setValue] = useState&lt;string | null&gt;(null)
+  const [loading, setLoading] = useState(false)
+  const timer = useRef&lt;ReturnType&lt;typeof setTimeout&gt;&gt;(undefined)
+  return (
+    &lt;div className=&quot;flex w-64 flex-col gap-2&quot;&gt;
+      &lt;ComboboxField
+        label=&quot;City&quot;
+        placeholder=&quot;Search cities&quot;
+        emptyText=&quot;No city found.&quot;
+        items={results}
+        loading={loading}
+        onValueChange={setValue}
+        onInputValueChange={(query) =&gt; {
+          // stands in for a server search: filter after a delay
+          setLoading(true)
+          clearTimeout(timer.current)
+          timer.current = setTimeout(() =&gt; {
+            setResults(
+              cities.filter((city) =&gt;
+                city.label.toLowerCase().includes(query.toLowerCase())
+              )
+            )
+            setLoading(false)
+          }, 300)
+        }}
+      /&gt;
+      &lt;p className=&quot;text-sm text-muted-foreground&quot;&gt;
+        Selected: {value ?? &quot;none&quot;}
+      &lt;/p&gt;
+    &lt;/div&gt;
+  )
+};</code></pre>
               
             </div>
             <div class="note ok">
@@ -12946,15 +12992,28 @@ import { fn } from 'storybook/test';</code></pre>
               <div>when the action deletes data</div>
               <div class="hint">`destructive` makes Confirm red. Here `children` adds a name field and `confirmDisabled` blocks
 Delete until it matches; Cancel closes without calling `onConfirm`.</div>
-              <pre><code>const Destructive = () =&gt; &lt;DeleteProject
-  trigger={&lt;Button variant=&quot;destructive&quot;&gt;Delete project&lt;/Button&gt;}
-  title=&quot;Delete “website”?&quot;
-  description=&quot;This permanently deletes the project and its 24 files. Type its name to confirm.&quot;
-  confirmLabel=&quot;Delete&quot;
-  cancelLabel=&quot;Cancel&quot;
-  destructive
-  onConfirm={fn()}
-/&gt;;</code></pre>
+              <pre><code>const Destructive = () =&gt; {
+  const [name, setName] = useState(&quot;&quot;)
+  return (
+    &lt;ConfirmDialog
+      trigger={&lt;Button variant=&quot;destructive&quot;&gt;Delete project&lt;/Button&gt;}
+      title=&quot;Delete “website”?&quot;
+      description=&quot;This permanently deletes the project and its 24 files. Type its name to confirm.&quot;
+      confirmLabel=&quot;Delete&quot;
+      cancelLabel=&quot;Cancel&quot;
+      destructive
+      onConfirm={fn()}
+      confirmDisabled={name !== &quot;website&quot;}
+    &gt;
+      &lt;Input
+        aria-label=&quot;Project name&quot;
+        placeholder=&quot;website&quot;
+        value={name}
+        onChange={(e) =&gt; setName(e.target.value)}
+      /&gt;
+    &lt;/ConfirmDialog&gt;
+  )
+};</code></pre>
               
             </div>
             <div class="note ok">
@@ -17862,7 +17921,41 @@ import { SelectField } from 'erp-miniapp-ui/composed/select-field';</code></pre>
               <div>for one validated input in a react-hook-form form</div>
               <div class="hint">An input validated with a zod schema: submitting it empty shows the error, typing a valid
 address clears it.</div>
-              <pre><code>const Default = () =&gt; &lt;EmailForm /&gt;;</code></pre>
+              <pre><code>const Default = function DefaultRender() {
+  const emailSchema = z.object({
+    email: z.email(&quot;Enter a valid email address.&quot;),
+  })
+  const form = useForm&lt;
+    z.input&lt;typeof emailSchema&gt;,
+    unknown,
+    z.output&lt;typeof emailSchema&gt;
+  &gt;({
+    resolver: zodResolver(emailSchema),
+    defaultValues: { email: &quot;&quot; },
+  })
+  return (
+    &lt;form className=&quot;w-72&quot; noValidate onSubmit={form.handleSubmit(() =&gt; {})}&gt;
+      &lt;FieldGroup&gt;
+        &lt;FormField
+          control={form.control}
+          name=&quot;email&quot;
+          label=&quot;Email&quot;
+          description=&quot;We send the receipt here.&quot;
+          render={({ field, id, invalid, describedBy }) =&gt; (
+            &lt;Input
+              id={id}
+              type=&quot;email&quot;
+              aria-invalid={invalid}
+              aria-describedby={describedBy}
+              {...field}
+            /&gt;
+          )}
+        /&gt;
+        &lt;Button type=&quot;submit&quot;&gt;Save&lt;/Button&gt;
+      &lt;/FieldGroup&gt;
+    &lt;/form&gt;
+  )
+};</code></pre>
               
             </div>
             <div class="note ok">
@@ -17873,7 +17966,94 @@ address clears it.</div>
               <div>for a whole form with inputs and a select, validated by zod</div>
               <div class="hint">An invite form with text inputs and a `SelectField`: every field shows its own error, and the
 submit handler gets the parsed values once all of them are valid.</div>
-              <pre><code>const InviteMember = () =&gt; &lt;InviteForm /&gt;;</code></pre>
+              <pre><code>const InviteMember = function InviteMemberRender() {
+  const inviteSchema = z.object({
+    name: z.string().trim().min(1, &quot;Enter a name.&quot;),
+    email: z.email(&quot;Enter a valid email address.&quot;),
+    role: z
+      .string()
+      .nullable()
+      .refine((role) =&gt; role !== null, &quot;Choose a role.&quot;),
+  })
+  const [invited, setInvited] = useState&lt;z.output&lt;
+    typeof inviteSchema
+  &gt; | null&gt;(null)
+  const form = useForm&lt;
+    z.input&lt;typeof inviteSchema&gt;,
+    unknown,
+    z.output&lt;typeof inviteSchema&gt;
+  &gt;({
+    resolver: zodResolver(inviteSchema),
+    defaultValues: { name: &quot;&quot;, email: &quot;&quot;, role: null },
+  })
+  return (
+    &lt;form
+      className=&quot;w-80&quot;
+      noValidate
+      onSubmit={form.handleSubmit(setInvited)}
+    &gt;
+      &lt;FieldGroup&gt;
+        &lt;FormField
+          control={form.control}
+          name=&quot;name&quot;
+          label=&quot;Name&quot;
+          render={({ field, id, invalid, describedBy }) =&gt; (
+            &lt;Input
+              id={id}
+              aria-invalid={invalid}
+              aria-describedby={describedBy}
+              {...field}
+            /&gt;
+          )}
+        /&gt;
+        &lt;FormField
+          control={form.control}
+          name=&quot;email&quot;
+          label=&quot;Email&quot;
+          render={({ field, id, invalid, describedBy }) =&gt; (
+            &lt;Input
+              id={id}
+              type=&quot;email&quot;
+              aria-invalid={invalid}
+              aria-describedby={describedBy}
+              {...field}
+            /&gt;
+          )}
+        /&gt;
+        &lt;FormField
+          control={form.control}
+          name=&quot;role&quot;
+          label=&quot;Role&quot;
+          description=&quot;Editors can change content; admins also manage members.&quot;
+          render={({ field, id, invalid, describedBy }) =&gt; (
+            &lt;SelectField
+              id={id}
+              invalid={invalid}
+              aria-describedby={describedBy}
+              items={[
+                { value: &quot;viewer&quot;, label: &quot;Viewer&quot; },
+                { value: &quot;editor&quot;, label: &quot;Editor&quot; },
+                { value: &quot;admin&quot;, label: &quot;Admin&quot; },
+              ]}
+              placeholder=&quot;Select a role&quot;
+              name={field.name}
+              value={field.value}
+              onValueChange={field.onChange}
+              onBlur={field.onBlur}
+              ref={field.ref}
+            /&gt;
+          )}
+        /&gt;
+        &lt;Button type=&quot;submit&quot;&gt;Send invite&lt;/Button&gt;
+        {invited &amp;&amp; (
+          &lt;p role=&quot;status&quot;&gt;
+            Invited {invited.name} ({invited.email}) as {invited.role}.
+          &lt;/p&gt;
+        )}
+      &lt;/FieldGroup&gt;
+    &lt;/form&gt;
+  )
+};</code></pre>
               
             </div>
         </div>
@@ -19698,7 +19878,7 @@ import { Label } from 'erp-miniapp-ui/label';</code></pre>
   no-error
   no-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -19709,7 +19889,7 @@ import { Label } from 'erp-miniapp-ui/label';</code></pre>
       <div class="badges">
         <label for="c-46-charts-line-chart-props" class="badge ok as-toggle">18 prop types</label>
         
-        <label for="c-46-charts-line-chart-stories" class="badge ok as-toggle">8 stories · 6 incomplete</label>
+        <label for="c-46-charts-line-chart-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -19852,7 +20032,7 @@ valueFormatter?: (value: number) =&gt; string</code></pre>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Default</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               <div>one series with a natural curve</div>
               <div class="hint">Show how one value changes over time with a smooth line.</div>
@@ -19866,7 +20046,9 @@ valueFormatter?: (value: number) =&gt; string</code></pre>
       { month: &quot;May&quot;, desktop: 209, mobile: 130 },
       { month: &quot;June&quot;, desktop: 214, mobile: 140 },
     ]}
-    config={{ desktop: config.desktop }}
+    config={{
+      desktop: { label: &quot;Desktop&quot;, color: &quot;var(--chart-1)&quot; },
+    }}
     categoryKey=&quot;month&quot;
     categoryFormatter={(value) =&gt; value.slice(0, 3)}
     className=&quot;max-w-lg&quot;
@@ -19874,12 +20056,12 @@ valueFormatter?: (value: number) =&gt; string</code></pre>
     desc=&quot;Visitors peak in February and dip in April.&quot;
   /&gt;
 );</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `config` could not be resolved statically.</div>
+              
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Linear</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               <div>straight lines between points</div>
               <div class="hint">Use straight segments when points are discrete measurements and smoothing would suggest values in between.</div>
@@ -19893,19 +20075,21 @@ valueFormatter?: (value: number) =&gt; string</code></pre>
       { month: &quot;May&quot;, desktop: 209, mobile: 130 },
       { month: &quot;June&quot;, desktop: 214, mobile: 140 },
     ]}
-    config={{ desktop: config.desktop }}
+    config={{
+      desktop: { label: &quot;Desktop&quot;, color: &quot;var(--chart-1)&quot; },
+    }}
     categoryKey=&quot;month&quot;
     categoryFormatter={(value) =&gt; value.slice(0, 3)}
     className=&quot;max-w-lg&quot;
     curve=&quot;linear&quot;
   /&gt;
 );</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `config` could not be resolved statically.</div>
+              
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Step</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               <div>step lines for values that hold until the next change</div>
               <div class="hint">Use steps when the value holds until the next point, such as a price or plan tier.</div>
@@ -19919,14 +20103,16 @@ valueFormatter?: (value: number) =&gt; string</code></pre>
       { month: &quot;May&quot;, desktop: 209, mobile: 130 },
       { month: &quot;June&quot;, desktop: 214, mobile: 140 },
     ]}
-    config={{ desktop: config.desktop }}
+    config={{
+      desktop: { label: &quot;Desktop&quot;, color: &quot;var(--chart-1)&quot; },
+    }}
     categoryKey=&quot;month&quot;
     categoryFormatter={(value) =&gt; value.slice(0, 3)}
     className=&quot;max-w-lg&quot;
     curve=&quot;step&quot;
   /&gt;
 );</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `config` could not be resolved statically.</div>
+              
             </div>
             <div class="note ok">
               <div class="row">
@@ -19960,7 +20146,7 @@ valueFormatter?: (value: number) =&gt; string</code></pre>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Dots</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               <div>a dot on every data point</div>
               <div class="hint">Mark each data point when readers compare single months, not only the trend.</div>
@@ -19974,7 +20160,9 @@ valueFormatter?: (value: number) =&gt; string</code></pre>
       { month: &quot;May&quot;, desktop: 209, mobile: 130 },
       { month: &quot;June&quot;, desktop: 214, mobile: 140 },
     ]}
-    config={{ desktop: config.desktop }}
+    config={{
+      desktop: { label: &quot;Desktop&quot;, color: &quot;var(--chart-1)&quot; },
+    }}
     categoryKey=&quot;month&quot;
     categoryFormatter={(value) =&gt; value.slice(0, 3)}
     className=&quot;max-w-lg&quot;
@@ -19982,12 +20170,12 @@ valueFormatter?: (value: number) =&gt; string</code></pre>
     showDots
   /&gt;
 );</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `config` could not be resolved statically.</div>
+              
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Value Labels</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               <div>values printed above each point</div>
               <div class="hint">Print each value above its point when exact numbers matter; `valueFormatter` formats them.</div>
@@ -20001,7 +20189,9 @@ valueFormatter?: (value: number) =&gt; string</code></pre>
       { month: &quot;May&quot;, desktop: 209, mobile: 130 },
       { month: &quot;June&quot;, desktop: 214, mobile: 140 },
     ]}
-    config={{ desktop: config.desktop }}
+    config={{
+      desktop: { label: &quot;Desktop&quot;, color: &quot;var(--chart-1)&quot; },
+    }}
     categoryKey=&quot;month&quot;
     categoryFormatter={(value) =&gt; value.slice(0, 3)}
     className=&quot;max-w-lg&quot;
@@ -20009,12 +20199,12 @@ valueFormatter?: (value: number) =&gt; string</code></pre>
     valueFormatter={(value) =&gt; `${value} visits`}
   /&gt;
 );</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `config` could not be resolved statically.</div>
+              
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Numeric Categories</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               <div>numeric categories (hours from 0) on the x-axis</div>
               <div class="hint">Numbers work as categories too, such as hours, including 0; the tooltip header shows the number itself.</div>
@@ -20026,14 +20216,16 @@ valueFormatter?: (value: number) =&gt; string</code></pre>
       { hour: 12, desktop: 237 },
       { hour: 18, desktop: 273 },
     ]}
-    config={{ desktop: config.desktop }}
+    config={{
+      desktop: { label: &quot;Desktop&quot;, color: &quot;var(--chart-1)&quot; },
+    }}
     categoryKey=&quot;hour&quot;
     categoryFormatter={undefined}
     className=&quot;max-w-lg&quot;
     title=&quot;Desktop visitors per hour&quot;
   /&gt;
 );</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `config` could not be resolved statically.</div>
+              
             </div>
             <div class="note ok">
               <div class="row">
@@ -23706,7 +23898,7 @@ ellipsis for each gap; `siblingCount` sets how many neighbours.</div>
               <div class="hint">The parent owns `page` and updates it from `onPageChange`; `previousLabel`, `nextLabel` and
 `pageLabel` translate the buttons and their accessible names.</div>
               <pre><code>const Controlled = (args) =&gt; {
-  const [page, setPage] = useState(args.page)
+  const [page, setPage] = useState(1)
   return (
     &lt;div className=&quot;flex flex-col items-center gap-2&quot;&gt;
       &lt;PageNav
@@ -26018,7 +26210,7 @@ another language.</div>
   no-error
   no-info
   no-story-error
-  has-story-warning
+  no-story-warning
   
   no-doc-error"
   role="listitem"
@@ -26029,7 +26221,7 @@ another language.</div>
       <div class="badges">
         <label for="c-62-charts-radar-chart-props" class="badge ok as-toggle">16 prop types</label>
         
-        <label for="c-62-charts-radar-chart-stories" class="badge ok as-toggle">5 stories · 3 incomplete</label>
+        <label for="c-62-charts-radar-chart-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -26161,7 +26353,7 @@ valueFormatter?: (value: number) =&gt; string</code></pre>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Default</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               <div>one filled series on a polygon grid</div>
               <div class="hint">Compare one series across several dimensions at a glance.</div>
@@ -26175,12 +26367,14 @@ valueFormatter?: (value: number) =&gt; string</code></pre>
       { month: &quot;May&quot;, desktop: 209, mobile: 130 },
       { month: &quot;June&quot;, desktop: 214, mobile: 140 },
     ]}
-    config={{ desktop: config.desktop }}
+    config={{
+      desktop: { label: &quot;Desktop&quot;, color: &quot;var(--chart-1)&quot; },
+    }}
     categoryKey=&quot;month&quot;
     categoryFormatter={(value) =&gt; value.slice(0, 3)}
   /&gt;
 );</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `config` could not be resolved statically.</div>
+              
             </div>
             <div class="note ok">
               <div class="row">
@@ -26213,7 +26407,7 @@ valueFormatter?: (value: number) =&gt; string</code></pre>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Dots</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               <div>dots on every value</div>
               <div class="hint">Mark each value with a dot so single points are easy to read.</div>
@@ -26227,18 +26421,20 @@ valueFormatter?: (value: number) =&gt; string</code></pre>
       { month: &quot;May&quot;, desktop: 209, mobile: 130 },
       { month: &quot;June&quot;, desktop: 214, mobile: 140 },
     ]}
-    config={{ desktop: config.desktop }}
+    config={{
+      desktop: { label: &quot;Desktop&quot;, color: &quot;var(--chart-1)&quot; },
+    }}
     categoryKey=&quot;month&quot;
     categoryFormatter={(value) =&gt; value.slice(0, 3)}
     showDots
   /&gt;
 );</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `config` could not be resolved statically.</div>
+              
             </div>
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Circle Grid</span>
-                <span class="badge info">incomplete example</span>
+                <span class="badge ok">story ok</span>
               </div>
               <div>grid rings as circles</div>
               <div class="hint">Draw the grid as circles for a softer look.</div>
@@ -26252,13 +26448,15 @@ valueFormatter?: (value: number) =&gt; string</code></pre>
       { month: &quot;May&quot;, desktop: 209, mobile: 130 },
       { month: &quot;June&quot;, desktop: 214, mobile: 140 },
     ]}
-    config={{ desktop: config.desktop }}
+    config={{
+      desktop: { label: &quot;Desktop&quot;, color: &quot;var(--chart-1)&quot; },
+    }}
     categoryKey=&quot;month&quot;
     categoryFormatter={(value) =&gt; value.slice(0, 3)}
     gridShape=&quot;circle&quot;
   /&gt;
 );</code></pre>
-              <div class="snippet-warning">Incomplete snippet: `config` could not be resolved statically.</div>
+              
             </div>
             <div class="note ok">
               <div class="row">

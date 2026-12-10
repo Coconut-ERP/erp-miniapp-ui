@@ -9,7 +9,7 @@
         "charts-bar-chart--default": {
           "id": "charts-bar-chart--default",
           "name": "Default",
-          "snippet": "const Default = () => (\n  <BarChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{ desktop: config.desktop }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    className=\"max-w-lg\"\n  />\n);",
+          "snippet": "const Default = () => (\n  <BarChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n    }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    className=\"max-w-lg\"\n  />\n);",
           "template": [
             "const Default = () => (\n  <BarChart",
             {
@@ -21,7 +21,7 @@
             {
               "kind": "attr",
               "arg": "config",
-              "text": "\n    config={{ desktop: config.desktop }}",
+              "text": "\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n    }}",
               "space": "\n    "
             },
             {
@@ -59,8 +59,7 @@
             "\n  />\n);"
           ],
           "description": "Compare one amount across categories, such as visitors per month.",
-          "summary": "one series of vertical bars",
-          "warning": "Incomplete snippet: `config` could not be resolved statically."
+          "summary": "one series of vertical bars"
         },
         "charts-bar-chart--multiple": {
           "id": "charts-bar-chart--multiple",
@@ -127,7 +126,7 @@
         "charts-bar-chart--horizontal": {
           "id": "charts-bar-chart--horizontal",
           "name": "Horizontal",
-          "snippet": "const Horizontal = () => (\n  <BarChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{ desktop: config.desktop }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    className=\"max-w-lg\"\n    orientation=\"horizontal\"\n  />\n);",
+          "snippet": "const Horizontal = () => (\n  <BarChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n    }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    className=\"max-w-lg\"\n    orientation=\"horizontal\"\n  />\n);",
           "template": [
             "const Horizontal = () => (\n  <BarChart",
             {
@@ -139,7 +138,7 @@
             {
               "kind": "attr",
               "arg": "config",
-              "text": "\n    config={{ desktop: config.desktop }}",
+              "text": "\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n    }}",
               "space": "\n    "
             },
             {
@@ -184,8 +183,7 @@
             "\n  />\n);"
           ],
           "description": "Lay bars horizontally when category names are long or there are many categories; the categories move\nto the y-axis, which is shown by default while the value axis is hidden.",
-          "summary": "horizontal bars with the categories on the y-axis",
-          "warning": "Incomplete snippet: `config` could not be resolved statically."
+          "summary": "horizontal bars with the categories on the y-axis"
         },
         "charts-bar-chart--stacked": {
           "id": "charts-bar-chart--stacked",
@@ -328,7 +326,7 @@
         "charts-bar-chart--value-labels": {
           "id": "charts-bar-chart--value-labels",
           "name": "Value Labels",
-          "snippet": "const ValueLabels = () => (\n  <BarChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{ desktop: config.desktop }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    className=\"max-w-lg\"\n    showValueLabels\n    valueFormatter={(value) => `${value} visits`}\n  />\n);",
+          "snippet": "const ValueLabels = () => (\n  <BarChart\n    data={[\n      { month: \"January\", desktop: 186, mobile: 80 },\n      { month: \"February\", desktop: 305, mobile: 200 },\n      { month: \"March\", desktop: 237, mobile: 120 },\n      { month: \"April\", desktop: 73, mobile: 190 },\n      { month: \"May\", desktop: 209, mobile: 130 },\n      { month: \"June\", desktop: 214, mobile: 140 },\n    ]}\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n    }}\n    categoryKey=\"month\"\n    categoryFormatter={(value) => value.slice(0, 3)}\n    className=\"max-w-lg\"\n    showValueLabels\n    valueFormatter={(value) => `${value} visits`}\n  />\n);",
           "template": [
             "const ValueLabels = () => (\n  <BarChart",
             {
@@ -340,7 +338,7 @@
             {
               "kind": "attr",
               "arg": "config",
-              "text": "\n    config={{ desktop: config.desktop }}",
+              "text": "\n    config={{\n      desktop: { label: \"Desktop\", color: \"var(--chart-1)\" },\n    }}",
               "space": "\n    "
             },
             {
@@ -392,8 +390,7 @@
             "\n  />\n);"
           ],
           "description": "Print each value at the end of its bar when exact numbers matter; `valueFormatter` formats them.",
-          "summary": "values printed above each bar",
-          "warning": "Incomplete snippet: `config` could not be resolved statically."
+          "summary": "values printed above each bar"
         }
       }
     }

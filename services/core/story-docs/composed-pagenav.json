@@ -132,9 +132,9 @@
         "composed-pagenav--controlled": {
           "id": "composed-pagenav--controlled",
           "name": "Controlled",
-          "snippet": "const Controlled = (args) => {\n  const [page, setPage] = useState(args.page)\n  return (\n    <div className=\"flex flex-col items-center gap-2\">\n      <PageNav\n        pageCount={12} previousLabel=\"Zurück\" nextLabel=\"Weiter\" pageLabel={(page) => `Seite ${page}`}\n        page={page}\n        onPageChange={(next) => {\n          setPage(next)\n          args.onPageChange(next)\n        }}\n      />\n      <p className=\"text-sm text-muted-foreground\">\n        Showing invoices {(page - 1) * 25 + 1}–{page * 25}\n      </p>\n    </div>\n  )\n};",
+          "snippet": "const Controlled = (args) => {\n  const [page, setPage] = useState(1)\n  return (\n    <div className=\"flex flex-col items-center gap-2\">\n      <PageNav\n        pageCount={12} previousLabel=\"Zurück\" nextLabel=\"Weiter\" pageLabel={(page) => `Seite ${page}`}\n        page={page}\n        onPageChange={(next) => {\n          setPage(next)\n          args.onPageChange(next)\n        }}\n      />\n      <p className=\"text-sm text-muted-foreground\">\n        Showing invoices {(page - 1) * 25 + 1}–{page * 25}\n      </p>\n    </div>\n  )\n};",
           "template": [
-            "const Controlled = (args) => {\n  const [page, setPage] = useState(args.page)\n  return (\n    <div className=\"flex flex-col items-center gap-2\">\n      <PageNav",
+            "const Controlled = (args) => {\n  const [page, setPage] = useState(1)\n  return (\n    <div className=\"flex flex-col items-center gap-2\">\n      <PageNav",
             {
               "kind": "attr",
               "arg": "pageCount",

@@ -107,16 +107,9 @@
         "composed-comboboxfield--async-search": {
           "id": "composed-comboboxfield--async-search",
           "name": "Async Search",
-          "snippet": "const AsyncSearch = () => <AsyncCityField onValueChange={fn()} />;",
+          "snippet": "const AsyncSearch = function AsyncSearchRender() {\n  const cities = [\n    { value: \"london\", label: \"London\" },\n    { value: \"berlin\", label: \"Berlin\" },\n    { value: \"paris\", label: \"Paris\" },\n    { value: \"tokyo\", label: \"Tokyo\" },\n    { value: \"hanoi\", label: \"Hanoi\" },\n  ]\n  const [results, setResults] = useState(cities)\n  const [value, setValue] = useState<string | null>(null)\n  const [loading, setLoading] = useState(false)\n  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)\n  return (\n    <div className=\"flex w-64 flex-col gap-2\">\n      <ComboboxField\n        label=\"City\"\n        placeholder=\"Search cities\"\n        emptyText=\"No city found.\"\n        items={results}\n        loading={loading}\n        onValueChange={setValue}\n        onInputValueChange={(query) => {\n          // stands in for a server search: filter after a delay\n          setLoading(true)\n          clearTimeout(timer.current)\n          timer.current = setTimeout(() => {\n            setResults(\n              cities.filter((city) =>\n                city.label.toLowerCase().includes(query.toLowerCase())\n              )\n            )\n            setLoading(false)\n          }, 300)\n        }}\n      />\n      <p className=\"text-sm text-muted-foreground\">\n        Selected: {value ?? \"none\"}\n      </p>\n    </div>\n  )\n};",
           "template": [
-            "const AsyncSearch = () => <AsyncCityField",
-            {
-              "kind": "attr",
-              "arg": "onValueChange",
-              "text": " onValueChange={fn()}",
-              "space": " "
-            },
-            " />;"
+            "const AsyncSearch = function AsyncSearchRender() {\n  const cities = [\n    { value: \"london\", label: \"London\" },\n    { value: \"berlin\", label: \"Berlin\" },\n    { value: \"paris\", label: \"Paris\" },\n    { value: \"tokyo\", label: \"Tokyo\" },\n    { value: \"hanoi\", label: \"Hanoi\" },\n  ]\n  const [results, setResults] = useState(cities)\n  const [value, setValue] = useState<string | null>(null)\n  const [loading, setLoading] = useState(false)\n  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)\n  return (\n    <div className=\"flex w-64 flex-col gap-2\">\n      <ComboboxField\n        label=\"City\"\n        placeholder=\"Search cities\"\n        emptyText=\"No city found.\"\n        items={results}\n        loading={loading}\n        onValueChange={setValue}\n        onInputValueChange={(query) => {\n          // stands in for a server search: filter after a delay\n          setLoading(true)\n          clearTimeout(timer.current)\n          timer.current = setTimeout(() => {\n            setResults(\n              cities.filter((city) =>\n                city.label.toLowerCase().includes(query.toLowerCase())\n              )\n            )\n            setLoading(false)\n          }, 300)\n        }}\n      />\n      <p className=\"text-sm text-muted-foreground\">\n        Selected: {value ?? \"none\"}\n      </p>\n    </div>\n  )\n};"
           ],
           "description": "A search on the server: `onInputValueChange` starts it, `loading` shows a spinner, and the\nresults come back as new `items`. The picked city keeps its label when later results no longer\ncontain it.",
           "summary": "when the options come from a server search"
