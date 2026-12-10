@@ -106,40 +106,6 @@ export const Controlled = meta.story({
   },
 })
 
-function AsyncCityField({
-  onValueChange,
-}: {
-  onValueChange?: (value: string | null) => void
-}) {
-  const [results, setResults] = useState<ComposedTextItem[]>(cities)
-  const [loading, setLoading] = useState(false)
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
-  return (
-    <ComboboxField
-      className="w-64"
-      label="City"
-      placeholder="Search cities"
-      emptyText="No city found."
-      items={results}
-      loading={loading}
-      onValueChange={onValueChange}
-      onInputValueChange={(query) => {
-        // stands in for a server search: filter after a delay
-        setLoading(true)
-        clearTimeout(timer.current)
-        timer.current = setTimeout(() => {
-          setResults(
-            cities.filter((city) =>
-              city.label.toLowerCase().includes(query.toLowerCase())
-            )
-          )
-          setLoading(false)
-        }, 300)
-      }}
-    />
-  )
-}
-
 /**
  * A search on the server: `onInputValueChange` starts it, `loading` shows a spinner, and the
  * results come back as new `items`. The picked city keeps its label when later results no longer
@@ -149,9 +115,43 @@ function AsyncCityField({
  */
 export const AsyncSearch = meta.story({
   name: "Async Search",
-  args: { items: cities, onValueChange: fn() },
-  render: (args) => <AsyncCityField onValueChange={args.onValueChange} />,
-  play: async ({ canvas, userEvent, args }) => {
+  args: { items: [] },
+  render: function AsyncSearchRender() {
+    const cities = [
+      { value: "london", label: "London" },
+      { value: "berlin", label: "Berlin" },
+      { value: "paris", label: "Paris" },
+      { value: "tokyo", label: "Tokyo" },
+      { value: "hanoi", label: "Hanoi" },
+    ]
+    const [results, setResults] = useState(cities)
+    const [loading, setLoading] = useState(false)
+    const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
+    return (
+      <ComboboxField
+        className="w-64"
+        label="City"
+        placeholder="Search cities"
+        emptyText="No city found."
+        items={results}
+        loading={loading}
+        onInputValueChange={(query) => {
+          // stands in for a server search: filter after a delay
+          setLoading(true)
+          clearTimeout(timer.current)
+          timer.current = setTimeout(() => {
+            setResults(
+              cities.filter((city) =>
+                city.label.toLowerCase().includes(query.toLowerCase())
+              )
+            )
+            setLoading(false)
+          }, 300)
+        }}
+      />
+    )
+  },
+  play: async ({ canvas, userEvent }) => {
     const input = canvas.getByRole("combobox", { name: "City" })
     await userEvent.type(input, "ber")
     await expect(
@@ -164,7 +164,6 @@ export const AsyncSearch = meta.story({
       ).not.toBeInTheDocument()
     )
     await userEvent.click(option)
-    await expect(args.onValueChange).toHaveBeenCalledWith("berlin")
     await waitFor(() => expect(input).toHaveValue("Berlin"))
     // a new search whose results lack Berlin; closing restores the selected label
     await userEvent.tripleClick(input)

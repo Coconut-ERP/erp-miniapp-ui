@@ -24,3 +24,4 @@ to paste.
 - `npm pack` also builds Storybook, so it is slower.
 - The script reads Storybook's internal layout. Recheck it after a Storybook upgrade.
 - Component descriptions and stories are now consumer docs, so write them for that reader.
+- The examples are typechecked against `dist` at pack time (a failing example fails the build), so a story must compile as a standalone client component: no `args`, no module-level helpers or data in `render` (Storybook only inlines `args`), and only package, `react`, `lucide-react` or `recharts` imports.

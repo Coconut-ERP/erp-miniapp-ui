@@ -1,5 +1,5 @@
 import preview from "../../../.storybook/preview"
-import { type ComponentProps, useState } from "react"
+import { useState } from "react"
 import { expect, fn, screen, waitFor } from "storybook/test"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -54,20 +54,6 @@ export const Default = meta.story({
   },
 })
 
-function DeleteProject(args: ComponentProps<typeof ConfirmDialog>) {
-  const [name, setName] = useState("")
-  return (
-    <ConfirmDialog {...args} confirmDisabled={name !== "website"}>
-      <Input
-        aria-label="Project name"
-        placeholder="website"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-      />
-    </ConfirmDialog>
-  )
-}
-
 /**
  * `destructive` makes Confirm red. Here `children` adds a name field and `confirmDisabled` blocks
  * Delete until it matches; Cancel closes without calling `onConfirm`.
@@ -86,7 +72,19 @@ export const Destructive = meta.story({
     destructive: true,
     onConfirm: fn(),
   },
-  render: (args) => <DeleteProject {...args} />,
+  render: function DestructiveRender(args) {
+    const [name, setName] = useState("")
+    return (
+      <ConfirmDialog {...args} confirmDisabled={name !== "website"}>
+        <Input
+          aria-label="Project name"
+          placeholder="website"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
+      </ConfirmDialog>
+    )
+  },
   play: async ({ canvas, userEvent, args }) => {
     await userEvent.click(
       canvas.getByRole("button", { name: "Delete project" })

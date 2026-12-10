@@ -98,7 +98,7 @@ export const Controlled = meta.story({
     pageLabel: (page) => `Seite ${page}`,
   },
   render: function ControlledRender(args) {
-    const [page, setPage] = useState(args.page)
+    const [page, setPage] = useState(1)
     return (
       <div className="flex flex-col items-center gap-2">
         <PageNav

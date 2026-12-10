@@ -7,6 +7,10 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Agent docs (`dist/docs`): examples now compile as written. Each page's Import block starts with `"use client";` and lists only the imports the examples use (react, lucide-react, recharts included), `args` and `fn()` are removed from the snippets, and the Props line no longer claims JSDoc where the `.d.ts` has none. The build typechecks every example.
+
 > **Note on `v0.4.1`.** The `v0.4.1` tag was cut by mistake _after_ `0.5.0`: it only lowered
 > `package.json` back to `0.4.1` and shipped the full 0.5.0 source (collapsible `AppSidebar`
 > included). There is no separate 0.4.1 feature set — treat that tag as 0.5.0 and prefer the

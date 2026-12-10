@@ -17,7 +17,9 @@ const config = {
   mobile: { label: "Mobile", color: "var(--chart-2)" },
 } satisfies ChartConfig
 
-const desktopOnly = { desktop: config.desktop } satisfies ChartConfig
+const desktopOnly = {
+  desktop: { label: "Desktop", color: "var(--chart-1)" },
+} satisfies ChartConfig
 
 /**
  * BarChart draws a bar chart from plain props: pass `data`, a `ChartConfig` (one key per series,

@@ -231,7 +231,7 @@ export const ActiveItemChange = meta.story({
   name: "Active Item Change",
   args: { groups, activeValue: "dashboard" },
   render: function ActiveItemChangeRender(args) {
-    const [activeValue, setActiveValue] = useState(args.activeValue)
+    const [activeValue, setActiveValue] = useState("dashboard")
     return (
       <AppSidebar
         {...args}
