@@ -125,30 +125,36 @@ export const AsyncSearch = meta.story({
       { value: "hanoi", label: "Hanoi" },
     ]
     const [results, setResults] = useState(cities)
+    const [value, setValue] = useState<string | null>(null)
     const [loading, setLoading] = useState(false)
     const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
     return (
-      <ComboboxField
-        className="w-64"
-        label="City"
-        placeholder="Search cities"
-        emptyText="No city found."
-        items={results}
-        loading={loading}
-        onInputValueChange={(query) => {
-          // stands in for a server search: filter after a delay
-          setLoading(true)
-          clearTimeout(timer.current)
-          timer.current = setTimeout(() => {
-            setResults(
-              cities.filter((city) =>
-                city.label.toLowerCase().includes(query.toLowerCase())
+      <div className="flex w-64 flex-col gap-2">
+        <ComboboxField
+          label="City"
+          placeholder="Search cities"
+          emptyText="No city found."
+          items={results}
+          loading={loading}
+          onValueChange={setValue}
+          onInputValueChange={(query) => {
+            // stands in for a server search: filter after a delay
+            setLoading(true)
+            clearTimeout(timer.current)
+            timer.current = setTimeout(() => {
+              setResults(
+                cities.filter((city) =>
+                  city.label.toLowerCase().includes(query.toLowerCase())
+                )
               )
-            )
-            setLoading(false)
-          }, 300)
-        }}
-      />
+              setLoading(false)
+            }, 300)
+          }}
+        />
+        <p className="text-sm text-muted-foreground">
+          Selected: {value ?? "none"}
+        </p>
+      </div>
     )
   },
   play: async ({ canvas, userEvent }) => {
@@ -165,6 +171,7 @@ export const AsyncSearch = meta.story({
     )
     await userEvent.click(option)
     await waitFor(() => expect(input).toHaveValue("Berlin"))
+    await expect(canvas.getByText("Selected: berlin")).toBeInTheDocument()
     // a new search whose results lack Berlin; closing restores the selected label
     await userEvent.tripleClick(input)
     await userEvent.keyboard("tok")

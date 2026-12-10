@@ -106,7 +106,9 @@ export const InviteMember = meta.story({
         .nullable()
         .refine((role) => role !== null, "Choose a role."),
     })
-    const [invited, setInvited] = useState<string | null>(null)
+    const [invited, setInvited] = useState<z.output<
+      typeof inviteSchema
+    > | null>(null)
     const form = useForm<
       z.input<typeof inviteSchema>,
       unknown,
@@ -119,7 +121,7 @@ export const InviteMember = meta.story({
       <form
         className="w-80"
         noValidate
-        onSubmit={form.handleSubmit((values) => setInvited(values.name))}
+        onSubmit={form.handleSubmit(setInvited)}
       >
         <FieldGroup>
           <FormField
@@ -174,7 +176,11 @@ export const InviteMember = meta.story({
             )}
           />
           <Button type="submit">Send invite</Button>
-          {invited && <p role="status">Invited {invited}.</p>}
+          {invited && (
+            <p role="status">
+              Invited {invited.name} ({invited.email}) as {invited.role}.
+            </p>
+          )}
         </FieldGroup>
       </form>
     )
@@ -196,7 +202,7 @@ export const InviteMember = meta.story({
     )
     await userEvent.click(canvas.getByRole("button", { name: "Send invite" }))
     await expect(await canvas.findByRole("status")).toHaveTextContent(
-      "Invited Ada Lovelace."
+      "Invited Ada Lovelace (ada@example.com) as editor."
     )
   },
 })

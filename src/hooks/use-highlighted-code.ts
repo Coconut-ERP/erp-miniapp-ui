@@ -2,6 +2,10 @@ import * as React from "react"
 
 import { loadHighlighter } from "@/lib/highlighter"
 
+/**
+ * Highlights `value` as `language` and returns one React node per line. Lines are plain text until the language loads,
+ * and unknown languages stay plain. Safe for streaming text: only new lines are tokenized.
+ */
 export function useHighlightedCode(value: string, language: string) {
   // A trailing newline would render as an extra empty line.
   const code = value.endsWith("\n") ? value.slice(0, -1) : value

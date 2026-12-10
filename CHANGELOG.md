@@ -7,14 +7,22 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### Fixed
-
-- Agent docs (`dist/docs`): examples now compile as written. Each page's Import block starts with `"use client";` and lists only the imports the examples use (react, lucide-react, recharts included), `args` and `fn()` are removed from the snippets, and the Props line no longer claims JSDoc where the `.d.ts` has none. The build typechecks every example.
-
 > **Note on `v0.4.1`.** The `v0.4.1` tag was cut by mistake _after_ `0.5.0`: it only lowered
 > `package.json` back to `0.4.1` and shipped the full 0.5.0 source (collapsible `AppSidebar`
 > included). There is no separate 0.4.1 feature set — treat that tag as 0.5.0 and prefer the
 > `v0.5.0` release.
+
+## [1.0.0-rc.2] - 2026-12-10
+
+### Added
+
+- Agent docs: `dist/docs/setup.md` (CSS for Vite and Next, providers, theme tokens), first in `llms.txt`; component pages that need an optional peer say which (`npm install <pkg>`).
+- Agent docs: `llms.txt` describes each `hooks/` and `lib/` export (from new JSDoc) and names its optional peer (`shiki`).
+- Agent docs: a page whose examples import a package that is not a dependency (e.g. `zod` in FormField) says so with an install line.
+
+### Fixed
+
+- Agent docs (`dist/docs`): examples now compile as written. Each page's Import block starts with `"use client";` and lists only the imports the examples use (react, lucide-react, recharts included), `args` and `fn()` / `fn(impl)` spies are removed from the snippets (no `storybook/test` import), and the Props line no longer claims JSDoc where the `.d.ts` has none. The build typechecks every example.
 
 ## [1.0.0-rc.1] - 2026-12-09
 

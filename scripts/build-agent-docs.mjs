@@ -55,7 +55,7 @@ const pageOf = new Map(
 
 const subpathOf = exportSubpaths(process.cwd(), pkg.name)
 
-// Make a Storybook snippet standalone: no `args`, no `fn()`.
+// Make a Storybook snippet standalone: no `args`, no `fn` spies.
 const cleanSnippet = (snippet, id) => {
   const text = snippet
     .replace(/\bfn\(\)/g, "() => {}")
@@ -85,12 +85,26 @@ const cleanSnippet = (snippet, id) => {
       return void cuts.push([n.getFullStart(), n.getEnd()])
     if (ts.isJsxSpreadAttribute(n) && isArgs(n.expression))
       return void cuts.push([n.getFullStart(), n.getEnd()])
+    // `fn(impl)` (storybook spy around a handler): keep the handler
+    if (
+      ts.isCallExpression(n) &&
+      ts.isIdentifier(n.expression) &&
+      n.expression.text === "fn" &&
+      n.arguments.length === 1
+    )
+      return void cuts.push([
+        n.getStart(),
+        n.getEnd(),
+        n.arguments[0].getText(),
+      ])
     ts.forEachChild(n, visit)
   }
   visit(sf)
   let out = text
-  for (const [a, b] of cuts.reverse()) out = out.slice(0, a) + out.slice(b)
+  for (const [a, b, put = ""] of cuts.reverse())
+    out = out.slice(0, a) + put + out.slice(b)
   if (/\bargs\b/.test(out)) fail(`${id}: snippet still uses \`args\`:\n${out}`)
+  if (/\bfn\(/.test(out)) fail(`${id}: snippet still uses \`fn(\`:\n${out}`)
   return out
 }
 
@@ -187,6 +201,46 @@ const importBlock = (bindings, used) => {
   return ['"use client";', ...stmts].join("\n")
 }
 
+// Optional peers a dist file needs, following relative imports through dist.
+const optionalPeers = new Set(
+  Object.keys(pkg.peerDependenciesMeta ?? {}).filter(
+    (k) => pkg.peerDependenciesMeta[k].optional
+  )
+)
+const peerCache = new Map()
+const peersOf = (file, seen = new Set()) => {
+  if (seen.has(file)) return new Set()
+  seen.add(file)
+  const found = new Set()
+  const src = readFileSync(file, "utf8")
+  for (const m of src.matchAll(
+    /(?:\bfrom\s*|\bimport\s*\(?\s*)["']([^"']+)["']/g
+  )) {
+    const spec = m[1]
+    if (spec.startsWith(".")) {
+      const next = resolve(dirname(file), spec)
+      if (existsSync(next)) for (const p of peersOf(next, seen)) found.add(p)
+      continue
+    }
+    const name = spec.startsWith("@")
+      ? spec.split("/").slice(0, 2).join("/")
+      : spec.split("/")[0]
+    if (optionalPeers.has(name)) found.add(name)
+  }
+  return found
+}
+const peerNote = (x) => {
+  const jsPath = `dist/components/${x.group}/${x.file}.js`
+  if (!existsSync(jsPath)) fail(`${jsPath} missing (run build:lib first)`)
+  if (!peerCache.has(jsPath))
+    peerCache.set(jsPath, [...peersOf(resolve(jsPath))].sort())
+  const peers = peerCache.get(jsPath)
+  return peers.length
+    ? `\n\nRequires the optional peer${peers.length > 1 ? "s" : ""} ${peers.map((p) => `\`${p}\``).join(", ")}: ${peers.map((p) => `\`npm install ${p}\``).join(", ")}`
+    : ""
+}
+const peerPages = []
+
 const dts = (x) => `dist/components/${x.group}/${x.file}.d.ts`
 
 rmSync(outDir, { recursive: true, force: true })
@@ -215,9 +269,25 @@ for (const x of comps) {
     .slice(0, MAX_EXAMPLES)
     .map((s) => ({ ...s, snippet: cleanSnippet(s.snippet, x.id) }))
   if (!stories.length) noStories.push(x.id)
+  const note = peerNote(x)
+  if (note)
+    peerPages.push(`${x.id}: ${note.match(/`([^`]+)`(?=[,:])/g).join(" ")}`)
   const bindings = storyImports(x.docs.path)
   const used = new Set(stories.flatMap((s) => [...usedNames(s.snippet)]))
   const imports = importBlock(bindings, used)
+  // a consumer has the package and its peers; other imports (zod…) get an install note, test tooling fails
+  const extra = new Set()
+  for (const m of imports.matchAll(/from "([^"]+)"/g)) {
+    const root = m[1].startsWith("@")
+      ? m[1].split("/").slice(0, 2).join("/")
+      : m[1].split("/")[0]
+    if (/^(@?storybook|@storybook\/|@?vitest|@testing-library\/)/.test(root))
+      fail(`${x.id}: example imports test tooling ${m[1]}`)
+    if (root !== pkg.name && !(root in pkg.peerDependencies)) extra.add(root)
+  }
+  const extraNote = extra.size
+    ? `\n\nThe examples also use ${[...extra].map((p) => `\`${p}\``).join(", ")}, which this package does not depend on: \`npm install ${[...extra].join(" ")}\``
+    : ""
   checks.push({
     id: x.id,
     code: `${imports}\n\n${stories.map((s) => `export ${s.snippet}`).join("\n\n")}\n`,
@@ -237,7 +307,7 @@ for (const x of comps) {
       `# ${x.c.name}`,
       x.c.summary ? `\n${x.c.summary}` : "",
       description ? `\n${description}` : "",
-      `\n## Import\n\n\`\`\`tsx\n${imports}\n\`\`\``,
+      `\n## Import\n\n\`\`\`tsx\n${imports}\n\`\`\`${peerNote(x)}${extraNote}`,
       `\n## Props\n\n${propsLine}`,
       `\n## Examples\n`,
       ...stories.map(
@@ -247,10 +317,45 @@ for (const x of comps) {
   )
 }
 
+// setup page: hand-written docs/agent/setup.md + token table generated from src/styles.css
+const setupSrc = readFileSync("docs/agent/setup.md", "utf8")
+if (!setupSrc.includes("<!-- tokens -->"))
+  fail("docs/agent/setup.md has no <!-- tokens --> placeholder")
+const css = readFileSync("src/styles.css", "utf8")
+const tokens = (selector) => {
+  const body = new RegExp(`^${selector} \\{([^}]*)\\}`, "m").exec(css)?.[1]
+  if (!body) fail(`src/styles.css: no ${selector} block`)
+  return new Map(
+    [...body.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map((m) => [
+      m[1],
+      m[2].trim(),
+    ])
+  )
+}
+const light = tokens(":root")
+const dark = tokens("\\.dark")
+const names = [...new Set([...light.keys(), ...dark.keys()])]
+const cell = (v) => (v ? `\`${v}\`` : "same")
+const tokenTable = [
+  "| Token | Light | Dark |",
+  "| --- | --- | --- |",
+  ...names.map((n) => {
+    const d = dark.get(n)
+    return `| \`${n}\` | ${cell(light.get(n))} | ${d === undefined || d === light.get(n) ? "same" : cell(d)} |`
+  }),
+].join("\n")
+write("setup.md", setupSrc.replace("<!-- tokens -->", tokenTable))
+
 // typecheck every page's imports and examples against dist
 const checkDir = resolve("node_modules/.tmp/agent-docs-check")
 rmSync(checkDir, { recursive: true, force: true })
 mkdirSync(checkDir, { recursive: true })
+// tsx blocks of setup.md: file named by a leading `// path/name.tsx` comment, so relative imports between blocks resolve
+;[...setupSrc.matchAll(/```tsx\n([\s\S]*?)```/g)].forEach((m, i) => {
+  const name = /^\/\/ \S*?([\w-]+)\.tsx\n/.exec(m[1])?.[1] ?? `setup-${i}`
+  checks.push({ id: name, code: m[1] })
+})
+writeFileSync(join(checkDir, "css.d.ts"), 'declare module "*.css"\n') // setup.md layout imports ./globals.css
 for (const { id, code } of checks)
   writeFileSync(join(checkDir, `${id}.tsx`), code)
 writeFileSync(
@@ -267,7 +372,7 @@ writeFileSync(
       skipLibCheck: true,
       types: [],
     },
-    include: ["*.tsx"],
+    include: ["*.tsx", "css.d.ts"],
   })
 )
 const tsc = spawnSync(resolve("node_modules/.bin/tsc"), ["-p", checkDir], {
@@ -289,7 +394,9 @@ const idx = [
   `# ${pkg.name}`,
   `@doc-version: ${pkg.version}`,
   "",
-  "Setup (install, peer dependencies, CSS `@source`, subpath imports) is in `../../README.md`.",
+  "Install and peer dependencies are in `../../README.md`.",
+  "",
+  "- [Setup](setup.md): CSS, providers, theme tokens. Read first.",
 ]
 for (const g of GROUPS) {
   idx.push("", `## ${g}`, "")
@@ -298,10 +405,44 @@ for (const g of GROUPS) {
 }
 for (const g of ["hooks", "lib"]) {
   idx.push("", `## ${g}`, "")
-  for (const f of ls(`dist/${g}`))
-    idx.push(
-      `- [${pkg.name}/${g}/${f.replace(".d.ts", "")}](${relative(outDir, `dist/${g}/${f}`)})`
+  for (const f of ls(`dist/${g}`)) {
+    const sub = `${pkg.name}/${g}/${f.replace(".d.ts", "")}`
+    // each export with its JSDoc: `/** text */ export declare function name`, or a re-export (`/** text */ import …; export { name }`)
+    const dtsText = readFileSync(`dist/${g}/${f}`, "utf8")
+    // the comment body may not cross a `*/`, so a JSDoc never swallows the next declaration
+    const matches = [
+      ...dtsText.matchAll(
+        /\/\*\*((?:(?!\*\/)[\s\S])*)\*\/\s*(?:import [^;]+;\s*)?export (?:declare (?:function|const) (\w+)|\{ (\w+) \})/g
+      ),
+    ]
+    const documented = new Set(matches.map((m) => m[2] ?? m[3]))
+    const exported = [
+      ...dtsText.matchAll(
+        /export (?:declare (?:function|const) (\w+)|\{ ([^}]+) \})/g
+      ),
+    ].flatMap((m) => (m[1] ? [m[1]] : m[2].split(",").map((n) => n.trim())))
+    const undocumented = exported.filter((n) => !documented.has(n))
+    if (undocumented.length)
+      fail(
+        `dist/${g}/${f}: exports need a JSDoc line for llms.txt: ${undocumented.join(", ")}`
+      )
+    const docs = matches.map(
+      (m) =>
+        `\`${m[2] ?? m[3]}\`: ${m[1]
+          .replace(/^\s*\* ?/gm, "")
+          .replace(/\s+/g, " ")
+          .trim()}`
     )
+    const peers = [
+      ...peersOf(resolve(`dist/${g}/${f.replace(".d.ts", ".js")}`)),
+    ]
+    const peer = peers.length
+      ? ` Requires the optional peer ${peers.map((p) => `\`${p}\``).join(", ")}.`
+      : ""
+    idx.push(
+      `- [${sub}](${relative(outDir, `dist/${g}/${f}`)}): ${docs.join(" ")}${peer}`
+    )
+  }
 }
 write("llms.txt", idx.join("\n") + "\n")
 
@@ -312,4 +453,5 @@ const broken = [...idx.join("\n").matchAll(/\]\(([^)]+)\)/g)]
 if (broken.length) fail(`broken links in llms.txt: ${broken.join(", ")}`)
 
 console.log(`wrote ${comps.length} pages + llms.txt to ${outDir}`)
+console.log(`peer notes on ${peerPages.length} pages:\n${peerPages.join("\n")}`)
 if (noStories.length) console.warn(`no examples: ${noStories.join(", ")}`)

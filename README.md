@@ -45,6 +45,7 @@ The package ships Tailwind class names, not compiled CSS. In your app's main CSS
 @source "../node_modules/erp-miniapp-ui/dist";
 ```
 
+- In Next.js App Router, in `src/app/globals.css` the path is `@source "../../node_modules/erp-miniapp-ui/dist";`.
 - Adjust the `@source` path so it points from this CSS file to `node_modules/erp-miniapp-ui/dist`. To ship only the classes you use, list component files instead, e.g. `@source "../node_modules/erp-miniapp-ui/dist/components/ui/button.js";` (components that use other components need those files listed too).
 - `styles.css` already includes `shadcn/tailwind.css`; don't import it again.
 - `styles.css` sets `--font-sans` to `"Inter Variable"`: load that font yourself (e.g. `@fontsource-variable/inter`) or override `--font-sans`. It also adds `@layer base` rules for `*`, `html` and `body` that apply to your whole app.
@@ -77,8 +78,8 @@ Paste this block into your app's `AGENTS.md` (or `CLAUDE.md`):
 Before writing UI with `erp-miniapp-ui`, read `node_modules/erp-miniapp-ui/dist/docs/llms.txt` (resolve
 `node_modules` from this file's directory; in a monorepo it may sit in the app package) and open the matching page.
 These docs match the installed version; prefer them over memory. Prefer `composed/` components when the UI is driven
-by data (`items`). Import from subpaths only (`erp-miniapp-ui/<name>`); there is no root import. Setup (peers, CSS
-`@source`) is in `node_modules/erp-miniapp-ui/README.md`.
+by data (`items`). Import from subpaths only (`erp-miniapp-ui/<name>`); there is no root import. Setup (CSS `@source`,
+providers, theme) is in `node_modules/erp-miniapp-ui/dist/docs/setup.md`; peers are in `node_modules/erp-miniapp-ui/README.md`.
 <!-- END:erp-miniapp-ui-agent-rules -->
 ```
 
