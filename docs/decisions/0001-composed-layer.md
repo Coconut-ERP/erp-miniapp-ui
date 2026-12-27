@@ -1,6 +1,6 @@
 # 0001. Composed component layer
 
-Status: accepted · Date: 2026-12-08
+Status: accepted · Date: 2026-12-08 · Amended by [0005](0005-responsive-overlays.md): primitives may gain opt-in props
 
 ## Context
 

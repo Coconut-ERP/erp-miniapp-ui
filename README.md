@@ -48,6 +48,7 @@ The package ships Tailwind class names, not compiled CSS. In your app's main CSS
 - In Next.js App Router, in `src/app/globals.css` the path is `@source "../../node_modules/erp-miniapp-ui/dist";`.
 - Adjust the `@source` path so it points from this CSS file to `node_modules/erp-miniapp-ui/dist`. To ship only the classes you use, list component files instead, e.g. `@source "../node_modules/erp-miniapp-ui/dist/components/ui/button.js";` (components that use other components need those files listed too).
 - `styles.css` already includes `shadcn/tailwind.css`; don't import it again.
+- `styles.css` sets `--sheet-max-height` to `85dvh`: how tall a bottom sheet gets on screens below 768px. Override it in your CSS after the import, or use `sheetHeight` on one component.
 - `styles.css` sets `--font-sans` to `"Inter Variable"`: load that font yourself (e.g. `@fontsource-variable/inter`) or override `--font-sans`. It also adds `@layer base` rules for `*`, `html` and `body` that apply to your whole app.
 
 ### Import

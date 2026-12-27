@@ -1,6 +1,6 @@
 import preview from "../../../.storybook/preview"
 import { useState } from "react"
-import { expect, fn, screen, waitFor } from "storybook/test"
+import { expect, fn, screen, waitFor, fireEvent } from "storybook/test"
 import {
   CopyIcon,
   EllipsisIcon,
@@ -270,6 +270,111 @@ export const Controlled = meta.story({
     await userEvent.keyboard("{Escape}")
     await waitFor(() =>
       expect(canvas.getByText("Open: false")).toBeInTheDocument()
+    )
+  },
+})
+
+/**
+ * On screens below 768px the menu opens as a sheet on the bottom edge, full width whatever `className`
+ * says, without shortcut hints. `title` is its heading, useful when the trigger is only an icon.
+ *
+ * @summary on small screens, where the menu opens as a bottom sheet
+ */
+export const Mobile = meta.story({
+  name: "Mobile",
+  globals: { viewport: { value: "mobile2", isRotated: false } },
+  args: {
+    trigger: (
+      <Button variant="outline" size="icon" aria-label="Row actions">
+        <EllipsisIcon />
+      </Button>
+    ),
+    title: "PO-1042",
+    items: [
+      { label: "Edit", icon: <PencilIcon />, shortcut: "⌘E", onSelect: fn() },
+      { type: "separator" },
+      { label: "Delete", icon: <TrashIcon />, destructive: true },
+    ],
+    className: "w-44",
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Row actions" }))
+    const menu = await screen.findByRole("menu")
+    await waitFor(() => {
+      const box = menu.getBoundingClientRect()
+      expect(box.width).toBe(window.innerWidth)
+      expect(Math.abs(box.bottom - window.innerHeight)).toBeLessThan(1)
+    })
+    await expect(screen.getByText("PO-1042")).toBeVisible()
+    await expect(screen.getByText("⌘E")).not.toBeVisible()
+    await userEvent.click(screen.getByRole("menuitem", { name: /Edit/ }))
+    const edit = args.items[0] as MenuActionEntry
+    await expect(edit.onSelect).toHaveBeenCalledOnce()
+  },
+})
+
+/**
+ * On small screens a `submenu` opens as a second sheet; its first row goes back to the parent menu.
+ *
+ * @summary for a nested menu on a small screen
+ */
+export const SubmenuOnMobile = meta.story({
+  name: "Submenu On Mobile",
+  globals: { viewport: { value: "mobile2", isRotated: false } },
+  args: {
+    trigger: <Button variant="outline">Share</Button>,
+    items: [
+      { label: "Copy link", icon: <CopyIcon /> },
+      {
+        type: "submenu",
+        label: "Send to",
+        items: [{ label: "Email", onSelect: fn() }, { label: "Slack" }],
+      },
+    ],
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Share" }))
+    const sendTo = await screen.findByRole("menuitem", { name: "Send to" })
+    await waitFor(() => expect(sendTo).toBeVisible())
+    // iOS reports a hover where the last tap was; it must not open the submenu
+    await userEvent.hover(sendTo)
+    await new Promise((resolve) => setTimeout(resolve, 300))
+    await expect(
+      screen.queryByRole("menuitem", { name: "Email" })
+    ).not.toBeInTheDocument()
+    sendTo.focus()
+    await userEvent.keyboard("{Enter}")
+    const email = await screen.findByRole("menuitem", { name: "Email" })
+    await waitFor(() => expect(email).toBeVisible())
+    const back = email.parentElement!.querySelector<HTMLElement>(
+      "[data-slot=dropdown-menu-item]"
+    )!
+    await expect(back).toHaveTextContent("Send to")
+    back.focus()
+    await userEvent.keyboard("{Enter}")
+    await waitFor(() => expect(email).not.toBeInTheDocument())
+    await waitFor(() => expect(sendTo).toHaveFocus())
+    // a swipe also goes back one level
+    await userEvent.keyboard("{Enter}")
+    const again = await screen.findByRole("menuitem", { name: "Email" })
+    const submenuPopup = again.closest("[role=menu]")!
+    const handle = submenuPopup.querySelector(
+      "[data-slot=bottom-sheet-header]"
+    )!
+    fireEvent.mouseDown(handle, { clientY: 0 })
+    fireEvent.mouseMove(handle, { clientY: 300 })
+    fireEvent.mouseUp(handle, { clientY: 300 })
+    await waitFor(() => expect(again).not.toBeInTheDocument())
+    await expect(sendTo).toBeVisible()
+    sendTo.focus()
+    await userEvent.keyboard("{Enter}")
+    const reopened = await screen.findByRole("menuitem", { name: "Email" })
+    reopened.focus()
+    await userEvent.keyboard("{Enter}")
+    const submenu = args.items[1] as { items: readonly MenuActionEntry[] }
+    await expect(submenu.items[0].onSelect).toHaveBeenCalledOnce()
+    await waitFor(() =>
+      expect(screen.queryByRole("menu")).not.toBeInTheDocument()
     )
   },
 })

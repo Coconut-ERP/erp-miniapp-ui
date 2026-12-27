@@ -5,8 +5,31 @@ import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 import { cn } from "cn"
 import { ChevronRightIcon, CheckIcon } from "lucide-react"
 
-function DropdownMenu({ ...props }: MenuPrimitive.Root.Props) {
-  return <MenuPrimitive.Root data-slot="dropdown-menu" {...props} />
+import {
+  BottomSheetHeader,
+  SheetActionsContext,
+  sheetBackdropClass,
+  sheetHeightStyle,
+  sheetListClass,
+  sheetPopupClass,
+  sheetPositionerClass,
+  useSheetSwipe,
+  type SheetHeight,
+} from "./internal/bottom-sheet"
+
+function DropdownMenu({ actionsRef, ...props }: MenuPrimitive.Root.Props) {
+  const ownRef = React.useRef<MenuPrimitive.Root.Actions | null>(null)
+  const ref = actionsRef ?? ownRef
+
+  return (
+    <SheetActionsContext.Provider value={ref}>
+      <MenuPrimitive.Root
+        data-slot="dropdown-menu"
+        actionsRef={ref}
+        {...props}
+      />
+    </SheetActionsContext.Provider>
+  )
 }
 
 function DropdownMenuPortal({ ...props }: MenuPrimitive.Portal.Props) {
@@ -23,16 +46,36 @@ function DropdownMenuContent({
   side = "bottom",
   sideOffset = 4,
   className,
+  mobile,
+  sheetTitle,
+  sheetHeight,
+  children,
   ...props
 }: MenuPrimitive.Popup.Props &
   Pick<
     MenuPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset"
-  >) {
+  > & {
+    /** Below 768px, opens as a sheet on the bottom edge instead of at the trigger. */
+    mobile?: "sheet"
+    /** Heading of the mobile sheet. */
+    sheetTitle?: React.ReactNode
+    /** Fixed height of the mobile sheet: `"full"` or a CSS height. By default it fits its content, up to `--sheet-max-height`. */
+    sheetHeight?: SheetHeight
+  }) {
+  const sheet = mobile === "sheet"
+  const swipeRef = useSheetSwipe(sheet)
+
   return (
     <MenuPrimitive.Portal>
+      {sheet && <MenuPrimitive.Backdrop className={sheetBackdropClass} />}
       <MenuPrimitive.Positioner
-        className="isolate z-50 outline-none"
+        ref={swipeRef}
+        style={sheetHeightStyle(sheetHeight)}
+        className={cn(
+          "isolate z-50 outline-none",
+          sheet && sheetPositionerClass
+        )}
         align={align}
         alignOffset={alignOffset}
         side={side}
@@ -42,10 +85,21 @@ function DropdownMenuContent({
           data-slot="dropdown-menu-content"
           className={cn(
             "z-50 max-h-(--available-height) w-(--anchor-width) min-w-32 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 outline-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0 data-closed:zoom-out-95",
-            className
+            className,
+            // after className, with `!`: a fixed width for the dropdown must not narrow the sheet
+            sheet && sheetPopupClass(sheetHeight),
+            sheet &&
+              "max-md:**:data-[slot=dropdown-menu-shortcut]:hidden max-md:**:[[role^=menuitem]]:min-h-11 max-md:**:[[role^=menuitem]]:pl-3 max-md:**:[[role^=menuitem]]:text-base"
           )}
           {...props}
-        />
+        >
+          {sheet && <BottomSheetHeader title={sheetTitle} />}
+          {sheet ? (
+            <div className={cn("md:contents", sheetListClass)}>{children}</div>
+          ) : (
+            children
+          )}
+        </MenuPrimitive.Popup>
       </MenuPrimitive.Positioner>
     </MenuPrimitive.Portal>
   )
@@ -98,8 +152,22 @@ function DropdownMenuItem({
   )
 }
 
-function DropdownMenuSub({ ...props }: MenuPrimitive.SubmenuRoot.Props) {
-  return <MenuPrimitive.SubmenuRoot data-slot="dropdown-menu-sub" {...props} />
+function DropdownMenuSub({
+  actionsRef,
+  ...props
+}: MenuPrimitive.SubmenuRoot.Props) {
+  const ownRef = React.useRef<MenuPrimitive.Root.Actions | null>(null)
+  const ref = actionsRef ?? ownRef
+
+  return (
+    <SheetActionsContext.Provider value={ref}>
+      <MenuPrimitive.SubmenuRoot
+        data-slot="dropdown-menu-sub"
+        actionsRef={ref}
+        {...props}
+      />
+    </SheetActionsContext.Provider>
+  )
 }
 
 function DropdownMenuSubTrigger({

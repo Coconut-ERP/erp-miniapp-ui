@@ -236,3 +236,48 @@ export const SnapPoints = meta.story({
 
 // shortcut: Storybook 11.0.3 reads the meta JSDoc only through a default export; drop once CSF factories pick it up
 export default meta
+
+/**
+ * `desktop="dialog"` shows the same drawer as a centered dialog from 768px up, so its content stays
+ * mounted when the screen size changes.
+ * [ResponsiveDialog](?path=/docs/composed-responsivedialog--docs) adds the usual title, body and footer.
+ *
+ * @summary to show the drawer as a centered dialog on desktop
+ */
+export const DialogOnDesktop = meta.story({
+  name: "Dialog On Desktop",
+  render: () => (
+    <Drawer showSwipeHandle>
+      <DrawerTrigger render={<Button variant="outline" />}>
+        Move to folder
+      </DrawerTrigger>
+      <DrawerContent desktop="dialog">
+        <DrawerHeader>
+          <DrawerTitle>Move 3 files</DrawerTitle>
+          <DrawerDescription>
+            The files keep their sharing settings.
+          </DrawerDescription>
+        </DrawerHeader>
+        <DrawerFooter className="pt-4">
+          <DrawerClose render={<Button />}>Move here</DrawerClose>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Move to folder" })
+    )
+    const dialog = await screen.findByRole("dialog", { name: "Move 3 files" })
+    await waitFor(() => {
+      const box = dialog.getBoundingClientRect()
+      expect(box.width).toBeLessThanOrEqual(448)
+      expect(
+        Math.abs(box.top + box.height / 2 - window.innerHeight / 2)
+      ).toBeLessThan(2)
+    })
+    await expect(screen.getByText("Move 3 files")).toHaveStyle({
+      textAlign: "left",
+    })
+  },
+})

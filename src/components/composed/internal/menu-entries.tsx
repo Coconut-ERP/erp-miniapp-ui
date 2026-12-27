@@ -1,6 +1,8 @@
 "use client"
 
 import * as React from "react"
+import { ChevronLeftIcon } from "lucide-react"
+import { useIsMobile } from "@/hooks/use-mobile"
 import type {
   DropdownMenuCheckboxItem,
   DropdownMenuGroup,
@@ -43,6 +45,47 @@ export type MenuParts = {
   SubContent: React.ComponentType<
     React.ComponentProps<typeof DropdownMenuSubContent>
   >
+  /** Submenus open as bottom sheets below 768px, so they need a row that goes back to the parent menu. */
+  sheet?: boolean
+}
+
+function SubmenuEntry({
+  entry,
+  parts: P,
+}: {
+  entry: Extract<MenuEntry, { type: "submenu" }>
+  parts: MenuParts
+}) {
+  const isMobile = useIsMobile()
+  const sheet = P.sheet === true && isMobile
+  const actionsRef: React.ComponentProps<typeof DropdownMenuSub>["actionsRef"] =
+    React.useRef(null)
+
+  return (
+    <P.Sub actionsRef={actionsRef}>
+      <P.SubTrigger
+        disabled={entry.disabled}
+        // after the submenu closes, iOS reports a hover where the last tap was and would open it again
+        openOnHover={!sheet}
+      >
+        {entry.icon}
+        {entry.label}
+      </P.SubTrigger>
+      <P.SubContent>
+        {/* not hidden with CSS: a hidden item would still take keyboard focus on desktop */}
+        {sheet && (
+          <P.Item
+            closeOnClick={false}
+            onClick={() => actionsRef.current?.close()}
+          >
+            <ChevronLeftIcon />
+            {entry.label}
+          </P.Item>
+        )}
+        {renderMenuEntries(entry.items, P)}
+      </P.SubContent>
+    </P.Sub>
+  )
 }
 
 /** Renders a menu `items` list with the given primitive parts. Used by ActionMenu, ContextActionMenu and MenubarView. */
@@ -99,15 +142,7 @@ export function renderMenuEntries(
           </P.RadioGroup>
         )
       case "submenu":
-        return (
-          <P.Sub key={i}>
-            <P.SubTrigger disabled={entry.disabled}>
-              {entry.icon}
-              {entry.label}
-            </P.SubTrigger>
-            <P.SubContent>{renderMenuEntries(entry.items, parts)}</P.SubContent>
-          </P.Sub>
-        )
+        return <SubmenuEntry key={i} entry={entry} parts={parts} />
       default:
         return (
           <P.Item

@@ -308,3 +308,42 @@ export const Invalid = meta.story({
 
 // shortcut: Storybook 11.0.3 reads the meta JSDoc only through a default export; drop once CSF factories pick it up
 export default meta
+
+/**
+ * `mobile="sheet"` opens the list as a sheet on the bottom edge of screens below 768px, with taller
+ * rows and `sheetTitle` as its heading. From 768px up it is the usual dropdown.
+ * [SelectField](?path=/docs/composed-selectfield--docs) does this by default.
+ *
+ * @summary to open the list as a bottom sheet on small screens
+ */
+export const MobileSheet = meta.story({
+  name: "Mobile Sheet",
+  globals: { viewport: { value: "mobile2", isRotated: false } },
+  render: () => (
+    <Field className="w-64">
+      <FieldLabel htmlFor="select-sheet-role">Role</FieldLabel>
+      <Select items={{ viewer: "Viewer", editor: "Editor" }}>
+        <SelectTrigger id="select-sheet-role" className="w-full">
+          <SelectValue placeholder="Select a role" />
+        </SelectTrigger>
+        <SelectContent mobile="sheet" sheetTitle="Role">
+          <SelectItem value="viewer">Viewer</SelectItem>
+          <SelectItem value="editor">Editor</SelectItem>
+        </SelectContent>
+      </Select>
+    </Field>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("combobox", { name: "Role" }))
+    const option = await screen.findByRole("option", { name: "Editor" })
+    const popup = option.closest("[data-slot=select-content]")!
+    await waitFor(() => {
+      const box = popup.getBoundingClientRect()
+      expect(box.width).toBe(window.innerWidth)
+      expect(Math.abs(box.bottom - window.innerHeight)).toBeLessThan(1)
+    })
+    await expect(option.getBoundingClientRect().height).toBeGreaterThanOrEqual(
+      44
+    )
+  },
+})

@@ -33,12 +33,15 @@ export type SelectFieldProps<Value extends string = string> =
     ref?: React.Ref<HTMLButtonElement>
     /** Ids of extra elements that describe the select, such as a `FormField` description. */
     "aria-describedby"?: string
+    /** Fixed height of the bottom sheet below 768px: `"full"` or a CSS height such as `"60dvh"`. By default it fits its content, up to `--sheet-max-height`. */
+    sheetHeight?: "full" | (string & {})
     /** Renders the content of one option; defaults to `item.label`. */
     renderItem?: (item: ComposedItem<Value>) => React.ReactNode
   }
 
 /**
- * A select built from an `items` list, with an optional label and help text.
+ * A select built from an `items` list, with an optional label and help text. Below 768px the list
+ * opens as a bottom sheet.
  */
 export function SelectField<Value extends string = string>({
   items,
@@ -49,6 +52,7 @@ export function SelectField<Value extends string = string>({
   disabled,
   name,
   renderItem,
+  sheetHeight,
   onBlur,
   ref,
   "aria-describedby": ariaDescribedBy,
@@ -84,7 +88,11 @@ export function SelectField<Value extends string = string>({
       >
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
-      <SelectContent>
+      <SelectContent
+        mobile="sheet"
+        sheetTitle={label}
+        sheetHeight={sheetHeight}
+      >
         {items.map((item) => (
           <SelectItem
             key={item.value}

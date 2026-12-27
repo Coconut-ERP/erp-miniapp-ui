@@ -326,3 +326,36 @@ export const Inset = meta.story({
 
 // shortcut: Storybook 11.0.3 reads the meta JSDoc only through a default export; drop once CSF factories pick it up
 export default meta
+
+/**
+ * `mobile="sheet"` opens the menu as a sheet on the bottom edge of screens below 768px, with taller
+ * rows and `sheetTitle` as its heading. From 768px up it is the usual dropdown.
+ * [ActionMenu](?path=/docs/composed-actionmenu--docs) does this by default.
+ *
+ * @summary to open the menu as a bottom sheet on small screens
+ */
+export const MobileSheet = meta.story({
+  name: "Mobile Sheet",
+  globals: { viewport: { value: "mobile2", isRotated: false } },
+  render: () => (
+    <DropdownMenu>
+      <DropdownMenuTrigger render={<Button variant="outline" />}>
+        Export
+      </DropdownMenuTrigger>
+      <DropdownMenuContent mobile="sheet" sheetTitle="Export as">
+        <DropdownMenuItem>Excel</DropdownMenuItem>
+        <DropdownMenuItem>PDF</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Export" }))
+    const menu = await screen.findByRole("menu")
+    await waitFor(() => {
+      const box = menu.getBoundingClientRect()
+      expect(box.width).toBe(window.innerWidth)
+      expect(Math.abs(box.bottom - window.innerHeight)).toBeLessThan(1)
+    })
+    await expect(screen.getByText("Export as")).toBeVisible()
+  },
+})

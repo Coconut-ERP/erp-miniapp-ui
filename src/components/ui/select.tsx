@@ -5,7 +5,32 @@ import { Select as SelectPrimitive } from "@base-ui/react/select"
 import { cn } from "cn"
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react"
 
-const Select = SelectPrimitive.Root
+import { useIsMobile } from "@/hooks/use-mobile"
+import {
+  BottomSheetHeader,
+  SheetActionsContext,
+  sheetBackdropClass,
+  sheetHeightStyle,
+  sheetListClass,
+  sheetPopupClass,
+  sheetPositionerClass,
+  useSheetSwipe,
+  type SheetHeight,
+} from "./internal/bottom-sheet"
+
+function Select<Value, Multiple extends boolean | undefined = false>({
+  actionsRef,
+  ...props
+}: SelectPrimitive.Root.Props<Value, Multiple>) {
+  const ownRef = React.useRef<SelectPrimitive.Root.Actions | null>(null)
+  const ref = actionsRef ?? ownRef
+
+  return (
+    <SheetActionsContext.Provider value={ref}>
+      <SelectPrimitive.Root actionsRef={ref} {...props} />
+    </SheetActionsContext.Provider>
+  )
+}
 
 function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
   return (
@@ -63,34 +88,59 @@ function SelectContent({
   align = "center",
   alignOffset = 0,
   alignItemWithTrigger = true,
+  mobile,
+  sheetTitle,
+  sheetHeight,
   ...props
 }: SelectPrimitive.Popup.Props &
   Pick<
     SelectPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset" | "alignItemWithTrigger"
-  >) {
+  > & {
+    /** Below 768px, opens as a sheet on the bottom edge instead of at the trigger. */
+    mobile?: "sheet"
+    /** Heading of the mobile sheet. */
+    sheetTitle?: React.ReactNode
+    /** Fixed height of the mobile sheet: `"full"` or a CSS height. By default it fits its content, up to `--sheet-max-height`. */
+    sheetHeight?: SheetHeight
+  }) {
+  const isMobile = useIsMobile()
+  const sheet = mobile === "sheet"
+  const swipeRef = useSheetSwipe(sheet)
+  // aligning writes inline sizes on the popup that would fight the sheet
+  const alignToItem = alignItemWithTrigger && !(sheet && isMobile)
+
   return (
     <SelectPrimitive.Portal>
+      {sheet && <SelectPrimitive.Backdrop className={sheetBackdropClass} />}
       <SelectPrimitive.Positioner
+        ref={swipeRef}
+        style={sheetHeightStyle(sheetHeight)}
         side={side}
         sideOffset={sideOffset}
         align={align}
         alignOffset={alignOffset}
-        alignItemWithTrigger={alignItemWithTrigger}
-        className="isolate z-50"
+        alignItemWithTrigger={alignToItem}
+        className={cn("isolate z-50", sheet && sheetPositionerClass)}
       >
         <SelectPrimitive.Popup
           data-slot="select-content"
-          data-align-trigger={alignItemWithTrigger}
+          data-align-trigger={alignToItem}
           className={cn(
-            "relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+            "relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 outline-none data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+            sheet && sheetPopupClass(sheetHeight),
+            sheet &&
+              "max-md:**:data-[slot=select-item]:min-h-11 max-md:**:data-[slot=select-item]:pl-3 max-md:**:data-[slot=select-item]:text-base",
             className
           )}
           {...props}
         >
-          <SelectScrollUpButton />
-          <SelectPrimitive.List>{children}</SelectPrimitive.List>
-          <SelectScrollDownButton />
+          {sheet && <BottomSheetHeader title={sheetTitle} />}
+          <SelectScrollUpButton className={cn(sheet && "max-md:hidden")} />
+          <SelectPrimitive.List className={cn(sheet && sheetListClass)}>
+            {children}
+          </SelectPrimitive.List>
+          <SelectScrollDownButton className={cn(sheet && "max-md:hidden")} />
         </SelectPrimitive.Popup>
       </SelectPrimitive.Positioner>
     </SelectPrimitive.Portal>

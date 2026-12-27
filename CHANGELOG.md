@@ -7,6 +7,23 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `composed/responsive-dialog`: `ResponsiveDialog`, a centered dialog from 768px up and a swipeable bottom sheet below. Typed text is kept when the screen size changes.
+- `ActionMenu` `title`: heading of the mobile sheet.
+- `SelectField`, `ActionMenu` and `ResponsiveDialog` `sheetHeight`: fixed height of the mobile sheet, `"full"` or a CSS height such as `"60dvh"`.
+- `--sheet-max-height` in `styles.css` (85dvh): how tall a mobile sheet gets without `sheetHeight`. Override it in your own CSS to change every sheet.
+- `SelectContent` and `DropdownMenuContent` `mobile="sheet"` with `sheetTitle` and `sheetHeight`, `DrawerContent` `desktop="dialog"` with `sheetHeight`, and `DrawerVirtualKeyboardProvider`. Without these props the primitives look as before.
+
+### Changed
+
+- **`SelectField` and `ActionMenu` open as a bottom sheet below 768px**, closed by a swipe down, a tap outside or a pick, also in a narrow desktop window or iframe. No code change is needed; from 768px up they look as before. A width in `ActionMenu` `className` now applies from 768px up only. To keep the dropdown on small screens, use the `Select` or `DropdownMenu` primitives.
+- The swipe handle of `Drawer` has more contrast.
+
+### Fixed
+
+- `Select` popup: no browser outline when the pointer leaves an item.
+
 > **Note on `v0.4.1`.** The `v0.4.1` tag was cut by mistake _after_ `0.5.0`: it only lowered
 > `package.json` back to `0.4.1` and shipped the full 0.5.0 source (collapsible `AppSidebar`
 > included). There is no separate 0.4.1 feature set — treat that tag as 0.5.0 and prefer the
