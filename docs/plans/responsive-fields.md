@@ -1,6 +1,6 @@
-Status: done, not committed · Updated: 2026-12-27 · ID: rsf
+Status: done, committed in 92f6811 · Updated: 2026-12-27 · ID: rsf
 Commit: none until the user asks · Branch: feat/responsive-fields, from feat/responsive-overlays · Execution: in one session, rsf-1 → rsf-4
-Next: user reviews, then commit
+Next: phase 3, dates-and-section-dialog.md
 
 # Responsive overlays, phase 2: ComboboxField, MultiSelect, DatePickerField
 

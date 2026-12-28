@@ -10,11 +10,13 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 ### Added
 
 - `composed/responsive-dialog`: `ResponsiveDialog`, a centered dialog from 768px up and a swipeable bottom sheet below. Typed text is kept when the screen size changes.
-- `composed/date-picker-field`: `DatePickerField`, one day picked from a calendar in a popover, or in a bottom sheet below 768px. The value is a `"YYYY-MM-DD"` string. Needs the optional peer `react-day-picker`.
+- `composed/date-picker-field`: `DatePickerField`, one day picked from a calendar in a popover, or in a bottom sheet below 768px. The value is a `"YYYY-MM-DD"` string. The calendar heading has month and year menus (the phone's own below 768px); years run from 100 back to 10 ahead, or follow `min` and `max`, and include the selected day. Needs the optional peer `react-day-picker`.
+- `composed/date-range-picker-field`: `DateRangePickerField`, a period picked the same way, with up to two months in the popover and one in the sheet. The value is `{ from, to }`, two `"YYYY-MM-DD"` strings, or `null`; `onValueChange` runs once both days are picked. `fromName` and `toName` submit them with a native form. Needs the optional peer `react-day-picker`.
+- `SectionDialog` `closeLabel` (its X button) and `backLabel` (the button back to the section list below 768px), to translate them.
 - `ComboboxField` and `MultiSelect`: `sheetHeight`, `searchLabel`, `clearLabel` and `closeLabel` for their bottom sheet, and `doneLabel` for `MultiSelect`.
 - `MultiSelect` `removeLabel`: accessible name of the button that removes a chip, to translate it.
-- `SelectField`, `ComboboxField`, `MultiSelect`, `DatePickerField` and `ActionMenu` `sheetTitle`: heading of the mobile sheet. Without it a field takes `label`, then the label of `FormField`, then `placeholder`, then, if it has a search box, `searchLabel`.
-- `SelectField`, `ActionMenu` and `ResponsiveDialog` `sheetHeight`: fixed height of the mobile sheet, `"full"` or a CSS height such as `"60dvh"`.
+- `SelectField`, `ComboboxField`, `MultiSelect`, `DatePickerField`, `DateRangePickerField` and `ActionMenu` `sheetTitle`: heading of the mobile sheet. Without it a field takes `label`, then the label of `FormField`, then `placeholder`, then, if it has a search box, `searchLabel`.
+- `SelectField`, `DatePickerField`, `DateRangePickerField`, `ActionMenu` and `ResponsiveDialog` `sheetHeight`: fixed height of the mobile sheet, `"full"` or a CSS height such as `"60dvh"`.
 - Every mobile sheet has an X button, named by `closeLabel`. It shows at `sheetHeight="full"`; below that it is there for screen readers and keyboard focus (`MultiSelect` shows Done instead).
 - `--sheet-max-height` in `styles.css` (85dvh): how tall a mobile sheet gets without `sheetHeight`. Override it in your own CSS to change every sheet.
 - `SelectContent` and `DropdownMenuContent` `mobile="sheet"` with `sheetTitle`, `sheetHeight` and `closeLabel`, `DrawerContent` `desktop="dialog"` with `sheetHeight`, and `DrawerVirtualKeyboardProvider`. Without these props the primitives look as before.
@@ -23,6 +25,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 - **`SelectField` and `ActionMenu` open as a bottom sheet below 768px**, closed by a swipe down, a tap outside or a pick, also in a narrow desktop window or iframe. No code change is needed; from 768px up they look as before. A width in `ActionMenu` `className` now applies from 768px up only. To keep the dropdown on small screens, use the `Select` or `DropdownMenu` primitives.
 - **`ComboboxField` and `MultiSelect` open as a bottom sheet below 768px**, with a search box, the list and, when a value is set, a Clear button. No code change is needed; from 768px up they look as before. On a small screen the field itself is read-only, so a test that types into it must open the sheet and type into its search box.
+- **`SectionDialog` is a full-height bottom sheet below 768px**, closed by a swipe down or its X, and instead of a section menu it shows a list of the sections, then the picked one with a back button, so labels that are not text show as they are. Passing `value` or `defaultValue` opens it in that section. It changes from dialog to sheet at 768px, where the side nav already changed, instead of 640px. If your app sizes it through `className` with `sm:max-w-*` or an unprefixed `h-*`, write `md:max-w-*` or `md:h-*`.
 - While a field's sheet is open, `onBlur` is not called; closing puts focus back on the field, so `onBlur` runs when the user leaves it.
 - `SelectField`: the text of the field is 16px below 768px, like the text inputs.
 - The swipe handle of `Drawer` has more contrast.

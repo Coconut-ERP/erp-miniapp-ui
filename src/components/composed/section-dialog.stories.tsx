@@ -18,15 +18,17 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Switch } from "@/components/ui/switch"
 import { SectionDialog } from "./section-dialog"
 
 /**
- * SectionDialog renders a Dialog whose body is a side nav of `items` and the panel of the selected
+ * SectionDialog is a dialog whose body is a side nav of `items` and the panel of the selected
  * one. The selection is `value` / `defaultValue` / `onValueChange`; the dialog opens from `trigger`
- * or through `open` / `defaultOpen` / `onOpenChange`. Below 768px the side nav becomes a select
- * above the panel, so it fits a phone.
+ * or through `open` / `defaultOpen` / `onOpenChange`. Below 768px it is a full-height bottom
+ * sheet with an X and swipe down to close; it shows the list of sections, then the picked one with
+ * a back button.
  * Use when one dialog holds several related pages, such as settings; for custom layouts use [Dialog](?path=/docs/ui-dialog--docs).
  *
  * @summary a dialog split into sections by a side nav, such as settings
@@ -41,7 +43,7 @@ const meta = preview.meta({
     description: { control: false },
   },
   component: SectionDialog,
-  // A fixed desktop width keeps the side nav (it becomes a select below 768px).
+  // A fixed desktop width keeps the side nav (it becomes a list below 768px).
   globals: { viewport: { value: "desktop", isRotated: false } },
   // each story in its own iframe on the Docs page: open dialogs otherwise all portal over the page
   parameters: { docs: { story: { inline: false, height: "600px" } } },
@@ -102,6 +104,7 @@ export const Default = meta.story({
       await screen.findByText("Plan, payment method and invoices.")
     ).toBeVisible()
     await expect(billing).toHaveAttribute("aria-selected", "true")
+    await expect(billing).toHaveFocus()
     await waitFor(() =>
       expect(screen.getByRole("tabpanel")).toHaveAccessibleName("Billing")
     )
@@ -232,29 +235,177 @@ export const DisabledItem = meta.story({
 })
 
 /**
- * On a phone the side nav is replaced by a select above the panel.
+ * On a phone it is a full-height bottom sheet that opens on the list of sections; a picked section
+ * takes its place, with a back button.
  *
- * @summary on small screens, where the nav becomes a select
+ * @summary on small screens, where the nav becomes a list
  */
 export const Mobile = meta.story({
   name: "Mobile",
   globals: { viewport: { value: "mobile2", isRotated: false } },
   args: {
     title: "Company settings",
+    description: "Changes apply to every member of the company.",
     items,
     defaultOpen: true,
   },
   play: async ({ userEvent }) => {
-    await openDialog()
+    const dialog = await openDialog()
     await expect(
       screen.queryByRole("tab", { name: "Billing" })
     ).not.toBeInTheDocument()
-    const select = screen.getByRole("combobox", { name: "Section" })
-    await expect(select).toBeVisible()
-    await userEvent.selectOptions(select, "billing")
+    await expect(
+      screen.getByRole("navigation", { name: "Company settings" })
+    ).toBeVisible()
+    await expect(
+      screen.queryByRole("button", { name: "Back" })
+    ).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole("button", { name: "Billing" }))
     await expect(
       await screen.findByText("Plan, payment method and invoices.")
     ).toBeVisible()
+    await expect(screen.getByRole("heading", { name: "Billing" })).toBeVisible()
+    await expect(dialog).toHaveAccessibleName("Billing")
+    await expect(
+      screen.getByText("Changes apply to every member of the company.")
+    ).not.toBeVisible()
+    const back = screen.getByRole("button", { name: "Back" })
+    await waitFor(() => expect(back).toHaveFocus())
+    await userEvent.click(back)
+    await expect(dialog).toHaveAccessibleName("Company settings")
+    const row = screen.getByRole("button", { name: "Billing" })
+    await expect(row).toHaveAttribute("aria-current", "true")
+    await waitFor(() => expect(row).toHaveFocus())
+  },
+})
+
+/**
+ * With `defaultValue` the sheet opens in that section, and again after it was closed from the list.
+ * What was typed stays when the user goes back and picks the same section.
+ *
+ * @summary on small screens, opened on a given section
+ */
+export const MobileDefaultValue = meta.story({
+  name: "Mobile Default Value",
+  globals: { viewport: { value: "mobile2", isRotated: false } },
+  args: {
+    trigger: <Button variant="outline">Company settings</Button>,
+    title: "Company settings",
+    defaultValue: "billing",
+    onValueChange: fn(),
+    items: items.map((item) =>
+      item.value === "billing"
+        ? { ...item, content: <Input aria-label="Tax code" /> }
+        : item
+    ),
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    const trigger = canvas.getByRole("button", { name: "Company settings" })
+    await userEvent.click(trigger)
+    const dialog = await openDialog()
+    await expect(dialog).toHaveAccessibleName("Billing")
+    await userEvent.type(screen.getByRole("textbox"), "0101")
+    await userEvent.click(screen.getByRole("button", { name: "Back" }))
+    await expect(screen.queryByRole("textbox")).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole("button", { name: "Billing" }))
+    await expect(screen.getByRole("textbox")).toHaveValue("0101")
+    await expect(args.onValueChange).not.toHaveBeenCalled()
+    await userEvent.click(screen.getByRole("button", { name: "Back" }))
+    await userEvent.click(screen.getByRole("button", { name: "Close" }))
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+    )
+    await waitFor(() => expect(trigger).toHaveFocus())
+    await userEvent.click(trigger)
+    await expect(await openDialog()).toHaveAccessibleName("Billing")
+  },
+})
+
+/**
+ * A controlled parent may refuse a pick, such as to keep unsaved changes: the list stays. A new
+ * `value` from the app opens that section.
+ *
+ * @summary controlled, on small screens
+ */
+export const MobileControlled = meta.story({
+  name: "Mobile Controlled",
+  globals: { viewport: { value: "mobile2", isRotated: false } },
+  args: {
+    title: "Company settings",
+    items,
+    defaultOpen: true,
+    onValueChange: fn(),
+  },
+  render: function MobileControlledRender(args) {
+    const [value, setValue] = useState("general")
+    return (
+      <SectionDialog
+        {...args}
+        value={value}
+        onValueChange={(next) => {
+          if (next !== "billing") setValue(next)
+          args.onValueChange?.(next)
+        }}
+      />
+    )
+  },
+  play: async ({ userEvent, args }) => {
+    const dialog = await openDialog()
+    await expect(dialog).toHaveAccessibleName("General")
+    await userEvent.click(screen.getByRole("button", { name: "Back" }))
+    await userEvent.click(screen.getByRole("button", { name: "Billing" }))
+    await expect(args.onValueChange).toHaveBeenLastCalledWith("billing")
+    await expect(dialog).toHaveAccessibleName("Company settings")
+    await userEvent.click(screen.getByRole("button", { name: "Team" }))
+    await expect(args.onValueChange).toHaveBeenLastCalledWith("team")
+    await expect(dialog).toHaveAccessibleName("Team")
+    await expect(args.onValueChange).toHaveBeenCalledTimes(2)
+  },
+})
+
+/**
+ * `backLabel` and `closeLabel` translate the built-in texts. A section label may be a node, such as
+ * a name with a badge; the list and the heading show it as is.
+ *
+ * @summary translated, with node section labels, on small screens
+ */
+export const Translated = meta.story({
+  name: "Translated",
+  globals: { viewport: { value: "mobile2", isRotated: false } },
+  args: {
+    title: "Cài đặt công ty",
+    closeLabel: "Đóng",
+    backLabel: "Quay lại",
+    defaultOpen: true,
+    items: [
+      {
+        value: "general",
+        label: "Chung",
+        icon: <SettingsIcon />,
+        content: <p>Tên công ty, địa chỉ và năm tài chính.</p>,
+      },
+      {
+        value: "billing",
+        label: (
+          <span>
+            Thanh toán <strong>(mới)</strong>
+          </span>
+        ),
+        icon: <CreditCardIcon />,
+        content: <p>Gói dịch vụ và hóa đơn.</p>,
+      },
+    ],
+  },
+  play: async ({ userEvent }) => {
+    const dialog = await openDialog()
+    await expect(screen.getByRole("button", { name: "Đóng" })).toBeDefined()
+    await userEvent.click(screen.getByRole("button", { name: /Thanh toán/ }))
+    await expect(dialog).toHaveAccessibleName("Thanh toán (mới)")
+    await expect(
+      await screen.findByText("Gói dịch vụ và hóa đơn.")
+    ).toBeVisible()
+    await userEvent.click(screen.getByRole("button", { name: "Quay lại" }))
+    await expect(dialog).toHaveAccessibleName("Cài đặt công ty")
   },
 })
 

@@ -25,7 +25,7 @@ npm install react react-dom @base-ui/react class-variance-authority cn lucide-re
 # optional, only for the components that use them
 npm install recharts               # chart, charts/*
 npm install shiki                  # lib/highlighter, hooks/use-highlighted-code
-npm install react-day-picker       # calendar, composed/date-picker-field
+npm install react-day-picker       # calendar, composed/date-picker-field, composed/date-range-picker-field
 npm install embla-carousel-react   # carousel
 npm install cmdk                   # command, composed/command-menu
 npm install input-otp              # input-otp
@@ -56,11 +56,11 @@ The package ships Tailwind class names, not compiled CSS. In your app's main CSS
 There is no root barrel: import each component from its own subpath.
 
 ```tsx
-import { Button } from "erp-miniapp-ui/button"
-import { BarChart } from "erp-miniapp-ui/charts/bar-chart"
-import { SelectField } from "erp-miniapp-ui/composed/select-field"
-import { useIsMobile } from "erp-miniapp-ui/hooks/use-mobile"
-import { cn } from "erp-miniapp-ui/lib/utils"
+import { Button } from "erp-miniapp-ui/button";
+import { BarChart } from "erp-miniapp-ui/charts/bar-chart";
+import { SelectField } from "erp-miniapp-ui/composed/select-field";
+import { useIsMobile } from "erp-miniapp-ui/hooks/use-mobile";
+import { cn } from "erp-miniapp-ui/lib/utils";
 ```
 
 Client components keep their `"use client"` directive, so they work in React Server Component apps.
@@ -81,6 +81,7 @@ Before writing UI with `erp-miniapp-ui`, read `node_modules/erp-miniapp-ui/dist/
 These docs match the installed version; prefer them over memory. Prefer `composed/` components when the UI is driven
 by data (`items`). Import from subpaths only (`erp-miniapp-ui/<name>`); there is no root import. Setup (CSS `@source`,
 providers, theme) is in `node_modules/erp-miniapp-ui/dist/docs/setup.md`; peers are in `node_modules/erp-miniapp-ui/README.md`.
+
 <!-- END:erp-miniapp-ui-agent-rules -->
 ```
 

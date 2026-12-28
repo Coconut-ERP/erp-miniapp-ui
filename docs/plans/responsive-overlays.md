@@ -1,6 +1,6 @@
 Status: done except the Android and webview test · Updated: 2026-12-25 · ID: rsp
 Commit: none (user commits) · Execution: in one session, rsp-1 → rsp-4
-Next: user commits; try it on an Android phone and in the host webview
+Next: try it on an Android phone and in the host webview
 
 # Responsive overlays, phase 1: ResponsiveDialog, SelectField, ActionMenu
 

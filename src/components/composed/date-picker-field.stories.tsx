@@ -166,8 +166,121 @@ export const InVietnamese = meta.story({
     const trigger = canvas.getByRole("button", { name: "Ngày giao" })
     await expect(trigger).toHaveTextContent("15 thg 1, 2026")
     await userEvent.click(trigger)
-    const month = await screen.findByText("Tháng Một 2026")
-    await waitFor(() => expect(month).toBeVisible())
+    // the menus take their names and months from the locale
+    const month = await screen.findByRole("combobox", { name: "Chọn tháng" })
+    await expect(month).toHaveTextContent("Tháng 1")
+    await expect(
+      screen.getByRole("combobox", { name: "Chọn năm" })
+    ).toHaveTextContent("2026")
+    await userEvent.click(month)
+    await userEvent.click(
+      await screen.findByRole("option", { name: "Tháng 9" })
+    )
+    await waitFor(() => expect(month).toHaveTextContent("Tháng 9"))
+  },
+})
+
+/**
+ * The heading has a menu for the month and one for the year, between the arrows. Years go from 100
+ * back to 10 ahead, or follow `min` and `max`, and always include the selected day.
+ *
+ * @summary to jump to a day far from today, such as a birth date
+ */
+export const MonthAndYear = meta.story({
+  name: "Month And Year",
+  args: {
+    label: "Birth date",
+    defaultValue: "2026-01-15",
+    className: "w-64",
+    onBlur: fn(),
+    onValueChange: fn(),
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    const trigger = canvas.getByRole("button", { name: "Birth date" })
+    await userEvent.click(trigger)
+    const month = await screen.findByRole("combobox", { name: /month/i })
+    const year = screen.getByRole("combobox", { name: /year/i })
+    await userEvent.click(year)
+    await userEvent.click(await screen.findByRole("option", { name: "1990" }))
+    await waitFor(() => expect(year).toHaveFocus())
+    await userEvent.click(month)
+    await userEvent.keyboard("{Escape}")
+    await waitFor(() => expect(month).toHaveFocus())
+    await userEvent.click(month)
+    await userEvent.click(await screen.findByRole("option", { name: "Sep" }))
+    await waitFor(() => expect(month).toHaveTextContent("Sep"))
+    await expect(args.onBlur).not.toHaveBeenCalled()
+    await userEvent.click(
+      screen.getByRole("button", { name: /September 2nd, 1990/ })
+    )
+    await expect(args.onValueChange).toHaveBeenCalledWith("1990-09-02")
+    await expect(trigger).toHaveTextContent("Sep 2, 1990")
+  },
+})
+
+/**
+ * Below 768px the two menus are the phone's own, so no sheet opens on top of the sheet.
+ *
+ * @summary choosing a month and year on a phone
+ */
+export const MonthAndYearOnMobile = meta.story({
+  name: "Month And Year On Mobile",
+  globals: { viewport: { value: "mobile1", isRotated: false } },
+  args: {
+    label: "Birth date",
+    defaultValue: "2026-01-15",
+    className: "w-64",
+    onValueChange: fn(),
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    await waitFor(() =>
+      expect(document.querySelector("[data-slot=drawer-trigger]")).toBeTruthy()
+    )
+    await userEvent.click(canvas.getByRole("button", { name: "Birth date" }))
+    const month = await screen.findByRole("combobox", { name: /month/i })
+    const year = screen.getByRole("combobox", { name: /year/i })
+    for (const menu of [month, year]) {
+      await expect(menu.tagName).toBe("SELECT")
+      await expect(menu.offsetHeight).toBeGreaterThanOrEqual(36)
+      await expect(getComputedStyle(menu).fontSize).toBe("16px")
+    }
+    await userEvent.selectOptions(year, "1990")
+    await userEvent.selectOptions(month, "Sep")
+    await userEvent.click(
+      screen.getByRole("button", { name: /September 2nd, 1990/ })
+    )
+    await expect(args.onValueChange).toHaveBeenCalledWith("1990-09-02")
+  },
+})
+
+/**
+ * The menus offer only the months and years between `min` and `max`.
+ *
+ * @summary when the allowed days span a few months
+ */
+export const MinMaxMenus = meta.story({
+  name: "Min Max Menus",
+  args: {
+    label: "Delivery date",
+    min: "2026-01-10",
+    max: "2026-03-20",
+    defaultValue: "2026-01-15",
+    className: "w-64",
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Delivery date" }))
+    await userEvent.click(
+      await screen.findByRole("combobox", { name: /month/i })
+    )
+    const enabled = () =>
+      screen
+        .getAllByRole("option")
+        .filter((option) => !option.hasAttribute("data-disabled"))
+        .map((option) => option.textContent)
+    await waitFor(() => expect(enabled()).toEqual(["Jan", "Feb", "Mar"]))
+    await userEvent.keyboard("{Escape}")
+    await userEvent.click(screen.getByRole("combobox", { name: /year/i }))
+    await waitFor(() => expect(enabled()).toEqual(["2026"]))
   },
 })
 
@@ -341,6 +454,8 @@ export const Mobile = meta.story({
  */
 export const FocusAfterOutsidePress = meta.story({
   name: "Focus After Outside Press",
+  // replaces `focus` for the whole page, and the docs page runs all stories at once
+  tags: ["!autodocs"],
   globals: { viewport: { value: "mobile2", isRotated: false } },
   args: {
     label: "Due date",

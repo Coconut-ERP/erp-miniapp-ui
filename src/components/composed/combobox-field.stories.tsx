@@ -708,6 +708,8 @@ export const InDialogOnMobile = meta.story({
  */
 export const FocusAfterOutsidePress = meta.story({
   name: "Focus After Outside Press",
+  // replaces `focus` for the whole page, and the docs page runs all stories at once
+  tags: ["!autodocs"],
   globals: { viewport: { value: "mobile2", isRotated: false } },
   args: {
     items: cities,
