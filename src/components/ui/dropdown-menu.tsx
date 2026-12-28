@@ -3,12 +3,15 @@
 import * as React from "react"
 import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 import { cn } from "cn"
-import { ChevronRightIcon, CheckIcon } from "lucide-react"
+import { ChevronRightIcon, CheckIcon, XIcon } from "lucide-react"
 
+import { buttonVariants } from "@/components/ui/button"
+import { useIsMobile } from "@/hooks/use-mobile"
 import {
   BottomSheetHeader,
   SheetActionsContext,
   sheetBackdropClass,
+  sheetCloseClass,
   sheetHeightStyle,
   sheetListClass,
   sheetPopupClass,
@@ -16,6 +19,9 @@ import {
   useSheetSwipe,
   type SheetHeight,
 } from "./internal/bottom-sheet"
+
+// a submenu names its X like the menu it opens from
+const CloseLabelContext = React.createContext("Close")
 
 function DropdownMenu({ actionsRef, ...props }: MenuPrimitive.Root.Props) {
   const ownRef = React.useRef<MenuPrimitive.Root.Actions | null>(null)
@@ -49,6 +55,7 @@ function DropdownMenuContent({
   mobile,
   sheetTitle,
   sheetHeight,
+  closeLabel,
   children,
   ...props
 }: MenuPrimitive.Popup.Props &
@@ -62,9 +69,14 @@ function DropdownMenuContent({
     sheetTitle?: React.ReactNode
     /** Fixed height of the mobile sheet: `"full"` or a CSS height. By default it fits its content, up to `--sheet-max-height`. */
     sheetHeight?: SheetHeight
+    /** Accessible name of the X button of the bottom sheet. */
+    closeLabel?: string
   }) {
+  const isMobile = useIsMobile()
   const sheet = mobile === "sheet"
   const swipeRef = useSheetSwipe(sheet)
+  const parentCloseLabel = React.useContext(CloseLabelContext)
+  const closeName = closeLabel ?? parentCloseLabel
 
   return (
     <MenuPrimitive.Portal>
@@ -94,10 +106,29 @@ function DropdownMenuContent({
           {...props}
         >
           {sheet && <BottomSheetHeader title={sheetTitle} />}
-          {sheet ? (
-            <div className={cn("md:contents", sheetListClass)}>{children}</div>
-          ) : (
-            children
+          <CloseLabelContext.Provider value={closeName}>
+            {sheet ? (
+              <div className={cn("md:contents", sheetListClass)}>
+                {children}
+              </div>
+            ) : (
+              children
+            )}
+          </CloseLabelContext.Provider>
+          {/* a menu may only hold menu items; last, so the first action keeps the first focus */}
+          {sheet && isMobile && (
+            <MenuPrimitive.Item
+              className={cn(
+                buttonVariants({ variant: "ghost", size: "icon-sm" }),
+                sheetCloseClass,
+                "min-h-0! pl-0!",
+                // shows on keyboard focus only, unless a full sheet leaves no backdrop to tap
+                sheetHeight !== "full" && "not-focus-visible:sr-only"
+              )}
+            >
+              <XIcon />
+              <span className="sr-only">{closeName}</span>
+            </MenuPrimitive.Item>
           )}
         </MenuPrimitive.Popup>
       </MenuPrimitive.Positioner>

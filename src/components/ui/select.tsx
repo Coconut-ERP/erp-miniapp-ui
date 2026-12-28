@@ -3,13 +3,15 @@
 import * as React from "react"
 import { Select as SelectPrimitive } from "@base-ui/react/select"
 import { cn } from "cn"
-import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react"
+import { ChevronDownIcon, CheckIcon, ChevronUpIcon, XIcon } from "lucide-react"
 
+import { Button } from "@/components/ui/button"
 import { useIsMobile } from "@/hooks/use-mobile"
 import {
   BottomSheetHeader,
   SheetActionsContext,
   sheetBackdropClass,
+  sheetCloseClass,
   sheetHeightStyle,
   sheetListClass,
   sheetPopupClass,
@@ -91,6 +93,7 @@ function SelectContent({
   mobile,
   sheetTitle,
   sheetHeight,
+  closeLabel = "Close",
   ...props
 }: SelectPrimitive.Popup.Props &
   Pick<
@@ -103,10 +106,13 @@ function SelectContent({
     sheetTitle?: React.ReactNode
     /** Fixed height of the mobile sheet: `"full"` or a CSS height. By default it fits its content, up to `--sheet-max-height`. */
     sheetHeight?: SheetHeight
+    /** Accessible name of the X button of the bottom sheet. */
+    closeLabel?: string
   }) {
   const isMobile = useIsMobile()
   const sheet = mobile === "sheet"
   const swipeRef = useSheetSwipe(sheet)
+  const actionsRef = React.useContext(SheetActionsContext)
   // aligning writes inline sizes on the popup that would fight the sheet
   const alignToItem = alignItemWithTrigger && !(sheet && isMobile)
 
@@ -141,6 +147,21 @@ function SelectContent({
             {children}
           </SelectPrimitive.List>
           <SelectScrollDownButton className={cn(sheet && "max-md:hidden")} />
+          {/* shows on keyboard focus only, unless a full sheet leaves no backdrop to tap */}
+          {sheet && isMobile && (
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              className={cn(
+                sheetCloseClass,
+                sheetHeight !== "full" && "not-focus-visible:sr-only"
+              )}
+              onClick={() => actionsRef?.current?.close()}
+            >
+              <XIcon />
+              <span className="sr-only">{closeLabel}</span>
+            </Button>
+          )}
         </SelectPrimitive.Popup>
       </SelectPrimitive.Positioner>
     </SelectPrimitive.Portal>

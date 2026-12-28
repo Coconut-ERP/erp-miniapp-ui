@@ -21,21 +21,27 @@ export const SheetActionsContext = React.createContext<SheetActions | null>(
 
 export function sheetHeightStyle(height: SheetHeight | undefined) {
   if (height === undefined) return undefined
+  const full = height === "full"
   return {
-    "--sheet-height": height === "full" ? "100dvh" : height,
+    "--sheet-height": full ? "100dvh" : height,
+    "--sheet-inset-top": full ? "env(safe-area-inset-top)" : undefined,
   } as React.CSSProperties
 }
 
 export const sheetBackdropClass =
-  "fixed inset-0 z-50 bg-black/10 transition-opacity duration-300 data-ending-style:opacity-0 data-starting-style:opacity-0 supports-backdrop-filter:backdrop-blur-xs md:hidden"
+  "fixed inset-0 z-50 bg-black/10 transition-opacity duration-450 data-ending-style:opacity-0 data-starting-style:opacity-0 supports-backdrop-filter:backdrop-blur-xs md:hidden"
+
+// The X beside the heading; a full sheet keeps it below the notch.
+export const sheetCloseClass =
+  "absolute top-[calc(var(--sheet-inset-top,0px)+1.375rem)] right-3"
 
 // `!` beats the inline position Base UI writes here
 export const sheetPositionerClass =
-  "max-md:fixed! max-md:inset-x-0! max-md:top-auto! max-md:bottom-0! max-md:w-full! max-md:transform-none!"
+  "max-md:fixed! max-md:inset-x-0! max-md:top-auto! max-md:bottom-0! max-md:w-full! max-md:transform-none! max-md:motion-reduce:transition-none!"
 
 export function sheetPopupClass(height: SheetHeight | undefined) {
   return cn(
-    "max-md:flex max-md:h-(--sheet-height,auto) max-md:max-h-(--sheet-height,var(--sheet-max-height,85dvh)) max-md:w-full! max-md:max-w-none! max-md:flex-col max-md:overflow-hidden max-md:rounded-t-xl max-md:rounded-b-none max-md:p-0 max-md:pb-[env(safe-area-inset-bottom)] max-md:duration-300 max-md:ease-[cubic-bezier(0.22,1,0.36,1)] max-md:zoom-in-100! max-md:zoom-out-100! max-md:slide-in-from-bottom-full! max-md:slide-out-to-bottom-full!",
+    "max-md:flex max-md:h-(--sheet-height,auto) max-md:max-h-(--sheet-height,var(--sheet-max-height,85dvh)) max-md:w-full! max-md:max-w-none! max-md:flex-col max-md:overflow-hidden max-md:rounded-t-xl max-md:rounded-b-none max-md:p-0 max-md:pb-[env(safe-area-inset-bottom)] max-md:duration-450 max-md:ease-[cubic-bezier(0.22,1,0.36,1)] max-md:zoom-in-100! max-md:zoom-out-100! max-md:slide-in-from-bottom-full! max-md:slide-out-to-bottom-full! max-md:motion-reduce:duration-0",
     height === "full" &&
       "max-md:rounded-none max-md:pt-[env(safe-area-inset-top)]"
   )
@@ -54,7 +60,7 @@ export function BottomSheetHeader({ title }: { title?: React.ReactNode }) {
     >
       <div className="mx-auto h-1.5 w-[100px] rounded-full bg-muted-foreground/40" />
       {title !== undefined ? (
-        <div className="px-4 pt-4 pb-2">{title}</div>
+        <div className="px-12 pt-4 pb-2">{title}</div>
       ) : (
         <div className="h-2" />
       )}
@@ -90,8 +96,8 @@ function attachSwipe(sheet: HTMLElement, close: () => void) {
   let startX = 0
   let startY = 0
   let lastY = 0
-  let lastTime = 0
-  let velocity = 0
+  // where the drag that is judged began
+  let origin: { y: number; time: number } | null = null
 
   function begin(target: Element, x: number, y: number, time: number) {
     const onHeader = target.closest("[data-slot=bottom-sheet-header]") !== null
@@ -99,13 +105,14 @@ function attachSwipe(sheet: HTMLElement, close: () => void) {
     canStart = () => onHeader || !scroller || scroller.scrollTop <= 0
     startX = x
     startY = lastY = y
-    lastTime = time
-    velocity = 0
+    origin = { y, time }
     state = "pending"
   }
 
   /** Returns whether the sheet follows the finger, so the browser must not scroll. */
   function move(x: number, y: number, time: number) {
+    // like Base UI: a touch counts from its first move, as iOS reports that one already far off
+    origin ??= { y, time }
     if (state === "pending") {
       const dx = Math.abs(x - startX)
       const dy = y - startY
@@ -118,30 +125,28 @@ function attachSwipe(sheet: HTMLElement, close: () => void) {
       sheet.style.transition = "none"
     }
     if (state !== "dragging") return false
-    velocity = (y - lastY) / Math.max(time - lastTime, 1)
     lastY = y
-    lastTime = time
-    sheet.style.translate = `0 ${Math.max(y - startY, 0)}px`
+    sheet.style.translate = `0 ${Math.max(y - origin.y, 0)}px`
     return true
   }
 
   function end(time: number, cancelled = false) {
     const dragged = state === "dragging"
     state = "idle"
-    if (!dragged) return
+    if (!dragged || !origin) return
     // the thresholds of Base UI's Drawer
-    const distance = lastY - startY
-    const flick = time - lastTime <= 80 && velocity > 0.5
+    const distance = lastY - origin.y
+    const velocity = distance / Math.max(time - origin.time, 50)
     if (
       !cancelled &&
-      distance > 10 &&
-      (flick || distance > sheet.offsetHeight / 2)
+      distance > 0 &&
+      (velocity >= 0.5 || distance > Math.max(sheet.offsetHeight / 2, 10))
     ) {
       flushSync(close)
     }
     // also when a controlled parent refuses to close
     if (sheet.hasAttribute("data-open")) {
-      sheet.style.transition = "translate 300ms cubic-bezier(0.22,1,0.36,1)"
+      sheet.style.transition = "translate 450ms cubic-bezier(0.22,1,0.36,1)"
       sheet.style.translate = ""
     }
   }
@@ -155,6 +160,7 @@ function attachSwipe(sheet: HTMLElement, close: () => void) {
       touch.clientY,
       event.timeStamp
     )
+    origin = null
   }
   function onTouchMove(event: TouchEvent) {
     const touch = event.touches[0]

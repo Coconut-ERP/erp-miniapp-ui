@@ -266,6 +266,8 @@ export const KeepOpen = meta.story({
     const note = await screen.findByLabelText("Note")
     await userEvent.type(note, "Call back")
     await userEvent.keyboard("{Escape}")
+    // long enough for a closing dialog to be gone
+    await new Promise((resolve) => setTimeout(resolve, 600))
     await expect(screen.getByRole("dialog")).toBeVisible()
     await expect(note).toHaveValue("Call back")
     await userEvent.click(screen.getByRole("button", { name: "Save" }))
@@ -306,5 +308,71 @@ export const FullHeightOnMobile = meta.story({
     })
     const close = screen.getByRole("button", { name: "Close" })
     await expect(close.getBoundingClientRect().width).toBeGreaterThan(20)
+  },
+})
+
+/**
+ * A second dialog opened from inside the first one. On small screens it is a sheet on top, which dims
+ * the first one; closing it leaves what was typed there.
+ *
+ * @summary a short side task from inside a form
+ */
+export const Nested = meta.story({
+  name: "Nested",
+  globals: { viewport: { value: "mobile2", isRotated: false } },
+  args: { title: "New supplier", trigger: <Button>New supplier</Button> },
+  render: () => (
+    <ResponsiveDialog
+      title="New supplier"
+      trigger={<Button>New supplier</Button>}
+    >
+      <FieldGroup>
+        <Field>
+          <FieldLabel htmlFor="nested-supplier">Name</FieldLabel>
+          <Input id="nested-supplier" />
+        </Field>
+        <ResponsiveDialog
+          title="Add contact"
+          trigger={<Button variant="outline">Add contact</Button>}
+          footer={<Button>Save</Button>}
+        >
+          <Field>
+            <FieldLabel htmlFor="nested-contact">Email</FieldLabel>
+            <Input id="nested-contact" type="email" />
+          </Field>
+        </ResponsiveDialog>
+      </FieldGroup>
+    </ResponsiveDialog>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await waitFor(() => expect(window.innerWidth).toBeLessThan(768))
+    await userEvent.click(canvas.getByRole("button", { name: "New supplier" }))
+    const parent = await screen.findByRole("dialog", { name: "New supplier" })
+    await userEvent.type(screen.getByLabelText("Name"), "Acme")
+    await waitFor(() =>
+      expect(
+        Math.abs(parent.getBoundingClientRect().bottom - window.innerHeight)
+      ).toBeLessThan(1)
+    )
+    const { width, height } = parent.getBoundingClientRect()
+    await userEvent.click(screen.getByRole("button", { name: "Add contact" }))
+    const child = await screen.findByRole("dialog", { name: "Add contact" })
+    // the child's own backdrop lies over the parent, which keeps its size and content
+    await new Promise((resolve) => setTimeout(resolve, 600))
+    const overlays = document.querySelectorAll("[data-slot=drawer-overlay]")
+    await expect(overlays).toHaveLength(2)
+    await expect(overlays[1]).toBeVisible()
+    await expect(
+      parent.compareDocumentPosition(overlays[1]) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy()
+    await expect(parent.getBoundingClientRect().width).toBeCloseTo(width, 0)
+    await expect(parent.getBoundingClientRect().height).toBeCloseTo(height, 0)
+    await expect(
+      parent.querySelector("[data-slot=drawer-content]")
+    ).toHaveStyle({ opacity: "1" })
+    await userEvent.keyboard("{Escape}")
+    await waitFor(() => expect(child).not.toBeInTheDocument())
+    await expect(screen.getByLabelText("Name")).toHaveValue("Acme")
   },
 })

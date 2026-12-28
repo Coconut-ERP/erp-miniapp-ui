@@ -25,7 +25,7 @@ npm install react react-dom @base-ui/react class-variance-authority cn lucide-re
 # optional, only for the components that use them
 npm install recharts               # chart, charts/*
 npm install shiki                  # lib/highlighter, hooks/use-highlighted-code
-npm install react-day-picker       # calendar
+npm install react-day-picker       # calendar, composed/date-picker-field
 npm install embla-carousel-react   # carousel
 npm install cmdk                   # command, composed/command-menu
 npm install input-otp              # input-otp

@@ -1,6 +1,6 @@
 import preview from "../../../.storybook/preview"
 import { useState } from "react"
-import { expect, fn, screen, waitFor, fireEvent } from "storybook/test"
+import { expect, fn, screen, waitFor, fireEvent, within } from "storybook/test"
 import {
   CopyIcon,
   EllipsisIcon,
@@ -276,7 +276,7 @@ export const Controlled = meta.story({
 
 /**
  * On screens below 768px the menu opens as a sheet on the bottom edge, full width whatever `className`
- * says, without shortcut hints. `title` is its heading, useful when the trigger is only an icon.
+ * says, without shortcut hints. `sheetTitle` is its heading, useful when the trigger is only an icon.
  *
  * @summary on small screens, where the menu opens as a bottom sheet
  */
@@ -289,7 +289,7 @@ export const Mobile = meta.story({
         <EllipsisIcon />
       </Button>
     ),
-    title: "PO-1042",
+    sheetTitle: "PO-1042",
     items: [
       { label: "Edit", icon: <PencilIcon />, shortcut: "⌘E", onSelect: fn() },
       { type: "separator" },
@@ -323,6 +323,7 @@ export const SubmenuOnMobile = meta.story({
   globals: { viewport: { value: "mobile2", isRotated: false } },
   args: {
     trigger: <Button variant="outline">Share</Button>,
+    closeLabel: "Dismiss",
     items: [
       { label: "Copy link", icon: <CopyIcon /> },
       {
@@ -366,7 +367,19 @@ export const SubmenuOnMobile = meta.story({
     fireEvent.mouseUp(handle, { clientY: 300 })
     await waitFor(() => expect(again).not.toBeInTheDocument())
     await expect(sendTo).toBeVisible()
+    // the X of a submenu has the name given to the menu and closes all of it
     sendTo.focus()
+    await userEvent.keyboard("{Enter}")
+    const inSubmenu = await screen.findByRole("menuitem", { name: "Email" })
+    const close = within(inSubmenu.closest<HTMLElement>("[role=menu]")!)
+    await userEvent.click(close.getByRole("menuitem", { name: "Dismiss" }))
+    await waitFor(() =>
+      expect(screen.queryByRole("menu")).not.toBeInTheDocument()
+    )
+    await userEvent.click(canvas.getByRole("button", { name: "Share" }))
+    const parentRow = await screen.findByRole("menuitem", { name: "Send to" })
+    await waitFor(() => expect(parentRow).toBeVisible())
+    parentRow.focus()
     await userEvent.keyboard("{Enter}")
     const reopened = await screen.findByRole("menuitem", { name: "Email" })
     reopened.focus()
@@ -376,5 +389,81 @@ export const SubmenuOnMobile = meta.story({
     await waitFor(() =>
       expect(screen.queryByRole("menu")).not.toBeInTheDocument()
     )
+  },
+})
+
+/**
+ * `sheetHeight="full"` gives the menu the whole screen. That leaves no backdrop to tap, so the sheet
+ * shows an X button; `closeLabel` translates its name.
+ *
+ * @summary for a long menu on a small screen
+ */
+export const FullHeightOnMobile = meta.story({
+  name: "Full Height On Mobile",
+  globals: { viewport: { value: "mobile2", isRotated: false } },
+  args: {
+    trigger: <Button variant="outline">Actions</Button>,
+    sheetTitle: "PO-1042",
+    sheetHeight: "full",
+    items: [
+      { label: "Edit", icon: <PencilIcon />, onSelect: fn() },
+      { label: "Copy link", icon: <CopyIcon /> },
+      { type: "separator" },
+      { label: "Delete", icon: <TrashIcon />, destructive: true },
+    ],
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    const trigger = canvas.getByRole("button", { name: "Actions" })
+    await userEvent.click(trigger)
+    const menu = await screen.findByRole("menu")
+    await waitFor(() =>
+      expect(menu.getBoundingClientRect().height).toBe(window.innerHeight)
+    )
+    await userEvent.click(screen.getByRole("menuitem", { name: "Close" }))
+    await waitFor(() =>
+      expect(screen.queryByRole("menu")).not.toBeInTheDocument()
+    )
+    await expect(trigger).toHaveFocus()
+    await expect(
+      (args.items[0] as MenuActionEntry).onSelect
+    ).not.toHaveBeenCalled()
+  },
+})
+
+/**
+ * Below full height the X of the sheet is for screen readers and keyboards only: the last item of the
+ * menu, shown when focus reaches it.
+ *
+ * @summary closing without a swipe
+ */
+export const CloseButtonOnMobile = meta.story({
+  name: "Close Button On Mobile",
+  globals: { viewport: { value: "mobile2", isRotated: false } },
+  args: {
+    trigger: <Button variant="outline">Actions</Button>,
+    sheetTitle: "PO-1042",
+    items: [
+      { label: "Edit", icon: <PencilIcon />, onSelect: fn() },
+      { label: "Copy link", icon: <CopyIcon /> },
+    ],
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    await waitFor(() => expect(window.innerWidth).toBeLessThan(768))
+    const trigger = canvas.getByRole("button", { name: "Actions" })
+    trigger.focus()
+    await userEvent.keyboard("{Enter}")
+    const edit = await screen.findByRole("menuitem", { name: /Edit/ })
+    await waitFor(() => expect(edit).toHaveFocus())
+    const items = screen.getAllByRole("menuitem")
+    const close = screen.getByRole("menuitem", { name: "Close" })
+    await expect(items[items.length - 1]).toBe(close)
+    await expect(close.getBoundingClientRect().width).toBeLessThanOrEqual(1)
+    await userEvent.click(close)
+    await waitFor(() =>
+      expect(screen.queryByRole("menu")).not.toBeInTheDocument()
+    )
+    await expect(
+      (args.items[0] as MenuActionEntry).onSelect
+    ).not.toHaveBeenCalled()
   },
 })

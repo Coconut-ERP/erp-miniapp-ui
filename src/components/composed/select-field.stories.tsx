@@ -2,10 +2,11 @@ import preview from "../../../.storybook/preview"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
-import { expect, fn, screen, waitFor, fireEvent } from "storybook/test"
+import { expect, fn, mocked, screen, waitFor, fireEvent } from "storybook/test"
 import { z } from "zod"
 import { Button } from "@/components/ui/button"
 import { FieldGroup } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
 import { FormField } from "./form-field"
 import { SelectField } from "./select-field"
 import type { ComposedItem } from "./shared"
@@ -346,6 +347,72 @@ export const LongListOnMobile = meta.story({
 })
 
 /**
+ * `onBlur` is called when focus leaves the field, not when the list opens, so a form with
+ * `mode: "onBlur"` does not show an error before the user has picked.
+ *
+ * @summary for validation on blur
+ */
+export const BlurEvent = meta.story({
+  name: "Blur Event",
+  args: {
+    items: roles,
+    label: "Role",
+    placeholder: "Select a role",
+    className: "w-64",
+    onBlur: fn(),
+  },
+  render: (args) => (
+    <div className="grid gap-4">
+      <SelectField {...args} />
+      <Input aria-label="Note" placeholder="Note" className="w-64" />
+    </div>
+  ),
+  play: async ({ canvas, userEvent, args }) => {
+    const trigger = canvas.getByRole("combobox", { name: "Role" })
+    await userEvent.click(trigger)
+    const option = await screen.findByRole("option", { name: "Editor" })
+    await waitFor(() => expect(option).toBeVisible())
+    await userEvent.click(option)
+    await waitFor(() => expect(trigger).toHaveFocus())
+    await expect(args.onBlur).not.toHaveBeenCalled()
+    await userEvent.tab()
+    await expect(args.onBlur).toHaveBeenCalledOnce()
+    // leaving straight from the open list counts too
+    await userEvent.click(trigger)
+    const list = await screen.findByRole("listbox")
+    await waitFor(() =>
+      expect(list).toContainElement(document.activeElement as HTMLElement)
+    )
+    await userEvent.tab()
+    await waitFor(() => expect(args.onBlur).toHaveBeenCalledTimes(2))
+    await waitFor(() =>
+      expect(screen.queryByRole("listbox")).not.toBeInTheDocument()
+    )
+  },
+})
+
+/**
+ * Inside `FormField` the sheet takes the label of FormField as its heading.
+ *
+ * @summary inside a react-hook-form form on a small screen
+ */
+export const InFormFieldOnMobile = meta.story({
+  name: "In Form Field On Mobile",
+  globals: { viewport: { value: "mobile2", isRotated: false } },
+  args: { items: roles },
+  render: () => <RoleForm />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("combobox", { name: "Role" }))
+    const popup = (await screen.findByRole("listbox")).closest(
+      "[data-slot=select-content]"
+    )!
+    await expect(
+      popup.querySelector("[data-slot=bottom-sheet-header]")
+    ).toHaveTextContent("Role")
+  },
+})
+
+/**
  * `sheetHeight` fixes the height of the sheet: `"full"` for the whole screen, or a CSS height such as
  * `"60dvh"`. Without it the sheet is as tall as its list, up to `--sheet-max-height`.
  *
@@ -370,5 +437,190 @@ export const FullHeightOnMobile = meta.story({
       expect(Math.abs(box.top)).toBeLessThan(1)
       expect(box.height).toBe(window.innerHeight)
     })
+    // a full sheet leaves no backdrop to tap, so it shows the X button
+    await userEvent.click(screen.getByRole("button", { name: "Close" }))
+    await waitFor(() =>
+      expect(screen.queryByRole("listbox")).not.toBeInTheDocument()
+    )
+    const trigger = canvas.getByRole("combobox", { name: "Role" })
+    await expect(trigger).toHaveFocus()
+    await expect(trigger).toHaveTextContent("Select a role")
+  },
+})
+
+/**
+ * Chrome on Android cannot focus without scrolling, so Base UI leaves focus on `<body>` after a tap
+ * outside the sheet; the field takes it back, and `onBlur` runs when the user leaves.
+ *
+ * @summary focus after closing on Android
+ */
+export const FocusAfterOutsidePress = meta.story({
+  name: "Focus After Outside Press",
+  globals: { viewport: { value: "mobile2", isRotated: false } },
+  args: {
+    items: roles,
+    label: "Role",
+    className: "w-64",
+    onBlur: fn(),
+  },
+  beforeEach() {
+    const focus = HTMLElement.prototype.focus
+    HTMLElement.prototype.focus = function () {
+      focus.call(this)
+    }
+    return () => {
+      HTMLElement.prototype.focus = focus
+    }
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    // the first render is the desktop one
+    await waitFor(() => expect(window.innerWidth).toBeLessThan(768))
+    const field = await canvas.findByRole("combobox", { name: "Role" })
+    await userEvent.click(field)
+    await screen.findByRole("option", { name: "Editor" })
+    await expect(args.onBlur).not.toHaveBeenCalled()
+    await userEvent.click(document.elementFromPoint(5, 5)!)
+    await waitFor(() =>
+      expect(screen.queryByRole("listbox")).not.toBeInTheDocument()
+    )
+    await waitFor(() => expect(field).toHaveFocus())
+    // the synthetic press may itself move focus off the trigger before it comes back
+    mocked(args.onBlur!).mockClear()
+    // nothing else in this story can take focus
+    field.blur()
+    await expect(args.onBlur).toHaveBeenCalledTimes(1)
+  },
+})
+
+/**
+ * A CSS height in `sheetHeight` fixes the height of the sheet; a long list scrolls inside it.
+ *
+ * @summary a sheet of a set height
+ */
+export const SheetHeightOnMobile = meta.story({
+  name: "Sheet Height On Mobile",
+  globals: { viewport: { value: "mobile2", isRotated: false } },
+  args: {
+    items: roles,
+    label: "Role",
+    sheetHeight: "60dvh",
+    className: "w-64",
+  },
+  play: async ({ canvas, userEvent }) => {
+    await waitFor(() => expect(window.innerWidth).toBeLessThan(768))
+    await userEvent.click(canvas.getByRole("combobox", { name: "Role" }))
+    const option = await screen.findByRole("option", { name: "Editor" })
+    const popup = option.closest("[data-slot=select-content]")!
+    await waitFor(() => {
+      const box = popup.getBoundingClientRect()
+      expect(Math.abs(box.height - window.innerHeight * 0.6)).toBeLessThan(1)
+      expect(Math.abs(box.bottom - window.innerHeight)).toBeLessThan(1)
+    })
+  },
+})
+
+/**
+ * A swipe down closes the sheet only from the top of its list: further down it scrolls the list. A shaky
+ * tap still picks.
+ *
+ * @summary swiping a long list
+ */
+export const SwipeOnMobile = meta.story({
+  name: "Swipe On Mobile",
+  globals: { viewport: { value: "mobile2", isRotated: false } },
+  args: {
+    items: Array.from({ length: 40 }, (_, i) => ({
+      value: `w${i + 1}`,
+      label: `Warehouse ${i + 1}`,
+    })),
+    label: "Warehouse",
+    defaultValue: "w30",
+    className: "w-64",
+  },
+  play: async ({ canvas, userEvent }) => {
+    await waitFor(() => expect(window.innerWidth).toBeLessThan(768))
+    const trigger = canvas.getByRole("combobox", { name: "Warehouse" })
+    await userEvent.click(trigger)
+    const option = await screen.findByRole("option", { name: "Warehouse 30" })
+    const list = screen.getByRole("listbox")
+    const popup = list.closest("[data-slot=select-content]")!
+    await waitFor(() =>
+      expect(
+        Math.abs(popup.getBoundingClientRect().bottom - window.innerHeight)
+      ).toBeLessThan(1)
+    )
+    // returns whether the browser may still act on each move: scroll, or send the click of a tap
+    const swipe = async (target: Element, distances: number[]) => {
+      const fire = (type: string, y: number) => {
+        const touch = new Touch({
+          identifier: 1,
+          target,
+          clientX: 100,
+          clientY: y,
+        })
+        return target.dispatchEvent(
+          new TouchEvent(type, {
+            bubbles: true,
+            cancelable: true,
+            touches: type === "touchend" ? [] : [touch],
+            changedTouches: [touch],
+          })
+        )
+      }
+      fire("touchstart", 100)
+      const allowed = []
+      for (const distance of distances) {
+        await new Promise((resolve) => setTimeout(resolve, 30))
+        allowed.push(fire("touchmove", 100 + distance))
+      }
+      fire("touchend", 100 + distances[distances.length - 1])
+      return allowed
+    }
+    await expect(list.scrollTop).toBeGreaterThan(0)
+    await expect(await swipe(option, [20, 250, 500])).toEqual([
+      true,
+      true,
+      true,
+    ])
+    await expect(popup).toHaveAttribute("data-open")
+
+    list.scrollTop = 0
+    const first = screen.getByRole("option", { name: "Warehouse 1" })
+    await expect(await swipe(first, [2, 4])).toEqual([true, true])
+    await expect(popup).toHaveAttribute("data-open")
+    await swipe(first, [20, 250, 500])
+    await waitFor(() =>
+      expect(screen.queryByRole("listbox")).not.toBeInTheDocument()
+    )
+    await expect(trigger).toHaveTextContent("Warehouse 30")
+  },
+})
+
+/**
+ * A sheet that leaves a backdrop to tap has its X button for screen readers and keyboards only: it
+ * shows when focus reaches it.
+ *
+ * @summary closing without a swipe
+ */
+export const CloseButtonOnMobile = meta.story({
+  name: "Close Button On Mobile",
+  globals: { viewport: { value: "mobile2", isRotated: false } },
+  args: {
+    items: roles,
+    label: "Role",
+    closeLabel: "Dismiss",
+    className: "w-64",
+  },
+  play: async ({ canvas, userEvent }) => {
+    await waitFor(() => expect(window.innerWidth).toBeLessThan(768))
+    const trigger = canvas.getByRole("combobox", { name: "Role" })
+    await userEvent.click(trigger)
+    const close = await screen.findByRole("button", { name: "Dismiss" })
+    await expect(close.getBoundingClientRect().width).toBeLessThanOrEqual(1)
+    await userEvent.click(close)
+    await waitFor(() =>
+      expect(screen.queryByRole("listbox")).not.toBeInTheDocument()
+    )
+    await waitFor(() => expect(trigger).toHaveFocus())
   },
 })

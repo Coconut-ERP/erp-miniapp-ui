@@ -14,6 +14,10 @@ import {
   useComboboxAnchor,
 } from "@/components/ui/combobox"
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
+import { useIsMobile } from "@/hooks/use-mobile"
+import { ComboboxSheet, ComboboxSheetTrigger } from "./internal/combobox-sheet"
+import { FieldLabelContext } from "./internal/field-label-context"
+import { useFieldValue } from "./internal/use-field-value"
 import { useItemLabels } from "./internal/use-item-labels"
 import type { ComposedFieldProps, ComposedTextItem } from "./shared"
 
@@ -41,20 +45,44 @@ export type MultiSelectProps<Value extends string = string> =
     ref?: React.Ref<HTMLInputElement>
     /** Ids of extra elements that describe the multi-select, such as a `FormField` description. */
     "aria-describedby"?: string
+    /** Heading of the bottom sheet below 768px. Defaults to the first of `label`, the `FormField` label, `placeholder` and `searchLabel`. */
+    sheetTitle?: React.ReactNode
+    /** Fixed height of the bottom sheet below 768px: `"full"` or a CSS height such as `"60dvh"`. Defaults to `--sheet-max-height`. */
+    sheetHeight?: "full" | (string & {})
+    /** Name and placeholder of the search box in the bottom sheet. */
+    searchLabel?: string
+    /** Text of the button in the bottom sheet that removes all values. */
+    clearLabel?: string
+    /** Text of the button that closes the bottom sheet. */
+    doneLabel?: string
+    /** Accessible name of the X button of a full bottom sheet. */
+    closeLabel?: string
+    /** Accessible name of the button that removes a chip, given the label of its item. */
+    removeLabel?: (label: string) => string
   }
+
+const NONE: never[] = []
 
 /**
  * Picks several values from an `items` list by typing; chosen values show as removable chips.
+ * Below 768px it opens a bottom sheet with a search box and the list, which stays open while picking.
  */
 export function MultiSelect<Value extends string = string>({
   items,
   value,
-  defaultValue,
+  defaultValue = [],
   onValueChange,
   placeholder,
   emptyText = "No results.",
   disabled,
   name,
+  sheetTitle,
+  sheetHeight,
+  searchLabel = "Search",
+  clearLabel = "Clear",
+  doneLabel = "Done",
+  closeLabel = "Close",
+  removeLabel = (text) => `Remove ${text}`,
   onBlur,
   ref,
   "aria-describedby": ariaDescribedBy,
@@ -69,6 +97,7 @@ export function MultiSelect<Value extends string = string>({
   const descriptionId = description ? `${controlId}-description` : undefined
   const describedBy =
     [descriptionId, ariaDescribedBy].filter(Boolean).join(" ") || undefined
+  const formLabel = React.useContext(FieldLabelContext)
   const wrapped = label !== undefined || description !== undefined
   const anchor = useComboboxAnchor()
   const labelOf = useItemLabels(items)
@@ -76,54 +105,102 @@ export function MultiSelect<Value extends string = string>({
     items.filter((item) => item.disabled).map((item) => item.value as string)
   )
 
+  const isMobile = useIsMobile()
+  const [open, setOpen] = React.useState(false)
+  const [current, setCurrent] = useFieldValue<readonly Value[]>(
+    value,
+    defaultValue,
+    NONE,
+    onValueChange && ((next) => onValueChange([...next]))
+  )
+
+  const controlProps = {
+    id: controlId,
+    ref,
+    onBlur,
+    placeholder,
+    disabled,
+    "aria-invalid": invalid || undefined,
+    "aria-describedby": describedBy,
+  }
+  const chips = (input: React.ReactNode) => (
+    <ComboboxChips ref={anchor} className={wrapped ? undefined : className}>
+      <ComboboxValue>
+        {(values: Value[]) =>
+          values.map((selected) => (
+            <ComboboxChip
+              key={selected}
+              removeLabel={removeLabel(labelOf(selected))}
+            >
+              {labelOf(selected)}
+            </ComboboxChip>
+          ))
+        }
+      </ComboboxValue>
+      {input}
+    </ComboboxChips>
+  )
+  const list = (
+    <>
+      <ComboboxEmpty>{emptyText}</ComboboxEmpty>
+      <ComboboxList>
+        {(itemValue: Value) => (
+          <ComboboxItem
+            key={itemValue}
+            value={itemValue}
+            disabled={disabledValues.has(itemValue)}
+          >
+            {labelOf(itemValue)}
+          </ComboboxItem>
+        )}
+      </ComboboxList>
+    </>
+  )
+
   const multiSelect = (
     <Combobox<Value, true>
+      // see ComboboxField
+      key={isMobile ? "sheet" : "popup"}
+      inline={isMobile}
+      open={open}
+      onOpenChange={(next) => setOpen(next)}
       multiple
       items={items.map((item) => item.value)}
-      value={value}
-      defaultValue={defaultValue}
-      onValueChange={(next) => onValueChange?.(next)}
+      value={current}
+      onValueChange={(next) => setCurrent(next)}
       itemToStringLabel={labelOf}
       disabled={disabled}
       name={name}
     >
-      <ComboboxChips ref={anchor} className={wrapped ? undefined : className}>
-        <ComboboxValue>
-          {(values: Value[]) =>
-            values.map((selected) => (
-              <ComboboxChip
-                key={selected}
-                removeLabel={`Remove ${labelOf(selected)}`}
-              >
-                {labelOf(selected)}
-              </ComboboxChip>
-            ))
-          }
-        </ComboboxValue>
-        <ComboboxChipsInput
-          id={controlId}
-          ref={ref}
-          onBlur={onBlur}
-          placeholder={placeholder}
-          disabled={disabled}
-          aria-invalid={invalid || undefined}
-          aria-describedby={describedBy}
-        />
-      </ComboboxChips>
-      <ComboboxContent anchor={anchor}>
-        <ComboboxEmpty>{emptyText}</ComboboxEmpty>
-        <ComboboxList>
-          {(itemValue: Value) => (
-            <ComboboxItem
-              key={itemValue}
-              value={itemValue}
-              disabled={disabledValues.has(itemValue)}
-            >
-              {labelOf(itemValue)}
-            </ComboboxItem>
+      {isMobile ? (
+        <ComboboxSheet
+          open={open}
+          onOpenChange={setOpen}
+          fieldId={controlId}
+          title={sheetTitle ?? label ?? formLabel ?? placeholder ?? searchLabel}
+          searchLabel={searchLabel}
+          clearLabel={clearLabel}
+          onClear={current.length > 0 ? () => setCurrent([]) : undefined}
+          doneLabel={doneLabel}
+          closeLabel={closeLabel}
+          sheetHeight={sheetHeight}
+          field={chips(
+            <ComboboxSheetTrigger
+              {...controlProps}
+              open={open}
+              // as tall as the box, so a tap between the chips and the border opens the sheet too
+              className="-my-1.5 min-h-8.5 min-w-16 flex-1 bg-transparent text-base outline-none"
+            />
           )}
-        </ComboboxList>
-      </ComboboxContent>
+        >
+          {list}
+        </ComboboxSheet>
+      ) : (
+        <>
+          {chips(<ComboboxChipsInput {...controlProps} />)}
+          <ComboboxContent anchor={anchor}>{list}</ComboboxContent>
+        </>
+      )}
     </Combobox>
   )
 

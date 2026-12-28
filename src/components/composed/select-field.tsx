@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { cn } from "cn"
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
 import {
   Select,
@@ -9,6 +10,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { FieldLabelContext } from "./internal/field-label-context"
+import { returnFocusOnClose } from "./internal/return-focus"
 import type { ComposedFieldProps, ComposedItem } from "./shared"
 
 export type SelectFieldProps<Value extends string = string> =
@@ -27,14 +30,18 @@ export type SelectFieldProps<Value extends string = string> =
     disabled?: boolean
     /** Name of the hidden input submitted with a native form. */
     name?: string
-    /** Called when the trigger loses focus (RHF `field.onBlur`). */
+    /** Called when focus leaves the trigger and its list (RHF `field.onBlur`). */
     onBlur?: React.FocusEventHandler<HTMLButtonElement>
     /** Ref to the trigger button, so `field.ref` / `focus()` focuses the select. */
     ref?: React.Ref<HTMLButtonElement>
     /** Ids of extra elements that describe the select, such as a `FormField` description. */
     "aria-describedby"?: string
+    /** Heading of the bottom sheet below 768px. Defaults to the first of `label`, the `FormField` label and `placeholder`. */
+    sheetTitle?: React.ReactNode
     /** Fixed height of the bottom sheet below 768px: `"full"` or a CSS height such as `"60dvh"`. By default it fits its content, up to `--sheet-max-height`. */
     sheetHeight?: "full" | (string & {})
+    /** Accessible name of the X button of the bottom sheet. */
+    closeLabel?: string
     /** Renders the content of one option; defaults to `item.label`. */
     renderItem?: (item: ComposedItem<Value>) => React.ReactNode
   }
@@ -52,7 +59,9 @@ export function SelectField<Value extends string = string>({
   disabled,
   name,
   renderItem,
+  sheetTitle,
   sheetHeight,
+  closeLabel,
   onBlur,
   ref,
   "aria-describedby": ariaDescribedBy,
@@ -67,6 +76,8 @@ export function SelectField<Value extends string = string>({
   const descriptionId = description ? `${controlId}-description` : undefined
   const describedBy =
     [descriptionId, ariaDescribedBy].filter(Boolean).join(" ") || undefined
+  const formLabel = React.useContext(FieldLabelContext)
+  const openRef = React.useRef(false)
   const wrapped = label !== undefined || description !== undefined
 
   const select = (
@@ -75,23 +86,39 @@ export function SelectField<Value extends string = string>({
       value={value}
       defaultValue={defaultValue}
       onValueChange={onValueChange}
+      onOpenChange={(open) => {
+        openRef.current = open
+      }}
+      onOpenChangeComplete={returnFocusOnClose(controlId)}
       disabled={disabled}
       name={name}
     >
       <SelectTrigger
         id={controlId}
         ref={ref}
-        onBlur={onBlur}
+        onBlur={(event) => {
+          // focus moving into the list is not leaving the field
+          if (!openRef.current) onBlur?.(event)
+        }}
         aria-invalid={invalid || undefined}
         aria-describedby={describedBy}
-        className={wrapped ? "w-full" : className}
+        // the size of a text input: 16px on small screens
+        className={cn("text-base md:text-sm", wrapped ? "w-full" : className)}
       >
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
       <SelectContent
         mobile="sheet"
-        sheetTitle={label}
+        sheetTitle={sheetTitle ?? label ?? formLabel ?? placeholder}
         sheetHeight={sheetHeight}
+        closeLabel={closeLabel}
+        onBlur={(event) => {
+          // Tab or a press on another field leaves without going back to the trigger
+          const to = event.relatedTarget
+          if (to && to.id !== controlId && !event.currentTarget.contains(to)) {
+            onBlur?.(event as unknown as React.FocusEvent<HTMLButtonElement>)
+          }
+        }}
       >
         {items.map((item) => (
           <SelectItem

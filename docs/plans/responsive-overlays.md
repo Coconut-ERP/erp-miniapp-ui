@@ -4,6 +4,8 @@ Next: user commits; try it on an Android phone and in the host webview
 
 # Responsive overlays, phase 1: ResponsiveDialog, SelectField, ActionMenu
 
+Later changes win over this plan ([ADR 0005](../decisions/0005-responsive-overlays.md), then the code): `ActionMenu` `title` is now `sheetTitle`, `SelectField` got sheet props, and a submenu takes only the parent's `closeLabel`.
+
 ## Goal
 
 A developer writes one component; below 768px it shows as a bottom sheet, from 768px up as a dialog, select or

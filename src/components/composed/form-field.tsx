@@ -15,6 +15,7 @@ import {
   FieldError,
   FieldLabel,
 } from "@/components/ui/field"
+import { FieldLabelContext } from "./internal/field-label-context"
 import type { ComposedFieldProps } from "./shared"
 
 /** What `FormField` passes to `render`. */
@@ -75,7 +76,9 @@ export function FormField<
   return (
     <Field className={className} data-invalid={invalid || undefined}>
       {label !== undefined && <FieldLabel htmlFor={id}>{label}</FieldLabel>}
-      {render({ field, fieldState, id, invalid, describedBy })}
+      <FieldLabelContext value={label}>
+        {render({ field, fieldState, id, invalid, describedBy })}
+      </FieldLabelContext>
       {description !== undefined && (
         <FieldDescription id={descriptionId}>{description}</FieldDescription>
       )}

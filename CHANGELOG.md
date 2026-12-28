@@ -10,18 +10,27 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 ### Added
 
 - `composed/responsive-dialog`: `ResponsiveDialog`, a centered dialog from 768px up and a swipeable bottom sheet below. Typed text is kept when the screen size changes.
-- `ActionMenu` `title`: heading of the mobile sheet.
+- `composed/date-picker-field`: `DatePickerField`, one day picked from a calendar in a popover, or in a bottom sheet below 768px. The value is a `"YYYY-MM-DD"` string. Needs the optional peer `react-day-picker`.
+- `ComboboxField` and `MultiSelect`: `sheetHeight`, `searchLabel`, `clearLabel` and `closeLabel` for their bottom sheet, and `doneLabel` for `MultiSelect`.
+- `MultiSelect` `removeLabel`: accessible name of the button that removes a chip, to translate it.
+- `SelectField`, `ComboboxField`, `MultiSelect`, `DatePickerField` and `ActionMenu` `sheetTitle`: heading of the mobile sheet. Without it a field takes `label`, then the label of `FormField`, then `placeholder`, then, if it has a search box, `searchLabel`.
 - `SelectField`, `ActionMenu` and `ResponsiveDialog` `sheetHeight`: fixed height of the mobile sheet, `"full"` or a CSS height such as `"60dvh"`.
+- Every mobile sheet has an X button, named by `closeLabel`. It shows at `sheetHeight="full"`; below that it is there for screen readers and keyboard focus (`MultiSelect` shows Done instead).
 - `--sheet-max-height` in `styles.css` (85dvh): how tall a mobile sheet gets without `sheetHeight`. Override it in your own CSS to change every sheet.
-- `SelectContent` and `DropdownMenuContent` `mobile="sheet"` with `sheetTitle` and `sheetHeight`, `DrawerContent` `desktop="dialog"` with `sheetHeight`, and `DrawerVirtualKeyboardProvider`. Without these props the primitives look as before.
+- `SelectContent` and `DropdownMenuContent` `mobile="sheet"` with `sheetTitle`, `sheetHeight` and `closeLabel`, `DrawerContent` `desktop="dialog"` with `sheetHeight`, and `DrawerVirtualKeyboardProvider`. Without these props the primitives look as before.
 
 ### Changed
 
 - **`SelectField` and `ActionMenu` open as a bottom sheet below 768px**, closed by a swipe down, a tap outside or a pick, also in a narrow desktop window or iframe. No code change is needed; from 768px up they look as before. A width in `ActionMenu` `className` now applies from 768px up only. To keep the dropdown on small screens, use the `Select` or `DropdownMenu` primitives.
+- **`ComboboxField` and `MultiSelect` open as a bottom sheet below 768px**, with a search box, the list and, when a value is set, a Clear button. No code change is needed; from 768px up they look as before. On a small screen the field itself is read-only, so a test that types into it must open the sheet and type into its search box.
+- While a field's sheet is open, `onBlur` is not called; closing puts focus back on the field, so `onBlur` runs when the user leaves it.
+- `SelectField`: the text of the field is 16px below 768px, like the text inputs.
 - The swipe handle of `Drawer` has more contrast.
+- `Drawer` and the mobile sheets open and close without sliding when the user asks for reduced motion.
 
 ### Fixed
 
+- `SelectField` no longer calls `onBlur` when its list opens, which showed errors too early in a form with `mode: "onBlur"`.
 - `Select` popup: no browser outline when the pointer leaves an item.
 
 > **Note on `v0.4.1`.** The `v0.4.1` tag was cut by mistake _after_ `0.5.0`: it only lowered

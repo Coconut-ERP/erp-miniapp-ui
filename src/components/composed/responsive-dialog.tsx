@@ -2,11 +2,8 @@
 
 import * as React from "react"
 import { cn } from "cn"
-import { XIcon } from "lucide-react"
-import { Button } from "@/components/ui/button"
 import {
   Drawer,
-  DrawerClose,
   DrawerContent,
   DrawerDescription,
   DrawerFooter,
@@ -15,6 +12,7 @@ import {
   DrawerTrigger,
   DrawerVirtualKeyboardProvider,
 } from "@/components/ui/drawer"
+import { SheetCloseButton } from "./internal/sheet-buttons"
 
 export type ResponsiveDialogProps = {
   /** Title of the dialog. */
@@ -68,7 +66,12 @@ export function ResponsiveDialog({
           sheetHeight={sheetHeight}
           className={className}
         >
-          <DrawerHeader className="md:p-6 md:pr-12 md:pb-0">
+          <DrawerHeader
+            className={cn(
+              "md:p-6 md:pr-12 md:pb-0",
+              sheetHeight === "full" && "max-md:px-12"
+            )}
+          >
             <DrawerTitle>{title}</DrawerTitle>
             {description !== undefined && (
               <DrawerDescription>{description}</DrawerDescription>
@@ -86,21 +89,13 @@ export function ResponsiveDialog({
             </DrawerFooter>
           )}
           {/* on mobile it shows on keyboard focus only, unless a full sheet leaves no backdrop to tap */}
-          <DrawerClose
-            render={
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                className={cn(
-                  "absolute top-4 right-4",
-                  sheetHeight !== "full" && "max-md:not-focus-visible:sr-only"
-                )}
-              />
-            }
-          >
-            <XIcon />
-            <span className="sr-only">{closeLabel}</span>
-          </DrawerClose>
+          <SheetCloseButton
+            label={closeLabel}
+            className={cn(
+              "md:top-4 md:right-4",
+              sheetHeight !== "full" && "max-md:not-focus-visible:sr-only"
+            )}
+          />
         </DrawerContent>
       </DrawerVirtualKeyboardProvider>
     </Drawer>

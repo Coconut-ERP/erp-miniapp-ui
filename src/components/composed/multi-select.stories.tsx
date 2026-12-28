@@ -303,3 +303,234 @@ export const InFormField = meta.story({
     )
   },
 })
+
+/**
+ * On screens below 768px the field opens a bottom sheet with a search box and the list. It stays open
+ * while the user picks; the Done button, a swipe down or a tap outside closes it.
+ *
+ * @summary on small screens, where the list opens as a bottom sheet
+ */
+export const Mobile = meta.story({
+  name: "Mobile",
+  globals: { viewport: { value: "mobile2", isRotated: false } },
+  args: {
+    items: labels,
+    label: "Labels",
+    placeholder: "Add label",
+    className: "w-80",
+    onBlur: fn(),
+    onValueChange: fn(),
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    const input = await canvas.findByRole("combobox", { name: "Labels" })
+    await waitFor(() => expect(input).toHaveAttribute("readonly"))
+    await userEvent.pointer({ keys: "[TouchA]", target: input })
+    const sheet = await screen.findByRole("dialog", { name: "Labels" })
+    await waitFor(() => {
+      const box = sheet.getBoundingClientRect()
+      expect(Math.abs(box.bottom - window.innerHeight)).toBeLessThan(1)
+      expect(Math.abs(box.height - window.innerHeight * 0.85)).toBeLessThan(1)
+    })
+    await userEvent.click(screen.getByRole("option", { name: "Bug" }))
+    const search = screen.getByRole("combobox", { name: "Search" })
+    await userEvent.type(search, "doc")
+    await waitFor(() => expect(screen.getAllByRole("option")).toHaveLength(1))
+    await userEvent.click(screen.getByRole("option", { name: "Docs" }))
+    await waitFor(() => expect(search).toHaveValue(""))
+    await expect(sheet).toBeVisible()
+    await expect(args.onValueChange).toHaveBeenLastCalledWith(["bug", "docs"])
+    await expect(args.onBlur).not.toHaveBeenCalled()
+
+    await userEvent.click(screen.getByRole("button", { name: "Done" }))
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+    )
+    await expect(input).toHaveFocus()
+    // removing a chip does not open the sheet
+    await userEvent.click(canvas.getByRole("button", { name: "Remove Bug" }))
+    await waitFor(() =>
+      expect(args.onValueChange).toHaveBeenLastCalledWith(["docs"])
+    )
+    await expect(canvas.queryByText("Bug")).not.toBeInTheDocument()
+    await expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+  },
+})
+
+/**
+ * Many chips wrap and the field grows with them. Clear in the sheet removes them all at once.
+ *
+ * @summary with many values on a small screen
+ */
+export const ManyChipsOnMobile = meta.story({
+  name: "Many Chips On Mobile",
+  globals: { viewport: { value: "mobile2", isRotated: false } },
+  args: {
+    items: Array.from({ length: 10 }, (_, i) => ({
+      value: `w${i + 1}`,
+      label: `Warehouse ${i + 1}`,
+    })),
+    label: "Warehouses",
+    defaultValue: Array.from({ length: 10 }, (_, i) => `w${i + 1}`),
+    className: "w-72",
+    onValueChange: fn(),
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    const input = await canvas.findByRole("combobox", { name: "Warehouses" })
+    await waitFor(() => expect(input).toHaveAttribute("readonly"))
+    const box = input.closest("[data-slot=combobox-chips]")!
+    await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth)
+    await userEvent.click(input)
+    const sheet = await screen.findByRole("dialog", { name: "Warehouses" })
+    await userEvent.click(await screen.findByRole("button", { name: "Clear" }))
+    await expect(args.onValueChange).toHaveBeenLastCalledWith([])
+    await expect(sheet).toBeVisible()
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("button", { name: "Clear" })
+      ).not.toBeInTheDocument()
+    )
+    await waitFor(() =>
+      expect(sheet.contains(document.activeElement)).toBe(true)
+    )
+    await userEvent.keyboard("{Escape}")
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+    )
+    await expect(canvas.queryByText("Warehouse 1")).not.toBeInTheDocument()
+  },
+})
+
+/**
+ * `sheetHeight="full"` gives the list the whole screen and adds an X button, as on every full sheet.
+ * `searchLabel`, `clearLabel`, `doneLabel`, `closeLabel` and `removeLabel` translate the texts.
+ *
+ * @summary for a long list on mobile, or an app in another language
+ */
+export const TranslatedFullHeightOnMobile = meta.story({
+  name: "Translated Full Height On Mobile",
+  globals: { viewport: { value: "mobile2", isRotated: false } },
+  args: {
+    items: [
+      { value: "north", label: "Kho Bắc" },
+      { value: "south", label: "Kho Nam" },
+    ],
+    label: "Kho hàng",
+    placeholder: "Chọn kho",
+    emptyText: "Không có kết quả.",
+    defaultValue: ["north"],
+    sheetHeight: "full",
+    searchLabel: "Tìm kiếm",
+    clearLabel: "Xóa",
+    doneLabel: "Xong",
+    closeLabel: "Đóng",
+    removeLabel: (label: string) => `Bỏ ${label}`,
+    className: "w-72",
+  },
+  play: async ({ canvas, userEvent }) => {
+    const input = await canvas.findByRole("combobox", { name: "Kho hàng" })
+    await waitFor(() => expect(input).toHaveAttribute("readonly"))
+    await expect(
+      canvas.getByRole("button", { name: "Bỏ Kho Bắc" })
+    ).toBeInTheDocument()
+    await userEvent.click(input)
+    const sheet = await screen.findByRole("dialog", { name: "Kho hàng" })
+    await waitFor(() =>
+      expect(sheet.getBoundingClientRect().height).toBe(window.innerHeight)
+    )
+    await expect(screen.getByRole("button", { name: "Xóa" })).toBeVisible()
+    await expect(screen.getByRole("button", { name: "Xong" })).toBeVisible()
+    await userEvent.click(screen.getByRole("button", { name: "Đóng" }))
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+    )
+  },
+})
+
+/**
+ * Chrome on Android cannot focus without scrolling, so Base UI leaves focus on `<body>` after a tap
+ * outside the sheet; the field takes it back, and `onBlur` runs when the user leaves.
+ *
+ * @summary focus after closing on Android
+ */
+export const FocusAfterOutsidePress = meta.story({
+  name: "Focus After Outside Press",
+  globals: { viewport: { value: "mobile2", isRotated: false } },
+  args: {
+    items: labels,
+    label: "Labels",
+    className: "w-64",
+    onBlur: fn(),
+  },
+  beforeEach() {
+    const focus = HTMLElement.prototype.focus
+    HTMLElement.prototype.focus = function () {
+      focus.call(this)
+    }
+    return () => {
+      HTMLElement.prototype.focus = focus
+    }
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    // the first render is the desktop one
+    await waitFor(() => expect(window.innerWidth).toBeLessThan(768))
+    const field = await canvas.findByRole("combobox", { name: "Labels" })
+    await waitFor(() => expect(field).toHaveAttribute("readonly"))
+    field.focus()
+    await userEvent.keyboard("{ArrowDown}")
+    await waitFor(() =>
+      expect(screen.getByRole("combobox", { name: "Search" })).toHaveFocus()
+    )
+    await expect(args.onBlur).not.toHaveBeenCalled()
+    await userEvent.click(document.elementFromPoint(5, 5)!)
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+    )
+    await waitFor(() => expect(field).toHaveFocus())
+    await userEvent.tab()
+    await expect(args.onBlur).toHaveBeenCalledTimes(1)
+  },
+})
+
+/**
+ * Clear, the heading and the X share one row: a long heading wraps and a long `clearLabel` is cut.
+ * A long `doneLabel` wraps.
+ * `sheetTitle` names the sheet.
+ *
+ * @summary long texts in the sheet
+ */
+export const LongHeadingOnMobile = meta.story({
+  name: "Long Heading On Mobile",
+  globals: { viewport: { value: "mobile1", isRotated: false } },
+  args: {
+    items: [{ value: "north", label: "Kho Bắc" }],
+    label: "Kho hàng",
+    sheetTitle:
+      "Chọn các kho hàng nhận phiếu chuyển kho nội bộ trong tháng này",
+    defaultValue: ["north"],
+    sheetHeight: "full",
+    clearLabel: "Xóa toàn bộ lựa chọn đã chọn",
+    doneLabel: "Áp dụng các kho hàng đã chọn cho toàn bộ phiếu chuyển kho",
+    closeLabel: "Đóng",
+    className: "w-64",
+  },
+  play: async ({ canvas, userEvent }) => {
+    const input = await canvas.findByRole("combobox", { name: "Kho hàng" })
+    await waitFor(() => expect(input).toHaveAttribute("readonly"))
+    await userEvent.click(input)
+    await screen.findByRole("dialog", {
+      name: "Chọn các kho hàng nhận phiếu chuyển kho nội bộ trong tháng này",
+    })
+    const clear = screen
+      .getByRole("button", { name: "Xóa toàn bộ lựa chọn đã chọn" })
+      .getBoundingClientRect()
+    const title = screen.getByText(/^Chọn các kho hàng/).getBoundingClientRect()
+    const close = screen
+      .getByRole("button", { name: "Đóng" })
+      .getBoundingClientRect()
+    await expect(clear.right).toBeLessThanOrEqual(title.left)
+    await expect(title.right).toBeLessThanOrEqual(close.left)
+    await expect(clear.width).toBeLessThanOrEqual(window.innerWidth * 0.4 + 1)
+    const done = screen.getByRole("button", { name: /^Áp dụng/ })
+    await expect(done.scrollWidth).toBeLessThanOrEqual(done.clientWidth)
+  },
+})

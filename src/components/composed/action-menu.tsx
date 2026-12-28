@@ -47,9 +47,11 @@ export type ActionMenuProps = {
   /** Entries of the menu, rendered in this order. */
   items: readonly MenuEntry[]
   /** Heading of the bottom sheet the menu opens as below 768px, such as the name of the row it acts on. */
-  title?: React.ReactNode
+  sheetTitle?: React.ReactNode
   /** Fixed height of the bottom sheet below 768px: `"full"` or a CSS height such as `"60dvh"`. By default it fits its content, up to `--sheet-max-height`. */
   sheetHeight?: "full" | (string & {})
+  /** Accessible name of the X button of the bottom sheet. */
+  closeLabel?: string
   /** Alignment of the menu to the trigger. */
   align?: React.ComponentProps<typeof DropdownMenuContent>["align"]
   /** Whether the menu is open. Use when controlled. */
@@ -69,8 +71,9 @@ export type ActionMenuProps = {
 export function ActionMenu({
   trigger,
   items,
-  title,
+  sheetTitle,
   sheetHeight,
+  closeLabel,
   align,
   open,
   defaultOpen,
@@ -88,8 +91,9 @@ export function ActionMenu({
         align={align}
         className={className}
         mobile="sheet"
-        sheetTitle={title}
+        sheetTitle={sheetTitle}
         sheetHeight={sheetHeight}
+        closeLabel={closeLabel}
       >
         {renderMenuEntries(items, parts)}
       </DropdownMenuContent>
