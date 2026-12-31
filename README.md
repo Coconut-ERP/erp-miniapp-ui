@@ -56,11 +56,11 @@ The package ships Tailwind class names, not compiled CSS. In your app's main CSS
 There is no root barrel: import each component from its own subpath.
 
 ```tsx
-import { Button } from "erp-miniapp-ui/button";
-import { BarChart } from "erp-miniapp-ui/charts/bar-chart";
-import { SelectField } from "erp-miniapp-ui/composed/select-field";
-import { useIsMobile } from "erp-miniapp-ui/hooks/use-mobile";
-import { cn } from "erp-miniapp-ui/lib/utils";
+import { Button } from "erp-miniapp-ui/button"
+import { BarChart } from "erp-miniapp-ui/charts/bar-chart"
+import { SelectField } from "erp-miniapp-ui/composed/select-field"
+import { useIsMobile } from "erp-miniapp-ui/hooks/use-mobile"
+import { cn } from "erp-miniapp-ui/lib/utils"
 ```
 
 Client components keep their `"use client"` directive, so they work in React Server Component apps.
@@ -116,8 +116,9 @@ npx storybook tools docs show --id ui-button --storybookId erp-miniapp-ui
 
 ### Releasing
 
-1. `npm version X.Y.Z` on a clean working tree (bumps `package.json` and `package-lock.json`, commits, and creates the `vX.Y.Z` tag).
-2. `git push --follow-tags`.
-3. The Release workflow runs CI, checks the tag matches `package.json`, and creates a GitHub Release with `erp-miniapp-ui.tgz` attached (tags containing `-` are marked prerelease).
+1. In `CHANGELOG.md`, move the `[Unreleased]` entries under a new `## [X.Y.Z] - YYYY-MM-DD` heading and commit. The Release workflow stops without it and uses it as the release notes.
+2. `npm version X.Y.Z` on a clean working tree (bumps `package.json` and `package-lock.json`, commits, and creates the `vX.Y.Z` tag).
+3. `git push --follow-tags`.
+4. The Release workflow runs CI, checks the tag matches `package.json`, and creates a GitHub Release with `erp-miniapp-ui.tgz` attached (tags containing `-` are marked prerelease).
 
 Storybook deploys to gh-pages on every push to `main` (`/main/`) and `release/*` (`/<name>/`).

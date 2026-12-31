@@ -7,6 +7,8 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.0-rc.3] - 2026-12-31
+
 ### Added
 
 - `composed/responsive-dialog`: `ResponsiveDialog`, a centered dialog from 768px up and a swipeable bottom sheet below. Typed text is kept when the screen size changes.
@@ -35,11 +37,6 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 - `SelectField` no longer calls `onBlur` when its list opens, which showed errors too early in a form with `mode: "onBlur"`.
 - `Select` popup: no browser outline when the pointer leaves an item.
-
-> **Note on `v0.4.1`.** The `v0.4.1` tag was cut by mistake _after_ `0.5.0`: it only lowered
-> `package.json` back to `0.4.1` and shipped the full 0.5.0 source (collapsible `AppSidebar`
-> included). There is no separate 0.4.1 feature set — treat that tag as 0.5.0 and prefer the
-> `v0.5.0` release.
 
 ## [1.0.0-rc.2] - 2026-12-10
 
@@ -211,6 +208,11 @@ All additions are opt-in; existing tables render unchanged.
 All additions are opt-in; existing tables render unchanged.
 
 ## [0.5.0] - 2026-09-24
+
+> **Note on `v0.4.1`.** The `v0.4.1` tag was cut by mistake _after_ `0.5.0`: it only lowered
+> `package.json` back to `0.4.1` and shipped the full 0.5.0 source (collapsible `AppSidebar`
+> included). There is no separate 0.4.1 feature set — treat that tag as 0.5.0 and prefer the
+> `v0.5.0` release.
 
 ### Added
 

@@ -396,9 +396,8 @@ export const Mobile = meta.story({
     await userEvent.type(search, "par")
     await waitFor(() => expect(screen.getAllByRole("option")).toHaveLength(1))
     const option = screen.getByRole("option", { name: "Paris" })
-    await expect(option.getBoundingClientRect().height).toBeGreaterThanOrEqual(
-      44
-    )
+    // 44px, less a sub-pixel rounding error
+    await expect(option.getBoundingClientRect().height).toBeGreaterThan(43.9)
     await userEvent.click(option)
     await waitFor(() =>
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument()

@@ -342,8 +342,7 @@ export const MobileSheet = meta.story({
       expect(box.width).toBe(window.innerWidth)
       expect(Math.abs(box.bottom - window.innerHeight)).toBeLessThan(1)
     })
-    await expect(option.getBoundingClientRect().height).toBeGreaterThanOrEqual(
-      44
-    )
+    // 44px, less a sub-pixel rounding error
+    await expect(option.getBoundingClientRect().height).toBeGreaterThan(43.9)
   },
 })
