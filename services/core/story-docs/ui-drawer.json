@@ -147,6 +147,16 @@
           ],
           "description": "`snapPoints` lets a long drawer rest half open and be dragged to full height, like a map's\nresults list. Values are fractions of the viewport (0–1) or CSS lengths.",
           "summary": "for long content that rests half open, like a map's results list"
+        },
+        "ui-drawer--dialog-on-desktop": {
+          "id": "ui-drawer--dialog-on-desktop",
+          "name": "Dialog On Desktop",
+          "snippet": "const DialogOnDesktop = () => (\n  <Drawer showSwipeHandle>\n    <DrawerTrigger render={<Button variant=\"outline\" />}>\n      Move to folder\n    </DrawerTrigger>\n    <DrawerContent desktop=\"dialog\">\n      <DrawerHeader>\n        <DrawerTitle>Move 3 files</DrawerTitle>\n        <DrawerDescription>\n          The files keep their sharing settings.\n        </DrawerDescription>\n      </DrawerHeader>\n      <DrawerFooter className=\"pt-4\">\n        <DrawerClose render={<Button />}>Move here</DrawerClose>\n      </DrawerFooter>\n    </DrawerContent>\n  </Drawer>\n);",
+          "template": [
+            "const DialogOnDesktop = () => (\n  <Drawer showSwipeHandle>\n    <DrawerTrigger render={<Button variant=\"outline\" />}>\n      Move to folder\n    </DrawerTrigger>\n    <DrawerContent desktop=\"dialog\">\n      <DrawerHeader>\n        <DrawerTitle>Move 3 files</DrawerTitle>\n        <DrawerDescription>\n          The files keep their sharing settings.\n        </DrawerDescription>\n      </DrawerHeader>\n      <DrawerFooter className=\"pt-4\">\n        <DrawerClose render={<Button />}>Move here</DrawerClose>\n      </DrawerFooter>\n    </DrawerContent>\n  </Drawer>\n);"
+          ],
+          "description": "`desktop=\"dialog\"` shows the same drawer as a centered dialog from 768px up, so its content stays\nmounted when the screen size changes.\n[ResponsiveDialog](?path=/docs/composed-responsivedialog--docs) adds the usual title, body and footer.",
+          "summary": "to show the drawer as a centered dialog on desktop"
         }
       }
     }

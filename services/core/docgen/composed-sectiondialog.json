@@ -4,7 +4,7 @@
       "id": "composed-sectiondialog",
       "path": "./src/components/composed/section-dialog.stories.tsx",
       "name": "SectionDialog",
-      "description": "SectionDialog renders a Dialog whose body is a side nav of `items` and the panel of the selected\none. The selection is `value` / `defaultValue` / `onValueChange`; the dialog opens from `trigger`\nor through `open` / `defaultOpen` / `onOpenChange`. Below 768px the side nav becomes a select\nabove the panel, so it fits a phone.\nUse when one dialog holds several related pages, such as settings; for custom layouts use [Dialog](?path=/docs/ui-dialog--docs).",
+      "description": "SectionDialog is a dialog whose body is a side nav of `items` and the panel of the selected\none. The selection is `value` / `defaultValue` / `onValueChange`; the dialog opens from `trigger`\nor through `open` / `defaultOpen` / `onOpenChange`. Below 768px it is a full-height bottom\nsheet with an X and swipe down to close; it shows the list of sections, then the picked one with\na back button.\nUse when one dialog holds several related pages, such as settings; for custom layouts use [Dialog](?path=/docs/ui-dialog--docs).",
       "summary": "a dialog split into sections by a side nav, such as settings",
       "jsDocTags": {
         "summary": [
@@ -139,7 +139,7 @@
             "type": {
               "name": "(open: boolean) => void"
             },
-            "description": "Called when the dialog opens or closes.",
+            "description": "Called when the dialog opens or closes, also by a swipe; keep `open` true to hold it.",
             "defaultValue": null,
             "parent": {
               "name": "SectionDialogProps",
@@ -158,7 +158,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "Dialog title; also names the section nav for screen readers.",
+            "description": "Dialog title; also names the side nav, or the section list below 768px, for screen readers.",
             "defaultValue": null,
             "parent": {
               "name": "SectionDialogProps",
@@ -215,8 +215,50 @@
             "type": {
               "name": "string"
             },
-            "description": "Classes for the dialog popup.",
+            "description": "Classes for the dialog popup, such as `md:max-w-5xl`; `sm:` sizes lose to the default.",
             "defaultValue": null,
+            "parent": {
+              "name": "SectionDialogProps",
+              "fileName": "src/components/composed/section-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/section-dialog.tsx"
+              }
+            ]
+          },
+          "closeLabel": {
+            "name": "closeLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name of the X buttons.",
+            "defaultValue": {
+              "value": "\"Close\""
+            },
+            "parent": {
+              "name": "SectionDialogProps",
+              "fileName": "src/components/composed/section-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/section-dialog.tsx"
+              }
+            ]
+          },
+          "backLabel": {
+            "name": "backLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name of the button that returns to the section list below 768px.",
+            "defaultValue": {
+              "value": "\"Back\""
+            },
             "parent": {
               "name": "SectionDialogProps",
               "fileName": "src/components/composed/section-dialog.tsx"
@@ -317,7 +359,7 @@
         },
         "onOpenChange": {
           "name": "onOpenChange",
-          "description": "Called when the dialog opens or closes.",
+          "description": "Called when the dialog opens or closes, also by a swipe; keep `open` true to hold it.",
           "type": {
             "required": false,
             "name": "function",
@@ -331,7 +373,7 @@
         },
         "title": {
           "name": "title",
-          "description": "Dialog title; also names the section nav for screen readers.",
+          "description": "Dialog title; also names the side nav, or the section list below 768px, for screen readers.",
           "type": {
             "required": true,
             "name": "other",
@@ -373,7 +415,7 @@
         },
         "className": {
           "name": "className",
-          "description": "Classes for the dialog popup.",
+          "description": "Classes for the dialog popup, such as `md:max-w-5xl`; `sm:` sizes lose to the default.",
           "type": {
             "required": false,
             "name": "string"
@@ -381,6 +423,38 @@
           "table": {
             "type": {
               "summary": "string"
+            }
+          }
+        },
+        "closeLabel": {
+          "name": "closeLabel",
+          "description": "Accessible name of the X buttons.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Close\""
+            }
+          }
+        },
+        "backLabel": {
+          "name": "backLabel",
+          "description": "Accessible name of the button that returns to the section list below 768px.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Back\""
             }
           }
         }

@@ -4,7 +4,7 @@
       "id": "composed-selectfield",
       "name": "SelectField",
       "path": "./src/components/composed/select-field.stories.tsx",
-      "import": "import { Button } from 'erp-miniapp-ui/button';\nimport { FieldGroup } from 'erp-miniapp-ui/field';\nimport { FormField } from 'erp-miniapp-ui/composed/form-field';\nimport { SelectField } from 'erp-miniapp-ui/composed/select-field';\nimport { fn } from 'storybook/test';",
+      "import": "import { Button } from 'erp-miniapp-ui/button';\nimport { FieldGroup } from 'erp-miniapp-ui/field';\nimport { FormField } from 'erp-miniapp-ui/composed/form-field';\nimport { Input } from 'erp-miniapp-ui/input';\nimport { SelectField } from 'erp-miniapp-ui/composed/select-field';\nimport { fn } from 'storybook/test';",
       "stories": {
         "composed-selectfield--default": {
           "id": "composed-selectfield--default",
@@ -278,6 +278,414 @@
           ],
           "description": "Inside `FormField`, leave `label` to FormField and pass `id`, `invalid`, `describedBy`, `onBlur` and `ref` through; RHF and zod\nown the value and the error.",
           "summary": "inside a react-hook-form form via FormField"
+        },
+        "composed-selectfield--mobile": {
+          "id": "composed-selectfield--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <SelectField\n    items={[\n      { value: \"viewer\", label: \"Viewer\" },\n      { value: \"editor\", label: \"Editor\" },\n      { value: \"admin\", label: \"Admin\" },\n    ]}\n    label=\"Role\"\n    placeholder=\"Select a role\"\n    className=\"w-64\"\n  />\n);",
+          "template": [
+            "const Mobile = () => (\n  <SelectField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"viewer\", label: \"Viewer\" },\n      { value: \"editor\", label: \"Editor\" },\n      { value: \"admin\", label: \"Admin\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Role\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Select a role\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "placeholder",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "On screens below 768px the list opens as a sheet on the bottom edge, with `label` as its heading.\nNothing to set: it is the same component.",
+          "summary": "on small screens, where the list opens as a bottom sheet"
+        },
+        "composed-selectfield--long-list-on-mobile": {
+          "id": "composed-selectfield--long-list-on-mobile",
+          "name": "Long List On Mobile",
+          "snippet": "const LongListOnMobile = () => (\n  <SelectField\n    items={Array.from({ length: 40 }, (_, i) => ({\n      value: `w${i + 1}`,\n      label: `Warehouse ${i + 1}`,\n    }))}\n    label=\"Warehouse\"\n    defaultValue=\"w30\"\n    className=\"w-64\"\n  />\n);",
+          "template": [
+            "const LongListOnMobile = () => (\n  <SelectField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={Array.from({ length: 40 }, (_, i) => ({\n      value: `w${i + 1}`,\n      label: `Warehouse ${i + 1}`,\n    }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Warehouse\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"w30\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "defaultValue",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A list taller than the sheet scrolls inside it and opens at the selected item.",
+          "summary": "for a long list on a small screen"
+        },
+        "composed-selectfield--blur-event": {
+          "id": "composed-selectfield--blur-event",
+          "name": "Blur Event",
+          "snippet": "const BlurEvent = () => <div className=\"grid gap-4\">\n  <SelectField\n    items={[\n      { value: \"viewer\", label: \"Viewer\" },\n      { value: \"editor\", label: \"Editor\" },\n      { value: \"admin\", label: \"Admin\" },\n    ]}\n    label=\"Role\"\n    placeholder=\"Select a role\"\n    className=\"w-64\"\n    onBlur={fn()}\n  />\n  <Input aria-label=\"Note\" placeholder=\"Note\" className=\"w-64\" />\n</div>;",
+          "template": [
+            "const BlurEvent = () => <div className=\"grid gap-4\">\n  <SelectField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"viewer\", label: \"Viewer\" },\n      { value: \"editor\", label: \"Editor\" },\n      { value: \"admin\", label: \"Admin\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Role\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Select a role\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onBlur",
+              "text": "\n    onBlur={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "placeholder",
+                "className",
+                "onBlur"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n  <Input aria-label=\"Note\" placeholder=\"Note\" className=\"w-64\" />\n</div>;"
+          ],
+          "description": "`onBlur` is called when focus leaves the field, not when the list opens, so a form with\n`mode: \"onBlur\"` does not show an error before the user has picked.",
+          "summary": "for validation on blur"
+        },
+        "composed-selectfield--in-form-field-on-mobile": {
+          "id": "composed-selectfield--in-form-field-on-mobile",
+          "name": "In Form Field On Mobile",
+          "snippet": "const InFormFieldOnMobile = () => <RoleForm />;",
+          "template": [
+            "const InFormFieldOnMobile = () => <RoleForm />;"
+          ],
+          "description": "Inside `FormField` the sheet takes the label of FormField as its heading.",
+          "summary": "inside a react-hook-form form on a small screen"
+        },
+        "composed-selectfield--full-height-on-mobile": {
+          "id": "composed-selectfield--full-height-on-mobile",
+          "name": "Full Height On Mobile",
+          "snippet": "const FullHeightOnMobile = () => (\n  <SelectField\n    items={[\n      { value: \"viewer\", label: \"Viewer\" },\n      { value: \"editor\", label: \"Editor\" },\n      { value: \"admin\", label: \"Admin\" },\n    ]}\n    label=\"Role\"\n    placeholder=\"Select a role\"\n    sheetHeight=\"full\"\n    className=\"w-64\"\n  />\n);",
+          "template": [
+            "const FullHeightOnMobile = () => (\n  <SelectField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"viewer\", label: \"Viewer\" },\n      { value: \"editor\", label: \"Editor\" },\n      { value: \"admin\", label: \"Admin\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Role\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Select a role\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sheetHeight",
+              "text": "\n    sheetHeight=\"full\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "placeholder",
+                "sheetHeight",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`sheetHeight` fixes the height of the sheet: `\"full\"` for the whole screen, or a CSS height such as\n`\"60dvh\"`. Without it the sheet is as tall as its list, up to `--sheet-max-height`.",
+          "summary": "to give a long list the whole screen on mobile"
+        },
+        "composed-selectfield--focus-after-outside-press": {
+          "id": "composed-selectfield--focus-after-outside-press",
+          "name": "Focus After Outside Press",
+          "snippet": "const FocusAfterOutsidePress = () => (\n  <SelectField\n    items={[\n      { value: \"viewer\", label: \"Viewer\" },\n      { value: \"editor\", label: \"Editor\" },\n      { value: \"admin\", label: \"Admin\" },\n    ]}\n    label=\"Role\"\n    className=\"w-64\"\n    onBlur={fn()}\n  />\n);",
+          "template": [
+            "const FocusAfterOutsidePress = () => (\n  <SelectField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"viewer\", label: \"Viewer\" },\n      { value: \"editor\", label: \"Editor\" },\n      { value: \"admin\", label: \"Admin\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Role\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onBlur",
+              "text": "\n    onBlur={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "className",
+                "onBlur"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Chrome on Android cannot focus without scrolling, so Base UI leaves focus on `<body>` after a tap\noutside the sheet; the field takes it back, and `onBlur` runs when the user leaves.",
+          "summary": "focus after closing on Android"
+        },
+        "composed-selectfield--sheet-height-on-mobile": {
+          "id": "composed-selectfield--sheet-height-on-mobile",
+          "name": "Sheet Height On Mobile",
+          "snippet": "const SheetHeightOnMobile = () => (\n  <SelectField\n    items={[\n      { value: \"viewer\", label: \"Viewer\" },\n      { value: \"editor\", label: \"Editor\" },\n      { value: \"admin\", label: \"Admin\" },\n    ]}\n    label=\"Role\"\n    sheetHeight=\"60dvh\"\n    className=\"w-64\"\n  />\n);",
+          "template": [
+            "const SheetHeightOnMobile = () => (\n  <SelectField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"viewer\", label: \"Viewer\" },\n      { value: \"editor\", label: \"Editor\" },\n      { value: \"admin\", label: \"Admin\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Role\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sheetHeight",
+              "text": "\n    sheetHeight=\"60dvh\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "sheetHeight",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A CSS height in `sheetHeight` fixes the height of the sheet; a long list scrolls inside it.",
+          "summary": "a sheet of a set height"
+        },
+        "composed-selectfield--swipe-on-mobile": {
+          "id": "composed-selectfield--swipe-on-mobile",
+          "name": "Swipe On Mobile",
+          "snippet": "const SwipeOnMobile = () => (\n  <SelectField\n    items={Array.from({ length: 40 }, (_, i) => ({\n      value: `w${i + 1}`,\n      label: `Warehouse ${i + 1}`,\n    }))}\n    label=\"Warehouse\"\n    defaultValue=\"w30\"\n    className=\"w-64\"\n  />\n);",
+          "template": [
+            "const SwipeOnMobile = () => (\n  <SelectField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={Array.from({ length: 40 }, (_, i) => ({\n      value: `w${i + 1}`,\n      label: `Warehouse ${i + 1}`,\n    }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Warehouse\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"w30\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "defaultValue",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A swipe down closes the sheet only from the top of its list: further down it scrolls the list. A shaky\ntap still picks.",
+          "summary": "swiping a long list"
+        },
+        "composed-selectfield--close-button-on-mobile": {
+          "id": "composed-selectfield--close-button-on-mobile",
+          "name": "Close Button On Mobile",
+          "snippet": "const CloseButtonOnMobile = () => (\n  <SelectField\n    items={[\n      { value: \"viewer\", label: \"Viewer\" },\n      { value: \"editor\", label: \"Editor\" },\n      { value: \"admin\", label: \"Admin\" },\n    ]}\n    label=\"Role\"\n    closeLabel=\"Dismiss\"\n    className=\"w-64\"\n  />\n);",
+          "template": [
+            "const CloseButtonOnMobile = () => (\n  <SelectField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"viewer\", label: \"Viewer\" },\n      { value: \"editor\", label: \"Editor\" },\n      { value: \"admin\", label: \"Admin\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Role\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "closeLabel",
+              "text": "\n    closeLabel=\"Dismiss\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "closeLabel",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A sheet that leaves a backdrop to tap has its X button for screen readers and keyboards only: it\nshows when focus reaches it.",
+          "summary": "closing without a swipe"
         }
       }
     }

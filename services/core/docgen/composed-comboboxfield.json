@@ -159,7 +159,9 @@
               "name": "string | null | undefined"
             },
             "description": "Value selected on first render. Use when uncontrolled.",
-            "defaultValue": null,
+            "defaultValue": {
+              "value": "null"
+            },
             "parent": {
               "name": "ComboboxFieldProps",
               "fileName": "src/components/composed/combobox-field.tsx"
@@ -352,6 +354,107 @@
             },
             "description": "Ids of extra elements that describe the combobox, such as a `FormField` description.",
             "defaultValue": null,
+            "parent": {
+              "name": "ComboboxFieldProps",
+              "fileName": "src/components/composed/combobox-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/combobox-field.tsx"
+              }
+            ]
+          },
+          "sheetTitle": {
+            "name": "sheetTitle",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Heading of the bottom sheet below 768px. Defaults to the first of `label`, the `FormField` label, `placeholder` and `searchLabel`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComboboxFieldProps",
+              "fileName": "src/components/composed/combobox-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/combobox-field.tsx"
+              }
+            ]
+          },
+          "sheetHeight": {
+            "name": "sheetHeight",
+            "required": false,
+            "type": {
+              "name": "\"full\" | (string & {}) | undefined"
+            },
+            "description": "Fixed height of the bottom sheet below 768px: `\"full\"` or a CSS height such as `\"60dvh\"`. Defaults to `--sheet-max-height`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComboboxFieldProps",
+              "fileName": "src/components/composed/combobox-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/combobox-field.tsx"
+              }
+            ]
+          },
+          "searchLabel": {
+            "name": "searchLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name and placeholder of the search box in the bottom sheet.",
+            "defaultValue": {
+              "value": "\"Search\""
+            },
+            "parent": {
+              "name": "ComboboxFieldProps",
+              "fileName": "src/components/composed/combobox-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/combobox-field.tsx"
+              }
+            ]
+          },
+          "clearLabel": {
+            "name": "clearLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Text of the button in the bottom sheet that clears the value.",
+            "defaultValue": {
+              "value": "\"Clear\""
+            },
+            "parent": {
+              "name": "ComboboxFieldProps",
+              "fileName": "src/components/composed/combobox-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/combobox-field.tsx"
+              }
+            ]
+          },
+          "closeLabel": {
+            "name": "closeLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name of the X button of the bottom sheet.",
+            "defaultValue": {
+              "value": "\"Close\""
+            },
             "parent": {
               "name": "ComboboxFieldProps",
               "fileName": "src/components/composed/combobox-field.tsx"
@@ -633,6 +736,82 @@
           "table": {
             "type": {
               "summary": "string"
+            }
+          }
+        },
+        "sheetTitle": {
+          "name": "sheetTitle",
+          "description": "Heading of the bottom sheet below 768px. Defaults to the first of `label`, the `FormField` label, `placeholder` and `searchLabel`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "sheetHeight": {
+          "name": "sheetHeight",
+          "description": "Fixed height of the bottom sheet below 768px: `\"full\"` or a CSS height such as `\"60dvh\"`. Defaults to `--sheet-max-height`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"full\" | (string & {}) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"full\" | (string & {}) | undefined"
+            }
+          }
+        },
+        "searchLabel": {
+          "name": "searchLabel",
+          "description": "Name and placeholder of the search box in the bottom sheet.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Search\""
+            }
+          }
+        },
+        "clearLabel": {
+          "name": "clearLabel",
+          "description": "Text of the button in the bottom sheet that clears the value.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Clear\""
+            }
+          }
+        },
+        "closeLabel": {
+          "name": "closeLabel",
+          "description": "Accessible name of the X button of the bottom sheet.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Close\""
             }
           }
         },

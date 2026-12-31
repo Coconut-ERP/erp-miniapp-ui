@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">88 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">14/88 without API description</a><span class="filter-pill ok" aria-disabled="true">479 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">2/479 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">91 components ok</span><a class="filter-pill" data-k="no-api" href="#filter-no-api">14/91 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/549 story errors</a><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">3/549 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -1269,9 +1269,9 @@ import { fn } from 'storybook/test';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ActionMenu</h2>
       <div class="badges">
-        <label for="c-2-composed-actionmenu-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-2-composed-actionmenu-props" class="badge ok as-toggle">10 prop types</label>
         
-        <label for="c-2-composed-actionmenu-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-2-composed-actionmenu-stories" class="badge ok as-toggle">9 stories</label>
         
         
       </div>
@@ -1304,7 +1304,7 @@ Use when the actions come from data or follow the usual layout; for custom layou
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">7 prop types</span>
+              <span class="badge ok">10 prop types</span>
             </div>
             <pre><code>Component: src/components/composed/action-menu.tsx::ActionMenu</code></pre>
             <pre><code>Props:</code></pre>
@@ -1314,9 +1314,14 @@ Use when the actions come from data or follow the usual layout; for custom layou
 align?: &quot;center&quot; | &quot;end&quot; | &quot;start&quot;
 
 /**
- * Classes for the menu popup.
+ * Classes for the menu popup; a width applies from 768px up.
  */
 className?: string
+
+/**
+ * Accessible name of the X button of the bottom sheet.
+ */
+closeLabel?: string
 
 /**
  * Whether the menu is open on first render. Use when uncontrolled.
@@ -1337,6 +1342,16 @@ onOpenChange?: (open: boolean) =&gt; void
  * Whether the menu is open. Use when controlled.
  */
 open?: boolean
+
+/**
+ * Fixed height of the bottom sheet below 768px: `&quot;full&quot;` or a CSS height such as `&quot;60dvh&quot;`. By default it fits its content, up to `--sheet-max-height`.
+ */
+sheetHeight?: &quot;full&quot; | (string &amp; {}) | undefined
+
+/**
+ * Heading of the bottom sheet the menu opens as below 768px, such as the name of the row it acts on.
+ */
+sheetTitle?: ReactNode
 
 /**
  * Element that opens the menu, such as a `Button`; it becomes the trigger.
@@ -1535,6 +1550,96 @@ outside.</div>
     &lt;/div&gt;
   )
 };</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>on small screens, where the menu opens as a bottom sheet</div>
+              <div class="hint">On screens below 768px the menu opens as a sheet on the bottom edge, full width whatever `className`
+says, without shortcut hints. `sheetTitle` is its heading, useful when the trigger is only an icon.</div>
+              <pre><code>const Mobile = () =&gt; (
+  &lt;ActionMenu
+    trigger={&lt;Button variant=&quot;outline&quot; size=&quot;icon&quot; aria-label=&quot;Row actions&quot;&gt;
+      &lt;EllipsisIcon /&gt;
+    &lt;/Button&gt;}
+    sheetTitle=&quot;PO-1042&quot;
+    items={[
+      { label: &quot;Edit&quot;, icon: &lt;PencilIcon /&gt;, shortcut: &quot;⌘E&quot;, onSelect: fn() },
+      { type: &quot;separator&quot; },
+      { label: &quot;Delete&quot;, icon: &lt;TrashIcon /&gt;, destructive: true },
+    ]}
+    className=&quot;w-44&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Submenu On Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>for a nested menu on a small screen</div>
+              <div class="hint">On small screens a `submenu` opens as a second sheet; its first row goes back to the parent menu.</div>
+              <pre><code>const SubmenuOnMobile = () =&gt; (
+  &lt;ActionMenu
+    trigger={&lt;Button variant=&quot;outline&quot;&gt;Share&lt;/Button&gt;}
+    closeLabel=&quot;Dismiss&quot;
+    items={[
+      { label: &quot;Copy link&quot;, icon: &lt;CopyIcon /&gt; },
+      {
+        type: &quot;submenu&quot;,
+        label: &quot;Send to&quot;,
+        items: [{ label: &quot;Email&quot;, onSelect: fn() }, { label: &quot;Slack&quot; }],
+      },
+    ]}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Full Height On Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>for a long menu on a small screen</div>
+              <div class="hint">`sheetHeight=&quot;full&quot;` gives the menu the whole screen. That leaves no backdrop to tap, so the sheet
+shows an X button; `closeLabel` translates its name.</div>
+              <pre><code>const FullHeightOnMobile = () =&gt; (
+  &lt;ActionMenu
+    trigger={&lt;Button variant=&quot;outline&quot;&gt;Actions&lt;/Button&gt;}
+    sheetTitle=&quot;PO-1042&quot;
+    sheetHeight=&quot;full&quot;
+    items={[
+      { label: &quot;Edit&quot;, icon: &lt;PencilIcon /&gt;, onSelect: fn() },
+      { label: &quot;Copy link&quot;, icon: &lt;CopyIcon /&gt; },
+      { type: &quot;separator&quot; },
+      { label: &quot;Delete&quot;, icon: &lt;TrashIcon /&gt;, destructive: true },
+    ]}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Close Button On Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>closing without a swipe</div>
+              <div class="hint">Below full height the X of the sheet is for screen readers and keyboards only: the last item of the
+menu, shown when focus reaches it.</div>
+              <pre><code>const CloseButtonOnMobile = () =&gt; (
+  &lt;ActionMenu
+    trigger={&lt;Button variant=&quot;outline&quot;&gt;Actions&lt;/Button&gt;}
+    sheetTitle=&quot;PO-1042&quot;
+    items={[
+      { label: &quot;Edit&quot;, icon: &lt;PencilIcon /&gt;, onSelect: fn() },
+      { label: &quot;Copy link&quot;, icon: &lt;CopyIcon /&gt; },
+    ]}
+  /&gt;
+);</code></pre>
               
             </div>
         </div>
@@ -11602,7 +11707,7 @@ placeholder?: ReactNode</code></pre>
   class="card 
   no-error
   no-info
-  no-story-error
+  has-story-error
   no-story-warning
   
   no-doc-error"
@@ -11610,11 +11715,11 @@ placeholder?: ReactNode</code></pre>
   aria-label="ComboboxField">
   <div class="head">
     <div class="title">
-      <h2><span class="status-dot dot-ok"></span> ComboboxField</h2>
+      <h2><span class="status-dot dot-err"></span> ComboboxField</h2>
       <div class="badges">
-        <label for="c-26-composed-comboboxfield-props" class="badge ok as-toggle">19 prop types</label>
+        <label for="c-26-composed-comboboxfield-props" class="badge ok as-toggle">24 prop types</label>
         
-        <label for="c-26-composed-comboboxfield-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-26-composed-comboboxfield-stories" class="badge err as-toggle">1/17 story errors</label>
         
         
       </div>
@@ -11646,7 +11751,7 @@ Use when the list is long and the user knows the option by name; for custom layo
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">19 prop types</span>
+              <span class="badge ok">24 prop types</span>
             </div>
             <pre><code>Component: src/components/composed/combobox-field.tsx::ComboboxField</code></pre>
             <pre><code>Props:</code></pre>
@@ -11661,9 +11766,19 @@ aria-describedby?: string
 className?: string
 
 /**
+ * Text of the button in the bottom sheet that clears the value.
+ */
+clearLabel?: string = &quot;Clear&quot;
+
+/**
+ * Accessible name of the X button of the bottom sheet.
+ */
+closeLabel?: string = &quot;Close&quot;
+
+/**
  * Value selected on first render. Use when uncontrolled.
  */
-defaultValue?: string | null | undefined
+defaultValue?: string | null | undefined = null
 
 /**
  * Help text shown below the control.
@@ -11741,6 +11856,21 @@ ref?: Ref&lt;HTMLInputElement&gt; | undefined
 renderItem?: (item: ComposedTextItem&lt;string&gt;) =&gt; ReactNode
 
 /**
+ * Name and placeholder of the search box in the bottom sheet.
+ */
+searchLabel?: string = &quot;Search&quot;
+
+/**
+ * Fixed height of the bottom sheet below 768px: `&quot;full&quot;` or a CSS height such as `&quot;60dvh&quot;`. Defaults to `--sheet-max-height`.
+ */
+sheetHeight?: &quot;full&quot; | (string &amp; {}) | undefined
+
+/**
+ * Heading of the bottom sheet below 768px. Defaults to the first of `label`, the `FormField` label, `placeholder` and `searchLabel`.
+ */
+sheetTitle?: ReactNode
+
+/**
  * Selected value. Use when controlled.
  */
 value?: string | null | undefined</code></pre>
@@ -11749,6 +11879,21 @@ value?: string | null | undefined</code></pre>
     
         <div class="panel panel-stories">
           
+            <div class="note err">
+              <div class="row">
+                <span class="ex-name">Async Search On Mobile</span>
+                <span class="badge err">story error</span>
+                
+              </div>
+              
+              
+              
+              
+              <pre><code>Expected render to be an arrow function or function expression
+src/components/composed/combobox-field.stories.tsx: (572:10)
+&gt; 572 |   render: AsyncSearch.input.render,
+      |           ^</code></pre>
+            </div>
           
           
           <div class="note ok">
@@ -11757,8 +11902,12 @@ value?: string | null | undefined</code></pre>
                 </div>
                 <pre><code>import { Button } from 'erp-miniapp-ui/button';
 import { ComboboxField } from 'erp-miniapp-ui/composed/combobox-field';
-import { FieldGroup } from 'erp-miniapp-ui/field';
+import { DatePickerField } from 'erp-miniapp-ui/composed/date-picker-field';
+import { Field, FieldGroup, FieldLabel } from 'erp-miniapp-ui/field';
 import { FormField } from 'erp-miniapp-ui/composed/form-field';
+import { Input } from 'erp-miniapp-ui/input';
+import { MultiSelect } from 'erp-miniapp-ui/composed/multi-select';
+import { ResponsiveDialog } from 'erp-miniapp-ui/composed/responsive-dialog';
 import { fn } from 'storybook/test';</code></pre>
               </div>
           
@@ -11964,6 +12113,217 @@ visible but cannot be picked.</div>
               <div class="hint">Inside `FormField`, leave `label` to FormField and pass `id`, `invalid`, `describedBy`, `onBlur`
 and `ref` through; RHF and zod own the value and the error.</div>
               <pre><code>const InFormField = () =&gt; &lt;OfficeForm /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>on small screens, where the list opens as a bottom sheet</div>
+              <div class="hint">On screens below 768px the field opens a bottom sheet with a search box and the list, with `label`
+as its heading. A tap leaves the search box alone, so the keyboard does not cover the list.</div>
+              <pre><code>const Mobile = () =&gt; (
+  &lt;ComboboxField
+    items={[
+      { value: &quot;london&quot;, label: &quot;London&quot; },
+      { value: &quot;berlin&quot;, label: &quot;Berlin&quot; },
+      { value: &quot;paris&quot;, label: &quot;Paris&quot; },
+      { value: &quot;tokyo&quot;, label: &quot;Tokyo&quot; },
+      { value: &quot;hanoi&quot;, label: &quot;Hanoi&quot; },
+    ]}
+    label=&quot;City&quot;
+    placeholder=&quot;Search cities&quot;
+    className=&quot;w-64&quot;
+    onBlur={fn()}
+    onValueChange={fn()}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Keyboard On Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>for keyboard use in a narrow window</div>
+              <div class="hint">With a keyboard, Enter opens the sheet in the search box, so typing filters at once. Escape closes
+it and keeps the value.</div>
+              <pre><code>const KeyboardOnMobile = () =&gt; (
+  &lt;ComboboxField
+    items={[
+      { value: &quot;london&quot;, label: &quot;London&quot; },
+      { value: &quot;berlin&quot;, label: &quot;Berlin&quot; },
+      { value: &quot;paris&quot;, label: &quot;Paris&quot; },
+      { value: &quot;tokyo&quot;, label: &quot;Tokyo&quot; },
+      { value: &quot;hanoi&quot;, label: &quot;Hanoi&quot; },
+    ]}
+    label=&quot;City&quot;
+    defaultValue=&quot;london&quot;
+    className=&quot;w-64&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Clear On Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>to take back a choice on a small screen</div>
+              <div class="hint">The sheet has a Clear button while a value is set, because emptying its search box does not clear
+the value. `clearLabel`, `searchLabel` and `closeLabel` translate its texts.</div>
+              <pre><code>const ClearOnMobile = () =&gt; (
+  &lt;ComboboxField
+    items={[
+      { value: &quot;london&quot;, label: &quot;London&quot; },
+      { value: &quot;berlin&quot;, label: &quot;Berlin&quot; },
+      { value: &quot;paris&quot;, label: &quot;Paris&quot; },
+      { value: &quot;tokyo&quot;, label: &quot;Tokyo&quot; },
+      { value: &quot;hanoi&quot;, label: &quot;Hanoi&quot; },
+    ]}
+    label=&quot;City&quot;
+    placeholder=&quot;Any city&quot;
+    defaultValue=&quot;paris&quot;
+    sheetHeight=&quot;full&quot;
+    className=&quot;w-64&quot;
+    onValueChange={fn()}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Disabled On Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>when the value cannot change on a small screen</div>
+              <div class="hint">A disabled field shows its value and does not open the sheet.</div>
+              <pre><code>const DisabledOnMobile = () =&gt; (
+  &lt;ComboboxField
+    items={[
+      { value: &quot;london&quot;, label: &quot;London&quot; },
+      { value: &quot;berlin&quot;, label: &quot;Berlin&quot; },
+      { value: &quot;paris&quot;, label: &quot;Paris&quot; },
+      { value: &quot;tokyo&quot;, label: &quot;Tokyo&quot; },
+      { value: &quot;hanoi&quot;, label: &quot;Hanoi&quot; },
+    ]}
+    label=&quot;City&quot;
+    defaultValue=&quot;paris&quot;
+    disabled
+    className=&quot;w-64&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Resize</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>when the screen size changes with a value picked</div>
+              <div class="hint">The value stays when the window crosses 768px, such as when a tablet is turned.</div>
+              <pre><code>const Resize = () =&gt; (
+  &lt;ComboboxField
+    items={[
+      { value: &quot;london&quot;, label: &quot;London&quot; },
+      { value: &quot;berlin&quot;, label: &quot;Berlin&quot; },
+      { value: &quot;paris&quot;, label: &quot;Paris&quot; },
+      { value: &quot;tokyo&quot;, label: &quot;Tokyo&quot; },
+      { value: &quot;hanoi&quot;, label: &quot;Hanoi&quot; },
+    ]}
+    label=&quot;City&quot;
+    className=&quot;w-64&quot;
+    onValueChange={fn()}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In Form Field On Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>inside a react-hook-form form on a small screen</div>
+              <div class="hint">Inside `FormField` the sheet takes the label of FormField as its heading.</div>
+              <pre><code>const InFormFieldOnMobile = () =&gt; &lt;OfficeForm /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In Dialog On Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>in a form that is itself a sheet on small screens</div>
+              <div class="hint">Inside a `ResponsiveDialog` the field opens a second sheet on top. Escape or a swipe closes only that
+one, and the text typed in the dialog stays.</div>
+              <pre><code>const InDialogOnMobile = () =&gt; (
+  &lt;ResponsiveDialog title=&quot;New office&quot; trigger={&lt;Button&gt;New office&lt;/Button&gt;}&gt;
+    &lt;FieldGroup&gt;
+      &lt;Field&gt;
+        &lt;FieldLabel htmlFor=&quot;new-office-name&quot;&gt;Name&lt;/FieldLabel&gt;
+        &lt;Input id=&quot;new-office-name&quot; /&gt;
+      &lt;/Field&gt;
+      &lt;ComboboxField items={cities} label=&quot;City&quot; placeholder=&quot;Pick a city&quot; /&gt;
+      &lt;MultiSelect items={cities} label=&quot;Also serves&quot; /&gt;
+      &lt;DatePickerField label=&quot;Opens on&quot; defaultValue=&quot;2026-01-15&quot; /&gt;
+    &lt;/FieldGroup&gt;
+  &lt;/ResponsiveDialog&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Focus After Outside Press</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>focus after closing on Android</div>
+              <div class="hint">Chrome on Android cannot focus without scrolling, so Base UI leaves focus on `&lt;body&gt;` after a tap
+outside the sheet; the field takes it back, and `onBlur` runs when the user leaves.</div>
+              <pre><code>const FocusAfterOutsidePress = () =&gt; (
+  &lt;ComboboxField
+    items={[
+      { value: &quot;london&quot;, label: &quot;London&quot; },
+      { value: &quot;berlin&quot;, label: &quot;Berlin&quot; },
+      { value: &quot;paris&quot;, label: &quot;Paris&quot; },
+      { value: &quot;tokyo&quot;, label: &quot;Tokyo&quot; },
+      { value: &quot;hanoi&quot;, label: &quot;Hanoi&quot; },
+    ]}
+    label=&quot;City&quot;
+    className=&quot;w-64&quot;
+    onBlur={fn()}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Controlled Reset</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>resetting a controlled field</div>
+              <div class="hint">A controlled field stays controlled: `value={undefined}` shows it empty, and a pick the parent
+does not accept never appears.</div>
+              <pre><code>const ControlledReset = () =&gt; {
+  const [value, setValue] = useState&lt;string | null | undefined&gt;(&quot;paris&quot;)
+  return (
+    &lt;div className=&quot;grid gap-4&quot;&gt;
+      &lt;ComboboxField
+        items={[
+          { value: &quot;london&quot;, label: &quot;London&quot; },
+          { value: &quot;berlin&quot;, label: &quot;Berlin&quot; },
+          { value: &quot;paris&quot;, label: &quot;Paris&quot; },
+          { value: &quot;tokyo&quot;, label: &quot;Tokyo&quot; },
+          { value: &quot;hanoi&quot;, label: &quot;Hanoi&quot; },
+        ]}
+        label=&quot;City&quot;
+        className=&quot;w-64&quot;
+        value={value}
+      /&gt;
+      &lt;Button onClick={() =&gt; setValue(undefined)}&gt;Reset&lt;/Button&gt;
+    &lt;/div&gt;
+  )
+};</code></pre>
               
             </div>
         </div>
@@ -14485,6 +14845,917 @@ style?: CSSProperties | ((state: MenuPopupState) =&gt; CSSProperties | undefined
   </div>
 </article>
 <article
+  id="composed-datepickerfield"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="DatePickerField">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> DatePickerField</h2>
+      <div class="badges">
+        <label for="c-32-composed-datepickerfield-props" class="badge ok as-toggle">21 prop types</label>
+        
+        <label for="c-32-composed-datepickerfield-stories" class="badge ok as-toggle">16 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/composed/date-picker-field.stories.tsx">composed-datepickerfield · ./src/components/composed/date-picker-field.stories.tsx</div>
+    <div>a date field with a calendar, for one day held as a &quot;YYYY-MM-DD&quot; string</div>
+    <div class="hint">DatePickerField picks one day from a calendar. The value is a `&quot;YYYY-MM-DD&quot;` string, so it goes
+into a form or JSON as is and does not shift by a day between time zones. It shows an optional
+`label` and `description` laid out by Field and does not depend on react-hook-form: pass
+`value`/`onValueChange`/`invalid`, or render it inside `FormField`.
+Use for a day near today, such as a due date; for ranges, several days or custom layouts use
+[Calendar](?path=/docs/ui-calendar--docs).</div>
+    <div class="kv"><span class="chip">summary: a date field with a calendar, for one day held as a &quot;YYYY-MM-DD&quot; string</span></div>
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-32-composed-datepickerfield-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-32-composed-datepickerfield-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">21 prop types</span>
+            </div>
+            <pre><code>Component: src/components/composed/date-picker-field.tsx::DatePickerField</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Ids of extra elements that describe the date picker, such as a `FormField` description.
+ */
+aria-describedby?: string
+
+/**
+ * Classes for the root element.
+ */
+className?: string
+
+/**
+ * Text of the button that clears the value.
+ */
+clearLabel?: string
+
+/**
+ * Accessible name of the X button of the bottom sheet.
+ */
+closeLabel?: string
+
+/**
+ * Day selected on first render, as `&quot;YYYY-MM-DD&quot;`. Use when uncontrolled.
+ */
+defaultValue?: string | null | undefined = null
+
+/**
+ * Help text shown below the control.
+ */
+description?: ReactNode
+
+/**
+ * Blocks opening the calendar and changing the value.
+ */
+disabled?: boolean
+
+/**
+ * Id of the control; generated with `useId` when omitted.
+ */
+id?: string
+
+/**
+ * Marks the control invalid (red border, `aria-invalid`).
+ */
+invalid?: boolean
+
+/**
+ * Label shown above the control and linked to it.
+ */
+label?: ReactNode
+
+/**
+ * Language of the calendar and of the shown date, from `react-day-picker/locale`. Defaults to US English.
+ */
+locale?: DayPickerLocale
+
+/**
+ * Last day that can be picked, as `&quot;YYYY-MM-DD&quot;`.
+ */
+max?: string
+
+/**
+ * First day that can be picked, as `&quot;YYYY-MM-DD&quot;`.
+ */
+min?: string
+
+/**
+ * Name of the hidden input submitted with a native form.
+ */
+name?: string
+
+/**
+ * Called when focus leaves the button and its calendar (RHF `field.onBlur`).
+ */
+onBlur?: FocusEventHandler&lt;HTMLElement&gt;
+
+/**
+ * Called with the new day as `&quot;YYYY-MM-DD&quot;`, `null` when the user clears it.
+ */
+onValueChange?: (value: string | null) =&gt; void
+
+/**
+ * Text shown while no day is selected.
+ */
+placeholder?: string = &quot;Pick a date&quot;
+
+/**
+ * Ref to the button, so `field.ref` / `focus()` focuses the date picker.
+ */
+ref?: Ref&lt;HTMLButtonElement&gt; | undefined
+
+/**
+ * Fixed height of the bottom sheet below 768px: `&quot;full&quot;` or a CSS height such as `&quot;60dvh&quot;`. By default it fits the calendar.
+ */
+sheetHeight?: &quot;full&quot; | (string &amp; {}) | undefined
+
+/**
+ * Heading of the bottom sheet below 768px. Defaults to the first of `label`, the `FormField` label and `placeholder`.
+ */
+sheetTitle?: ReactNode
+
+/**
+ * Selected day as `&quot;YYYY-MM-DD&quot;`, `null` for none. Use when controlled.
+ */
+value?: string | null | undefined</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button } from 'erp-miniapp-ui/button';
+import { DatePickerField } from 'erp-miniapp-ui/composed/date-picker-field';
+import { FieldGroup } from 'erp-miniapp-ui/field';
+import { FormField } from 'erp-miniapp-ui/composed/form-field';
+import { Input } from 'erp-miniapp-ui/input';
+import { fn } from 'storybook/test';
+import { vi } from 'react-day-picker/locale';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>for one day, such as a due date</div>
+              <div class="hint">A labelled date with help text. Picking a day closes the calendar.</div>
+              <pre><code>const Default = () =&gt; (
+  &lt;DatePickerField
+    label=&quot;Due date&quot;
+    description=&quot;When the invoice must be paid.&quot;
+    defaultValue=&quot;2026-01-15&quot;
+    className=&quot;w-64&quot;
+    onBlur={fn()}
+    onValueChange={fn()}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Controlled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>when the parent owns the selected day</div>
+              <div class="hint">The parent owns the value through `value` and `onValueChange`. Clear reports `null`.</div>
+              <pre><code>const Controlled = function ControlledRender() {
+  const [day, setDay] = useState&lt;string | null&gt;(&quot;2026-03-01&quot;)
+  return (
+    &lt;div className=&quot;flex w-64 flex-col gap-2&quot;&gt;
+      &lt;DatePickerField
+        label=&quot;Delivery date&quot;
+        value={day}
+        onValueChange={setDay}
+      /&gt;
+      &lt;p className=&quot;text-sm text-muted-foreground&quot;&gt;
+        Selected: {day ?? &quot;none&quot;}
+      &lt;/p&gt;
+    &lt;/div&gt;
+  )
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Min Max</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>when only some days can be picked</div>
+              <div class="hint">`min` and `max` block the days outside, and the arrows stop at their months.</div>
+              <pre><code>const MinMax = () =&gt; (
+  &lt;DatePickerField
+    label=&quot;Delivery date&quot;
+    description=&quot;Between 10 and 20 January.&quot;
+    min=&quot;2026-01-10&quot;
+    max=&quot;2026-01-20&quot;
+    className=&quot;w-64&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In Vietnamese</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>to show dates in another language</div>
+              <div class="hint">`locale` translates the calendar and the shown date; the value stays `&quot;YYYY-MM-DD&quot;`. Translate the
+other texts with `placeholder`, `clearLabel` and `closeLabel`.</div>
+              <pre><code>const InVietnamese = () =&gt; (
+  &lt;DatePickerField
+    label=&quot;Ngày giao&quot;
+    placeholder=&quot;Chọn ngày&quot;
+    clearLabel=&quot;Xóa&quot;
+    closeLabel=&quot;Đóng&quot;
+    locale={vi}
+    defaultValue=&quot;2026-01-15&quot;
+    className=&quot;w-64&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Month And Year</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>to jump to a day far from today, such as a birth date</div>
+              <div class="hint">The heading has a menu for the month and one for the year, between the arrows. Years go from 100
+back to 10 ahead, or follow `min` and `max`, and always include the selected day.</div>
+              <pre><code>const MonthAndYear = () =&gt; (
+  &lt;DatePickerField
+    label=&quot;Birth date&quot;
+    defaultValue=&quot;2026-01-15&quot;
+    className=&quot;w-64&quot;
+    onBlur={fn()}
+    onValueChange={fn()}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Month And Year On Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>choosing a month and year on a phone</div>
+              <div class="hint">Below 768px the two menus are the phone&#39;s own, so no sheet opens on top of the sheet.</div>
+              <pre><code>const MonthAndYearOnMobile = () =&gt; (
+  &lt;DatePickerField
+    label=&quot;Birth date&quot;
+    defaultValue=&quot;2026-01-15&quot;
+    className=&quot;w-64&quot;
+    onValueChange={fn()}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Min Max Menus</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>when the allowed days span a few months</div>
+              <div class="hint">The menus offer only the months and years between `min` and `max`.</div>
+              <pre><code>const MinMaxMenus = () =&gt; (
+  &lt;DatePickerField
+    label=&quot;Delivery date&quot;
+    min=&quot;2026-01-10&quot;
+    max=&quot;2026-03-20&quot;
+    defaultValue=&quot;2026-01-15&quot;
+    className=&quot;w-64&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Invalid</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>when a required day was left empty</div>
+              <div class="hint">A required day left empty: `invalid` turns the label and the button red.</div>
+              <pre><code>const Invalid = () =&gt; (
+  &lt;DatePickerField label=&quot;Due date&quot; invalid className=&quot;w-64&quot; /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>when the value cannot change right now</div>
+              <div class="hint">The value cannot change right now, such as while saving.</div>
+              <pre><code>const Disabled = () =&gt; (
+  &lt;DatePickerField
+    label=&quot;Due date&quot;
+    defaultValue=&quot;2026-01-15&quot;
+    disabled
+    className=&quot;w-64&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In Form Field</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>inside a react-hook-form form via FormField</div>
+              <div class="hint">Inside `FormField`, leave `label` to FormField and pass `id`, `invalid`, `describedBy`, `onBlur`
+and `ref` through; RHF and zod own the value and the error.</div>
+              <pre><code>const InFormField = () =&gt; &lt;InvoiceForm /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>on small screens, where the calendar opens as a bottom sheet</div>
+              <div class="hint">On screens below 768px the calendar opens in a bottom sheet, with `label` as its heading. Picking a
+day, a swipe down or a tap outside closes it.</div>
+              <pre><code>const Mobile = () =&gt; (
+  &lt;DatePickerField
+    label=&quot;Due date&quot;
+    defaultValue=&quot;2026-02-01&quot;
+    className=&quot;w-64&quot;
+    onBlur={fn()}
+    onValueChange={fn()}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Focus After Outside Press</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>focus after closing on Android</div>
+              <div class="hint">Chrome on Android cannot focus without scrolling, so Base UI leaves focus on `&lt;body&gt;` after a tap
+outside the sheet; the field takes it back, and `onBlur` runs when the user leaves.</div>
+              <pre><code>const FocusAfterOutsidePress = () =&gt; (
+  &lt;DatePickerField label=&quot;Due date&quot; className=&quot;w-64&quot; onBlur={fn()} /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Keyboard On Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>keyboard use in a narrow window</div>
+              <div class="hint">A keyboard opens the sheet at the selected day, as in the popover.</div>
+              <pre><code>const KeyboardOnMobile = () =&gt; (
+  &lt;DatePickerField
+    label=&quot;Due date&quot;
+    defaultValue=&quot;2026-02-10&quot;
+    className=&quot;w-64&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Not A Date</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>a value from elsewhere that is not a date</div>
+              <div class="hint">A string that is not a date counts as empty: no Clear, and the form gets `&quot;&quot;`.</div>
+              <pre><code>const NotADate = () =&gt; (
+  &lt;DatePickerField
+    label=&quot;Due date&quot;
+    defaultValue=&quot;2026-02-31&quot;
+    name=&quot;dueDate&quot;
+    className=&quot;w-64&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In Form Field On Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>a form on a small screen</div>
+              <div class="hint">Inside `FormField`, the sheet takes the form label as its heading.</div>
+              <pre><code>const InFormFieldOnMobile = () =&gt; &lt;InvoiceForm /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Blur Event</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>for validation on blur</div>
+              <div class="hint">`onBlur` is called when focus leaves the field, also by a click on another field while the calendar
+is open.</div>
+              <pre><code>const BlurEvent = () =&gt; &lt;div className=&quot;grid gap-80&quot;&gt;
+  &lt;DatePickerField label=&quot;Due date&quot; className=&quot;w-64&quot; onBlur={fn()} /&gt;
+  &lt;Input aria-label=&quot;Note&quot; placeholder=&quot;Note&quot; className=&quot;w-64&quot; /&gt;
+&lt;/div&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="composed-daterangepickerfield"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="DateRangePickerField">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> DateRangePickerField</h2>
+      <div class="badges">
+        <label for="c-33-composed-daterangepickerfield-props" class="badge ok as-toggle">22 prop types</label>
+        
+        <label for="c-33-composed-daterangepickerfield-stories" class="badge ok as-toggle">13 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/composed/date-range-picker-field.stories.tsx">composed-daterangepickerfield · ./src/components/composed/date-range-picker-field.stories.tsx</div>
+    <div>a field for a period, held as two &quot;YYYY-MM-DD&quot; strings</div>
+    <div class="hint">DateRangePickerField picks a period of whole days from a calendar. The value is
+`{ from, to }`, two `&quot;YYYY-MM-DD&quot;` strings, both days included. The first day clicked starts the
+period and the second one ends it, in either order. Closing before the second day keeps the old
+value. For one day use [DatePickerField](?path=/docs/composed-datepickerfield--docs).</div>
+    <div class="kv"><span class="chip">summary: a field for a period, held as two &quot;YYYY-MM-DD&quot; strings</span></div>
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-33-composed-daterangepickerfield-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-33-composed-daterangepickerfield-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">22 prop types</span>
+            </div>
+            <pre><code>Component: src/components/composed/date-range-picker-field.tsx::DateRangePickerField</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Ids of extra elements that describe the date picker, such as a `FormField` description.
+ */
+aria-describedby?: string
+
+/**
+ * Classes for the root element.
+ */
+className?: string
+
+/**
+ * Text of the button that clears the value.
+ */
+clearLabel?: string
+
+/**
+ * Accessible name of the X button of the bottom sheet.
+ */
+closeLabel?: string
+
+/**
+ * Period selected on first render. Use when uncontrolled.
+ */
+defaultValue?: DateRangeValue | null | undefined = null
+
+/**
+ * Help text shown below the control.
+ */
+description?: ReactNode
+
+/**
+ * Blocks opening the calendar and changing the value.
+ */
+disabled?: boolean
+
+/**
+ * Name of the hidden input that submits the first day with a native form.
+ */
+fromName?: string
+
+/**
+ * Id of the control; generated with `useId` when omitted.
+ */
+id?: string
+
+/**
+ * Marks the control invalid (red border, `aria-invalid`).
+ */
+invalid?: boolean
+
+/**
+ * Label shown above the control and linked to it.
+ */
+label?: ReactNode
+
+/**
+ * Language of the calendar and of the shown date, from `react-day-picker/locale`. Defaults to US English.
+ */
+locale?: DayPickerLocale
+
+/**
+ * Last day that can be picked, as `&quot;YYYY-MM-DD&quot;`.
+ */
+max?: string
+
+/**
+ * First day that can be picked, as `&quot;YYYY-MM-DD&quot;`.
+ */
+min?: string
+
+/**
+ * Called when focus leaves the button and its calendar (RHF `field.onBlur`).
+ */
+onBlur?: FocusEventHandler&lt;HTMLElement&gt;
+
+/**
+ * Called with the new period once both days are picked, `null` when the user clears it.
+ */
+onValueChange?: (value: DateRangeValue | null) =&gt; void
+
+/**
+ * Text shown while no period is selected.
+ */
+placeholder?: string = &quot;Pick a period&quot;
+
+/**
+ * Ref to the button, so `field.ref` / `focus()` focuses the date picker.
+ */
+ref?: Ref&lt;HTMLButtonElement&gt; | undefined
+
+/**
+ * Fixed height of the bottom sheet below 768px: `&quot;full&quot;` or a CSS height such as `&quot;60dvh&quot;`. By default it fits the calendar.
+ */
+sheetHeight?: &quot;full&quot; | (string &amp; {}) | undefined
+
+/**
+ * Heading of the bottom sheet below 768px. Defaults to the first of `label`, the `FormField` label and `placeholder`.
+ */
+sheetTitle?: ReactNode
+
+/**
+ * Name of the hidden input that submits the last day with a native form.
+ */
+toName?: string
+
+/**
+ * Selected period, `null` for none. Use when controlled.
+ */
+value?: DateRangeValue | null | undefined</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button } from 'erp-miniapp-ui/button';
+import { DateRangePickerField } from 'erp-miniapp-ui/composed/date-range-picker-field';
+import { FieldGroup } from 'erp-miniapp-ui/field';
+import { FormField } from 'erp-miniapp-ui/composed/form-field';
+import { fn } from 'storybook/test';
+import { vi } from 'react-day-picker/locale';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>for a period, such as a report</div>
+              <div class="hint">Two months side by side. The second day clicked closes the calendar.</div>
+              <pre><code>const Default = () =&gt; (
+  &lt;DateRangePickerField
+    label=&quot;Report period&quot;
+    description=&quot;Invoices dated in these days.&quot;
+    defaultValue={{ from: &quot;2026-01-12&quot;, to: &quot;2026-01-16&quot; }}
+    fromName=&quot;from&quot;
+    toName=&quot;to&quot;
+    className=&quot;w-64&quot;
+    onBlur={fn()}
+    onValueChange={fn()}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Picking Backwards</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>picking the last day first</div>
+              <div class="hint">The second day may be before the first one, and the same day twice is a period of one day.</div>
+              <pre><code>const PickingBackwards = () =&gt; (
+  &lt;DateRangePickerField
+    label=&quot;Leave&quot;
+    defaultValue={{ from: &quot;2026-01-12&quot;, to: &quot;2026-01-16&quot; }}
+    className=&quot;w-64&quot;
+    onValueChange={fn()}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Abandoning A Draft</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>leaving a period unfinished</div>
+              <div class="hint">Closing after the first day keeps the old period, and the calendar opens on it again.</div>
+              <pre><code>const AbandoningADraft = () =&gt; (
+  &lt;DateRangePickerField
+    label=&quot;Leave&quot;
+    defaultValue={{ from: &quot;2026-01-12&quot;, to: &quot;2026-01-16&quot; }}
+    className=&quot;w-64&quot;
+    onValueChange={fn()}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Keyboard</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>picking a period with the keyboard</div>
+              <div class="hint">Arrow keys move between days, also into the next month, and Enter picks the first and the last day.</div>
+              <pre><code>const Keyboard = () =&gt; (
+  &lt;DateRangePickerField
+    label=&quot;Leave&quot;
+    defaultValue={{ from: &quot;2026-01-30&quot;, to: &quot;2026-01-30&quot; }}
+    className=&quot;w-64&quot;
+    onValueChange={fn()}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Controlled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>when the parent owns the period</div>
+              <div class="hint">The parent owns the value through `value` and `onValueChange`. Clear reports `null`.</div>
+              <pre><code>const Controlled = function ControlledRender() {
+  const [period, setPeriod] = useState&lt;DateRangeValue | null&gt;({
+    from: &quot;2026-03-01&quot;,
+    to: &quot;2026-03-05&quot;,
+  })
+  return (
+    &lt;div className=&quot;flex w-64 flex-col gap-2&quot;&gt;
+      &lt;DateRangePickerField
+        label=&quot;Booking&quot;
+        value={period}
+        onValueChange={setPeriod}
+      /&gt;
+      &lt;p className=&quot;text-sm text-muted-foreground&quot;&gt;
+        Selected: {period ? `${period.from} to ${period.to}` : &quot;none&quot;}
+      &lt;/p&gt;
+    &lt;/div&gt;
+  )
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Min Max</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>when only some days can be picked</div>
+              <div class="hint">`min` and `max` block the days outside. Within one month the calendar shows that month only.</div>
+              <pre><code>const MinMax = () =&gt; (
+  &lt;DateRangePickerField
+    label=&quot;Delivery window&quot;
+    description=&quot;Between 10 and 20 January.&quot;
+    min=&quot;2026-01-10&quot;
+    max=&quot;2026-01-20&quot;
+    className=&quot;w-64&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Last Months</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>at the end of the allowed range</div>
+              <div class="hint">Two months stay in view up to the last one that `max` allows, also after a pick in the menus.</div>
+              <pre><code>const LastMonths = () =&gt; (
+  &lt;DateRangePickerField
+    label=&quot;Report period&quot;
+    defaultValue={{ from: &quot;2026-12-05&quot;, to: &quot;2026-12-10&quot; }}
+    min=&quot;2026-03-05&quot;
+    max=&quot;2026-12-20&quot;
+    className=&quot;w-64&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In Vietnamese</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>to show dates in another language</div>
+              <div class="hint">`locale` translates the calendar and the shown period. Translate the other texts with
+`placeholder`, `clearLabel` and `closeLabel`.</div>
+              <pre><code>const InVietnamese = () =&gt; (
+  &lt;DateRangePickerField
+    label=&quot;Kỳ báo cáo&quot;
+    placeholder=&quot;Chọn khoảng ngày&quot;
+    clearLabel=&quot;Xóa&quot;
+    closeLabel=&quot;Đóng&quot;
+    locale={vi}
+    defaultValue={{ from: &quot;2026-01-12&quot;, to: &quot;2026-02-16&quot; }}
+    className=&quot;w-72&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Invalid</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>when a required period was left empty</div>
+              <div class="hint">A required period left empty: `invalid` turns the label and the button red.</div>
+              <pre><code>const Invalid = () =&gt; (
+  &lt;DateRangePickerField label=&quot;Report period&quot; invalid className=&quot;w-64&quot; /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>when the value cannot change right now</div>
+              <div class="hint">The value cannot change right now, such as while saving.</div>
+              <pre><code>const Disabled = () =&gt; (
+  &lt;DateRangePickerField
+    label=&quot;Report period&quot;
+    defaultValue={{ from: &quot;2026-01-12&quot;, to: &quot;2026-01-16&quot; }}
+    disabled
+    className=&quot;w-64&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Not A Period</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>a value from elsewhere that is not a period</div>
+              <div class="hint">A period that ends before it starts, or misses a day, counts as empty and submits `&quot;&quot;`.</div>
+              <pre><code>const NotAPeriod = () =&gt; (
+  &lt;DateRangePickerField
+    label=&quot;Report period&quot;
+    defaultValue={{ from: &quot;2026-01-16&quot;, to: &quot;2026-01-12&quot; }}
+    fromName=&quot;from&quot;
+    toName=&quot;to&quot;
+    className=&quot;w-64&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In Form Field</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>inside a react-hook-form form via FormField</div>
+              <div class="hint">Inside `FormField`, leave `label` to FormField and pass `id`, `invalid`, `describedBy`, `onBlur`
+and `ref` through; RHF and zod own the value and the error.</div>
+              <pre><code>const InFormField = function FormRender() {
+  const schema = z.object({
+    period: z
+      .object({ from: z.iso.date(), to: z.iso.date() })
+      .nullable()
+      .refine((period) =&gt; period !== null, &quot;Choose a period.&quot;),
+  })
+  const form = useForm&lt;
+    z.input&lt;typeof schema&gt;,
+    unknown,
+    z.output&lt;typeof schema&gt;
+  &gt;({
+    resolver: zodResolver(schema),
+    defaultValues: { period: null },
+  })
+  const [saved, setSaved] = useState(&quot;&quot;)
+  return (
+    &lt;form
+      className=&quot;w-64&quot;
+      noValidate
+      onSubmit={form.handleSubmit((values) =&gt;
+        setSaved(JSON.stringify(values))
+      )}
+    &gt;
+      &lt;FieldGroup&gt;
+        &lt;FormField
+          control={form.control}
+          name=&quot;period&quot;
+          label=&quot;Report period&quot;
+          render={({ field, id, invalid, describedBy }) =&gt; (
+            &lt;DateRangePickerField
+              id={id}
+              invalid={invalid}
+              aria-describedby={describedBy}
+              value={field.value}
+              onValueChange={field.onChange}
+              onBlur={field.onBlur}
+              ref={field.ref}
+            /&gt;
+          )}
+        /&gt;
+        &lt;Button type=&quot;submit&quot;&gt;Save&lt;/Button&gt;
+        &lt;output className=&quot;text-sm wrap-anywhere&quot;&gt;{saved}&lt;/output&gt;
+      &lt;/FieldGroup&gt;
+    &lt;/form&gt;
+  )
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>on small screens, where the calendar opens as a bottom sheet</div>
+              <div class="hint">Below 768px the calendar shows one month in a bottom sheet.</div>
+              <pre><code>const Mobile = () =&gt; (
+  &lt;DateRangePickerField
+    label=&quot;Report period&quot;
+    defaultValue={{ from: &quot;2026-02-02&quot;, to: &quot;2026-02-06&quot; }}
+    className=&quot;w-64&quot;
+    onBlur={fn()}
+    onValueChange={fn()}
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="ui-dialog"
   class="card 
   no-error
@@ -14499,11 +15770,11 @@ style?: CSSProperties | ((state: MenuPopupState) =&gt; CSSProperties | undefined
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Dialog</h2>
       <div class="badges">
-        <label for="c-32-ui-dialog-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-34-ui-dialog-props" class="badge ok as-toggle">11 prop types</label>
         
-        <label for="c-32-ui-dialog-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-34-ui-dialog-stories" class="badge ok as-toggle">4 stories</label>
         
-        <label for="c-32-ui-dialog-subcomponents" class="badge ok as-toggle">7 subcomponents</label>
+        <label for="c-34-ui-dialog-subcomponents" class="badge ok as-toggle">7 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/dialog.stories.tsx">ui-dialog · ./src/components/ui/dialog.stories.tsx</div>
@@ -14521,10 +15792,10 @@ for a panel from a screen edge use [Sheet](?path=/docs/ui-sheet--docs) or, on to
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-32-ui-dialog-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-34-ui-dialog-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-32-ui-dialog-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-32-ui-dialog-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-34-ui-dialog-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-34-ui-dialog-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -15052,9 +16323,9 @@ style?: CSSProperties | ((state: DialogCloseState) =&gt; CSSProperties | undefin
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DirectionProvider</h2>
       <div class="badges">
-        <label for="c-33-ui-direction-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-35-ui-direction-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-33-ui-direction-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-35-ui-direction-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -15071,10 +16342,10 @@ logical properties right to left. Wrap the app once, near the root. It renders n
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-33-ui-direction-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-35-ui-direction-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-33-ui-direction-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-35-ui-direction-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -15189,11 +16460,11 @@ reading direction, so ArrowLeft moves to the next tab.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Drawer</h2>
       <div class="badges">
-        <label for="c-34-ui-drawer-props" class="badge ok as-toggle">18 prop types</label>
+        <label for="c-36-ui-drawer-props" class="badge ok as-toggle">18 prop types</label>
         
-        <label for="c-34-ui-drawer-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-36-ui-drawer-stories" class="badge ok as-toggle">5 stories</label>
         
-        <label for="c-34-ui-drawer-subcomponents" class="badge ok as-toggle">7 subcomponents</label>
+        <label for="c-36-ui-drawer-subcomponents" class="badge ok as-toggle">7 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/drawer.stories.tsx">ui-drawer · ./src/components/ui/drawer.stories.tsx</div>
@@ -15209,10 +16480,10 @@ for a centered modal. Always give it a `DrawerTitle`.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-34-ui-drawer-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-36-ui-drawer-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-34-ui-drawer-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-34-ui-drawer-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-36-ui-drawer-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-36-ui-drawer-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -15495,6 +16766,35 @@ results list. Values are fractions of the viewport (0–1) or CSS lengths.</div>
 &lt;/Drawer&gt;;</code></pre>
               
             </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Dialog On Desktop</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>to show the drawer as a centered dialog on desktop</div>
+              <div class="hint">`desktop=&quot;dialog&quot;` shows the same drawer as a centered dialog from 768px up, so its content stays
+mounted when the screen size changes.
+[ResponsiveDialog](?path=/docs/composed-responsivedialog--docs) adds the usual title, body and footer.</div>
+              <pre><code>const DialogOnDesktop = () =&gt; (
+  &lt;Drawer showSwipeHandle&gt;
+    &lt;DrawerTrigger render={&lt;Button variant=&quot;outline&quot; /&gt;}&gt;
+      Move to folder
+    &lt;/DrawerTrigger&gt;
+    &lt;DrawerContent desktop=&quot;dialog&quot;&gt;
+      &lt;DrawerHeader&gt;
+        &lt;DrawerTitle&gt;Move 3 files&lt;/DrawerTitle&gt;
+        &lt;DrawerDescription&gt;
+          The files keep their sharing settings.
+        &lt;/DrawerDescription&gt;
+      &lt;/DrawerHeader&gt;
+      &lt;DrawerFooter className=&quot;pt-4&quot;&gt;
+        &lt;DrawerClose render={&lt;Button /&gt;}&gt;Move here&lt;/DrawerClose&gt;
+      &lt;/DrawerFooter&gt;
+    &lt;/DrawerContent&gt;
+  &lt;/Drawer&gt;
+);</code></pre>
+              
+            </div>
         </div>
     
     
@@ -15565,7 +16865,7 @@ style?: CSSProperties | ((state: DrawerTriggerState) =&gt; CSSProperties | undef
       <div class="row">
         <span class="ex-name">DrawerContent</span>
         <span class="badge ok">
-          5 prop types
+          7 prop types
         </span>
       </div>
       <div class="hint">./src/components/ui/drawer.tsx</div>
@@ -15582,6 +16882,11 @@ style?: CSSProperties | ((state: DrawerTriggerState) =&gt; CSSProperties | undef
  * returns a class based on the component&#39;s state.
  */
 className?: string | ((state: DrawerPopupState) =&gt; string | undefined) | undefined
+
+/**
+ * From 768px up, shows the drawer as a centered dialog that cannot be swiped. Needs the default `swipeDirection`.
+ */
+desktop?: &quot;dialog&quot;
 
 /**
  * Determines the element to focus when the drawer is closed.
@@ -15612,6 +16917,11 @@ initialFocus?: boolean | RefObject&lt;HTMLElement | null&gt; | ((openType: Inter
  * Accepts a `ReactElement` or a function that returns the element to render.
  */
 render?: ReactElement&lt;unknown, string | JSXElementConstructor&lt;any&gt;&gt; | ComponentRenderFn&lt;HTMLProps, DrawerPopupState&gt; | undefined
+
+/**
+ * With `desktop=&quot;dialog&quot;`, fixed height below 768px: `&quot;full&quot;` or a CSS height. By default it fits its content, up to `--sheet-max-height`.
+ */
+sheetHeight?: SheetHeight | undefined
 
 /**
  * Style applied to the element, or a function that
@@ -15790,11 +17100,11 @@ style?: CSSProperties | ((state: DrawerCloseState) =&gt; CSSProperties | undefin
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DropdownMenu</h2>
       <div class="badges">
-        <label for="c-35-ui-dropdown-menu-props" class="badge ok as-toggle">16 prop types</label>
+        <label for="c-37-ui-dropdown-menu-props" class="badge ok as-toggle">16 prop types</label>
         
-        <label for="c-35-ui-dropdown-menu-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-37-ui-dropdown-menu-stories" class="badge ok as-toggle">9 stories</label>
         
-        <label for="c-35-ui-dropdown-menu-subcomponents" class="badge ok as-toggle">13 subcomponents</label>
+        <label for="c-37-ui-dropdown-menu-subcomponents" class="badge ok as-toggle">13 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/dropdown-menu.stories.tsx">ui-dropdown-menu · ./src/components/ui/dropdown-menu.stories.tsx</div>
@@ -15811,10 +17121,10 @@ to show content that is not a list of actions use [Popover](?path=/docs/ui-popov
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-35-ui-dropdown-menu-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-37-ui-dropdown-menu-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-35-ui-dropdown-menu-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-35-ui-dropdown-menu-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-37-ui-dropdown-menu-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-37-ui-dropdown-menu-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -16165,6 +17475,28 @@ an empty clipboard.</div>
 &lt;/DropdownMenu&gt;;</code></pre>
               
             </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Mobile Sheet</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>to open the menu as a bottom sheet on small screens</div>
+              <div class="hint">`mobile=&quot;sheet&quot;` opens the menu as a sheet on the bottom edge of screens below 768px, with taller
+rows and `sheetTitle` as its heading. From 768px up it is the usual dropdown.
+[ActionMenu](?path=/docs/composed-actionmenu--docs) does this by default.</div>
+              <pre><code>const MobileSheet = () =&gt; (
+  &lt;DropdownMenu&gt;
+    &lt;DropdownMenuTrigger render={&lt;Button variant=&quot;outline&quot; /&gt;}&gt;
+      Export
+    &lt;/DropdownMenuTrigger&gt;
+    &lt;DropdownMenuContent mobile=&quot;sheet&quot; sheetTitle=&quot;Export as&quot;&gt;
+      &lt;DropdownMenuItem&gt;Excel&lt;/DropdownMenuItem&gt;
+      &lt;DropdownMenuItem&gt;PDF&lt;/DropdownMenuItem&gt;
+    &lt;/DropdownMenuContent&gt;
+  &lt;/DropdownMenu&gt;
+);</code></pre>
+              
+            </div>
         </div>
     
     
@@ -16255,7 +17587,7 @@ style?: CSSProperties | ((state: MenuTriggerState) =&gt; CSSProperties | undefin
       <div class="row">
         <span class="ex-name">DropdownMenuContent</span>
         <span class="badge ok">
-          9 prop types
+          13 prop types
         </span>
       </div>
       <div class="hint">./src/components/ui/dropdown-menu.tsx</div>
@@ -16296,6 +17628,11 @@ children?: ReactNode
 className?: string | ((state: MenuPopupState) =&gt; string | undefined) | undefined
 
 /**
+ * Accessible name of the X button of the bottom sheet.
+ */
+closeLabel?: string
+
+/**
  * Determines the element to focus when the menu is closed.
  * 
  * - `false`: Do not move focus.
@@ -16307,12 +17644,27 @@ className?: string | ((state: MenuPopupState) =&gt; string | undefined) | undefi
 finalFocus?: boolean | RefObject&lt;HTMLElement | null&gt; | ((closeType: InteractionType) =&gt; boolean | void | HTMLElement | null) | undefined
 
 /**
+ * Below 768px, opens as a sheet on the bottom edge instead of at the trigger.
+ */
+mobile?: &quot;sheet&quot;
+
+/**
  * Allows you to replace the component&#39;s HTML element
  * with a different tag, or compose it with another component.
  * 
  * Accepts a `ReactElement` or a function that returns the element to render.
  */
 render?: ReactElement&lt;unknown, string | JSXElementConstructor&lt;any&gt;&gt; | ComponentRenderFn&lt;HTMLProps, MenuPopupState&gt; | undefined
+
+/**
+ * Fixed height of the mobile sheet: `&quot;full&quot;` or a CSS height. By default it fits its content, up to `--sheet-max-height`.
+ */
+sheetHeight?: SheetHeight | undefined
+
+/**
+ * Heading of the mobile sheet.
+ */
+sheetTitle?: ReactNode
 
 /**
  * Which side of the anchor element to align the popup against.
@@ -16954,7 +18306,7 @@ style?: CSSProperties | ((state: MenuSubmenuTriggerState) =&gt; CSSProperties | 
       <div class="row">
         <span class="ex-name">DropdownMenuSubContent</span>
         <span class="badge ok">
-          9 prop types
+          13 prop types
         </span>
       </div>
       <div class="hint">./src/components/ui/dropdown-menu.tsx</div>
@@ -16995,6 +18347,11 @@ children?: ReactNode
 className?: string | ((state: MenuPopupState) =&gt; string | undefined) | undefined
 
 /**
+ * Accessible name of the X button of the bottom sheet.
+ */
+closeLabel?: string
+
+/**
  * Determines the element to focus when the menu is closed.
  * 
  * - `false`: Do not move focus.
@@ -17006,12 +18363,27 @@ className?: string | ((state: MenuPopupState) =&gt; string | undefined) | undefi
 finalFocus?: boolean | RefObject&lt;HTMLElement | null&gt; | ((closeType: InteractionType) =&gt; boolean | void | HTMLElement | null) | undefined
 
 /**
+ * Below 768px, opens as a sheet on the bottom edge instead of at the trigger.
+ */
+mobile?: &quot;sheet&quot;
+
+/**
  * Allows you to replace the component&#39;s HTML element
  * with a different tag, or compose it with another component.
  * 
  * Accepts a `ReactElement` or a function that returns the element to render.
  */
 render?: ReactElement&lt;unknown, string | JSXElementConstructor&lt;any&gt;&gt; | ComponentRenderFn&lt;HTMLProps, MenuPopupState&gt; | undefined
+
+/**
+ * Fixed height of the mobile sheet: `&quot;full&quot;` or a CSS height. By default it fits its content, up to `--sheet-max-height`.
+ */
+sheetHeight?: SheetHeight | undefined
+
+/**
+ * Heading of the mobile sheet.
+ */
+sheetTitle?: ReactNode
 
 /**
  * Which side of the anchor element to align the popup against.
@@ -17061,9 +18433,9 @@ style?: CSSProperties | ((state: MenuPopupState) =&gt; CSSProperties | undefined
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-36-ui-empty-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-38-ui-empty-stories" class="badge ok as-toggle">4 stories</label>
         
-        <label for="c-36-ui-empty-subcomponents" class="badge ok as-toggle">5 subcomponents</label>
+        <label for="c-38-ui-empty-subcomponents" class="badge ok as-toggle">5 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/empty.stories.tsx">ui-empty · ./src/components/ui/empty.stories.tsx</div>
@@ -17079,9 +18451,9 @@ Props: every native `&lt;div&gt;` attribute (plus `className`, merged with the d
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-36-ui-empty-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-38-ui-empty-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-36-ui-empty-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-38-ui-empty-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   
 
   <div class="panels">
@@ -17305,11 +18677,11 @@ import { FolderIcon, SearchXIcon } from 'lucide-react';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Field</h2>
       <div class="badges">
-        <label for="c-37-ui-field-props" class="badge ok as-toggle">1 prop type</label>
+        <label for="c-39-ui-field-props" class="badge ok as-toggle">1 prop type</label>
         
-        <label for="c-37-ui-field-stories" class="badge ok as-toggle">10 stories</label>
+        <label for="c-39-ui-field-stories" class="badge ok as-toggle">10 stories</label>
         
-        <label for="c-37-ui-field-subcomponents" class="badge ok as-toggle">9 subcomponents</label>
+        <label for="c-39-ui-field-subcomponents" class="badge ok as-toggle">9 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/field.stories.tsx">ui-field · ./src/components/ui/field.stories.tsx</div>
@@ -17326,10 +18698,10 @@ container width of a `FieldGroup`). Group fields with `FieldGroup`, and related 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-37-ui-field-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-39-ui-field-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-37-ui-field-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-37-ui-field-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-39-ui-field-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-39-ui-field-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -17829,9 +19201,9 @@ card heading so there is only one `&lt;label&gt;`.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FormField</h2>
       <div class="badges">
-        <label for="c-38-composed-formfield-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-40-composed-formfield-props" class="badge ok as-toggle">6 prop types</label>
         
-        <label for="c-38-composed-formfield-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-40-composed-formfield-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -17848,10 +19220,10 @@ Use when a form is managed by react-hook-form; for custom layouts use [Field](?p
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-38-composed-formfield-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-40-composed-formfield-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-38-composed-formfield-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-40-composed-formfield-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -18076,11 +19448,11 @@ submit handler gets the parsed values once all of them are valid.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> HoverCard</h2>
       <div class="badges">
-        <label for="c-39-ui-hover-card-props" class="badge ok as-toggle">9 prop types</label>
+        <label for="c-41-ui-hover-card-props" class="badge ok as-toggle">9 prop types</label>
         
-        <label for="c-39-ui-hover-card-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-41-ui-hover-card-stories" class="badge ok as-toggle">2 stories</label>
         
-        <label for="c-39-ui-hover-card-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
+        <label for="c-41-ui-hover-card-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/hover-card.stories.tsx">ui-hover-card · ./src/components/ui/hover-card.stories.tsx</div>
@@ -18096,10 +19468,10 @@ use [Tooltip](?path=/docs/ui-tooltip--docs); for interactive content on click us
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-39-ui-hover-card-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-41-ui-hover-card-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-39-ui-hover-card-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-39-ui-hover-card-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-41-ui-hover-card-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-41-ui-hover-card-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -18394,7 +19766,7 @@ style?: CSSProperties | ((state: PreviewCardPopupState) =&gt; CSSProperties | un
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-40-ui-input-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-42-ui-input-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -18415,7 +19787,7 @@ Props: every native `&lt;input&gt;` attribute (plus `className`, merged with the
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-40-ui-input-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-42-ui-input-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -18553,9 +19925,9 @@ and show the reason in a `FieldError`.</div>
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-41-ui-input-group-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-43-ui-input-group-stories" class="badge ok as-toggle">7 stories</label>
         
-        <label for="c-41-ui-input-group-subcomponents" class="badge ok as-toggle">5 subcomponents</label>
+        <label for="c-43-ui-input-group-subcomponents" class="badge ok as-toggle">5 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/input-group.stories.tsx">ui-input-group · ./src/components/ui/input-group.stories.tsx</div>
@@ -18574,9 +19946,9 @@ Props: every native `&lt;div&gt;` attribute (plus `className`, merged with the d
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-41-ui-input-group-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-43-ui-input-group-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-41-ui-input-group-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-43-ui-input-group-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   
 
   <div class="panels">
@@ -18910,11 +20282,11 @@ variant?: &quot;outline&quot; | &quot;link&quot; | &quot;destructive&quot; | &qu
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> InputOTP</h2>
       <div class="badges">
-        <label for="c-42-ui-input-otp-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-44-ui-input-otp-props" class="badge ok as-toggle">11 prop types</label>
         
-        <label for="c-42-ui-input-otp-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-44-ui-input-otp-stories" class="badge ok as-toggle">4 stories</label>
         
-        <label for="c-42-ui-input-otp-subcomponents" class="badge ok as-toggle">3 subcomponents</label>
+        <label for="c-44-ui-input-otp-subcomponents" class="badge ok as-toggle">3 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/input-otp.stories.tsx">ui-input-otp · ./src/components/ui/input-otp.stories.tsx</div>
@@ -18930,10 +20302,10 @@ Set `maxLength` to the number of `InputOTPSlot`s and label it with `FieldLabel`
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-42-ui-input-otp-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-44-ui-input-otp-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-42-ui-input-otp-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-42-ui-input-otp-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-44-ui-input-otp-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-44-ui-input-otp-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -19185,11 +20557,11 @@ the last box is filled, for example to submit automatically.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Item</h2>
       <div class="badges">
-        <label for="c-43-ui-item-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-45-ui-item-props" class="badge ok as-toggle">3 prop types</label>
         
-        <label for="c-43-ui-item-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-45-ui-item-stories" class="badge ok as-toggle">8 stories</label>
         
-        <label for="c-43-ui-item-subcomponents" class="badge ok as-toggle">9 subcomponents</label>
+        <label for="c-45-ui-item-subcomponents" class="badge ok as-toggle">9 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/item.stories.tsx">ui-item · ./src/components/ui/item.stories.tsx</div>
@@ -19204,10 +20576,10 @@ for tabular data with columns use [Table](?path=/docs/ui-table--docs).</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-43-ui-item-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-45-ui-item-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-43-ui-item-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-43-ui-item-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-45-ui-item-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-45-ui-item-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -19650,9 +21022,9 @@ style?: CSSProperties | ((state: SeparatorState) =&gt; CSSProperties | undefined
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-44-ui-kbd-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-46-ui-kbd-stories" class="badge ok as-toggle">3 stories</label>
         
-        <label for="c-44-ui-kbd-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
+        <label for="c-46-ui-kbd-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/kbd.stories.tsx">ui-kbd · ./src/components/ui/kbd.stories.tsx</div>
@@ -19667,9 +21039,9 @@ Props: every native `&lt;kbd&gt;` attribute (plus `className`, merged with the d
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-44-ui-kbd-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-46-ui-kbd-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-44-ui-kbd-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-46-ui-kbd-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   
 
   <div class="panels">
@@ -19771,7 +21143,7 @@ Props: every native `&lt;kbd&gt;` attribute (plus `className`, merged with the d
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-45-ui-label-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-47-ui-label-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -19789,7 +21161,7 @@ Props: every native `&lt;label&gt;` attribute (plus `className`, merged with the
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-45-ui-label-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-47-ui-label-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -19887,9 +21259,9 @@ import { Label } from 'erp-miniapp-ui/label';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> LineChart</h2>
       <div class="badges">
-        <label for="c-46-charts-line-chart-props" class="badge ok as-toggle">18 prop types</label>
+        <label for="c-48-charts-line-chart-props" class="badge ok as-toggle">18 prop types</label>
         
-        <label for="c-46-charts-line-chart-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-48-charts-line-chart-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -19908,10 +21280,10 @@ props do not cover, pass Recharts elements as `children`, or compose
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-46-charts-line-chart-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-48-charts-line-chart-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-46-charts-line-chart-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-48-charts-line-chart-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -20273,11 +21645,11 @@ valueFormatter?: (value: number) =&gt; string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Marker</h2>
       <div class="badges">
-        <label for="c-47-ui-marker-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-49-ui-marker-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-47-ui-marker-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-49-ui-marker-stories" class="badge ok as-toggle">4 stories</label>
         
-        <label for="c-47-ui-marker-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
+        <label for="c-49-ui-marker-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/marker.stories.tsx">ui-marker · ./src/components/ui/marker.stories.tsx</div>
@@ -20292,10 +21664,10 @@ and an optional icon in `MarkerIcon` (hidden from screen readers). For a plain l
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-47-ui-marker-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-49-ui-marker-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-47-ui-marker-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-47-ui-marker-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-49-ui-marker-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-49-ui-marker-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -20445,11 +21817,11 @@ import { Marker, MarkerContent, MarkerIcon } from 'erp-miniapp-ui/marker';</code
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Menubar</h2>
       <div class="badges">
-        <label for="c-48-ui-menubar-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-50-ui-menubar-props" class="badge ok as-toggle">7 prop types</label>
         
-        <label for="c-48-ui-menubar-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-50-ui-menubar-stories" class="badge ok as-toggle">8 stories</label>
         
-        <label for="c-48-ui-menubar-subcomponents" class="badge ok as-toggle">14 subcomponents</label>
+        <label for="c-50-ui-menubar-subcomponents" class="badge ok as-toggle">14 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/menubar.stories.tsx">ui-menubar · ./src/components/ui/menubar.stories.tsx</div>
@@ -20465,10 +21837,10 @@ site navigation between pages use [Navigation Menu](?path=/docs/ui-navigation-me
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-48-ui-menubar-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-50-ui-menubar-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-48-ui-menubar-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-48-ui-menubar-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-50-ui-menubar-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-50-ui-menubar-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -20943,7 +22315,7 @@ style?: CSSProperties | ((state: MenuTriggerState) =&gt; CSSProperties | undefin
       <div class="row">
         <span class="ex-name">MenubarContent</span>
         <span class="badge ok">
-          9 prop types
+          13 prop types
         </span>
       </div>
       <div class="hint">./src/components/ui/menubar.tsx</div>
@@ -20984,6 +22356,11 @@ children?: ReactNode
 className?: string | ((state: MenuPopupState) =&gt; string | undefined) | undefined
 
 /**
+ * Accessible name of the X button of the bottom sheet.
+ */
+closeLabel?: string
+
+/**
  * Determines the element to focus when the menu is closed.
  * 
  * - `false`: Do not move focus.
@@ -20995,12 +22372,27 @@ className?: string | ((state: MenuPopupState) =&gt; string | undefined) | undefi
 finalFocus?: boolean | RefObject&lt;HTMLElement | null&gt; | ((closeType: InteractionType) =&gt; boolean | void | HTMLElement | null) | undefined
 
 /**
+ * Below 768px, opens as a sheet on the bottom edge instead of at the trigger.
+ */
+mobile?: &quot;sheet&quot;
+
+/**
  * Allows you to replace the component&#39;s HTML element
  * with a different tag, or compose it with another component.
  * 
  * Accepts a `ReactElement` or a function that returns the element to render.
  */
 render?: ReactElement&lt;unknown, string | JSXElementConstructor&lt;any&gt;&gt; | ComponentRenderFn&lt;HTMLProps, MenuPopupState&gt; | undefined
+
+/**
+ * Fixed height of the mobile sheet: `&quot;full&quot;` or a CSS height. By default it fits its content, up to `--sheet-max-height`.
+ */
+sheetHeight?: SheetHeight | undefined
+
+/**
+ * Heading of the mobile sheet.
+ */
+sheetTitle?: ReactNode
 
 /**
  * Which side of the anchor element to align the popup against.
@@ -21642,7 +23034,7 @@ style?: CSSProperties | ((state: MenuSubmenuTriggerState) =&gt; CSSProperties | 
       <div class="row">
         <span class="ex-name">MenubarSubContent</span>
         <span class="badge ok">
-          9 prop types
+          13 prop types
         </span>
       </div>
       <div class="hint">./src/components/ui/menubar.tsx</div>
@@ -21683,6 +23075,11 @@ children?: ReactNode
 className?: string | ((state: MenuPopupState) =&gt; string | undefined) | undefined
 
 /**
+ * Accessible name of the X button of the bottom sheet.
+ */
+closeLabel?: string
+
+/**
  * Determines the element to focus when the menu is closed.
  * 
  * - `false`: Do not move focus.
@@ -21694,12 +23091,27 @@ className?: string | ((state: MenuPopupState) =&gt; string | undefined) | undefi
 finalFocus?: boolean | RefObject&lt;HTMLElement | null&gt; | ((closeType: InteractionType) =&gt; boolean | void | HTMLElement | null) | undefined
 
 /**
+ * Below 768px, opens as a sheet on the bottom edge instead of at the trigger.
+ */
+mobile?: &quot;sheet&quot;
+
+/**
  * Allows you to replace the component&#39;s HTML element
  * with a different tag, or compose it with another component.
  * 
  * Accepts a `ReactElement` or a function that returns the element to render.
  */
 render?: ReactElement&lt;unknown, string | JSXElementConstructor&lt;any&gt;&gt; | ComponentRenderFn&lt;HTMLProps, MenuPopupState&gt; | undefined
+
+/**
+ * Fixed height of the mobile sheet: `&quot;full&quot;` or a CSS height. By default it fits its content, up to `--sheet-max-height`.
+ */
+sheetHeight?: SheetHeight | undefined
+
+/**
+ * Heading of the mobile sheet.
+ */
+sheetTitle?: ReactNode
 
 /**
  * Which side of the anchor element to align the popup against.
@@ -21747,9 +23159,9 @@ style?: CSSProperties | ((state: MenuPopupState) =&gt; CSSProperties | undefined
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> MenubarView</h2>
       <div class="badges">
-        <label for="c-49-composed-menubarview-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-51-composed-menubarview-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-49-composed-menubarview-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-51-composed-menubarview-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -21767,10 +23179,10 @@ Use when a desktop-style app needs a File/Edit/View bar; for custom layouts use
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-49-composed-menubarview-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-51-composed-menubarview-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-49-composed-menubarview-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-51-composed-menubarview-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -21956,11 +23368,11 @@ the state.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Message</h2>
       <div class="badges">
-        <label for="c-50-ui-message-props" class="badge ok as-toggle">1 prop type</label>
+        <label for="c-52-ui-message-props" class="badge ok as-toggle">1 prop type</label>
         
-        <label for="c-50-ui-message-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-52-ui-message-stories" class="badge ok as-toggle">6 stories</label>
         
-        <label for="c-50-ui-message-subcomponents" class="badge ok as-toggle">5 subcomponents</label>
+        <label for="c-52-ui-message-subcomponents" class="badge ok as-toggle">5 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/message.stories.tsx">ui-message · ./src/components/ui/message.stories.tsx</div>
@@ -21976,10 +23388,10 @@ conversation with [Message Scroller](?path=/docs/ui-message-scroller--docs).</di
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-50-ui-message-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-52-ui-message-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-50-ui-message-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-50-ui-message-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-52-ui-message-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-52-ui-message-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -22292,9 +23704,9 @@ inset to line up with the text.</div>
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-51-ui-message-scroller-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-53-ui-message-scroller-stories" class="badge ok as-toggle">4 stories</label>
         
-        <label for="c-51-ui-message-scroller-subcomponents" class="badge ok as-toggle">5 subcomponents</label>
+        <label for="c-53-ui-message-scroller-subcomponents" class="badge ok as-toggle">5 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/message-scroller.stories.tsx">ui-message-scroller · ./src/components/ui/message-scroller.stories.tsx</div>
@@ -22313,9 +23725,9 @@ Props: those of `MessageScroller.Root` from `@shadcn/react`, plus `className`.</
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-51-ui-message-scroller-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-53-ui-message-scroller-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-51-ui-message-scroller-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-53-ui-message-scroller-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   
 
   <div class="panels">
@@ -22699,9 +24111,9 @@ variant?: &quot;outline&quot; | &quot;link&quot; | &quot;destructive&quot; | &qu
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> MultiSelect</h2>
       <div class="badges">
-        <label for="c-52-composed-multiselect-props" class="badge ok as-toggle">16 prop types</label>
+        <label for="c-54-composed-multiselect-props" class="badge ok as-toggle">23 prop types</label>
         
-        <label for="c-52-composed-multiselect-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-54-composed-multiselect-stories" class="badge ok as-toggle">12 stories</label>
         
         
       </div>
@@ -22720,10 +24132,10 @@ Use when the user picks several values, such as labels or assignees; for custom 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-52-composed-multiselect-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-54-composed-multiselect-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-52-composed-multiselect-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-54-composed-multiselect-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -22733,7 +24145,7 @@ Use when the user picks several values, such as labels or assignees; for custom 
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">16 prop types</span>
+              <span class="badge ok">23 prop types</span>
             </div>
             <pre><code>Component: src/components/composed/multi-select.tsx::MultiSelect</code></pre>
             <pre><code>Props:</code></pre>
@@ -22748,9 +24160,19 @@ aria-describedby?: string
 className?: string
 
 /**
+ * Text of the button in the bottom sheet that removes all values.
+ */
+clearLabel?: string = &quot;Clear&quot;
+
+/**
+ * Accessible name of the X button of a full bottom sheet.
+ */
+closeLabel?: string = &quot;Close&quot;
+
+/**
  * Values selected on first render. Use when uncontrolled.
  */
-defaultValue?: readonly string[]
+defaultValue?: readonly string[] = []
 
 /**
  * Help text shown below the control.
@@ -22761,6 +24183,11 @@ description?: ReactNode
  * Blocks typing, adding and removing values.
  */
 disabled?: boolean
+
+/**
+ * Text of the button that closes the bottom sheet.
+ */
+doneLabel?: string = &quot;Done&quot;
 
 /**
  * Text shown when no item matches.
@@ -22811,6 +24238,26 @@ placeholder?: string
  * Ref to the text input, so `field.ref` / `focus()` focuses the multi-select.
  */
 ref?: Ref&lt;HTMLInputElement&gt; | undefined
+
+/**
+ * Accessible name of the button that removes a chip, given the label of its item.
+ */
+removeLabel?: (label: string) =&gt; string = (text) =&gt; `Remove ${text}`
+
+/**
+ * Name and placeholder of the search box in the bottom sheet.
+ */
+searchLabel?: string = &quot;Search&quot;
+
+/**
+ * Fixed height of the bottom sheet below 768px: `&quot;full&quot;` or a CSS height such as `&quot;60dvh&quot;`. Defaults to `--sheet-max-height`.
+ */
+sheetHeight?: &quot;full&quot; | (string &amp; {}) | undefined
+
+/**
+ * Heading of the bottom sheet below 768px. Defaults to the first of `label`, the `FormField` label, `placeholder` and `searchLabel`.
+ */
+sheetTitle?: ReactNode
 
 /**
  * Selected values. Use when controlled.
@@ -23005,6 +24452,130 @@ and `ref` through; RHF and zod own the values and the error.</div>
               <pre><code>const InFormField = () =&gt; &lt;IssueForm /&gt;;</code></pre>
               
             </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>on small screens, where the list opens as a bottom sheet</div>
+              <div class="hint">On screens below 768px the field opens a bottom sheet with a search box and the list. It stays open
+while the user picks; the Done button, a swipe down or a tap outside closes it.</div>
+              <pre><code>const Mobile = () =&gt; (
+  &lt;MultiSelect
+    items={[
+      { value: &quot;bug&quot;, label: &quot;Bug&quot; },
+      { value: &quot;feature&quot;, label: &quot;Feature&quot; },
+      { value: &quot;docs&quot;, label: &quot;Docs&quot; },
+      { value: &quot;question&quot;, label: &quot;Question&quot; },
+      { value: &quot;wontfix&quot;, label: &quot;Won&#39;t fix&quot;, disabled: true },
+    ]}
+    label=&quot;Labels&quot;
+    placeholder=&quot;Add label&quot;
+    className=&quot;w-80&quot;
+    onBlur={fn()}
+    onValueChange={fn()}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Many Chips On Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>with many values on a small screen</div>
+              <div class="hint">Many chips wrap and the field grows with them. Clear in the sheet removes them all at once.</div>
+              <pre><code>const ManyChipsOnMobile = () =&gt; (
+  &lt;MultiSelect
+    items={Array.from({ length: 10 }, (_, i) =&gt; ({
+      value: `w${i + 1}`,
+      label: `Warehouse ${i + 1}`,
+    }))}
+    label=&quot;Warehouses&quot;
+    defaultValue={Array.from({ length: 10 }, (_, i) =&gt; `w${i + 1}`)}
+    className=&quot;w-72&quot;
+    onValueChange={fn()}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Translated Full Height On Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>for a long list on mobile, or an app in another language</div>
+              <div class="hint">`sheetHeight=&quot;full&quot;` gives the list the whole screen and adds an X button, as on every full sheet.
+`searchLabel`, `clearLabel`, `doneLabel`, `closeLabel` and `removeLabel` translate the texts.</div>
+              <pre><code>const TranslatedFullHeightOnMobile = () =&gt; (
+  &lt;MultiSelect
+    items={[
+      { value: &quot;north&quot;, label: &quot;Kho Bắc&quot; },
+      { value: &quot;south&quot;, label: &quot;Kho Nam&quot; },
+    ]}
+    label=&quot;Kho hàng&quot;
+    placeholder=&quot;Chọn kho&quot;
+    emptyText=&quot;Không có kết quả.&quot;
+    defaultValue={[&quot;north&quot;]}
+    sheetHeight=&quot;full&quot;
+    searchLabel=&quot;Tìm kiếm&quot;
+    clearLabel=&quot;Xóa&quot;
+    doneLabel=&quot;Xong&quot;
+    closeLabel=&quot;Đóng&quot;
+    removeLabel={(label: string) =&gt; `Bỏ ${label}`}
+    className=&quot;w-72&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Focus After Outside Press</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>focus after closing on Android</div>
+              <div class="hint">Chrome on Android cannot focus without scrolling, so Base UI leaves focus on `&lt;body&gt;` after a tap
+outside the sheet; the field takes it back, and `onBlur` runs when the user leaves.</div>
+              <pre><code>const FocusAfterOutsidePress = () =&gt; (
+  &lt;MultiSelect
+    items={[
+      { value: &quot;bug&quot;, label: &quot;Bug&quot; },
+      { value: &quot;feature&quot;, label: &quot;Feature&quot; },
+      { value: &quot;docs&quot;, label: &quot;Docs&quot; },
+      { value: &quot;question&quot;, label: &quot;Question&quot; },
+      { value: &quot;wontfix&quot;, label: &quot;Won&#39;t fix&quot;, disabled: true },
+    ]}
+    label=&quot;Labels&quot;
+    className=&quot;w-64&quot;
+    onBlur={fn()}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Long Heading On Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>long texts in the sheet</div>
+              <div class="hint">Clear, the heading and the X share one row: a long heading wraps and a long `clearLabel` is cut.
+A long `doneLabel` wraps.
+`sheetTitle` names the sheet.</div>
+              <pre><code>const LongHeadingOnMobile = () =&gt; (
+  &lt;MultiSelect
+    items={[{ value: &quot;north&quot;, label: &quot;Kho Bắc&quot; }]}
+    label=&quot;Kho hàng&quot;
+    sheetTitle=&quot;Chọn các kho hàng nhận phiếu chuyển kho nội bộ trong tháng này&quot;
+    defaultValue={[&quot;north&quot;]}
+    sheetHeight=&quot;full&quot;
+    clearLabel=&quot;Xóa toàn bộ lựa chọn đã chọn&quot;
+    doneLabel=&quot;Áp dụng các kho hàng đã chọn cho toàn bộ phiếu chuyển kho&quot;
+    closeLabel=&quot;Đóng&quot;
+    className=&quot;w-64&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
         </div>
     
     
@@ -23025,11 +24596,11 @@ and `ref` through; RHF and zod own the values and the error.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> NativeSelect</h2>
       <div class="badges">
-        <label for="c-53-ui-native-select-props" class="badge ok as-toggle">1 prop type</label>
+        <label for="c-55-ui-native-select-props" class="badge ok as-toggle">1 prop type</label>
         
-        <label for="c-53-ui-native-select-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-55-ui-native-select-stories" class="badge ok as-toggle">6 stories</label>
         
-        <label for="c-53-ui-native-select-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
+        <label for="c-55-ui-native-select-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/native-select.stories.tsx">ui-native-select · ./src/components/ui/native-select.stories.tsx</div>
@@ -23045,10 +24616,10 @@ Use [Select](?path=/docs/ui-select--docs) instead when the popup must match the 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-53-ui-native-select-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-55-ui-native-select-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-53-ui-native-select-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-53-ui-native-select-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-55-ui-native-select-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-55-ui-native-select-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -23291,11 +24862,11 @@ import { fn } from 'storybook/test';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> NavigationMenu</h2>
       <div class="badges">
-        <label for="c-54-ui-navigation-menu-props" class="badge ok as-toggle">12 prop types</label>
+        <label for="c-56-ui-navigation-menu-props" class="badge ok as-toggle">12 prop types</label>
         
-        <label for="c-54-ui-navigation-menu-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-56-ui-navigation-menu-stories" class="badge ok as-toggle">3 stories</label>
         
-        <label for="c-54-ui-navigation-menu-subcomponents" class="badge ok as-toggle">5 subcomponents</label>
+        <label for="c-56-ui-navigation-menu-subcomponents" class="badge ok as-toggle">5 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/navigation-menu.stories.tsx">ui-navigation-menu · ./src/components/ui/navigation-menu.stories.tsx</div>
@@ -23311,10 +24882,10 @@ command bar use [Menubar](?path=/docs/ui-menubar--docs); for the path to the cur
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-54-ui-navigation-menu-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-56-ui-navigation-menu-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-54-ui-navigation-menu-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-54-ui-navigation-menu-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-56-ui-navigation-menu-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-56-ui-navigation-menu-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -23764,9 +25335,9 @@ style?: CSSProperties | ((state: NavigationMenuLinkState) =&gt; CSSProperties | 
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> PageNav</h2>
       <div class="badges">
-        <label for="c-55-composed-pagenav-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-57-composed-pagenav-props" class="badge ok as-toggle">8 prop types</label>
         
-        <label for="c-55-composed-pagenav-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-57-composed-pagenav-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -23784,10 +25355,10 @@ Use when a list or table loads one page at a time; for custom layouts use [Pagin
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-55-composed-pagenav-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-57-composed-pagenav-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-55-composed-pagenav-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-57-composed-pagenav-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -23949,9 +25520,9 @@ ellipsis for each gap; `siblingCount` sets how many neighbours.</div>
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-56-ui-pagination-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-58-ui-pagination-stories" class="badge ok as-toggle">4 stories</label>
         
-        <label for="c-56-ui-pagination-subcomponents" class="badge ok as-toggle">6 subcomponents</label>
+        <label for="c-58-ui-pagination-subcomponents" class="badge ok as-toggle">6 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/pagination.stories.tsx">ui-pagination · ./src/components/ui/pagination.stories.tsx</div>
@@ -23968,9 +25539,9 @@ Props: every native `&lt;nav&gt;` attribute (plus `className`, merged with the d
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-56-ui-pagination-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-58-ui-pagination-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-56-ui-pagination-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-58-ui-pagination-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   
 
   <div class="panels">
@@ -24234,9 +25805,9 @@ text?: string = &quot;Next&quot;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> PieChart</h2>
       <div class="badges">
-        <label for="c-57-charts-pie-chart-props" class="badge ok as-toggle">16 prop types</label>
+        <label for="c-59-charts-pie-chart-props" class="badge ok as-toggle">16 prop types</label>
         
-        <label for="c-57-charts-pie-chart-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-59-charts-pie-chart-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -24254,10 +25825,10 @@ props do not cover, pass Recharts elements as `children`, or compose [ChartConta
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-57-charts-pie-chart-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-59-charts-pie-chart-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-57-charts-pie-chart-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-59-charts-pie-chart-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -24537,11 +26108,11 @@ valueKey: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Popover</h2>
       <div class="badges">
-        <label for="c-58-ui-popover-props" class="badge ok as-toggle">10 prop types</label>
+        <label for="c-60-ui-popover-props" class="badge ok as-toggle">10 prop types</label>
         
-        <label for="c-58-ui-popover-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-60-ui-popover-stories" class="badge ok as-toggle">3 stories</label>
         
-        <label for="c-58-ui-popover-subcomponents" class="badge ok as-toggle">5 subcomponents</label>
+        <label for="c-60-ui-popover-subcomponents" class="badge ok as-toggle">5 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/popover.stories.tsx">ui-popover · ./src/components/ui/popover.stories.tsx</div>
@@ -24557,10 +26128,10 @@ usable. For a hint on hover use [Tooltip](?path=/docs/ui-tooltip--docs); for a p
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-58-ui-popover-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-60-ui-popover-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-58-ui-popover-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-58-ui-popover-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-60-ui-popover-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-60-ui-popover-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -25039,11 +26610,11 @@ style?: CSSProperties | ((state: PopoverDescriptionState) =&gt; CSSProperties | 
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Progress</h2>
       <div class="badges">
-        <label for="c-59-ui-progress-props" class="badge ok as-toggle">10 prop types</label>
+        <label for="c-61-ui-progress-props" class="badge ok as-toggle">10 prop types</label>
         
-        <label for="c-59-ui-progress-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-61-ui-progress-stories" class="badge ok as-toggle">4 stories</label>
         
-        <label for="c-59-ui-progress-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
+        <label for="c-61-ui-progress-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/progress.stories.tsx">ui-progress · ./src/components/ui/progress.stories.tsx</div>
@@ -25057,10 +26628,10 @@ For unknown duration use [Spinner](?path=/docs/ui-spinner--docs).</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-59-ui-progress-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-61-ui-progress-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-59-ui-progress-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-59-ui-progress-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-61-ui-progress-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-61-ui-progress-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -25299,11 +26870,11 @@ style?: CSSProperties | ((state: ProgressValueState) =&gt; CSSProperties | undef
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Questionnaire</h2>
       <div class="badges">
-        <label for="c-60-ui-questionnaire-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-62-ui-questionnaire-props" class="badge ok as-toggle">5 prop types</label>
         
-        <label for="c-60-ui-questionnaire-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-62-ui-questionnaire-stories" class="badge ok as-toggle">7 stories</label>
         
-        <label for="c-60-ui-questionnaire-subcomponents" class="badge ok as-toggle">14 subcomponents</label>
+        <label for="c-62-ui-questionnaire-subcomponents" class="badge ok as-toggle">14 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/questionnaire.stories.tsx">ui-questionnaire · ./src/components/ui/questionnaire.stories.tsx</div>
@@ -25323,10 +26894,10 @@ hints. For a regular form use [Field](?path=/docs/ui-field--docs) with
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-60-ui-questionnaire-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-62-ui-questionnaire-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-60-ui-questionnaire-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-60-ui-questionnaire-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-62-ui-questionnaire-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-62-ui-questionnaire-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -25908,9 +27479,9 @@ variant?: &quot;outline&quot; | &quot;link&quot; | &quot;destructive&quot; | &qu
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> QuestionnaireForm</h2>
       <div class="badges">
-        <label for="c-61-composed-questionnaireform-props" class="badge ok as-toggle">10 prop types</label>
+        <label for="c-63-composed-questionnaireform-props" class="badge ok as-toggle">10 prop types</label>
         
-        <label for="c-61-composed-questionnaireform-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-63-composed-questionnaireform-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -25927,10 +27498,10 @@ layouts or text answers use [Questionnaire](?path=/docs/ui-questionnaire--docs).
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-61-composed-questionnaireform-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-63-composed-questionnaireform-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-61-composed-questionnaireform-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-63-composed-questionnaireform-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -26219,9 +27790,9 @@ another language.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> RadarChart</h2>
       <div class="badges">
-        <label for="c-62-charts-radar-chart-props" class="badge ok as-toggle">16 prop types</label>
+        <label for="c-64-charts-radar-chart-props" class="badge ok as-toggle">16 prop types</label>
         
-        <label for="c-62-charts-radar-chart-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-64-charts-radar-chart-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -26239,10 +27810,10 @@ not cover, pass Recharts elements as `children`, or compose [ChartContainer](?pa
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-62-charts-radar-chart-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-64-charts-radar-chart-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-62-charts-radar-chart-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-64-charts-radar-chart-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -26506,9 +28077,9 @@ valueFormatter?: (value: number) =&gt; string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> RadialChart</h2>
       <div class="badges">
-        <label for="c-63-charts-radial-chart-props" class="badge ok as-toggle">15 prop types</label>
+        <label for="c-65-charts-radial-chart-props" class="badge ok as-toggle">15 prop types</label>
         
-        <label for="c-63-charts-radial-chart-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-65-charts-radial-chart-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -26526,10 +28097,10 @@ Recharts elements as `children`, or compose [ChartContainer](?path=/docs/ui-char
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-63-charts-radial-chart-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-65-charts-radial-chart-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-63-charts-radial-chart-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-65-charts-radial-chart-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -26707,11 +28278,11 @@ valueKey: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> RadioGroup</h2>
       <div class="badges">
-        <label for="c-64-ui-radio-group-props" class="badge ok as-toggle">12 prop types</label>
+        <label for="c-66-ui-radio-group-props" class="badge ok as-toggle">12 prop types</label>
         
-        <label for="c-64-ui-radio-group-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-66-ui-radio-group-stories" class="badge ok as-toggle">5 stories</label>
         
-        <label for="c-64-ui-radio-group-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
+        <label for="c-66-ui-radio-group-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/radio-group.stories.tsx">ui-radio-group · ./src/components/ui/radio-group.stories.tsx</div>
@@ -26728,10 +28299,10 @@ Wrap it in a `FieldSet` with a `FieldLegend` and give each `RadioGroupItem` a `F
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-64-ui-radio-group-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-66-ui-radio-group-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-64-ui-radio-group-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-64-ui-radio-group-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-66-ui-radio-group-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-66-ui-radio-group-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -27069,9 +28640,9 @@ value: any</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> RadioGroupField</h2>
       <div class="badges">
-        <label for="c-65-composed-radiogroupfield-props" class="badge ok as-toggle">15 prop types</label>
+        <label for="c-67-composed-radiogroupfield-props" class="badge ok as-toggle">15 prop types</label>
         
-        <label for="c-65-composed-radiogroupfield-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-67-composed-radiogroupfield-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -27088,10 +28659,10 @@ Use when the options come from data; for custom layouts use [RadioGroup](?path=/
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-65-composed-radiogroupfield-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-67-composed-radiogroupfield-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-65-composed-radiogroupfield-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-67-composed-radiogroupfield-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -27373,11 +28944,11 @@ group; FormField&#39;s label would point at no input) and pass `id`, `invalid`, 
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ResizablePanelGroup</h2>
       <div class="badges">
-        <label for="c-66-ui-resizable-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-68-ui-resizable-props" class="badge ok as-toggle">11 prop types</label>
         
-        <label for="c-66-ui-resizable-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-68-ui-resizable-stories" class="badge ok as-toggle">4 stories</label>
         
-        <label for="c-66-ui-resizable-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
+        <label for="c-68-ui-resizable-subcomponents" class="badge ok as-toggle">2 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/resizable.stories.tsx">ui-resizable · ./src/components/ui/resizable.stories.tsx</div>
@@ -27392,10 +28963,10 @@ For a panel that slides over the page use [Sheet](?path=/docs/ui-sheet--docs).</
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-66-ui-resizable-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-68-ui-resizable-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-66-ui-resizable-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-66-ui-resizable-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-68-ui-resizable-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-68-ui-resizable-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -27812,6 +29383,361 @@ withHandle?: boolean</code></pre>
   </div>
 </article>
 <article
+  id="composed-responsivedialog"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ResponsiveDialog">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ResponsiveDialog</h2>
+      <div class="badges">
+        <label for="c-69-composed-responsivedialog-props" class="badge ok as-toggle">10 prop types</label>
+        
+        <label for="c-69-composed-responsivedialog-stories" class="badge ok as-toggle">7 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/composed/responsive-dialog.stories.tsx">composed-responsivedialog · ./src/components/composed/responsive-dialog.stories.tsx</div>
+    <div>a dialog that becomes a swipeable bottom sheet on small screens</div>
+    <div class="hint">ResponsiveDialog is a modal for a form or a short task: a centered dialog from 768px up and a bottom
+sheet that can be swiped away below. The content stays mounted when the screen size changes, so typed
+text is kept. `footer` stays in place while the body scrolls.
+Use it instead of [Dialog](?path=/docs/ui-dialog--docs) in views that people also open on a phone. To
+confirm one action use [ConfirmDialog](?path=/docs/composed-confirmdialog--docs).</div>
+    <div class="kv"><span class="chip">summary: a dialog that becomes a swipeable bottom sheet on small screens</span></div>
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-69-composed-responsivedialog-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-69-composed-responsivedialog-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">10 prop types</span>
+            </div>
+            <pre><code>Component: src/components/composed/responsive-dialog.tsx::ResponsiveDialog</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * The body; it scrolls when it is taller than the screen.
+ */
+children?: ReactNode
+
+/**
+ * Classes for the dialog popup, such as `md:max-w-2xl`.
+ */
+className?: string
+
+/**
+ * Accessible name of the X button.
+ */
+closeLabel?: string = &quot;Close&quot;
+
+/**
+ * Text under the title.
+ */
+description?: ReactNode
+
+/**
+ * Buttons that stay below the scrolling body. To submit a form in the body, give the button `form=&quot;&lt;form id&gt;&quot;`.
+ */
+footer?: ReactNode
+
+/**
+ * Called when the dialog opens or closes, also by a swipe; keep `open` true to hold it.
+ */
+onOpenChange?: (open: boolean) =&gt; void
+
+/**
+ * Whether the dialog is open. Use when controlled.
+ */
+open?: boolean
+
+/**
+ * Fixed height of the bottom sheet below 768px: `&quot;full&quot;` or a CSS height such as `&quot;60dvh&quot;`. By default it fits its content, up to `--sheet-max-height`.
+ */
+sheetHeight?: &quot;full&quot; | (string &amp; {}) | undefined
+
+/**
+ * Title of the dialog.
+ */
+title: ReactNode
+
+/**
+ * Element that opens the dialog, such as a `Button`. Use when uncontrolled.
+ */
+trigger?: ReactElement&lt;unknown, string | JSXElementConstructor&lt;any&gt;&gt;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button } from 'erp-miniapp-ui/button';
+import { Field, FieldGroup, FieldLabel } from 'erp-miniapp-ui/field';
+import { Input } from 'erp-miniapp-ui/input';
+import { ResponsiveDialog } from 'erp-miniapp-ui/composed/responsive-dialog';
+import { SelectField } from 'erp-miniapp-ui/composed/select-field';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>for a form or a short task in a modal</div>
+              <div class="hint">From 768px up: a centered box with an X button and the buttons at the right. Without `open` the
+`trigger` opens it.</div>
+              <pre><code>const Default = () =&gt; (
+  &lt;ResponsiveDialog
+    trigger={&lt;Button&gt;New supplier&lt;/Button&gt;}
+    title=&quot;New supplier&quot;
+    description=&quot;Add a supplier to your purchase orders.&quot;
+    footer={&lt;Button&gt;Save&lt;/Button&gt;}
+  &gt;
+    &lt;Field&gt;
+      &lt;FieldLabel htmlFor=&quot;responsive-dialog-name&quot;&gt;Name&lt;/FieldLabel&gt;
+      &lt;Input id=&quot;responsive-dialog-name&quot; placeholder=&quot;Acme Ltd.&quot; /&gt;
+    &lt;/Field&gt;
+  &lt;/ResponsiveDialog&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>on small screens, where the dialog opens as a bottom sheet</div>
+              <div class="hint">Below 768px: a sheet on the bottom edge with a grab bar. A `SelectField` inside opens as its own sheet
+on top.</div>
+              <pre><code>const Mobile = () =&gt; (
+  &lt;ResponsiveDialog
+    trigger={&lt;Button&gt;New supplier&lt;/Button&gt;}
+    title=&quot;New supplier&quot;
+    description=&quot;Add a supplier to your purchase orders.&quot;
+    footer={&lt;Button&gt;Save&lt;/Button&gt;}
+  &gt;
+    &lt;FieldGroup&gt;
+      &lt;Field&gt;
+        &lt;FieldLabel htmlFor=&quot;responsive-dialog-mobile&quot;&gt;Name&lt;/FieldLabel&gt;
+        &lt;Input id=&quot;responsive-dialog-mobile&quot; placeholder=&quot;Acme Ltd.&quot; /&gt;
+      &lt;/Field&gt;
+      &lt;SelectField
+        label=&quot;Payment terms&quot;
+        placeholder=&quot;Select terms&quot;
+        items={[
+          { value: &quot;now&quot;, label: &quot;Due on receipt&quot; },
+          { value: &quot;net30&quot;, label: &quot;Net 30&quot; },
+        ]}
+      /&gt;
+    &lt;/FieldGroup&gt;
+  &lt;/ResponsiveDialog&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Long Form</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>for a form taller than the screen</div>
+              <div class="hint">A body taller than the screen scrolls; the title and the footer stay in place. While the on-screen
+keyboard is open the footer sits above it.</div>
+              <pre><code>const LongForm = () =&gt; (
+  &lt;ResponsiveDialog
+    trigger={&lt;Button&gt;New order&lt;/Button&gt;}
+    title=&quot;New order&quot;
+    footer={&lt;Button&gt;Save&lt;/Button&gt;}
+  &gt;
+    &lt;FieldGroup&gt;
+      {Array.from({ length: 14 }, (_, i) =&gt; (
+        &lt;Field key={i}&gt;
+          &lt;FieldLabel htmlFor={`responsive-dialog-line-${i}`}&gt;
+            Line {i + 1}
+          &lt;/FieldLabel&gt;
+          &lt;Input id={`responsive-dialog-line-${i}`} /&gt;
+        &lt;/Field&gt;
+      ))}
+    &lt;/FieldGroup&gt;
+  &lt;/ResponsiveDialog&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Form Submit</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>for a form whose submit button is in the footer</div>
+              <div class="hint">The footer sits outside a form in the body: give the form an `id` and point the submit button at it
+with `form`. Own `open` to close after saving.</div>
+              <pre><code>const FormSubmit = function FormSubmitRender() {
+  const [open, setOpen] = useState(false)
+  const [saved, setSaved] = useState(&quot;&quot;)
+  return (
+    &lt;div className=&quot;flex flex-col items-start gap-2&quot;&gt;
+      &lt;ResponsiveDialog
+        title=&quot;New supplier&quot;
+        trigger={&lt;Button&gt;New supplier&lt;/Button&gt;}
+        open={open}
+        onOpenChange={setOpen}
+        footer={
+          &lt;&gt;
+            &lt;Button variant=&quot;outline&quot; onClick={() =&gt; setOpen(false)}&gt;
+              Cancel
+            &lt;/Button&gt;
+            &lt;Button type=&quot;submit&quot; form=&quot;supplier-form&quot;&gt;
+              Save
+            &lt;/Button&gt;
+          &lt;/&gt;
+        }
+      &gt;
+        &lt;form
+          id=&quot;supplier-form&quot;
+          onSubmit={(event) =&gt; {
+            event.preventDefault()
+            setSaved(String(new FormData(event.currentTarget).get(&quot;name&quot;)))
+            setOpen(false)
+          }}
+        &gt;
+          &lt;Field&gt;
+            &lt;FieldLabel htmlFor=&quot;supplier-form-name&quot;&gt;Name&lt;/FieldLabel&gt;
+            &lt;Input id=&quot;supplier-form-name&quot; name=&quot;name&quot; required /&gt;
+          &lt;/Field&gt;
+        &lt;/form&gt;
+      &lt;/ResponsiveDialog&gt;
+      &lt;p className=&quot;text-sm text-muted-foreground&quot;&gt;Saved: {saved}&lt;/p&gt;
+    &lt;/div&gt;
+  )
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Keep Open</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>to stop the dialog from closing over unsaved text</div>
+              <div class="hint">Escape, a swipe, a press outside and the X button all call `onOpenChange(false)`. Keep `open` true
+there to hold the dialog, such as while typed text is not saved.</div>
+              <pre><code>const KeepOpen = function KeepOpenRender() {
+  const [open, setOpen] = useState(false)
+  const [note, setNote] = useState(&quot;&quot;)
+  return (
+    &lt;ResponsiveDialog
+      title=&quot;Add note&quot;
+      trigger={&lt;Button&gt;Add note&lt;/Button&gt;}
+      open={open}
+      onOpenChange={(next) =&gt; setOpen(next || note !== &quot;&quot;)}
+      footer={
+        &lt;Button
+          onClick={() =&gt; {
+            setNote(&quot;&quot;)
+            setOpen(false)
+          }}
+        &gt;
+          Save
+        &lt;/Button&gt;
+      }
+    &gt;
+      &lt;Field&gt;
+        &lt;FieldLabel htmlFor=&quot;keep-open-note&quot;&gt;Note&lt;/FieldLabel&gt;
+        &lt;Input
+          id=&quot;keep-open-note&quot;
+          value={note}
+          onChange={(event) =&gt; setNote(event.target.value)}
+        /&gt;
+      &lt;/Field&gt;
+    &lt;/ResponsiveDialog&gt;
+  )
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Full Height On Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>for a task that needs the whole screen on mobile</div>
+              <div class="hint">`sheetHeight` fixes the height of the mobile sheet: `&quot;full&quot;` for the whole screen, or a CSS height such
+as `&quot;60dvh&quot;`. A full sheet leaves no backdrop to tap, so it shows the X button.</div>
+              <pre><code>const FullHeightOnMobile = () =&gt; (
+  &lt;ResponsiveDialog
+    trigger={&lt;Button&gt;New supplier&lt;/Button&gt;}
+    title=&quot;New supplier&quot;
+    sheetHeight=&quot;full&quot;
+    footer={&lt;Button&gt;Save&lt;/Button&gt;}
+  &gt;
+    &lt;Field&gt;
+      &lt;FieldLabel htmlFor=&quot;responsive-dialog-full&quot;&gt;Name&lt;/FieldLabel&gt;
+      &lt;Input id=&quot;responsive-dialog-full&quot; placeholder=&quot;Acme Ltd.&quot; /&gt;
+    &lt;/Field&gt;
+  &lt;/ResponsiveDialog&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Nested</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>a short side task from inside a form</div>
+              <div class="hint">A second dialog opened from inside the first one. On small screens it is a sheet on top, which dims
+the first one; closing it leaves what was typed there.</div>
+              <pre><code>const Nested = () =&gt; (
+  &lt;ResponsiveDialog
+    title=&quot;New supplier&quot;
+    trigger={&lt;Button&gt;New supplier&lt;/Button&gt;}
+  &gt;
+    &lt;FieldGroup&gt;
+      &lt;Field&gt;
+        &lt;FieldLabel htmlFor=&quot;nested-supplier&quot;&gt;Name&lt;/FieldLabel&gt;
+        &lt;Input id=&quot;nested-supplier&quot; /&gt;
+      &lt;/Field&gt;
+      &lt;ResponsiveDialog
+        title=&quot;Add contact&quot;
+        trigger={&lt;Button variant=&quot;outline&quot;&gt;Add contact&lt;/Button&gt;}
+        footer={&lt;Button&gt;Save&lt;/Button&gt;}
+      &gt;
+        &lt;Field&gt;
+          &lt;FieldLabel htmlFor=&quot;nested-contact&quot;&gt;Email&lt;/FieldLabel&gt;
+          &lt;Input id=&quot;nested-contact&quot; type=&quot;email&quot; /&gt;
+        &lt;/Field&gt;
+      &lt;/ResponsiveDialog&gt;
+    &lt;/FieldGroup&gt;
+  &lt;/ResponsiveDialog&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="ui-scroll-area"
   class="card 
   no-error
@@ -27826,11 +29752,11 @@ withHandle?: boolean</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ScrollArea</h2>
       <div class="badges">
-        <label for="c-67-ui-scroll-area-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-70-ui-scroll-area-props" class="badge ok as-toggle">4 prop types</label>
         
-        <label for="c-67-ui-scroll-area-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-70-ui-scroll-area-stories" class="badge ok as-toggle">2 stories</label>
         
-        <label for="c-67-ui-scroll-area-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
+        <label for="c-70-ui-scroll-area-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/scroll-area.stories.tsx">ui-scroll-area · ./src/components/ui/scroll-area.stories.tsx</div>
@@ -27845,10 +29771,10 @@ scroll instead.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-67-ui-scroll-area-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-70-ui-scroll-area-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-67-ui-scroll-area-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-67-ui-scroll-area-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-70-ui-scroll-area-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-70-ui-scroll-area-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -28027,7 +29953,7 @@ style?: CSSProperties | ((state: ScrollAreaScrollbarState) =&gt; CSSProperties |
   no-error
   no-info
   no-story-error
-  no-story-warning
+  has-story-warning
   
   no-doc-error"
   role="listitem"
@@ -28036,19 +29962,20 @@ style?: CSSProperties | ((state: ScrollAreaScrollbarState) =&gt; CSSProperties |
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> SectionDialog</h2>
       <div class="badges">
-        <label for="c-68-composed-sectiondialog-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-71-composed-sectiondialog-props" class="badge ok as-toggle">13 prop types</label>
         
-        <label for="c-68-composed-sectiondialog-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-71-composed-sectiondialog-stories" class="badge ok as-toggle">9 stories · 1 incomplete</label>
         
         
       </div>
     </div>
     <div class="meta" title="./src/components/composed/section-dialog.stories.tsx">composed-sectiondialog · ./src/components/composed/section-dialog.stories.tsx</div>
     <div>a dialog split into sections by a side nav, such as settings</div>
-    <div class="hint">SectionDialog renders a Dialog whose body is a side nav of `items` and the panel of the selected
+    <div class="hint">SectionDialog is a dialog whose body is a side nav of `items` and the panel of the selected
 one. The selection is `value` / `defaultValue` / `onValueChange`; the dialog opens from `trigger`
-or through `open` / `defaultOpen` / `onOpenChange`. Below 768px the side nav becomes a select
-above the panel, so it fits a phone.
+or through `open` / `defaultOpen` / `onOpenChange`. Below 768px it is a full-height bottom
+sheet with an X and swipe down to close; it shows the list of sections, then the picked one with
+a back button.
 Use when one dialog holds several related pages, such as settings; for custom layouts use [Dialog](?path=/docs/ui-dialog--docs).</div>
     <div class="kv"><span class="chip">summary: a dialog split into sections by a side nav, such as settings</span></div>
   </div>
@@ -28056,10 +29983,10 @@ Use when one dialog holds several related pages, such as settings; for custom la
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-68-composed-sectiondialog-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-71-composed-sectiondialog-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-68-composed-sectiondialog-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-71-composed-sectiondialog-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -28069,14 +29996,24 @@ Use when one dialog holds several related pages, such as settings; for custom la
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">11 prop types</span>
+              <span class="badge ok">13 prop types</span>
             </div>
             <pre><code>Component: src/components/composed/section-dialog.tsx::SectionDialog</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>/**
- * Classes for the dialog popup.
+ * Accessible name of the button that returns to the section list below 768px.
+ */
+backLabel?: string = &quot;Back&quot;
+
+/**
+ * Classes for the dialog popup, such as `md:max-w-5xl`; `sm:` sizes lose to the default.
  */
 className?: string
+
+/**
+ * Accessible name of the X buttons.
+ */
+closeLabel?: string = &quot;Close&quot;
 
 /**
  * Whether the dialog is open on first render. Use when uncontrolled.
@@ -28099,7 +30036,7 @@ description?: ReactNode
 items: readonly SectionDialogItem&lt;string&gt;[]
 
 /**
- * Called when the dialog opens or closes.
+ * Called when the dialog opens or closes, also by a swipe; keep `open` true to hold it.
  */
 onOpenChange?: (open: boolean) =&gt; void
 
@@ -28114,7 +30051,7 @@ onValueChange?: (value: string) =&gt; void
 open?: boolean
 
 /**
- * Dialog title; also names the section nav for screen readers.
+ * Dialog title; also names the side nav, or the section list below 768px, for screen readers.
  */
 title: ReactNode
 
@@ -28149,6 +30086,7 @@ value?: string</code></pre>
 } from 'lucide-react';
 import { Button } from 'erp-miniapp-ui/button';
 import { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel } from 'erp-miniapp-ui/field';
+import { Input } from 'erp-miniapp-ui/input';
 import { NativeSelect, NativeSelectOption } from 'erp-miniapp-ui/native-select';
 import { SectionDialog } from 'erp-miniapp-ui/composed/section-dialog';
 import { Switch } from 'erp-miniapp-ui/switch';
@@ -28307,11 +30245,13 @@ does not include.</div>
                 <span class="ex-name">Mobile</span>
                 <span class="badge ok">story ok</span>
               </div>
-              <div>on small screens, where the nav becomes a select</div>
-              <div class="hint">On a phone the side nav is replaced by a select above the panel.</div>
+              <div>on small screens, where the nav becomes a list</div>
+              <div class="hint">On a phone it is a full-height bottom sheet that opens on the list of sections; a picked section
+takes its place, with a back button.</div>
               <pre><code>const Mobile = () =&gt; (
   &lt;SectionDialog
     title=&quot;Company settings&quot;
+    description=&quot;Changes apply to every member of the company.&quot;
     items={[
       {
         value: &quot;general&quot;,
@@ -28333,6 +30273,107 @@ does not include.</div>
       },
     ]}
     defaultOpen
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Mobile Default Value</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              <div>on small screens, opened on a given section</div>
+              <div class="hint">With `defaultValue` the sheet opens in that section, and again after it was closed from the list.
+What was typed stays when the user goes back and picks the same section.</div>
+              <pre><code>const MobileDefaultValue = () =&gt; (
+  &lt;SectionDialog
+    trigger={&lt;Button variant=&quot;outline&quot;&gt;Company settings&lt;/Button&gt;}
+    title=&quot;Company settings&quot;
+    defaultValue=&quot;billing&quot;
+    onValueChange={fn()}
+    items={items.map((item) =&gt;
+      item.value === &quot;billing&quot;
+        ? { ...item, content: &lt;Input aria-label=&quot;Tax code&quot; /&gt; }
+        : item
+    )}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `items` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Mobile Controlled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>controlled, on small screens</div>
+              <div class="hint">A controlled parent may refuse a pick, such as to keep unsaved changes: the list stays. A new
+`value` from the app opens that section.</div>
+              <pre><code>const MobileControlled = (args) =&gt; {
+  const [value, setValue] = useState(&quot;general&quot;)
+  return (
+    &lt;SectionDialog
+      title=&quot;Company settings&quot; items={[
+        {
+          value: &quot;general&quot;,
+          label: &quot;General&quot;,
+          icon: &lt;SettingsIcon /&gt;,
+          content: &lt;p&gt;Company name, address and fiscal year.&lt;/p&gt;,
+        },
+        {
+          value: &quot;billing&quot;,
+          label: &quot;Billing&quot;,
+          icon: &lt;CreditCardIcon /&gt;,
+          content: &lt;p&gt;Plan, payment method and invoices.&lt;/p&gt;,
+        },
+        {
+          value: &quot;team&quot;,
+          label: &quot;Team&quot;,
+          icon: &lt;UsersIcon /&gt;,
+          content: &lt;p&gt;Members, roles and pending invites.&lt;/p&gt;,
+        },
+      ]} defaultOpen
+      value={value}
+      onValueChange={(next) =&gt; {
+        if (next !== &quot;billing&quot;) setValue(next)
+        args.onValueChange?.(next)
+      }}
+    /&gt;
+  )
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Translated</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>translated, with node section labels, on small screens</div>
+              <div class="hint">`backLabel` and `closeLabel` translate the built-in texts. A section label may be a node, such as
+a name with a badge; the list and the heading show it as is.</div>
+              <pre><code>const Translated = () =&gt; (
+  &lt;SectionDialog
+    title=&quot;Cài đặt công ty&quot;
+    closeLabel=&quot;Đóng&quot;
+    backLabel=&quot;Quay lại&quot;
+    defaultOpen
+    items={[
+      {
+        value: &quot;general&quot;,
+        label: &quot;Chung&quot;,
+        icon: &lt;SettingsIcon /&gt;,
+        content: &lt;p&gt;Tên công ty, địa chỉ và năm tài chính.&lt;/p&gt;,
+      },
+      {
+        value: &quot;billing&quot;,
+        label: (
+          &lt;span&gt;
+            Thanh toán &lt;strong&gt;(mới)&lt;/strong&gt;
+          &lt;/span&gt;
+        ),
+        icon: &lt;CreditCardIcon /&gt;,
+        content: &lt;p&gt;Gói dịch vụ và hóa đơn.&lt;/p&gt;,
+      },
+    ]}
   /&gt;
 );</code></pre>
               
@@ -28453,11 +30494,11 @@ controls.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Select</h2>
       <div class="badges">
-        <label for="c-69-ui-select-props" class="badge ok as-toggle">24 prop types</label>
+        <label for="c-72-ui-select-props" class="badge ok as-toggle">24 prop types</label>
         
-        <label for="c-69-ui-select-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-72-ui-select-stories" class="badge ok as-toggle">8 stories</label>
         
-        <label for="c-69-ui-select-subcomponents" class="badge ok as-toggle">7 subcomponents</label>
+        <label for="c-72-ui-select-subcomponents" class="badge ok as-toggle">7 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/select.stories.tsx">ui-select · ./src/components/ui/select.stories.tsx</div>
@@ -28475,10 +30516,10 @@ use [Combobox](?path=/docs/ui-combobox--docs); for 2–5 always-visible options 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-69-ui-select-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-72-ui-select-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-69-ui-select-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-69-ui-select-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-72-ui-select-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-72-ui-select-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -28865,6 +30906,31 @@ import { fn } from 'storybook/test';</code></pre>
 );</code></pre>
               
             </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Mobile Sheet</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>to open the list as a bottom sheet on small screens</div>
+              <div class="hint">`mobile=&quot;sheet&quot;` opens the list as a sheet on the bottom edge of screens below 768px, with taller
+rows and `sheetTitle` as its heading. From 768px up it is the usual dropdown.
+[SelectField](?path=/docs/composed-selectfield--docs) does this by default.</div>
+              <pre><code>const MobileSheet = () =&gt; (
+  &lt;Field className=&quot;w-64&quot;&gt;
+    &lt;FieldLabel htmlFor=&quot;select-sheet-role&quot;&gt;Role&lt;/FieldLabel&gt;
+    &lt;Select items={{ viewer: &quot;Viewer&quot;, editor: &quot;Editor&quot; }}&gt;
+      &lt;SelectTrigger id=&quot;select-sheet-role&quot; className=&quot;w-full&quot;&gt;
+        &lt;SelectValue placeholder=&quot;Select a role&quot; /&gt;
+      &lt;/SelectTrigger&gt;
+      &lt;SelectContent mobile=&quot;sheet&quot; sheetTitle=&quot;Role&quot;&gt;
+        &lt;SelectItem value=&quot;viewer&quot;&gt;Viewer&lt;/SelectItem&gt;
+        &lt;SelectItem value=&quot;editor&quot;&gt;Editor&lt;/SelectItem&gt;
+      &lt;/SelectContent&gt;
+    &lt;/Select&gt;
+  &lt;/Field&gt;
+);</code></pre>
+              
+            </div>
         </div>
     
     
@@ -28977,7 +31043,7 @@ style?: CSSProperties | ((state: SelectValueState) =&gt; CSSProperties | undefin
       <div class="row">
         <span class="ex-name">SelectContent</span>
         <span class="badge ok">
-          10 prop types
+          14 prop types
         </span>
       </div>
       <div class="hint">./src/components/ui/select.tsx</div>
@@ -29021,6 +31087,11 @@ children?: ReactNode
 className?: string | ((state: SelectPopupState) =&gt; string | undefined) | undefined
 
 /**
+ * Accessible name of the X button of the bottom sheet.
+ */
+closeLabel?: string = &quot;Close&quot;
+
+/**
  * Determines the element to focus when the select popup is closed.
  * 
  * - `false`: Do not move focus.
@@ -29032,12 +31103,27 @@ className?: string | ((state: SelectPopupState) =&gt; string | undefined) | unde
 finalFocus?: boolean | RefObject&lt;HTMLElement | null&gt; | ((closeType: InteractionType) =&gt; boolean | void | HTMLElement | null) | undefined
 
 /**
+ * Below 768px, opens as a sheet on the bottom edge instead of at the trigger.
+ */
+mobile?: &quot;sheet&quot;
+
+/**
  * Allows you to replace the component&#39;s HTML element
  * with a different tag, or compose it with another component.
  * 
  * Accepts a `ReactElement` or a function that returns the element to render.
  */
 render?: ReactElement&lt;unknown, string | JSXElementConstructor&lt;any&gt;&gt; | ComponentRenderFn&lt;HTMLProps, SelectPopupState&gt; | undefined
+
+/**
+ * Fixed height of the mobile sheet: `&quot;full&quot;` or a CSS height. By default it fits its content, up to `--sheet-max-height`.
+ */
+sheetHeight?: SheetHeight | undefined
+
+/**
+ * Heading of the mobile sheet.
+ */
+sheetTitle?: ReactNode
 
 /**
  * Which side of the anchor element to align the popup against.
@@ -29262,9 +31348,9 @@ style?: CSSProperties | ((state: SelectSeparatorState) =&gt; CSSProperties | und
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> SelectField</h2>
       <div class="badges">
-        <label for="c-70-composed-selectfield-props" class="badge ok as-toggle">16 prop types</label>
+        <label for="c-73-composed-selectfield-props" class="badge ok as-toggle">19 prop types</label>
         
-        <label for="c-70-composed-selectfield-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-73-composed-selectfield-stories" class="badge ok as-toggle">15 stories</label>
         
         
       </div>
@@ -29281,10 +31367,10 @@ Use when the options come from data; for custom layouts use [Select](?path=/docs
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-70-composed-selectfield-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-73-composed-selectfield-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-70-composed-selectfield-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-73-composed-selectfield-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -29294,7 +31380,7 @@ Use when the options come from data; for custom layouts use [Select](?path=/docs
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">16 prop types</span>
+              <span class="badge ok">19 prop types</span>
             </div>
             <pre><code>Component: src/components/composed/select-field.tsx::SelectField</code></pre>
             <pre><code>Props:</code></pre>
@@ -29307,6 +31393,11 @@ aria-describedby?: string
  * Classes for the root element.
  */
 className?: string
+
+/**
+ * Accessible name of the X button of the bottom sheet.
+ */
+closeLabel?: string
 
 /**
  * Value selected on first render. Use when uncontrolled.
@@ -29349,7 +31440,7 @@ label?: ReactNode
 name?: string
 
 /**
- * Called when the trigger loses focus (RHF `field.onBlur`).
+ * Called when focus leaves the trigger and its list (RHF `field.onBlur`).
  */
 onBlur?: FocusEventHandler&lt;HTMLButtonElement&gt;
 
@@ -29374,6 +31465,16 @@ ref?: Ref&lt;HTMLButtonElement&gt; | undefined
 renderItem?: (item: ComposedItem&lt;string&gt;) =&gt; ReactNode
 
 /**
+ * Fixed height of the bottom sheet below 768px: `&quot;full&quot;` or a CSS height such as `&quot;60dvh&quot;`. By default it fits its content, up to `--sheet-max-height`.
+ */
+sheetHeight?: &quot;full&quot; | (string &amp; {}) | undefined
+
+/**
+ * Heading of the bottom sheet below 768px. Defaults to the first of `label`, the `FormField` label and `placeholder`.
+ */
+sheetTitle?: ReactNode
+
+/**
  * Selected value. Use when controlled.
  */
 value?: string | null | undefined</code></pre>
@@ -29391,6 +31492,7 @@ value?: string | null | undefined</code></pre>
                 <pre><code>import { Button } from 'erp-miniapp-ui/button';
 import { FieldGroup } from 'erp-miniapp-ui/field';
 import { FormField } from 'erp-miniapp-ui/composed/form-field';
+import { Input } from 'erp-miniapp-ui/input';
 import { SelectField } from 'erp-miniapp-ui/composed/select-field';
 import { fn } from 'storybook/test';</code></pre>
               </div>
@@ -29537,6 +31639,191 @@ own the value and the error.</div>
               <pre><code>const InFormField = () =&gt; &lt;RoleForm /&gt;;</code></pre>
               
             </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>on small screens, where the list opens as a bottom sheet</div>
+              <div class="hint">On screens below 768px the list opens as a sheet on the bottom edge, with `label` as its heading.
+Nothing to set: it is the same component.</div>
+              <pre><code>const Mobile = () =&gt; (
+  &lt;SelectField
+    items={[
+      { value: &quot;viewer&quot;, label: &quot;Viewer&quot; },
+      { value: &quot;editor&quot;, label: &quot;Editor&quot; },
+      { value: &quot;admin&quot;, label: &quot;Admin&quot; },
+    ]}
+    label=&quot;Role&quot;
+    placeholder=&quot;Select a role&quot;
+    className=&quot;w-64&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Long List On Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>for a long list on a small screen</div>
+              <div class="hint">A list taller than the sheet scrolls inside it and opens at the selected item.</div>
+              <pre><code>const LongListOnMobile = () =&gt; (
+  &lt;SelectField
+    items={Array.from({ length: 40 }, (_, i) =&gt; ({
+      value: `w${i + 1}`,
+      label: `Warehouse ${i + 1}`,
+    }))}
+    label=&quot;Warehouse&quot;
+    defaultValue=&quot;w30&quot;
+    className=&quot;w-64&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Blur Event</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>for validation on blur</div>
+              <div class="hint">`onBlur` is called when focus leaves the field, not when the list opens, so a form with
+`mode: &quot;onBlur&quot;` does not show an error before the user has picked.</div>
+              <pre><code>const BlurEvent = () =&gt; &lt;div className=&quot;grid gap-4&quot;&gt;
+  &lt;SelectField
+    items={[
+      { value: &quot;viewer&quot;, label: &quot;Viewer&quot; },
+      { value: &quot;editor&quot;, label: &quot;Editor&quot; },
+      { value: &quot;admin&quot;, label: &quot;Admin&quot; },
+    ]}
+    label=&quot;Role&quot;
+    placeholder=&quot;Select a role&quot;
+    className=&quot;w-64&quot;
+    onBlur={fn()}
+  /&gt;
+  &lt;Input aria-label=&quot;Note&quot; placeholder=&quot;Note&quot; className=&quot;w-64&quot; /&gt;
+&lt;/div&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In Form Field On Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>inside a react-hook-form form on a small screen</div>
+              <div class="hint">Inside `FormField` the sheet takes the label of FormField as its heading.</div>
+              <pre><code>const InFormFieldOnMobile = () =&gt; &lt;RoleForm /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Full Height On Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>to give a long list the whole screen on mobile</div>
+              <div class="hint">`sheetHeight` fixes the height of the sheet: `&quot;full&quot;` for the whole screen, or a CSS height such as
+`&quot;60dvh&quot;`. Without it the sheet is as tall as its list, up to `--sheet-max-height`.</div>
+              <pre><code>const FullHeightOnMobile = () =&gt; (
+  &lt;SelectField
+    items={[
+      { value: &quot;viewer&quot;, label: &quot;Viewer&quot; },
+      { value: &quot;editor&quot;, label: &quot;Editor&quot; },
+      { value: &quot;admin&quot;, label: &quot;Admin&quot; },
+    ]}
+    label=&quot;Role&quot;
+    placeholder=&quot;Select a role&quot;
+    sheetHeight=&quot;full&quot;
+    className=&quot;w-64&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Focus After Outside Press</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>focus after closing on Android</div>
+              <div class="hint">Chrome on Android cannot focus without scrolling, so Base UI leaves focus on `&lt;body&gt;` after a tap
+outside the sheet; the field takes it back, and `onBlur` runs when the user leaves.</div>
+              <pre><code>const FocusAfterOutsidePress = () =&gt; (
+  &lt;SelectField
+    items={[
+      { value: &quot;viewer&quot;, label: &quot;Viewer&quot; },
+      { value: &quot;editor&quot;, label: &quot;Editor&quot; },
+      { value: &quot;admin&quot;, label: &quot;Admin&quot; },
+    ]}
+    label=&quot;Role&quot;
+    className=&quot;w-64&quot;
+    onBlur={fn()}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sheet Height On Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>a sheet of a set height</div>
+              <div class="hint">A CSS height in `sheetHeight` fixes the height of the sheet; a long list scrolls inside it.</div>
+              <pre><code>const SheetHeightOnMobile = () =&gt; (
+  &lt;SelectField
+    items={[
+      { value: &quot;viewer&quot;, label: &quot;Viewer&quot; },
+      { value: &quot;editor&quot;, label: &quot;Editor&quot; },
+      { value: &quot;admin&quot;, label: &quot;Admin&quot; },
+    ]}
+    label=&quot;Role&quot;
+    sheetHeight=&quot;60dvh&quot;
+    className=&quot;w-64&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Swipe On Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>swiping a long list</div>
+              <div class="hint">A swipe down closes the sheet only from the top of its list: further down it scrolls the list. A shaky
+tap still picks.</div>
+              <pre><code>const SwipeOnMobile = () =&gt; (
+  &lt;SelectField
+    items={Array.from({ length: 40 }, (_, i) =&gt; ({
+      value: `w${i + 1}`,
+      label: `Warehouse ${i + 1}`,
+    }))}
+    label=&quot;Warehouse&quot;
+    defaultValue=&quot;w30&quot;
+    className=&quot;w-64&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Close Button On Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              <div>closing without a swipe</div>
+              <div class="hint">A sheet that leaves a backdrop to tap has its X button for screen readers and keyboards only: it
+shows when focus reaches it.</div>
+              <pre><code>const CloseButtonOnMobile = () =&gt; (
+  &lt;SelectField
+    items={[
+      { value: &quot;viewer&quot;, label: &quot;Viewer&quot; },
+      { value: &quot;editor&quot;, label: &quot;Editor&quot; },
+      { value: &quot;admin&quot;, label: &quot;Admin&quot; },
+    ]}
+    label=&quot;Role&quot;
+    closeLabel=&quot;Dismiss&quot;
+    className=&quot;w-64&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
         </div>
     
     
@@ -29557,9 +31844,9 @@ own the value and the error.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Separator</h2>
       <div class="badges">
-        <label for="c-71-ui-separator-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-74-ui-separator-props" class="badge ok as-toggle">4 prop types</label>
         
-        <label for="c-71-ui-separator-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-74-ui-separator-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -29575,10 +31862,10 @@ with `variant=&quot;separator&quot;`; in forms use `FieldSeparator`.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-71-ui-separator-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-74-ui-separator-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-71-ui-separator-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-74-ui-separator-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -29688,11 +31975,11 @@ style?: CSSProperties | ((state: SeparatorState) =&gt; CSSProperties | undefined
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Sheet</h2>
       <div class="badges">
-        <label for="c-72-ui-sheet-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-75-ui-sheet-props" class="badge ok as-toggle">11 prop types</label>
         
-        <label for="c-72-ui-sheet-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-75-ui-sheet-stories" class="badge ok as-toggle">3 stories</label>
         
-        <label for="c-72-ui-sheet-subcomponents" class="badge ok as-toggle">7 subcomponents</label>
+        <label for="c-75-ui-sheet-subcomponents" class="badge ok as-toggle">7 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/sheet.stories.tsx">ui-sheet · ./src/components/ui/sheet.stories.tsx</div>
@@ -29707,10 +31994,10 @@ can swipe away use [Drawer](?path=/docs/ui-drawer--docs). Always give it a `Shee
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-72-ui-sheet-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-75-ui-sheet-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-72-ui-sheet-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-72-ui-sheet-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-75-ui-sheet-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-75-ui-sheet-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -30235,11 +32522,11 @@ style?: CSSProperties | ((state: DialogCloseState) =&gt; CSSProperties | undefin
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Sidebar</h2>
       <div class="badges">
-        <label for="c-73-ui-sidebar-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-76-ui-sidebar-props" class="badge ok as-toggle">3 prop types</label>
         
-        <label for="c-73-ui-sidebar-stories" class="badge ok as-toggle">13 stories</label>
+        <label for="c-76-ui-sidebar-stories" class="badge ok as-toggle">13 stories</label>
         
-        <label for="c-73-ui-sidebar-subcomponents" class="badge ok as-toggle">22 subcomponents</label>
+        <label for="c-76-ui-sidebar-subcomponents" class="badge ok as-toggle">22 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/sidebar.stories.tsx">ui-sidebar · ./src/components/ui/sidebar.stories.tsx</div>
@@ -30256,10 +32543,10 @@ next to `SidebarInset` (the `&lt;main&gt;`), and toggle it with `SidebarTrigger`
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-73-ui-sidebar-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-76-ui-sidebar-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-73-ui-sidebar-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-73-ui-sidebar-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-76-ui-sidebar-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-76-ui-sidebar-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -31295,7 +33582,7 @@ style?: CSSProperties | ((state: SeparatorState) =&gt; CSSProperties | undefined
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-74-ui-skeleton-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-77-ui-skeleton-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -31314,7 +33601,7 @@ Props: every native `&lt;div&gt;` attribute (plus `className`, merged with the d
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-74-ui-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-77-ui-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -31400,9 +33687,9 @@ Props: every native `&lt;div&gt;` attribute (plus `className`, merged with the d
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Slider</h2>
       <div class="badges">
-        <label for="c-75-ui-slider-props" class="badge ok as-toggle">20 prop types</label>
+        <label for="c-78-ui-slider-props" class="badge ok as-toggle">20 prop types</label>
         
-        <label for="c-75-ui-slider-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-78-ui-slider-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -31421,10 +33708,10 @@ number matters, use a number [Input](?path=/docs/ui-input--docs). For a read-onl
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-75-ui-slider-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-78-ui-slider-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-75-ui-slider-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-78-ui-slider-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -31716,7 +34003,7 @@ its container (at least 10rem).</div>
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-76-ui-spinner-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-79-ui-spinner-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -31735,7 +34022,7 @@ Props: every native `&lt;svg&gt;` attribute (plus `className`, merged with the d
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-76-ui-spinner-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-79-ui-spinner-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -31830,9 +34117,9 @@ import { Spinner } from 'erp-miniapp-ui/spinner';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Switch</h2>
       <div class="badges">
-        <label for="c-77-ui-switch-props" class="badge ok as-toggle">17 prop types</label>
+        <label for="c-80-ui-switch-props" class="badge ok as-toggle">17 prop types</label>
         
-        <label for="c-77-ui-switch-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-80-ui-switch-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -31849,10 +34136,10 @@ use [Toggle](?path=/docs/ui-toggle--docs).</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-77-ui-switch-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-80-ui-switch-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-77-ui-switch-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-80-ui-switch-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -32094,9 +34381,9 @@ import { fn } from 'storybook/test';</code></pre>
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-78-ui-table-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-81-ui-table-stories" class="badge ok as-toggle">4 stories</label>
         
-        <label for="c-78-ui-table-subcomponents" class="badge ok as-toggle">7 subcomponents</label>
+        <label for="c-81-ui-table-subcomponents" class="badge ok as-toggle">7 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/table.stories.tsx">ui-table · ./src/components/ui/table.stories.tsx</div>
@@ -32113,9 +34400,9 @@ Props: every native `&lt;table&gt;` attribute (plus `className`, merged with the
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-78-ui-table-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-81-ui-table-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-78-ui-table-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-81-ui-table-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   
 
   <div class="panels">
@@ -32423,11 +34710,11 @@ import { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, Tabl
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Tabs</h2>
       <div class="badges">
-        <label for="c-79-ui-tabs-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-82-ui-tabs-props" class="badge ok as-toggle">7 prop types</label>
         
-        <label for="c-79-ui-tabs-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-82-ui-tabs-stories" class="badge ok as-toggle">5 stories</label>
         
-        <label for="c-79-ui-tabs-subcomponents" class="badge ok as-toggle">3 subcomponents</label>
+        <label for="c-82-ui-tabs-subcomponents" class="badge ok as-toggle">3 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/tabs.stories.tsx">ui-tabs · ./src/components/ui/tabs.stories.tsx</div>
@@ -32443,10 +34730,10 @@ use [Toggle Group](?path=/docs/ui-toggle-group--docs).</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-79-ui-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-82-ui-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-79-ui-tabs-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-79-ui-tabs-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-82-ui-tabs-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-82-ui-tabs-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -32820,9 +35107,9 @@ value: any</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TabsView</h2>
       <div class="badges">
-        <label for="c-80-composed-tabsview-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-83-composed-tabsview-props" class="badge ok as-toggle">7 prop types</label>
         
-        <label for="c-80-composed-tabsview-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-83-composed-tabsview-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -32839,10 +35126,10 @@ Use when the tabs come from data; for custom layouts use [Tabs](?path=/docs/ui-t
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-80-composed-tabsview-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-83-composed-tabsview-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-80-composed-tabsview-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-83-composed-tabsview-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -33017,7 +35304,7 @@ page renders; `variant=&quot;line&quot;` underlines the active tab.</div>
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-81-ui-textarea-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-84-ui-textarea-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -33036,7 +35323,7 @@ Props: every native `&lt;textarea&gt;` attribute (plus `className`, merged with 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-81-ui-textarea-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-84-ui-textarea-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -33157,9 +35444,9 @@ import { Textarea } from 'erp-miniapp-ui/textarea';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Toaster</h2>
       <div class="badges">
-        <label for="c-82-ui-toast-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-85-ui-toast-props" class="badge ok as-toggle">4 prop types</label>
         
-        <label for="c-82-ui-toast-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-85-ui-toast-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -33178,10 +35465,10 @@ For a message that must stay on the page use [Alert](?path=/docs/ui-alert--docs)
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-82-ui-toast-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-85-ui-toast-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-82-ui-toast-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-85-ui-toast-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -33366,9 +35653,9 @@ Pass `{ title }` objects: a plain string becomes the description and leaves the 
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Toggle</h2>
       <div class="badges">
-        <label for="c-83-ui-toggle-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-86-ui-toggle-props" class="badge ok as-toggle">11 prop types</label>
         
-        <label for="c-83-ui-toggle-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-86-ui-toggle-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -33386,10 +35673,10 @@ toolbar or Bookmark on a card. For a set of related toggles use
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-83-ui-toggle-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-86-ui-toggle-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-83-ui-toggle-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-86-ui-toggle-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -33575,11 +35862,11 @@ import { fn } from 'storybook/test';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ToggleGroup</h2>
       <div class="badges">
-        <label for="c-84-ui-toggle-group-props" class="badge ok as-toggle">13 prop types</label>
+        <label for="c-87-ui-toggle-group-props" class="badge ok as-toggle">13 prop types</label>
         
-        <label for="c-84-ui-toggle-group-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-87-ui-toggle-group-stories" class="badge ok as-toggle">7 stories</label>
         
-        <label for="c-84-ui-toggle-group-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
+        <label for="c-87-ui-toggle-group-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/toggle-group.stories.tsx">ui-toggle-group · ./src/components/ui/toggle-group.stories.tsx</div>
@@ -33595,10 +35882,10 @@ as Bold + Italic. `variant` and `size` on the group apply to every item. Give th
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-84-ui-toggle-group-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-87-ui-toggle-group-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-84-ui-toggle-group-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-84-ui-toggle-group-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-87-ui-toggle-group-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-87-ui-toggle-group-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -33984,9 +36271,9 @@ variant?: &quot;outline&quot; | &quot;default&quot; | null | undefined = &quot;d
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ToggleGroupView</h2>
       <div class="badges">
-        <label for="c-85-composed-togglegroupview-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-88-composed-togglegroupview-props" class="badge ok as-toggle">11 prop types</label>
         
-        <label for="c-85-composed-togglegroupview-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-88-composed-togglegroupview-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -34002,10 +36289,10 @@ Use when the options come from data; for custom layouts use [ToggleGroup](?path=
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-85-composed-togglegroupview-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-88-composed-togglegroupview-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-85-composed-togglegroupview-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-88-composed-togglegroupview-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -34238,11 +36525,11 @@ button again releases it and reports `null`. A `disabled` item cannot be pressed
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Tooltip</h2>
       <div class="badges">
-        <label for="c-86-ui-tooltip-props" class="badge ok as-toggle">12 prop types</label>
+        <label for="c-89-ui-tooltip-props" class="badge ok as-toggle">12 prop types</label>
         
-        <label for="c-86-ui-tooltip-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-89-ui-tooltip-stories" class="badge ok as-toggle">3 stories</label>
         
-        <label for="c-86-ui-tooltip-subcomponents" class="badge ok as-toggle">3 subcomponents</label>
+        <label for="c-89-ui-tooltip-subcomponents" class="badge ok as-toggle">3 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/tooltip.stories.tsx">ui-tooltip · ./src/components/ui/tooltip.stories.tsx</div>
@@ -34259,10 +36546,10 @@ users do not see it. The icon button still needs its own `aria-label`. Wrap the 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-86-ui-tooltip-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-89-ui-tooltip-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-86-ui-tooltip-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-86-ui-tooltip-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-89-ui-tooltip-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-89-ui-tooltip-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -34645,9 +36932,9 @@ style?: CSSProperties | ((state: TooltipPopupState) =&gt; CSSProperties | undefi
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-87-ui-trace-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-90-ui-trace-stories" class="badge ok as-toggle">6 stories</label>
         
-        <label for="c-87-ui-trace-subcomponents" class="badge ok as-toggle">7 subcomponents</label>
+        <label for="c-90-ui-trace-subcomponents" class="badge ok as-toggle">7 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./src/components/ui/trace.stories.tsx">ui-trace · ./src/components/ui/trace.stories.tsx</div>
@@ -34665,9 +36952,9 @@ Props: every native `&lt;div&gt;` attribute (plus `className`, merged with the d
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-87-ui-trace-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-90-ui-trace-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-87-ui-trace-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-90-ui-trace-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
   
 
   <div class="panels">

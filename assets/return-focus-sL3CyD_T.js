@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";function t(e){return t=>{t||setTimeout(()=>{document.activeElement===document.body&&document.getElementById(e)?.focus({preventScroll:!0})})}}function n(){return(n=e((()=>{})))()}export{t as n,n as t};

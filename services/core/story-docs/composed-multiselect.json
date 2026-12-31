@@ -313,6 +313,358 @@
           ],
           "description": "Inside `FormField`, leave `label` to FormField and pass `id`, `invalid`, `describedBy`, `onBlur`\nand `ref` through; RHF and zod own the values and the error.",
           "summary": "inside a react-hook-form form via FormField"
+        },
+        "composed-multiselect--mobile": {
+          "id": "composed-multiselect--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <MultiSelect\n    items={[\n      { value: \"bug\", label: \"Bug\" },\n      { value: \"feature\", label: \"Feature\" },\n      { value: \"docs\", label: \"Docs\" },\n      { value: \"question\", label: \"Question\" },\n      { value: \"wontfix\", label: \"Won't fix\", disabled: true },\n    ]}\n    label=\"Labels\"\n    placeholder=\"Add label\"\n    className=\"w-80\"\n    onBlur={fn()}\n    onValueChange={fn()}\n  />\n);",
+          "template": [
+            "const Mobile = () => (\n  <MultiSelect",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"bug\", label: \"Bug\" },\n      { value: \"feature\", label: \"Feature\" },\n      { value: \"docs\", label: \"Docs\" },\n      { value: \"question\", label: \"Question\" },\n      { value: \"wontfix\", label: \"Won't fix\", disabled: true },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Labels\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Add label\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-80\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onBlur",
+              "text": "\n    onBlur={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onValueChange",
+              "text": "\n    onValueChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "placeholder",
+                "className",
+                "onBlur",
+                "onValueChange"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "On screens below 768px the field opens a bottom sheet with a search box and the list. It stays open\nwhile the user picks; the Done button, a swipe down or a tap outside closes it.",
+          "summary": "on small screens, where the list opens as a bottom sheet"
+        },
+        "composed-multiselect--many-chips-on-mobile": {
+          "id": "composed-multiselect--many-chips-on-mobile",
+          "name": "Many Chips On Mobile",
+          "snippet": "const ManyChipsOnMobile = () => (\n  <MultiSelect\n    items={Array.from({ length: 10 }, (_, i) => ({\n      value: `w${i + 1}`,\n      label: `Warehouse ${i + 1}`,\n    }))}\n    label=\"Warehouses\"\n    defaultValue={Array.from({ length: 10 }, (_, i) => `w${i + 1}`)}\n    className=\"w-72\"\n    onValueChange={fn()}\n  />\n);",
+          "template": [
+            "const ManyChipsOnMobile = () => (\n  <MultiSelect",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={Array.from({ length: 10 }, (_, i) => ({\n      value: `w${i + 1}`,\n      label: `Warehouse ${i + 1}`,\n    }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Warehouses\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={Array.from({ length: 10 }, (_, i) => `w${i + 1}`)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-72\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onValueChange",
+              "text": "\n    onValueChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "defaultValue",
+                "className",
+                "onValueChange"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Many chips wrap and the field grows with them. Clear in the sheet removes them all at once.",
+          "summary": "with many values on a small screen"
+        },
+        "composed-multiselect--translated-full-height-on-mobile": {
+          "id": "composed-multiselect--translated-full-height-on-mobile",
+          "name": "Translated Full Height On Mobile",
+          "snippet": "const TranslatedFullHeightOnMobile = () => (\n  <MultiSelect\n    items={[\n      { value: \"north\", label: \"Kho Bắc\" },\n      { value: \"south\", label: \"Kho Nam\" },\n    ]}\n    label=\"Kho hàng\"\n    placeholder=\"Chọn kho\"\n    emptyText=\"Không có kết quả.\"\n    defaultValue={[\"north\"]}\n    sheetHeight=\"full\"\n    searchLabel=\"Tìm kiếm\"\n    clearLabel=\"Xóa\"\n    doneLabel=\"Xong\"\n    closeLabel=\"Đóng\"\n    removeLabel={(label: string) => `Bỏ ${label}`}\n    className=\"w-72\"\n  />\n);",
+          "template": [
+            "const TranslatedFullHeightOnMobile = () => (\n  <MultiSelect",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"north\", label: \"Kho Bắc\" },\n      { value: \"south\", label: \"Kho Nam\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Kho hàng\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Chọn kho\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "emptyText",
+              "text": "\n    emptyText=\"Không có kết quả.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={[\"north\"]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sheetHeight",
+              "text": "\n    sheetHeight=\"full\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "searchLabel",
+              "text": "\n    searchLabel=\"Tìm kiếm\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "clearLabel",
+              "text": "\n    clearLabel=\"Xóa\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "doneLabel",
+              "text": "\n    doneLabel=\"Xong\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "closeLabel",
+              "text": "\n    closeLabel=\"Đóng\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "removeLabel",
+              "text": "\n    removeLabel={(label: string) => `Bỏ ${label}`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-72\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "placeholder",
+                "emptyText",
+                "defaultValue",
+                "sheetHeight",
+                "searchLabel",
+                "clearLabel",
+                "doneLabel",
+                "closeLabel",
+                "removeLabel",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`sheetHeight=\"full\"` gives the list the whole screen and adds an X button, as on every full sheet.\n`searchLabel`, `clearLabel`, `doneLabel`, `closeLabel` and `removeLabel` translate the texts.",
+          "summary": "for a long list on mobile, or an app in another language"
+        },
+        "composed-multiselect--focus-after-outside-press": {
+          "id": "composed-multiselect--focus-after-outside-press",
+          "name": "Focus After Outside Press",
+          "snippet": "const FocusAfterOutsidePress = () => (\n  <MultiSelect\n    items={[\n      { value: \"bug\", label: \"Bug\" },\n      { value: \"feature\", label: \"Feature\" },\n      { value: \"docs\", label: \"Docs\" },\n      { value: \"question\", label: \"Question\" },\n      { value: \"wontfix\", label: \"Won't fix\", disabled: true },\n    ]}\n    label=\"Labels\"\n    className=\"w-64\"\n    onBlur={fn()}\n  />\n);",
+          "template": [
+            "const FocusAfterOutsidePress = () => (\n  <MultiSelect",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"bug\", label: \"Bug\" },\n      { value: \"feature\", label: \"Feature\" },\n      { value: \"docs\", label: \"Docs\" },\n      { value: \"question\", label: \"Question\" },\n      { value: \"wontfix\", label: \"Won't fix\", disabled: true },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Labels\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onBlur",
+              "text": "\n    onBlur={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "className",
+                "onBlur"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Chrome on Android cannot focus without scrolling, so Base UI leaves focus on `<body>` after a tap\noutside the sheet; the field takes it back, and `onBlur` runs when the user leaves.",
+          "summary": "focus after closing on Android"
+        },
+        "composed-multiselect--long-heading-on-mobile": {
+          "id": "composed-multiselect--long-heading-on-mobile",
+          "name": "Long Heading On Mobile",
+          "snippet": "const LongHeadingOnMobile = () => (\n  <MultiSelect\n    items={[{ value: \"north\", label: \"Kho Bắc\" }]}\n    label=\"Kho hàng\"\n    sheetTitle=\"Chọn các kho hàng nhận phiếu chuyển kho nội bộ trong tháng này\"\n    defaultValue={[\"north\"]}\n    sheetHeight=\"full\"\n    clearLabel=\"Xóa toàn bộ lựa chọn đã chọn\"\n    doneLabel=\"Áp dụng các kho hàng đã chọn cho toàn bộ phiếu chuyển kho\"\n    closeLabel=\"Đóng\"\n    className=\"w-64\"\n  />\n);",
+          "template": [
+            "const LongHeadingOnMobile = () => (\n  <MultiSelect",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[{ value: \"north\", label: \"Kho Bắc\" }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Kho hàng\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sheetTitle",
+              "text": "\n    sheetTitle=\"Chọn các kho hàng nhận phiếu chuyển kho nội bộ trong tháng này\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={[\"north\"]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sheetHeight",
+              "text": "\n    sheetHeight=\"full\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "clearLabel",
+              "text": "\n    clearLabel=\"Xóa toàn bộ lựa chọn đã chọn\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "doneLabel",
+              "text": "\n    doneLabel=\"Áp dụng các kho hàng đã chọn cho toàn bộ phiếu chuyển kho\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "closeLabel",
+              "text": "\n    closeLabel=\"Đóng\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "sheetTitle",
+                "defaultValue",
+                "sheetHeight",
+                "clearLabel",
+                "doneLabel",
+                "closeLabel",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Clear, the heading and the X share one row: a long heading wraps and a long `clearLabel` is cut.\nA long `doneLabel` wraps.\n`sheetTitle` names the sheet.",
+          "summary": "long texts in the sheet"
         }
       }
     }

@@ -180,6 +180,16 @@
           ],
           "description": "`inset` indents a label or an item without an icon so it lines up with items that have a leading icon.",
           "summary": "to line up items without an icon with items that have one"
+        },
+        "ui-dropdown-menu--mobile-sheet": {
+          "id": "ui-dropdown-menu--mobile-sheet",
+          "name": "Mobile Sheet",
+          "snippet": "const MobileSheet = () => (\n  <DropdownMenu>\n    <DropdownMenuTrigger render={<Button variant=\"outline\" />}>\n      Export\n    </DropdownMenuTrigger>\n    <DropdownMenuContent mobile=\"sheet\" sheetTitle=\"Export as\">\n      <DropdownMenuItem>Excel</DropdownMenuItem>\n      <DropdownMenuItem>PDF</DropdownMenuItem>\n    </DropdownMenuContent>\n  </DropdownMenu>\n);",
+          "template": [
+            "const MobileSheet = () => (\n  <DropdownMenu>\n    <DropdownMenuTrigger render={<Button variant=\"outline\" />}>\n      Export\n    </DropdownMenuTrigger>\n    <DropdownMenuContent mobile=\"sheet\" sheetTitle=\"Export as\">\n      <DropdownMenuItem>Excel</DropdownMenuItem>\n      <DropdownMenuItem>PDF</DropdownMenuItem>\n    </DropdownMenuContent>\n  </DropdownMenu>\n);"
+          ],
+          "description": "`mobile=\"sheet\"` opens the menu as a sheet on the bottom edge of screens below 768px, with taller\nrows and `sheetTitle` as its heading. From 768px up it is the usual dropdown.\n[ActionMenu](?path=/docs/composed-actionmenu--docs) does this by default.",
+          "summary": "to open the menu as a bottom sheet on small screens"
         }
       }
     }

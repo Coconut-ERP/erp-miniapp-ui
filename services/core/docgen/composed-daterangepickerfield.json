@@ -1,0 +1,746 @@
+{
+  "components": {
+    "composed-daterangepickerfield": {
+      "id": "composed-daterangepickerfield",
+      "path": "./src/components/composed/date-range-picker-field.stories.tsx",
+      "name": "DateRangePickerField",
+      "description": "DateRangePickerField picks a period of whole days from a calendar. The value is\n`{ from, to }`, two `\"YYYY-MM-DD\"` strings, both days included. The first day clicked starts the\nperiod and the second one ends it, in either order. Closing before the second day keeps the old\nvalue. For one day use [DatePickerField](?path=/docs/composed-datepickerfield--docs).",
+      "summary": "a field for a period, held as two \"YYYY-MM-DD\" strings",
+      "jsDocTags": {
+        "summary": [
+          "a field for a period, held as two \"YYYY-MM-DD\" strings"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "DateRangePickerField",
+        "exportName": "DateRangePickerField",
+        "filePath": "src/components/composed/date-range-picker-field.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Label shown above the control and linked to it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposedFieldProps",
+              "fileName": "src/components/composed/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/shared.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Help text shown below the control.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposedFieldProps",
+              "fileName": "src/components/composed/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/shared.tsx"
+              }
+            ]
+          },
+          "invalid": {
+            "name": "invalid",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Marks the control invalid (red border, `aria-invalid`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposedFieldProps",
+              "fileName": "src/components/composed/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/shared.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Classes for the root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposedFieldProps",
+              "fileName": "src/components/composed/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/shared.tsx"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Id of the control; generated with `useId` when omitted.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComposedFieldProps",
+              "fileName": "src/components/composed/shared.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/shared.tsx"
+              }
+            ]
+          },
+          "min": {
+            "name": "min",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "First day that can be picked, as `\"YYYY-MM-DD\"`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateFieldProps",
+              "fileName": "src/components/composed/internal/date-field-frame.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/internal/date-field-frame.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Last day that can be picked, as `\"YYYY-MM-DD\"`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateFieldProps",
+              "fileName": "src/components/composed/internal/date-field-frame.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/internal/date-field-frame.tsx"
+              }
+            ]
+          },
+          "locale": {
+            "name": "locale",
+            "required": false,
+            "type": {
+              "name": "DayPickerLocale"
+            },
+            "description": "Language of the calendar and of the shown date, from `react-day-picker/locale`. Defaults to US English.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateFieldProps",
+              "fileName": "src/components/composed/internal/date-field-frame.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/internal/date-field-frame.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Blocks opening the calendar and changing the value.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateFieldProps",
+              "fileName": "src/components/composed/internal/date-field-frame.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/internal/date-field-frame.tsx"
+              }
+            ]
+          },
+          "onBlur": {
+            "name": "onBlur",
+            "required": false,
+            "type": {
+              "name": "FocusEventHandler<HTMLElement>"
+            },
+            "description": "Called when focus leaves the button and its calendar (RHF `field.onBlur`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateFieldProps",
+              "fileName": "src/components/composed/internal/date-field-frame.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/internal/date-field-frame.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLButtonElement> | undefined"
+            },
+            "description": "Ref to the button, so `field.ref` / `focus()` focuses the date picker.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateFieldProps",
+              "fileName": "src/components/composed/internal/date-field-frame.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/internal/date-field-frame.tsx"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Ids of extra elements that describe the date picker, such as a `FormField` description.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateFieldProps",
+              "fileName": "src/components/composed/internal/date-field-frame.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/internal/date-field-frame.tsx"
+              }
+            ]
+          },
+          "sheetTitle": {
+            "name": "sheetTitle",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Heading of the bottom sheet below 768px. Defaults to the first of `label`, the `FormField` label and `placeholder`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateFieldProps",
+              "fileName": "src/components/composed/internal/date-field-frame.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/internal/date-field-frame.tsx"
+              }
+            ]
+          },
+          "sheetHeight": {
+            "name": "sheetHeight",
+            "required": false,
+            "type": {
+              "name": "\"full\" | (string & {}) | undefined"
+            },
+            "description": "Fixed height of the bottom sheet below 768px: `\"full\"` or a CSS height such as `\"60dvh\"`. By default it fits the calendar.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateFieldProps",
+              "fileName": "src/components/composed/internal/date-field-frame.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/internal/date-field-frame.tsx"
+              }
+            ]
+          },
+          "clearLabel": {
+            "name": "clearLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Text of the button that clears the value.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateFieldProps",
+              "fileName": "src/components/composed/internal/date-field-frame.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/internal/date-field-frame.tsx"
+              }
+            ]
+          },
+          "closeLabel": {
+            "name": "closeLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name of the X button of the bottom sheet.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateFieldProps",
+              "fileName": "src/components/composed/internal/date-field-frame.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/internal/date-field-frame.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "DateRangeValue | null | undefined"
+            },
+            "description": "Selected period, `null` for none. Use when controlled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangePickerFieldProps",
+              "fileName": "src/components/composed/date-range-picker-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/date-range-picker-field.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "DateRangeValue | null | undefined"
+            },
+            "description": "Period selected on first render. Use when uncontrolled.",
+            "defaultValue": {
+              "value": "null"
+            },
+            "parent": {
+              "name": "DateRangePickerFieldProps",
+              "fileName": "src/components/composed/date-range-picker-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/date-range-picker-field.tsx"
+              }
+            ]
+          },
+          "onValueChange": {
+            "name": "onValueChange",
+            "required": false,
+            "type": {
+              "name": "(value: DateRangeValue | null) => void"
+            },
+            "description": "Called with the new period once both days are picked, `null` when the user clears it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangePickerFieldProps",
+              "fileName": "src/components/composed/date-range-picker-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/date-range-picker-field.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Text shown while no period is selected.",
+            "defaultValue": {
+              "value": "\"Pick a period\""
+            },
+            "parent": {
+              "name": "DateRangePickerFieldProps",
+              "fileName": "src/components/composed/date-range-picker-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/date-range-picker-field.tsx"
+              }
+            ]
+          },
+          "fromName": {
+            "name": "fromName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name of the hidden input that submits the first day with a native form.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangePickerFieldProps",
+              "fileName": "src/components/composed/date-range-picker-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/date-range-picker-field.tsx"
+              }
+            ]
+          },
+          "toName": {
+            "name": "toName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name of the hidden input that submits the last day with a native form.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateRangePickerFieldProps",
+              "fileName": "src/components/composed/date-range-picker-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/date-range-picker-field.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Label shown above the control and linked to it.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "Help text shown below the control.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "invalid": {
+          "name": "invalid",
+          "description": "Marks the control invalid (red border, `aria-invalid`).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Classes for the root element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "Id of the control; generated with `useId` when omitted.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "First day that can be picked, as `\"YYYY-MM-DD\"`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "Last day that can be picked, as `\"YYYY-MM-DD\"`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "locale": {
+          "name": "locale",
+          "description": "Language of the calendar and of the shown date, from `react-day-picker/locale`. Defaults to US English.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DayPickerLocale"
+          },
+          "table": {
+            "type": {
+              "summary": "DayPickerLocale"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Blocks opening the calendar and changing the value.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onBlur": {
+          "name": "onBlur",
+          "description": "Called when focus leaves the button and its calendar (RHF `field.onBlur`).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "FocusEventHandler<HTMLElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "FocusEventHandler<HTMLElement>"
+            }
+          }
+        },
+        "ref": {
+          "name": "ref",
+          "description": "Ref to the button, so `field.ref` / `focus()` focuses the date picker.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLButtonElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLButtonElement> | undefined"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "Ids of extra elements that describe the date picker, such as a `FormField` description.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "sheetTitle": {
+          "name": "sheetTitle",
+          "description": "Heading of the bottom sheet below 768px. Defaults to the first of `label`, the `FormField` label and `placeholder`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "sheetHeight": {
+          "name": "sheetHeight",
+          "description": "Fixed height of the bottom sheet below 768px: `\"full\"` or a CSS height such as `\"60dvh\"`. By default it fits the calendar.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"full\" | (string & {}) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"full\" | (string & {}) | undefined"
+            }
+          }
+        },
+        "clearLabel": {
+          "name": "clearLabel",
+          "description": "Text of the button that clears the value.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "closeLabel": {
+          "name": "closeLabel",
+          "description": "Accessible name of the X button of the bottom sheet.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Selected period, `null` for none. Use when controlled.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DateRangeValue | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "DateRangeValue | null | undefined"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "Period selected on first render. Use when uncontrolled.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DateRangeValue | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "DateRangeValue | null | undefined"
+            }
+          }
+        },
+        "onValueChange": {
+          "name": "onValueChange",
+          "description": "Called with the new period once both days are picked, `null` when the user clears it.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: DateRangeValue | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: DateRangeValue | null) => void"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Text shown while no period is selected.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Pick a period\""
+            }
+          }
+        },
+        "fromName": {
+          "name": "fromName",
+          "description": "Name of the hidden input that submits the first day with a native form.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "toName": {
+          "name": "toName",
+          "description": "Name of the hidden input that submits the last day with a native form.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

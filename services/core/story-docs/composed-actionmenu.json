@@ -206,6 +206,184 @@
           ],
           "description": "The parent owns the open state through `open` and `onOpenChange`, such as to close the menu from\noutside.",
           "summary": "when the parent owns the open state"
+        },
+        "composed-actionmenu--mobile": {
+          "id": "composed-actionmenu--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <ActionMenu\n    trigger={<Button variant=\"outline\" size=\"icon\" aria-label=\"Row actions\">\n      <EllipsisIcon />\n    </Button>}\n    sheetTitle=\"PO-1042\"\n    items={[\n      { label: \"Edit\", icon: <PencilIcon />, shortcut: \"⌘E\", onSelect: fn() },\n      { type: \"separator\" },\n      { label: \"Delete\", icon: <TrashIcon />, destructive: true },\n    ]}\n    className=\"w-44\"\n  />\n);",
+          "template": [
+            "const Mobile = () => (\n  <ActionMenu",
+            {
+              "kind": "attr",
+              "arg": "trigger",
+              "text": "\n    trigger={<Button variant=\"outline\" size=\"icon\" aria-label=\"Row actions\">\n      <EllipsisIcon />\n    </Button>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sheetTitle",
+              "text": "\n    sheetTitle=\"PO-1042\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { label: \"Edit\", icon: <PencilIcon />, shortcut: \"⌘E\", onSelect: fn() },\n      { type: \"separator\" },\n      { label: \"Delete\", icon: <TrashIcon />, destructive: true },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-44\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "trigger",
+                "sheetTitle",
+                "items",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "On screens below 768px the menu opens as a sheet on the bottom edge, full width whatever `className`\nsays, without shortcut hints. `sheetTitle` is its heading, useful when the trigger is only an icon.",
+          "summary": "on small screens, where the menu opens as a bottom sheet"
+        },
+        "composed-actionmenu--submenu-on-mobile": {
+          "id": "composed-actionmenu--submenu-on-mobile",
+          "name": "Submenu On Mobile",
+          "snippet": "const SubmenuOnMobile = () => (\n  <ActionMenu\n    trigger={<Button variant=\"outline\">Share</Button>}\n    closeLabel=\"Dismiss\"\n    items={[\n      { label: \"Copy link\", icon: <CopyIcon /> },\n      {\n        type: \"submenu\",\n        label: \"Send to\",\n        items: [{ label: \"Email\", onSelect: fn() }, { label: \"Slack\" }],\n      },\n    ]}\n  />\n);",
+          "template": [
+            "const SubmenuOnMobile = () => (\n  <ActionMenu",
+            {
+              "kind": "attr",
+              "arg": "trigger",
+              "text": "\n    trigger={<Button variant=\"outline\">Share</Button>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "closeLabel",
+              "text": "\n    closeLabel=\"Dismiss\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { label: \"Copy link\", icon: <CopyIcon /> },\n      {\n        type: \"submenu\",\n        label: \"Send to\",\n        items: [{ label: \"Email\", onSelect: fn() }, { label: \"Slack\" }],\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "trigger",
+                "closeLabel",
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "On small screens a `submenu` opens as a second sheet; its first row goes back to the parent menu.",
+          "summary": "for a nested menu on a small screen"
+        },
+        "composed-actionmenu--full-height-on-mobile": {
+          "id": "composed-actionmenu--full-height-on-mobile",
+          "name": "Full Height On Mobile",
+          "snippet": "const FullHeightOnMobile = () => (\n  <ActionMenu\n    trigger={<Button variant=\"outline\">Actions</Button>}\n    sheetTitle=\"PO-1042\"\n    sheetHeight=\"full\"\n    items={[\n      { label: \"Edit\", icon: <PencilIcon />, onSelect: fn() },\n      { label: \"Copy link\", icon: <CopyIcon /> },\n      { type: \"separator\" },\n      { label: \"Delete\", icon: <TrashIcon />, destructive: true },\n    ]}\n  />\n);",
+          "template": [
+            "const FullHeightOnMobile = () => (\n  <ActionMenu",
+            {
+              "kind": "attr",
+              "arg": "trigger",
+              "text": "\n    trigger={<Button variant=\"outline\">Actions</Button>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sheetTitle",
+              "text": "\n    sheetTitle=\"PO-1042\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sheetHeight",
+              "text": "\n    sheetHeight=\"full\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { label: \"Edit\", icon: <PencilIcon />, onSelect: fn() },\n      { label: \"Copy link\", icon: <CopyIcon /> },\n      { type: \"separator\" },\n      { label: \"Delete\", icon: <TrashIcon />, destructive: true },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "trigger",
+                "sheetTitle",
+                "sheetHeight",
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`sheetHeight=\"full\"` gives the menu the whole screen. That leaves no backdrop to tap, so the sheet\nshows an X button; `closeLabel` translates its name.",
+          "summary": "for a long menu on a small screen"
+        },
+        "composed-actionmenu--close-button-on-mobile": {
+          "id": "composed-actionmenu--close-button-on-mobile",
+          "name": "Close Button On Mobile",
+          "snippet": "const CloseButtonOnMobile = () => (\n  <ActionMenu\n    trigger={<Button variant=\"outline\">Actions</Button>}\n    sheetTitle=\"PO-1042\"\n    items={[\n      { label: \"Edit\", icon: <PencilIcon />, onSelect: fn() },\n      { label: \"Copy link\", icon: <CopyIcon /> },\n    ]}\n  />\n);",
+          "template": [
+            "const CloseButtonOnMobile = () => (\n  <ActionMenu",
+            {
+              "kind": "attr",
+              "arg": "trigger",
+              "text": "\n    trigger={<Button variant=\"outline\">Actions</Button>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sheetTitle",
+              "text": "\n    sheetTitle=\"PO-1042\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { label: \"Edit\", icon: <PencilIcon />, onSelect: fn() },\n      { label: \"Copy link\", icon: <CopyIcon /> },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "trigger",
+                "sheetTitle",
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Below full height the X of the sheet is for screen readers and keyboards only: the last item of the\nmenu, shown when focus reaches it.",
+          "summary": "closing without a swipe"
         }
       }
     }

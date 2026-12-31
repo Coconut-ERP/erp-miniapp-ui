@@ -1,0 +1,631 @@
+{
+  "components": {
+    "composed-daterangepickerfield": {
+      "id": "composed-daterangepickerfield",
+      "name": "DateRangePickerField",
+      "path": "./src/components/composed/date-range-picker-field.stories.tsx",
+      "import": "import { Button } from 'erp-miniapp-ui/button';\nimport { DateRangePickerField } from 'erp-miniapp-ui/composed/date-range-picker-field';\nimport { FieldGroup } from 'erp-miniapp-ui/field';\nimport { FormField } from 'erp-miniapp-ui/composed/form-field';\nimport { fn } from 'storybook/test';\nimport { vi } from 'react-day-picker/locale';",
+      "stories": {
+        "composed-daterangepickerfield--default": {
+          "id": "composed-daterangepickerfield--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <DateRangePickerField\n    label=\"Report period\"\n    description=\"Invoices dated in these days.\"\n    defaultValue={{ from: \"2026-01-12\", to: \"2026-01-16\" }}\n    fromName=\"from\"\n    toName=\"to\"\n    className=\"w-64\"\n    onBlur={fn()}\n    onValueChange={fn()}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <DateRangePickerField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Report period\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Invoices dated in these days.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={{ from: \"2026-01-12\", to: \"2026-01-16\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fromName",
+              "text": "\n    fromName=\"from\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "toName",
+              "text": "\n    toName=\"to\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onBlur",
+              "text": "\n    onBlur={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onValueChange",
+              "text": "\n    onValueChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "description",
+                "defaultValue",
+                "fromName",
+                "toName",
+                "className",
+                "onBlur",
+                "onValueChange"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Two months side by side. The second day clicked closes the calendar.",
+          "summary": "for a period, such as a report"
+        },
+        "composed-daterangepickerfield--picking-backwards": {
+          "id": "composed-daterangepickerfield--picking-backwards",
+          "name": "Picking Backwards",
+          "snippet": "const PickingBackwards = () => (\n  <DateRangePickerField\n    label=\"Leave\"\n    defaultValue={{ from: \"2026-01-12\", to: \"2026-01-16\" }}\n    className=\"w-64\"\n    onValueChange={fn()}\n  />\n);",
+          "template": [
+            "const PickingBackwards = () => (\n  <DateRangePickerField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Leave\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={{ from: \"2026-01-12\", to: \"2026-01-16\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onValueChange",
+              "text": "\n    onValueChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue",
+                "className",
+                "onValueChange"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The second day may be before the first one, and the same day twice is a period of one day.",
+          "summary": "picking the last day first"
+        },
+        "composed-daterangepickerfield--abandoning-a-draft": {
+          "id": "composed-daterangepickerfield--abandoning-a-draft",
+          "name": "Abandoning A Draft",
+          "snippet": "const AbandoningADraft = () => (\n  <DateRangePickerField\n    label=\"Leave\"\n    defaultValue={{ from: \"2026-01-12\", to: \"2026-01-16\" }}\n    className=\"w-64\"\n    onValueChange={fn()}\n  />\n);",
+          "template": [
+            "const AbandoningADraft = () => (\n  <DateRangePickerField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Leave\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={{ from: \"2026-01-12\", to: \"2026-01-16\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onValueChange",
+              "text": "\n    onValueChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue",
+                "className",
+                "onValueChange"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Closing after the first day keeps the old period, and the calendar opens on it again.",
+          "summary": "leaving a period unfinished"
+        },
+        "composed-daterangepickerfield--keyboard": {
+          "id": "composed-daterangepickerfield--keyboard",
+          "name": "Keyboard",
+          "snippet": "const Keyboard = () => (\n  <DateRangePickerField\n    label=\"Leave\"\n    defaultValue={{ from: \"2026-01-30\", to: \"2026-01-30\" }}\n    className=\"w-64\"\n    onValueChange={fn()}\n  />\n);",
+          "template": [
+            "const Keyboard = () => (\n  <DateRangePickerField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Leave\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={{ from: \"2026-01-30\", to: \"2026-01-30\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onValueChange",
+              "text": "\n    onValueChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue",
+                "className",
+                "onValueChange"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Arrow keys move between days, also into the next month, and Enter picks the first and the last day.",
+          "summary": "picking a period with the keyboard"
+        },
+        "composed-daterangepickerfield--controlled": {
+          "id": "composed-daterangepickerfield--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = function ControlledRender() {\n  const [period, setPeriod] = useState<DateRangeValue | null>({\n    from: \"2026-03-01\",\n    to: \"2026-03-05\",\n  })\n  return (\n    <div className=\"flex w-64 flex-col gap-2\">\n      <DateRangePickerField\n        label=\"Booking\"\n        value={period}\n        onValueChange={setPeriod}\n      />\n      <p className=\"text-sm text-muted-foreground\">\n        Selected: {period ? `${period.from} to ${period.to}` : \"none\"}\n      </p>\n    </div>\n  )\n};",
+          "template": [
+            "const Controlled = function ControlledRender() {\n  const [period, setPeriod] = useState<DateRangeValue | null>({\n    from: \"2026-03-01\",\n    to: \"2026-03-05\",\n  })\n  return (\n    <div className=\"flex w-64 flex-col gap-2\">\n      <DateRangePickerField\n        label=\"Booking\"\n        value={period}\n        onValueChange={setPeriod}\n      />\n      <p className=\"text-sm text-muted-foreground\">\n        Selected: {period ? `${period.from} to ${period.to}` : \"none\"}\n      </p>\n    </div>\n  )\n};"
+          ],
+          "description": "The parent owns the value through `value` and `onValueChange`. Clear reports `null`.",
+          "summary": "when the parent owns the period"
+        },
+        "composed-daterangepickerfield--min-max": {
+          "id": "composed-daterangepickerfield--min-max",
+          "name": "Min Max",
+          "snippet": "const MinMax = () => (\n  <DateRangePickerField\n    label=\"Delivery window\"\n    description=\"Between 10 and 20 January.\"\n    min=\"2026-01-10\"\n    max=\"2026-01-20\"\n    className=\"w-64\"\n  />\n);",
+          "template": [
+            "const MinMax = () => (\n  <DateRangePickerField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Delivery window\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Between 10 and 20 January.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": "\n    min=\"2026-01-10\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": "\n    max=\"2026-01-20\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "description",
+                "min",
+                "max",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`min` and `max` block the days outside. Within one month the calendar shows that month only.",
+          "summary": "when only some days can be picked"
+        },
+        "composed-daterangepickerfield--last-months": {
+          "id": "composed-daterangepickerfield--last-months",
+          "name": "Last Months",
+          "snippet": "const LastMonths = () => (\n  <DateRangePickerField\n    label=\"Report period\"\n    defaultValue={{ from: \"2026-12-05\", to: \"2026-12-10\" }}\n    min=\"2026-03-05\"\n    max=\"2026-12-20\"\n    className=\"w-64\"\n  />\n);",
+          "template": [
+            "const LastMonths = () => (\n  <DateRangePickerField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Report period\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={{ from: \"2026-12-05\", to: \"2026-12-10\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": "\n    min=\"2026-03-05\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": "\n    max=\"2026-12-20\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue",
+                "min",
+                "max",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Two months stay in view up to the last one that `max` allows, also after a pick in the menus.",
+          "summary": "at the end of the allowed range"
+        },
+        "composed-daterangepickerfield--in-vietnamese": {
+          "id": "composed-daterangepickerfield--in-vietnamese",
+          "name": "In Vietnamese",
+          "snippet": "const InVietnamese = () => (\n  <DateRangePickerField\n    label=\"Kỳ báo cáo\"\n    placeholder=\"Chọn khoảng ngày\"\n    clearLabel=\"Xóa\"\n    closeLabel=\"Đóng\"\n    locale={vi}\n    defaultValue={{ from: \"2026-01-12\", to: \"2026-02-16\" }}\n    className=\"w-72\"\n  />\n);",
+          "template": [
+            "const InVietnamese = () => (\n  <DateRangePickerField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Kỳ báo cáo\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Chọn khoảng ngày\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "clearLabel",
+              "text": "\n    clearLabel=\"Xóa\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "closeLabel",
+              "text": "\n    closeLabel=\"Đóng\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "locale",
+              "text": "\n    locale={vi}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={{ from: \"2026-01-12\", to: \"2026-02-16\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-72\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "clearLabel",
+                "closeLabel",
+                "locale",
+                "defaultValue",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`locale` translates the calendar and the shown period. Translate the other texts with\n`placeholder`, `clearLabel` and `closeLabel`.",
+          "summary": "to show dates in another language"
+        },
+        "composed-daterangepickerfield--invalid": {
+          "id": "composed-daterangepickerfield--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => (\n  <DateRangePickerField label=\"Report period\" invalid className=\"w-64\" />\n);",
+          "template": [
+            "const Invalid = () => (\n  <DateRangePickerField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Report period\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "invalid",
+              "text": " invalid",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": " className=\"w-64\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "invalid",
+                "className"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "A required period left empty: `invalid` turns the label and the button red.",
+          "summary": "when a required period was left empty"
+        },
+        "composed-daterangepickerfield--disabled": {
+          "id": "composed-daterangepickerfield--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <DateRangePickerField\n    label=\"Report period\"\n    defaultValue={{ from: \"2026-01-12\", to: \"2026-01-16\" }}\n    disabled\n    className=\"w-64\"\n  />\n);",
+          "template": [
+            "const Disabled = () => (\n  <DateRangePickerField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Report period\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={{ from: \"2026-01-12\", to: \"2026-01-16\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue",
+                "disabled",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The value cannot change right now, such as while saving.",
+          "summary": "when the value cannot change right now"
+        },
+        "composed-daterangepickerfield--not-a-period": {
+          "id": "composed-daterangepickerfield--not-a-period",
+          "name": "Not A Period",
+          "snippet": "const NotAPeriod = () => (\n  <DateRangePickerField\n    label=\"Report period\"\n    defaultValue={{ from: \"2026-01-16\", to: \"2026-01-12\" }}\n    fromName=\"from\"\n    toName=\"to\"\n    className=\"w-64\"\n  />\n);",
+          "template": [
+            "const NotAPeriod = () => (\n  <DateRangePickerField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Report period\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={{ from: \"2026-01-16\", to: \"2026-01-12\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fromName",
+              "text": "\n    fromName=\"from\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "toName",
+              "text": "\n    toName=\"to\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue",
+                "fromName",
+                "toName",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A period that ends before it starts, or misses a day, counts as empty and submits `\"\"`.",
+          "summary": "a value from elsewhere that is not a period"
+        },
+        "composed-daterangepickerfield--in-form-field": {
+          "id": "composed-daterangepickerfield--in-form-field",
+          "name": "In Form Field",
+          "snippet": "const InFormField = function FormRender() {\n  const schema = z.object({\n    period: z\n      .object({ from: z.iso.date(), to: z.iso.date() })\n      .nullable()\n      .refine((period) => period !== null, \"Choose a period.\"),\n  })\n  const form = useForm<\n    z.input<typeof schema>,\n    unknown,\n    z.output<typeof schema>\n  >({\n    resolver: zodResolver(schema),\n    defaultValues: { period: null },\n  })\n  const [saved, setSaved] = useState(\"\")\n  return (\n    <form\n      className=\"w-64\"\n      noValidate\n      onSubmit={form.handleSubmit((values) =>\n        setSaved(JSON.stringify(values))\n      )}\n    >\n      <FieldGroup>\n        <FormField\n          control={form.control}\n          name=\"period\"\n          label=\"Report period\"\n          render={({ field, id, invalid, describedBy }) => (\n            <DateRangePickerField\n              id={id}\n              invalid={invalid}\n              aria-describedby={describedBy}\n              value={field.value}\n              onValueChange={field.onChange}\n              onBlur={field.onBlur}\n              ref={field.ref}\n            />\n          )}\n        />\n        <Button type=\"submit\">Save</Button>\n        <output className=\"text-sm wrap-anywhere\">{saved}</output>\n      </FieldGroup>\n    </form>\n  )\n};",
+          "template": [
+            "const InFormField = function FormRender() {\n  const schema = z.object({\n    period: z\n      .object({ from: z.iso.date(), to: z.iso.date() })\n      .nullable()\n      .refine((period) => period !== null, \"Choose a period.\"),\n  })\n  const form = useForm<\n    z.input<typeof schema>,\n    unknown,\n    z.output<typeof schema>\n  >({\n    resolver: zodResolver(schema),\n    defaultValues: { period: null },\n  })\n  const [saved, setSaved] = useState(\"\")\n  return (\n    <form\n      className=\"w-64\"\n      noValidate\n      onSubmit={form.handleSubmit((values) =>\n        setSaved(JSON.stringify(values))\n      )}\n    >\n      <FieldGroup>\n        <FormField\n          control={form.control}\n          name=\"period\"\n          label=\"Report period\"\n          render={({ field, id, invalid, describedBy }) => (\n            <DateRangePickerField\n              id={id}\n              invalid={invalid}\n              aria-describedby={describedBy}\n              value={field.value}\n              onValueChange={field.onChange}\n              onBlur={field.onBlur}\n              ref={field.ref}\n            />\n          )}\n        />\n        <Button type=\"submit\">Save</Button>\n        <output className=\"text-sm wrap-anywhere\">{saved}</output>\n      </FieldGroup>\n    </form>\n  )\n};"
+          ],
+          "description": "Inside `FormField`, leave `label` to FormField and pass `id`, `invalid`, `describedBy`, `onBlur`\nand `ref` through; RHF and zod own the value and the error.",
+          "summary": "inside a react-hook-form form via FormField"
+        },
+        "composed-daterangepickerfield--mobile": {
+          "id": "composed-daterangepickerfield--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <DateRangePickerField\n    label=\"Report period\"\n    defaultValue={{ from: \"2026-02-02\", to: \"2026-02-06\" }}\n    className=\"w-64\"\n    onBlur={fn()}\n    onValueChange={fn()}\n  />\n);",
+          "template": [
+            "const Mobile = () => (\n  <DateRangePickerField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Report period\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={{ from: \"2026-02-02\", to: \"2026-02-06\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onBlur",
+              "text": "\n    onBlur={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onValueChange",
+              "text": "\n    onValueChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue",
+                "className",
+                "onBlur",
+                "onValueChange"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Below 768px the calendar shows one month in a bottom sheet.",
+          "summary": "on small screens, where the calendar opens as a bottom sheet"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

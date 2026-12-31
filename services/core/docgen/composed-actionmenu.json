@@ -57,6 +57,63 @@
               }
             ]
           },
+          "sheetTitle": {
+            "name": "sheetTitle",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Heading of the bottom sheet the menu opens as below 768px, such as the name of the row it acts on.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActionMenuProps",
+              "fileName": "src/components/composed/action-menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/action-menu.tsx"
+              }
+            ]
+          },
+          "sheetHeight": {
+            "name": "sheetHeight",
+            "required": false,
+            "type": {
+              "name": "\"full\" | (string & {}) | undefined"
+            },
+            "description": "Fixed height of the bottom sheet below 768px: `\"full\"` or a CSS height such as `\"60dvh\"`. By default it fits its content, up to `--sheet-max-height`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActionMenuProps",
+              "fileName": "src/components/composed/action-menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/action-menu.tsx"
+              }
+            ]
+          },
+          "closeLabel": {
+            "name": "closeLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name of the X button of the bottom sheet.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActionMenuProps",
+              "fileName": "src/components/composed/action-menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/action-menu.tsx"
+              }
+            ]
+          },
           "align": {
             "name": "align",
             "required": false,
@@ -151,7 +208,7 @@
             "type": {
               "name": "string"
             },
-            "description": "Classes for the menu popup.",
+            "description": "Classes for the menu popup; a width applies from 768px up.",
             "defaultValue": null,
             "parent": {
               "name": "ActionMenuProps",
@@ -196,6 +253,47 @@
           "table": {
             "type": {
               "summary": "readonly MenuEntry[]"
+            }
+          }
+        },
+        "sheetTitle": {
+          "name": "sheetTitle",
+          "description": "Heading of the bottom sheet the menu opens as below 768px, such as the name of the row it acts on.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "sheetHeight": {
+          "name": "sheetHeight",
+          "description": "Fixed height of the bottom sheet below 768px: `\"full\"` or a CSS height such as `\"60dvh\"`. By default it fits its content, up to `--sheet-max-height`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"full\" | (string & {}) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"full\" | (string & {}) | undefined"
+            }
+          }
+        },
+        "closeLabel": {
+          "name": "closeLabel",
+          "description": "Accessible name of the X button of the bottom sheet.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
             }
           }
         },
@@ -260,7 +358,7 @@
         },
         "className": {
           "name": "className",
-          "description": "Classes for the menu popup.",
+          "description": "Classes for the menu popup; a width applies from 768px up.",
           "type": {
             "required": false,
             "name": "string"

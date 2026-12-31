@@ -165,7 +165,9 @@
               }
             },
             "description": "Values selected on first render. Use when uncontrolled.",
-            "defaultValue": null,
+            "defaultValue": {
+              "value": "[]"
+            },
             "parent": {
               "name": "MultiSelectProps",
               "fileName": "src/components/composed/multi-select.tsx"
@@ -330,6 +332,149 @@
                 "fileName": "src/components/composed/multi-select.tsx"
               }
             ]
+          },
+          "sheetTitle": {
+            "name": "sheetTitle",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Heading of the bottom sheet below 768px. Defaults to the first of `label`, the `FormField` label, `placeholder` and `searchLabel`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/composed/multi-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/multi-select.tsx"
+              }
+            ]
+          },
+          "sheetHeight": {
+            "name": "sheetHeight",
+            "required": false,
+            "type": {
+              "name": "\"full\" | (string & {}) | undefined"
+            },
+            "description": "Fixed height of the bottom sheet below 768px: `\"full\"` or a CSS height such as `\"60dvh\"`. Defaults to `--sheet-max-height`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/composed/multi-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/multi-select.tsx"
+              }
+            ]
+          },
+          "searchLabel": {
+            "name": "searchLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name and placeholder of the search box in the bottom sheet.",
+            "defaultValue": {
+              "value": "\"Search\""
+            },
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/composed/multi-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/multi-select.tsx"
+              }
+            ]
+          },
+          "clearLabel": {
+            "name": "clearLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Text of the button in the bottom sheet that removes all values.",
+            "defaultValue": {
+              "value": "\"Clear\""
+            },
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/composed/multi-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/multi-select.tsx"
+              }
+            ]
+          },
+          "doneLabel": {
+            "name": "doneLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Text of the button that closes the bottom sheet.",
+            "defaultValue": {
+              "value": "\"Done\""
+            },
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/composed/multi-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/multi-select.tsx"
+              }
+            ]
+          },
+          "closeLabel": {
+            "name": "closeLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name of the X button of a full bottom sheet.",
+            "defaultValue": {
+              "value": "\"Close\""
+            },
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/composed/multi-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/multi-select.tsx"
+              }
+            ]
+          },
+          "removeLabel": {
+            "name": "removeLabel",
+            "required": false,
+            "type": {
+              "name": "(label: string) => string"
+            },
+            "description": "Accessible name of the button that removes a chip, given the label of its item.",
+            "defaultValue": {
+              "value": "(text) => `Remove ${text}`"
+            },
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "src/components/composed/multi-select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/multi-select.tsx"
+              }
+            ]
           }
         }
       },
@@ -450,6 +595,9 @@
           "table": {
             "type": {
               "summary": "readonly string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
             }
           }
         },
@@ -561,6 +709,115 @@
           "table": {
             "type": {
               "summary": "string"
+            }
+          }
+        },
+        "sheetTitle": {
+          "name": "sheetTitle",
+          "description": "Heading of the bottom sheet below 768px. Defaults to the first of `label`, the `FormField` label, `placeholder` and `searchLabel`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "sheetHeight": {
+          "name": "sheetHeight",
+          "description": "Fixed height of the bottom sheet below 768px: `\"full\"` or a CSS height such as `\"60dvh\"`. Defaults to `--sheet-max-height`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"full\" | (string & {}) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"full\" | (string & {}) | undefined"
+            }
+          }
+        },
+        "searchLabel": {
+          "name": "searchLabel",
+          "description": "Name and placeholder of the search box in the bottom sheet.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Search\""
+            }
+          }
+        },
+        "clearLabel": {
+          "name": "clearLabel",
+          "description": "Text of the button in the bottom sheet that removes all values.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Clear\""
+            }
+          }
+        },
+        "doneLabel": {
+          "name": "doneLabel",
+          "description": "Text of the button that closes the bottom sheet.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Done\""
+            }
+          }
+        },
+        "closeLabel": {
+          "name": "closeLabel",
+          "description": "Accessible name of the X button of a full bottom sheet.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Close\""
+            }
+          }
+        },
+        "removeLabel": {
+          "name": "removeLabel",
+          "description": "Accessible name of the button that removes a chip, given the label of its item.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(label: string) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(label: string) => string"
+            },
+            "defaultValue": {
+              "summary": "text => `Remove ${ text }`"
             }
           }
         }

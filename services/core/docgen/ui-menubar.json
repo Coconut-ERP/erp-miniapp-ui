@@ -1367,6 +1367,72 @@
                     "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
                   }
                 ]
+              },
+              "mobile": {
+                "name": "mobile",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"sheet\"",
+                  "value": [
+                    {
+                      "value": "\"sheet\""
+                    }
+                  ]
+                },
+                "description": "Below 768px, opens as a sheet on the bottom edge instead of at the trigger.",
+                "defaultValue": null,
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/dropdown-menu.tsx"
+                  }
+                ]
+              },
+              "sheetTitle": {
+                "name": "sheetTitle",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "Heading of the mobile sheet.",
+                "defaultValue": null,
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/dropdown-menu.tsx"
+                  }
+                ]
+              },
+              "sheetHeight": {
+                "name": "sheetHeight",
+                "required": false,
+                "type": {
+                  "name": "SheetHeight | undefined"
+                },
+                "description": "Fixed height of the mobile sheet: `\"full\"` or a CSS height. By default it fits its content, up to `--sheet-max-height`.",
+                "defaultValue": null,
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/dropdown-menu.tsx"
+                  }
+                ]
+              },
+              "closeLabel": {
+                "name": "closeLabel",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Accessible name of the X button of the bottom sheet.",
+                "defaultValue": null,
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/dropdown-menu.tsx"
+                  }
+                ]
               }
             }
           },
@@ -1519,6 +1585,64 @@
                 },
                 "defaultValue": {
                   "summary": "-4"
+                }
+              }
+            },
+            "mobile": {
+              "name": "mobile",
+              "description": "Below 768px, opens as a sheet on the bottom edge instead of at the trigger.",
+              "type": {
+                "required": false,
+                "raw": "\"sheet\"",
+                "name": "enum",
+                "value": [
+                  "sheet"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"sheet\""
+                }
+              }
+            },
+            "sheetTitle": {
+              "name": "sheetTitle",
+              "description": "Heading of the mobile sheet.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "sheetHeight": {
+              "name": "sheetHeight",
+              "description": "Fixed height of the mobile sheet: `\"full\"` or a CSS height. By default it fits its content, up to `--sheet-max-height`.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "SheetHeight | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "SheetHeight | undefined"
+                }
+              }
+            },
+            "closeLabel": {
+              "name": "closeLabel",
+              "description": "Accessible name of the X button of the bottom sheet.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
                 }
               }
             }
@@ -4479,6 +4603,72 @@
                     "fileName": "node_modules/@base-ui/react/internals/useAnchorPositioning.d.mts"
                   }
                 ]
+              },
+              "mobile": {
+                "name": "mobile",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"sheet\"",
+                  "value": [
+                    {
+                      "value": "\"sheet\""
+                    }
+                  ]
+                },
+                "description": "Below 768px, opens as a sheet on the bottom edge instead of at the trigger.",
+                "defaultValue": null,
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/dropdown-menu.tsx"
+                  }
+                ]
+              },
+              "sheetTitle": {
+                "name": "sheetTitle",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "Heading of the mobile sheet.",
+                "defaultValue": null,
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/dropdown-menu.tsx"
+                  }
+                ]
+              },
+              "sheetHeight": {
+                "name": "sheetHeight",
+                "required": false,
+                "type": {
+                  "name": "SheetHeight | undefined"
+                },
+                "description": "Fixed height of the mobile sheet: `\"full\"` or a CSS height. By default it fits its content, up to `--sheet-max-height`.",
+                "defaultValue": null,
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/dropdown-menu.tsx"
+                  }
+                ]
+              },
+              "closeLabel": {
+                "name": "closeLabel",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Accessible name of the X button of the bottom sheet.",
+                "defaultValue": null,
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/dropdown-menu.tsx"
+                  }
+                ]
               }
             }
           },
@@ -4631,6 +4821,64 @@
                 },
                 "defaultValue": {
                   "summary": "0"
+                }
+              }
+            },
+            "mobile": {
+              "name": "mobile",
+              "description": "Below 768px, opens as a sheet on the bottom edge instead of at the trigger.",
+              "type": {
+                "required": false,
+                "raw": "\"sheet\"",
+                "name": "enum",
+                "value": [
+                  "sheet"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"sheet\""
+                }
+              }
+            },
+            "sheetTitle": {
+              "name": "sheetTitle",
+              "description": "Heading of the mobile sheet.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "sheetHeight": {
+              "name": "sheetHeight",
+              "description": "Fixed height of the mobile sheet: `\"full\"` or a CSS height. By default it fits its content, up to `--sheet-max-height`.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "SheetHeight | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "SheetHeight | undefined"
+                }
+              }
+            },
+            "closeLabel": {
+              "name": "closeLabel",
+              "description": "Accessible name of the X button of the bottom sheet.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
                 }
               }
             }

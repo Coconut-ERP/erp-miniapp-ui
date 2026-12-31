@@ -4,7 +4,7 @@
       "id": "composed-comboboxfield",
       "name": "ComboboxField",
       "path": "./src/components/composed/combobox-field.stories.tsx",
-      "import": "import { Button } from 'erp-miniapp-ui/button';\nimport { ComboboxField } from 'erp-miniapp-ui/composed/combobox-field';\nimport { FieldGroup } from 'erp-miniapp-ui/field';\nimport { FormField } from 'erp-miniapp-ui/composed/form-field';\nimport { fn } from 'storybook/test';",
+      "import": "import { Button } from 'erp-miniapp-ui/button';\nimport { ComboboxField } from 'erp-miniapp-ui/composed/combobox-field';\nimport { DatePickerField } from 'erp-miniapp-ui/composed/date-picker-field';\nimport { Field, FieldGroup, FieldLabel } from 'erp-miniapp-ui/field';\nimport { FormField } from 'erp-miniapp-ui/composed/form-field';\nimport { Input } from 'erp-miniapp-ui/input';\nimport { MultiSelect } from 'erp-miniapp-ui/composed/multi-select';\nimport { ResponsiveDialog } from 'erp-miniapp-ui/composed/responsive-dialog';\nimport { fn } from 'storybook/test';",
       "stories": {
         "composed-comboboxfield--default": {
           "id": "composed-comboboxfield--default",
@@ -288,6 +288,406 @@
           ],
           "description": "Inside `FormField`, leave `label` to FormField and pass `id`, `invalid`, `describedBy`, `onBlur`\nand `ref` through; RHF and zod own the value and the error.",
           "summary": "inside a react-hook-form form via FormField"
+        },
+        "composed-comboboxfield--mobile": {
+          "id": "composed-comboboxfield--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <ComboboxField\n    items={[\n      { value: \"london\", label: \"London\" },\n      { value: \"berlin\", label: \"Berlin\" },\n      { value: \"paris\", label: \"Paris\" },\n      { value: \"tokyo\", label: \"Tokyo\" },\n      { value: \"hanoi\", label: \"Hanoi\" },\n    ]}\n    label=\"City\"\n    placeholder=\"Search cities\"\n    className=\"w-64\"\n    onBlur={fn()}\n    onValueChange={fn()}\n  />\n);",
+          "template": [
+            "const Mobile = () => (\n  <ComboboxField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"london\", label: \"London\" },\n      { value: \"berlin\", label: \"Berlin\" },\n      { value: \"paris\", label: \"Paris\" },\n      { value: \"tokyo\", label: \"Tokyo\" },\n      { value: \"hanoi\", label: \"Hanoi\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"City\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Search cities\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onBlur",
+              "text": "\n    onBlur={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onValueChange",
+              "text": "\n    onValueChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "placeholder",
+                "className",
+                "onBlur",
+                "onValueChange"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "On screens below 768px the field opens a bottom sheet with a search box and the list, with `label`\nas its heading. A tap leaves the search box alone, so the keyboard does not cover the list.",
+          "summary": "on small screens, where the list opens as a bottom sheet"
+        },
+        "composed-comboboxfield--keyboard-on-mobile": {
+          "id": "composed-comboboxfield--keyboard-on-mobile",
+          "name": "Keyboard On Mobile",
+          "snippet": "const KeyboardOnMobile = () => (\n  <ComboboxField\n    items={[\n      { value: \"london\", label: \"London\" },\n      { value: \"berlin\", label: \"Berlin\" },\n      { value: \"paris\", label: \"Paris\" },\n      { value: \"tokyo\", label: \"Tokyo\" },\n      { value: \"hanoi\", label: \"Hanoi\" },\n    ]}\n    label=\"City\"\n    defaultValue=\"london\"\n    className=\"w-64\"\n  />\n);",
+          "template": [
+            "const KeyboardOnMobile = () => (\n  <ComboboxField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"london\", label: \"London\" },\n      { value: \"berlin\", label: \"Berlin\" },\n      { value: \"paris\", label: \"Paris\" },\n      { value: \"tokyo\", label: \"Tokyo\" },\n      { value: \"hanoi\", label: \"Hanoi\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"City\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"london\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "defaultValue",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "With a keyboard, Enter opens the sheet in the search box, so typing filters at once. Escape closes\nit and keeps the value.",
+          "summary": "for keyboard use in a narrow window"
+        },
+        "composed-comboboxfield--clear-on-mobile": {
+          "id": "composed-comboboxfield--clear-on-mobile",
+          "name": "Clear On Mobile",
+          "snippet": "const ClearOnMobile = () => (\n  <ComboboxField\n    items={[\n      { value: \"london\", label: \"London\" },\n      { value: \"berlin\", label: \"Berlin\" },\n      { value: \"paris\", label: \"Paris\" },\n      { value: \"tokyo\", label: \"Tokyo\" },\n      { value: \"hanoi\", label: \"Hanoi\" },\n    ]}\n    label=\"City\"\n    placeholder=\"Any city\"\n    defaultValue=\"paris\"\n    sheetHeight=\"full\"\n    className=\"w-64\"\n    onValueChange={fn()}\n  />\n);",
+          "template": [
+            "const ClearOnMobile = () => (\n  <ComboboxField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"london\", label: \"London\" },\n      { value: \"berlin\", label: \"Berlin\" },\n      { value: \"paris\", label: \"Paris\" },\n      { value: \"tokyo\", label: \"Tokyo\" },\n      { value: \"hanoi\", label: \"Hanoi\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"City\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Any city\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"paris\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sheetHeight",
+              "text": "\n    sheetHeight=\"full\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onValueChange",
+              "text": "\n    onValueChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "placeholder",
+                "defaultValue",
+                "sheetHeight",
+                "className",
+                "onValueChange"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The sheet has a Clear button while a value is set, because emptying its search box does not clear\nthe value. `clearLabel`, `searchLabel` and `closeLabel` translate its texts.",
+          "summary": "to take back a choice on a small screen"
+        },
+        "composed-comboboxfield--disabled-on-mobile": {
+          "id": "composed-comboboxfield--disabled-on-mobile",
+          "name": "Disabled On Mobile",
+          "snippet": "const DisabledOnMobile = () => (\n  <ComboboxField\n    items={[\n      { value: \"london\", label: \"London\" },\n      { value: \"berlin\", label: \"Berlin\" },\n      { value: \"paris\", label: \"Paris\" },\n      { value: \"tokyo\", label: \"Tokyo\" },\n      { value: \"hanoi\", label: \"Hanoi\" },\n    ]}\n    label=\"City\"\n    defaultValue=\"paris\"\n    disabled\n    className=\"w-64\"\n  />\n);",
+          "template": [
+            "const DisabledOnMobile = () => (\n  <ComboboxField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"london\", label: \"London\" },\n      { value: \"berlin\", label: \"Berlin\" },\n      { value: \"paris\", label: \"Paris\" },\n      { value: \"tokyo\", label: \"Tokyo\" },\n      { value: \"hanoi\", label: \"Hanoi\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"City\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"paris\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "defaultValue",
+                "disabled",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A disabled field shows its value and does not open the sheet.",
+          "summary": "when the value cannot change on a small screen"
+        },
+        "composed-comboboxfield--resize": {
+          "id": "composed-comboboxfield--resize",
+          "name": "Resize",
+          "snippet": "const Resize = () => (\n  <ComboboxField\n    items={[\n      { value: \"london\", label: \"London\" },\n      { value: \"berlin\", label: \"Berlin\" },\n      { value: \"paris\", label: \"Paris\" },\n      { value: \"tokyo\", label: \"Tokyo\" },\n      { value: \"hanoi\", label: \"Hanoi\" },\n    ]}\n    label=\"City\"\n    className=\"w-64\"\n    onValueChange={fn()}\n  />\n);",
+          "template": [
+            "const Resize = () => (\n  <ComboboxField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"london\", label: \"London\" },\n      { value: \"berlin\", label: \"Berlin\" },\n      { value: \"paris\", label: \"Paris\" },\n      { value: \"tokyo\", label: \"Tokyo\" },\n      { value: \"hanoi\", label: \"Hanoi\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"City\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onValueChange",
+              "text": "\n    onValueChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "className",
+                "onValueChange"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The value stays when the window crosses 768px, such as when a tablet is turned.",
+          "summary": "when the screen size changes with a value picked"
+        },
+        "composed-comboboxfield--async-search-on-mobile": {
+          "id": "composed-comboboxfield--async-search-on-mobile",
+          "name": "Async Search On Mobile",
+          "error": {
+            "name": "SyntaxError",
+            "message": "Expected render to be an arrow function or function expression\nsrc/components/composed/combobox-field.stories.tsx: (572:10)\n> 572 |   render: AsyncSearch.input.render,\n      |           ^"
+          }
+        },
+        "composed-comboboxfield--in-form-field-on-mobile": {
+          "id": "composed-comboboxfield--in-form-field-on-mobile",
+          "name": "In Form Field On Mobile",
+          "snippet": "const InFormFieldOnMobile = () => <OfficeForm />;",
+          "template": [
+            "const InFormFieldOnMobile = () => <OfficeForm />;"
+          ],
+          "description": "Inside `FormField` the sheet takes the label of FormField as its heading.",
+          "summary": "inside a react-hook-form form on a small screen"
+        },
+        "composed-comboboxfield--in-dialog-on-mobile": {
+          "id": "composed-comboboxfield--in-dialog-on-mobile",
+          "name": "In Dialog On Mobile",
+          "snippet": "const InDialogOnMobile = () => (\n  <ResponsiveDialog title=\"New office\" trigger={<Button>New office</Button>}>\n    <FieldGroup>\n      <Field>\n        <FieldLabel htmlFor=\"new-office-name\">Name</FieldLabel>\n        <Input id=\"new-office-name\" />\n      </Field>\n      <ComboboxField items={cities} label=\"City\" placeholder=\"Pick a city\" />\n      <MultiSelect items={cities} label=\"Also serves\" />\n      <DatePickerField label=\"Opens on\" defaultValue=\"2026-01-15\" />\n    </FieldGroup>\n  </ResponsiveDialog>\n);",
+          "template": [
+            "const InDialogOnMobile = () => (\n  <ResponsiveDialog title=\"New office\" trigger={<Button>New office</Button>}>\n    <FieldGroup>\n      <Field>\n        <FieldLabel htmlFor=\"new-office-name\">Name</FieldLabel>\n        <Input id=\"new-office-name\" />\n      </Field>\n      <ComboboxField items={cities} label=\"City\" placeholder=\"Pick a city\" />\n      <MultiSelect items={cities} label=\"Also serves\" />\n      <DatePickerField label=\"Opens on\" defaultValue=\"2026-01-15\" />\n    </FieldGroup>\n  </ResponsiveDialog>\n);"
+          ],
+          "description": "Inside a `ResponsiveDialog` the field opens a second sheet on top. Escape or a swipe closes only that\none, and the text typed in the dialog stays.",
+          "summary": "in a form that is itself a sheet on small screens"
+        },
+        "composed-comboboxfield--focus-after-outside-press": {
+          "id": "composed-comboboxfield--focus-after-outside-press",
+          "name": "Focus After Outside Press",
+          "snippet": "const FocusAfterOutsidePress = () => (\n  <ComboboxField\n    items={[\n      { value: \"london\", label: \"London\" },\n      { value: \"berlin\", label: \"Berlin\" },\n      { value: \"paris\", label: \"Paris\" },\n      { value: \"tokyo\", label: \"Tokyo\" },\n      { value: \"hanoi\", label: \"Hanoi\" },\n    ]}\n    label=\"City\"\n    className=\"w-64\"\n    onBlur={fn()}\n  />\n);",
+          "template": [
+            "const FocusAfterOutsidePress = () => (\n  <ComboboxField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { value: \"london\", label: \"London\" },\n      { value: \"berlin\", label: \"Berlin\" },\n      { value: \"paris\", label: \"Paris\" },\n      { value: \"tokyo\", label: \"Tokyo\" },\n      { value: \"hanoi\", label: \"Hanoi\" },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"City\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onBlur",
+              "text": "\n    onBlur={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "label",
+                "className",
+                "onBlur"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Chrome on Android cannot focus without scrolling, so Base UI leaves focus on `<body>` after a tap\noutside the sheet; the field takes it back, and `onBlur` runs when the user leaves.",
+          "summary": "focus after closing on Android"
+        },
+        "composed-comboboxfield--controlled-reset": {
+          "id": "composed-comboboxfield--controlled-reset",
+          "name": "Controlled Reset",
+          "snippet": "const ControlledReset = () => {\n  const [value, setValue] = useState<string | null | undefined>(\"paris\")\n  return (\n    <div className=\"grid gap-4\">\n      <ComboboxField\n        items={[\n          { value: \"london\", label: \"London\" },\n          { value: \"berlin\", label: \"Berlin\" },\n          { value: \"paris\", label: \"Paris\" },\n          { value: \"tokyo\", label: \"Tokyo\" },\n          { value: \"hanoi\", label: \"Hanoi\" },\n        ]}\n        label=\"City\"\n        className=\"w-64\"\n        value={value}\n      />\n      <Button onClick={() => setValue(undefined)}>Reset</Button>\n    </div>\n  )\n};",
+          "template": [
+            "const ControlledReset = () => {\n  const [value, setValue] = useState<string | null | undefined>(\"paris\")\n  return (\n    <div className=\"grid gap-4\">\n      <ComboboxField",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n        items={[\n          { value: \"london\", label: \"London\" },\n          { value: \"berlin\", label: \"Berlin\" },\n          { value: \"paris\", label: \"Paris\" },\n          { value: \"tokyo\", label: \"Tokyo\" },\n          { value: \"hanoi\", label: \"Hanoi\" },\n        ]}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n        label=\"City\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n        className=\"w-64\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "items",
+                "label",
+                "className"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        value={value}\n      />\n      <Button onClick={() => setValue(undefined)}>Reset</Button>\n    </div>\n  )\n};"
+          ],
+          "description": "A controlled field stays controlled: `value={undefined}` shows it empty, and a pick the parent\ndoes not accept never appears.",
+          "summary": "resetting a controlled field"
         }
       }
     }

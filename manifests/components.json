@@ -181,6 +181,30 @@
         "$ref": "../services/core/story-docs/composed-contextactionmenu.json#/components/composed-contextactionmenu"
       }
     },
+    "composed-datepickerfield": {
+      "id": "composed-datepickerfield",
+      "name": "DatePickerField",
+      "description": "DatePickerField picks one day from a calendar. The value is a `\"YYYY-MM-DD\"` string, so it goes\ninto a form or JSON as is and does not shift by a day between time zones. It shows an optional\n`label` and `description` laid out by Field and does not depend on react-hook-form: pass\n`value`/`onValueChange`/`invalid`, or render it inside `FormField`.\nUse for a day near today, such as a due date; for ranges, several days or custom layouts use\n[Calendar](?path=/docs/ui-calendar--docs).",
+      "summary": "a date field with a calendar, for one day held as a \"YYYY-MM-DD\" string",
+      "docgen": {
+        "$ref": "../services/core/docgen/composed-datepickerfield.json#/components/composed-datepickerfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composed-datepickerfield.json#/components/composed-datepickerfield"
+      }
+    },
+    "composed-daterangepickerfield": {
+      "id": "composed-daterangepickerfield",
+      "name": "DateRangePickerField",
+      "description": "DateRangePickerField picks a period of whole days from a calendar. The value is\n`{ from, to }`, two `\"YYYY-MM-DD\"` strings, both days included. The first day clicked starts the\nperiod and the second one ends it, in either order. Closing before the second day keeps the old\nvalue. For one day use [DatePickerField](?path=/docs/composed-datepickerfield--docs).",
+      "summary": "a field for a period, held as two \"YYYY-MM-DD\" strings",
+      "docgen": {
+        "$ref": "../services/core/docgen/composed-daterangepickerfield.json#/components/composed-daterangepickerfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composed-daterangepickerfield.json#/components/composed-daterangepickerfield"
+      }
+    },
     "composed-formfield": {
       "id": "composed-formfield",
       "name": "FormField",
@@ -253,10 +277,22 @@
         "$ref": "../services/core/story-docs/composed-radiogroupfield.json#/components/composed-radiogroupfield"
       }
     },
+    "composed-responsivedialog": {
+      "id": "composed-responsivedialog",
+      "name": "ResponsiveDialog",
+      "description": "ResponsiveDialog is a modal for a form or a short task: a centered dialog from 768px up and a bottom\nsheet that can be swiped away below. The content stays mounted when the screen size changes, so typed\ntext is kept. `footer` stays in place while the body scrolls.\nUse it instead of [Dialog](?path=/docs/ui-dialog--docs) in views that people also open on a phone. To\nconfirm one action use [ConfirmDialog](?path=/docs/composed-confirmdialog--docs).",
+      "summary": "a dialog that becomes a swipeable bottom sheet on small screens",
+      "docgen": {
+        "$ref": "../services/core/docgen/composed-responsivedialog.json#/components/composed-responsivedialog"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/composed-responsivedialog.json#/components/composed-responsivedialog"
+      }
+    },
     "composed-sectiondialog": {
       "id": "composed-sectiondialog",
       "name": "SectionDialog",
-      "description": "SectionDialog renders a Dialog whose body is a side nav of `items` and the panel of the selected\none. The selection is `value` / `defaultValue` / `onValueChange`; the dialog opens from `trigger`\nor through `open` / `defaultOpen` / `onOpenChange`. Below 768px the side nav becomes a select\nabove the panel, so it fits a phone.\nUse when one dialog holds several related pages, such as settings; for custom layouts use [Dialog](?path=/docs/ui-dialog--docs).",
+      "description": "SectionDialog is a dialog whose body is a side nav of `items` and the panel of the selected\none. The selection is `value` / `defaultValue` / `onValueChange`; the dialog opens from `trigger`\nor through `open` / `defaultOpen` / `onOpenChange`. Below 768px it is a full-height bottom\nsheet with an X and swipe down to close; it shows the list of sections, then the picked one with\na back button.\nUse when one dialog holds several related pages, such as settings; for custom layouts use [Dialog](?path=/docs/ui-dialog--docs).",
       "summary": "a dialog split into sections by a side nav, such as settings",
       "docgen": {
         "$ref": "../services/core/docgen/composed-sectiondialog.json#/components/composed-sectiondialog"

@@ -740,6 +740,42 @@
                     "fileName": "node_modules/@base-ui/react/internals/types.d.mts"
                   }
                 ]
+              },
+              "desktop": {
+                "name": "desktop",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"dialog\"",
+                  "value": [
+                    {
+                      "value": "\"dialog\""
+                    }
+                  ]
+                },
+                "description": "From 768px up, shows the drawer as a centered dialog that cannot be swiped. Needs the default `swipeDirection`.",
+                "defaultValue": null,
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/drawer.tsx"
+                  }
+                ]
+              },
+              "sheetHeight": {
+                "name": "sheetHeight",
+                "required": false,
+                "type": {
+                  "name": "SheetHeight | undefined"
+                },
+                "description": "With `desktop=\"dialog\"`, fixed height below 768px: `\"full\"` or a CSS height. By default it fits its content, up to `--sheet-max-height`.",
+                "defaultValue": null,
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "src/components/ui/drawer.tsx"
+                  }
+                ]
               }
             }
           },
@@ -811,6 +847,37 @@
               "table": {
                 "type": {
                   "summary": "CSSProperties | ((state: DrawerPopupState) => CSSProperties | undefined) | undefined"
+                }
+              }
+            },
+            "desktop": {
+              "name": "desktop",
+              "description": "From 768px up, shows the drawer as a centered dialog that cannot be swiped. Needs the default `swipeDirection`.",
+              "type": {
+                "required": false,
+                "raw": "\"dialog\"",
+                "name": "enum",
+                "value": [
+                  "dialog"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"dialog\""
+                }
+              }
+            },
+            "sheetHeight": {
+              "name": "sheetHeight",
+              "description": "With `desktop=\"dialog\"`, fixed height below 768px: `\"full\"` or a CSS height. By default it fits its content, up to `--sheet-max-height`.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "SheetHeight | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "SheetHeight | undefined"
                 }
               }
             }

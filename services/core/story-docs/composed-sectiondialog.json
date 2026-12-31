@@ -4,7 +4,7 @@
       "id": "composed-sectiondialog",
       "name": "SectionDialog",
       "path": "./src/components/composed/section-dialog.stories.tsx",
-      "import": "import {\n  BellIcon,\n  CreditCardIcon,\n  GlobeIcon,\n  LockIcon,\n  PaletteIcon,\n  SettingsIcon,\n  UsersIcon,\n} from 'lucide-react';\nimport { Button } from 'erp-miniapp-ui/button';\nimport { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel } from 'erp-miniapp-ui/field';\nimport { NativeSelect, NativeSelectOption } from 'erp-miniapp-ui/native-select';\nimport { SectionDialog } from 'erp-miniapp-ui/composed/section-dialog';\nimport { Switch } from 'erp-miniapp-ui/switch';\nimport { fn } from 'storybook/test';",
+      "import": "import {\n  BellIcon,\n  CreditCardIcon,\n  GlobeIcon,\n  LockIcon,\n  PaletteIcon,\n  SettingsIcon,\n  UsersIcon,\n} from 'lucide-react';\nimport { Button } from 'erp-miniapp-ui/button';\nimport { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel } from 'erp-miniapp-ui/field';\nimport { Input } from 'erp-miniapp-ui/input';\nimport { NativeSelect, NativeSelectOption } from 'erp-miniapp-ui/native-select';\nimport { SectionDialog } from 'erp-miniapp-ui/composed/section-dialog';\nimport { Switch } from 'erp-miniapp-ui/switch';\nimport { fn } from 'storybook/test';",
       "stories": {
         "composed-sectiondialog--default": {
           "id": "composed-sectiondialog--default",
@@ -189,13 +189,19 @@
         "composed-sectiondialog--mobile": {
           "id": "composed-sectiondialog--mobile",
           "name": "Mobile",
-          "snippet": "const Mobile = () => (\n  <SectionDialog\n    title=\"Company settings\"\n    items={[\n      {\n        value: \"general\",\n        label: \"General\",\n        icon: <SettingsIcon />,\n        content: <p>Company name, address and fiscal year.</p>,\n      },\n      {\n        value: \"billing\",\n        label: \"Billing\",\n        icon: <CreditCardIcon />,\n        content: <p>Plan, payment method and invoices.</p>,\n      },\n      {\n        value: \"team\",\n        label: \"Team\",\n        icon: <UsersIcon />,\n        content: <p>Members, roles and pending invites.</p>,\n      },\n    ]}\n    defaultOpen\n  />\n);",
+          "snippet": "const Mobile = () => (\n  <SectionDialog\n    title=\"Company settings\"\n    description=\"Changes apply to every member of the company.\"\n    items={[\n      {\n        value: \"general\",\n        label: \"General\",\n        icon: <SettingsIcon />,\n        content: <p>Company name, address and fiscal year.</p>,\n      },\n      {\n        value: \"billing\",\n        label: \"Billing\",\n        icon: <CreditCardIcon />,\n        content: <p>Plan, payment method and invoices.</p>,\n      },\n      {\n        value: \"team\",\n        label: \"Team\",\n        icon: <UsersIcon />,\n        content: <p>Members, roles and pending invites.</p>,\n      },\n    ]}\n    defaultOpen\n  />\n);",
           "template": [
             "const Mobile = () => (\n  <SectionDialog",
             {
               "kind": "attr",
               "arg": "title",
               "text": "\n    title=\"Company settings\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Changes apply to every member of the company.\"",
               "space": "\n    "
             },
             {
@@ -215,6 +221,7 @@
               "spread": true,
               "except": [
                 "title",
+                "description",
                 "items",
                 "defaultOpen"
               ],
@@ -224,8 +231,162 @@
             },
             "\n  />\n);"
           ],
-          "description": "On a phone the side nav is replaced by a select above the panel.",
-          "summary": "on small screens, where the nav becomes a select"
+          "description": "On a phone it is a full-height bottom sheet that opens on the list of sections; a picked section\ntakes its place, with a back button.",
+          "summary": "on small screens, where the nav becomes a list"
+        },
+        "composed-sectiondialog--mobile-default-value": {
+          "id": "composed-sectiondialog--mobile-default-value",
+          "name": "Mobile Default Value",
+          "snippet": "const MobileDefaultValue = () => (\n  <SectionDialog\n    trigger={<Button variant=\"outline\">Company settings</Button>}\n    title=\"Company settings\"\n    defaultValue=\"billing\"\n    onValueChange={fn()}\n    items={items.map((item) =>\n      item.value === \"billing\"\n        ? { ...item, content: <Input aria-label=\"Tax code\" /> }\n        : item\n    )}\n  />\n);",
+          "template": [
+            "const MobileDefaultValue = () => (\n  <SectionDialog",
+            {
+              "kind": "attr",
+              "arg": "trigger",
+              "text": "\n    trigger={<Button variant=\"outline\">Company settings</Button>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Company settings\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"billing\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onValueChange",
+              "text": "\n    onValueChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={items.map((item) =>\n      item.value === \"billing\"\n        ? { ...item, content: <Input aria-label=\"Tax code\" /> }\n        : item\n    )}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "trigger",
+                "title",
+                "defaultValue",
+                "onValueChange",
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "With `defaultValue` the sheet opens in that section, and again after it was closed from the list.\nWhat was typed stays when the user goes back and picks the same section.",
+          "summary": "on small screens, opened on a given section",
+          "warning": "Incomplete snippet: `items` could not be resolved statically."
+        },
+        "composed-sectiondialog--mobile-controlled": {
+          "id": "composed-sectiondialog--mobile-controlled",
+          "name": "Mobile Controlled",
+          "snippet": "const MobileControlled = (args) => {\n  const [value, setValue] = useState(\"general\")\n  return (\n    <SectionDialog\n      title=\"Company settings\" items={[\n        {\n          value: \"general\",\n          label: \"General\",\n          icon: <SettingsIcon />,\n          content: <p>Company name, address and fiscal year.</p>,\n        },\n        {\n          value: \"billing\",\n          label: \"Billing\",\n          icon: <CreditCardIcon />,\n          content: <p>Plan, payment method and invoices.</p>,\n        },\n        {\n          value: \"team\",\n          label: \"Team\",\n          icon: <UsersIcon />,\n          content: <p>Members, roles and pending invites.</p>,\n        },\n      ]} defaultOpen\n      value={value}\n      onValueChange={(next) => {\n        if (next !== \"billing\") setValue(next)\n        args.onValueChange?.(next)\n      }}\n    />\n  )\n};",
+          "template": [
+            "const MobileControlled = (args) => {\n  const [value, setValue] = useState(\"general\")\n  return (\n    <SectionDialog",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n      title=\"Company settings\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": " items={[\n        {\n          value: \"general\",\n          label: \"General\",\n          icon: <SettingsIcon />,\n          content: <p>Company name, address and fiscal year.</p>,\n        },\n        {\n          value: \"billing\",\n          label: \"Billing\",\n          icon: <CreditCardIcon />,\n          content: <p>Plan, payment method and invoices.</p>,\n        },\n        {\n          value: \"team\",\n          label: \"Team\",\n          icon: <UsersIcon />,\n          content: <p>Members, roles and pending invites.</p>,\n        },\n      ]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultOpen",
+              "text": " defaultOpen",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onValueChange",
+                "title",
+                "items",
+                "defaultOpen"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      value={value}\n      onValueChange={(next) => {\n        if (next !== \"billing\") setValue(next)\n        args.onValueChange?.(next)\n      }}\n    />\n  )\n};"
+          ],
+          "description": "A controlled parent may refuse a pick, such as to keep unsaved changes: the list stays. A new\n`value` from the app opens that section.",
+          "summary": "controlled, on small screens"
+        },
+        "composed-sectiondialog--translated": {
+          "id": "composed-sectiondialog--translated",
+          "name": "Translated",
+          "snippet": "const Translated = () => (\n  <SectionDialog\n    title=\"Cài đặt công ty\"\n    closeLabel=\"Đóng\"\n    backLabel=\"Quay lại\"\n    defaultOpen\n    items={[\n      {\n        value: \"general\",\n        label: \"Chung\",\n        icon: <SettingsIcon />,\n        content: <p>Tên công ty, địa chỉ và năm tài chính.</p>,\n      },\n      {\n        value: \"billing\",\n        label: (\n          <span>\n            Thanh toán <strong>(mới)</strong>\n          </span>\n        ),\n        icon: <CreditCardIcon />,\n        content: <p>Gói dịch vụ và hóa đơn.</p>,\n      },\n    ]}\n  />\n);",
+          "template": [
+            "const Translated = () => (\n  <SectionDialog",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Cài đặt công ty\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "closeLabel",
+              "text": "\n    closeLabel=\"Đóng\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "backLabel",
+              "text": "\n    backLabel=\"Quay lại\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultOpen",
+              "text": "\n    defaultOpen",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      {\n        value: \"general\",\n        label: \"Chung\",\n        icon: <SettingsIcon />,\n        content: <p>Tên công ty, địa chỉ và năm tài chính.</p>,\n      },\n      {\n        value: \"billing\",\n        label: (\n          <span>\n            Thanh toán <strong>(mới)</strong>\n          </span>\n        ),\n        icon: <CreditCardIcon />,\n        content: <p>Gói dịch vụ và hóa đơn.</p>,\n      },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "closeLabel",
+                "backLabel",
+                "defaultOpen",
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`backLabel` and `closeLabel` translate the built-in texts. A section label may be a node, such as\na name with a badge; the list and the heading show it as is.",
+          "summary": "translated, with node section labels, on small screens"
         },
         "composed-sectiondialog--settings": {
           "id": "composed-sectiondialog--settings",

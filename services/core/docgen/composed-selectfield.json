@@ -253,7 +253,7 @@
             "type": {
               "name": "FocusEventHandler<HTMLButtonElement>"
             },
-            "description": "Called when the trigger loses focus (RHF `field.onBlur`).",
+            "description": "Called when focus leaves the trigger and its list (RHF `field.onBlur`).",
             "defaultValue": null,
             "parent": {
               "name": "SelectFieldProps",
@@ -292,6 +292,63 @@
               "name": "string"
             },
             "description": "Ids of extra elements that describe the select, such as a `FormField` description.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectFieldProps",
+              "fileName": "src/components/composed/select-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/select-field.tsx"
+              }
+            ]
+          },
+          "sheetTitle": {
+            "name": "sheetTitle",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Heading of the bottom sheet below 768px. Defaults to the first of `label`, the `FormField` label and `placeholder`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectFieldProps",
+              "fileName": "src/components/composed/select-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/select-field.tsx"
+              }
+            ]
+          },
+          "sheetHeight": {
+            "name": "sheetHeight",
+            "required": false,
+            "type": {
+              "name": "\"full\" | (string & {}) | undefined"
+            },
+            "description": "Fixed height of the bottom sheet below 768px: `\"full\"` or a CSS height such as `\"60dvh\"`. By default it fits its content, up to `--sheet-max-height`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectFieldProps",
+              "fileName": "src/components/composed/select-field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/select-field.tsx"
+              }
+            ]
+          },
+          "closeLabel": {
+            "name": "closeLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name of the X button of the bottom sheet.",
             "defaultValue": null,
             "parent": {
               "name": "SelectFieldProps",
@@ -495,7 +552,7 @@
         },
         "onBlur": {
           "name": "onBlur",
-          "description": "Called when the trigger loses focus (RHF `field.onBlur`).",
+          "description": "Called when focus leaves the trigger and its list (RHF `field.onBlur`).",
           "type": {
             "required": false,
             "name": "other",
@@ -524,6 +581,47 @@
         "aria-describedby": {
           "name": "aria-describedby",
           "description": "Ids of extra elements that describe the select, such as a `FormField` description.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "sheetTitle": {
+          "name": "sheetTitle",
+          "description": "Heading of the bottom sheet below 768px. Defaults to the first of `label`, the `FormField` label and `placeholder`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "sheetHeight": {
+          "name": "sheetHeight",
+          "description": "Fixed height of the bottom sheet below 768px: `\"full\"` or a CSS height such as `\"60dvh\"`. By default it fits its content, up to `--sheet-max-height`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"full\" | (string & {}) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"full\" | (string & {}) | undefined"
+            }
+          }
+        },
+        "closeLabel": {
+          "name": "closeLabel",
+          "description": "Accessible name of the X button of the bottom sheet.",
           "type": {
             "required": false,
             "name": "string"

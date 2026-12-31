@@ -1,0 +1,357 @@
+{
+  "components": {
+    "composed-responsivedialog": {
+      "id": "composed-responsivedialog",
+      "path": "./src/components/composed/responsive-dialog.stories.tsx",
+      "name": "ResponsiveDialog",
+      "description": "ResponsiveDialog is a modal for a form or a short task: a centered dialog from 768px up and a bottom\nsheet that can be swiped away below. The content stays mounted when the screen size changes, so typed\ntext is kept. `footer` stays in place while the body scrolls.\nUse it instead of [Dialog](?path=/docs/ui-dialog--docs) in views that people also open on a phone. To\nconfirm one action use [ConfirmDialog](?path=/docs/composed-confirmdialog--docs).",
+      "summary": "a dialog that becomes a swipeable bottom sheet on small screens",
+      "jsDocTags": {
+        "summary": [
+          "a dialog that becomes a swipeable bottom sheet on small screens"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "ResponsiveDialog",
+        "exportName": "ResponsiveDialog",
+        "filePath": "src/components/composed/responsive-dialog.tsx",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Title of the dialog.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResponsiveDialogProps",
+              "fileName": "src/components/composed/responsive-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/responsive-dialog.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Text under the title.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResponsiveDialogProps",
+              "fileName": "src/components/composed/responsive-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/responsive-dialog.tsx"
+              }
+            ]
+          },
+          "trigger": {
+            "name": "trigger",
+            "required": false,
+            "type": {
+              "name": "ReactElement<unknown, string | JSXElementConstructor<any>>"
+            },
+            "description": "Element that opens the dialog, such as a `Button`. Use when uncontrolled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResponsiveDialogProps",
+              "fileName": "src/components/composed/responsive-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/responsive-dialog.tsx"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the dialog is open. Use when controlled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResponsiveDialogProps",
+              "fileName": "src/components/composed/responsive-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/responsive-dialog.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Called when the dialog opens or closes, also by a swipe; keep `open` true to hold it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResponsiveDialogProps",
+              "fileName": "src/components/composed/responsive-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/responsive-dialog.tsx"
+              }
+            ]
+          },
+          "footer": {
+            "name": "footer",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Buttons that stay below the scrolling body. To submit a form in the body, give the button `form=\"<form id>\"`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResponsiveDialogProps",
+              "fileName": "src/components/composed/responsive-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/responsive-dialog.tsx"
+              }
+            ]
+          },
+          "closeLabel": {
+            "name": "closeLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name of the X button.",
+            "defaultValue": {
+              "value": "\"Close\""
+            },
+            "parent": {
+              "name": "ResponsiveDialogProps",
+              "fileName": "src/components/composed/responsive-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/responsive-dialog.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The body; it scrolls when it is taller than the screen.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResponsiveDialogProps",
+              "fileName": "src/components/composed/responsive-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/responsive-dialog.tsx"
+              }
+            ]
+          },
+          "sheetHeight": {
+            "name": "sheetHeight",
+            "required": false,
+            "type": {
+              "name": "\"full\" | (string & {}) | undefined"
+            },
+            "description": "Fixed height of the bottom sheet below 768px: `\"full\"` or a CSS height such as `\"60dvh\"`. By default it fits its content, up to `--sheet-max-height`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResponsiveDialogProps",
+              "fileName": "src/components/composed/responsive-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/responsive-dialog.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Classes for the dialog popup, such as `md:max-w-2xl`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResponsiveDialogProps",
+              "fileName": "src/components/composed/responsive-dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/composed/responsive-dialog.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "Title of the dialog.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "Text under the title.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "trigger": {
+          "name": "trigger",
+          "description": "Element that opens the dialog, such as a `Button`. Use when uncontrolled.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactElement<unknown, string | JSXElementConstructor<any>>"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactElement<unknown, string | JSXElementConstructor<any>>"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "Whether the dialog is open. Use when controlled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Called when the dialog opens or closes, also by a swipe; keep `open` true to hold it.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "footer": {
+          "name": "footer",
+          "description": "Buttons that stay below the scrolling body. To submit a form in the body, give the button `form=\"<form id>\"`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "closeLabel": {
+          "name": "closeLabel",
+          "description": "Accessible name of the X button.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Close\""
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The body; it scrolls when it is taller than the screen.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "sheetHeight": {
+          "name": "sheetHeight",
+          "description": "Fixed height of the bottom sheet below 768px: `\"full\"` or a CSS height such as `\"60dvh\"`. By default it fits its content, up to `--sheet-max-height`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"full\" | (string & {}) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"full\" | (string & {}) | undefined"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Classes for the dialog popup, such as `md:max-w-2xl`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

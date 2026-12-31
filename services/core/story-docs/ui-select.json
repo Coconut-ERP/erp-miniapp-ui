@@ -94,6 +94,16 @@
           ],
           "description": "A required choice was left empty. Set `aria-invalid` on the trigger and explain with `FieldError`.",
           "summary": "when a required choice was left empty"
+        },
+        "ui-select--mobile-sheet": {
+          "id": "ui-select--mobile-sheet",
+          "name": "Mobile Sheet",
+          "snippet": "const MobileSheet = () => (\n  <Field className=\"w-64\">\n    <FieldLabel htmlFor=\"select-sheet-role\">Role</FieldLabel>\n    <Select items={{ viewer: \"Viewer\", editor: \"Editor\" }}>\n      <SelectTrigger id=\"select-sheet-role\" className=\"w-full\">\n        <SelectValue placeholder=\"Select a role\" />\n      </SelectTrigger>\n      <SelectContent mobile=\"sheet\" sheetTitle=\"Role\">\n        <SelectItem value=\"viewer\">Viewer</SelectItem>\n        <SelectItem value=\"editor\">Editor</SelectItem>\n      </SelectContent>\n    </Select>\n  </Field>\n);",
+          "template": [
+            "const MobileSheet = () => (\n  <Field className=\"w-64\">\n    <FieldLabel htmlFor=\"select-sheet-role\">Role</FieldLabel>\n    <Select items={{ viewer: \"Viewer\", editor: \"Editor\" }}>\n      <SelectTrigger id=\"select-sheet-role\" className=\"w-full\">\n        <SelectValue placeholder=\"Select a role\" />\n      </SelectTrigger>\n      <SelectContent mobile=\"sheet\" sheetTitle=\"Role\">\n        <SelectItem value=\"viewer\">Viewer</SelectItem>\n        <SelectItem value=\"editor\">Editor</SelectItem>\n      </SelectContent>\n    </Select>\n  </Field>\n);"
+          ],
+          "description": "`mobile=\"sheet\"` opens the list as a sheet on the bottom edge of screens below 768px, with taller\nrows and `sheetTitle` as its heading. From 768px up it is the usual dropdown.\n[SelectField](?path=/docs/composed-selectfield--docs) does this by default.",
+          "summary": "to open the list as a bottom sheet on small screens"
         }
       }
     }

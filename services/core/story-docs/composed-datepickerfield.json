@@ -1,0 +1,702 @@
+{
+  "components": {
+    "composed-datepickerfield": {
+      "id": "composed-datepickerfield",
+      "name": "DatePickerField",
+      "path": "./src/components/composed/date-picker-field.stories.tsx",
+      "import": "import { Button } from 'erp-miniapp-ui/button';\nimport { DatePickerField } from 'erp-miniapp-ui/composed/date-picker-field';\nimport { FieldGroup } from 'erp-miniapp-ui/field';\nimport { FormField } from 'erp-miniapp-ui/composed/form-field';\nimport { Input } from 'erp-miniapp-ui/input';\nimport { fn } from 'storybook/test';\nimport { vi } from 'react-day-picker/locale';",
+      "stories": {
+        "composed-datepickerfield--default": {
+          "id": "composed-datepickerfield--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <DatePickerField\n    label=\"Due date\"\n    description=\"When the invoice must be paid.\"\n    defaultValue=\"2026-01-15\"\n    className=\"w-64\"\n    onBlur={fn()}\n    onValueChange={fn()}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <DatePickerField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Due date\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"When the invoice must be paid.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"2026-01-15\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onBlur",
+              "text": "\n    onBlur={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onValueChange",
+              "text": "\n    onValueChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "description",
+                "defaultValue",
+                "className",
+                "onBlur",
+                "onValueChange"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A labelled date with help text. Picking a day closes the calendar.",
+          "summary": "for one day, such as a due date"
+        },
+        "composed-datepickerfield--controlled": {
+          "id": "composed-datepickerfield--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = function ControlledRender() {\n  const [day, setDay] = useState<string | null>(\"2026-03-01\")\n  return (\n    <div className=\"flex w-64 flex-col gap-2\">\n      <DatePickerField\n        label=\"Delivery date\"\n        value={day}\n        onValueChange={setDay}\n      />\n      <p className=\"text-sm text-muted-foreground\">\n        Selected: {day ?? \"none\"}\n      </p>\n    </div>\n  )\n};",
+          "template": [
+            "const Controlled = function ControlledRender() {\n  const [day, setDay] = useState<string | null>(\"2026-03-01\")\n  return (\n    <div className=\"flex w-64 flex-col gap-2\">\n      <DatePickerField\n        label=\"Delivery date\"\n        value={day}\n        onValueChange={setDay}\n      />\n      <p className=\"text-sm text-muted-foreground\">\n        Selected: {day ?? \"none\"}\n      </p>\n    </div>\n  )\n};"
+          ],
+          "description": "The parent owns the value through `value` and `onValueChange`. Clear reports `null`.",
+          "summary": "when the parent owns the selected day"
+        },
+        "composed-datepickerfield--min-max": {
+          "id": "composed-datepickerfield--min-max",
+          "name": "Min Max",
+          "snippet": "const MinMax = () => (\n  <DatePickerField\n    label=\"Delivery date\"\n    description=\"Between 10 and 20 January.\"\n    min=\"2026-01-10\"\n    max=\"2026-01-20\"\n    className=\"w-64\"\n  />\n);",
+          "template": [
+            "const MinMax = () => (\n  <DatePickerField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Delivery date\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Between 10 and 20 January.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": "\n    min=\"2026-01-10\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": "\n    max=\"2026-01-20\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "description",
+                "min",
+                "max",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`min` and `max` block the days outside, and the arrows stop at their months.",
+          "summary": "when only some days can be picked"
+        },
+        "composed-datepickerfield--in-vietnamese": {
+          "id": "composed-datepickerfield--in-vietnamese",
+          "name": "In Vietnamese",
+          "snippet": "const InVietnamese = () => (\n  <DatePickerField\n    label=\"Ngày giao\"\n    placeholder=\"Chọn ngày\"\n    clearLabel=\"Xóa\"\n    closeLabel=\"Đóng\"\n    locale={vi}\n    defaultValue=\"2026-01-15\"\n    className=\"w-64\"\n  />\n);",
+          "template": [
+            "const InVietnamese = () => (\n  <DatePickerField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Ngày giao\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Chọn ngày\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "clearLabel",
+              "text": "\n    clearLabel=\"Xóa\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "closeLabel",
+              "text": "\n    closeLabel=\"Đóng\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "locale",
+              "text": "\n    locale={vi}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"2026-01-15\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "clearLabel",
+                "closeLabel",
+                "locale",
+                "defaultValue",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`locale` translates the calendar and the shown date; the value stays `\"YYYY-MM-DD\"`. Translate the\nother texts with `placeholder`, `clearLabel` and `closeLabel`.",
+          "summary": "to show dates in another language"
+        },
+        "composed-datepickerfield--month-and-year": {
+          "id": "composed-datepickerfield--month-and-year",
+          "name": "Month And Year",
+          "snippet": "const MonthAndYear = () => (\n  <DatePickerField\n    label=\"Birth date\"\n    defaultValue=\"2026-01-15\"\n    className=\"w-64\"\n    onBlur={fn()}\n    onValueChange={fn()}\n  />\n);",
+          "template": [
+            "const MonthAndYear = () => (\n  <DatePickerField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Birth date\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"2026-01-15\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onBlur",
+              "text": "\n    onBlur={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onValueChange",
+              "text": "\n    onValueChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue",
+                "className",
+                "onBlur",
+                "onValueChange"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The heading has a menu for the month and one for the year, between the arrows. Years go from 100\nback to 10 ahead, or follow `min` and `max`, and always include the selected day.",
+          "summary": "to jump to a day far from today, such as a birth date"
+        },
+        "composed-datepickerfield--month-and-year-on-mobile": {
+          "id": "composed-datepickerfield--month-and-year-on-mobile",
+          "name": "Month And Year On Mobile",
+          "snippet": "const MonthAndYearOnMobile = () => (\n  <DatePickerField\n    label=\"Birth date\"\n    defaultValue=\"2026-01-15\"\n    className=\"w-64\"\n    onValueChange={fn()}\n  />\n);",
+          "template": [
+            "const MonthAndYearOnMobile = () => (\n  <DatePickerField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Birth date\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"2026-01-15\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onValueChange",
+              "text": "\n    onValueChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue",
+                "className",
+                "onValueChange"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Below 768px the two menus are the phone's own, so no sheet opens on top of the sheet.",
+          "summary": "choosing a month and year on a phone"
+        },
+        "composed-datepickerfield--min-max-menus": {
+          "id": "composed-datepickerfield--min-max-menus",
+          "name": "Min Max Menus",
+          "snippet": "const MinMaxMenus = () => (\n  <DatePickerField\n    label=\"Delivery date\"\n    min=\"2026-01-10\"\n    max=\"2026-03-20\"\n    defaultValue=\"2026-01-15\"\n    className=\"w-64\"\n  />\n);",
+          "template": [
+            "const MinMaxMenus = () => (\n  <DatePickerField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Delivery date\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": "\n    min=\"2026-01-10\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": "\n    max=\"2026-03-20\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"2026-01-15\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "min",
+                "max",
+                "defaultValue",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The menus offer only the months and years between `min` and `max`.",
+          "summary": "when the allowed days span a few months"
+        },
+        "composed-datepickerfield--invalid": {
+          "id": "composed-datepickerfield--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => (\n  <DatePickerField label=\"Due date\" invalid className=\"w-64\" />\n);",
+          "template": [
+            "const Invalid = () => (\n  <DatePickerField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Due date\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "invalid",
+              "text": " invalid",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": " className=\"w-64\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "invalid",
+                "className"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "A required day left empty: `invalid` turns the label and the button red.",
+          "summary": "when a required day was left empty"
+        },
+        "composed-datepickerfield--disabled": {
+          "id": "composed-datepickerfield--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <DatePickerField\n    label=\"Due date\"\n    defaultValue=\"2026-01-15\"\n    disabled\n    className=\"w-64\"\n  />\n);",
+          "template": [
+            "const Disabled = () => (\n  <DatePickerField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Due date\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"2026-01-15\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue",
+                "disabled",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The value cannot change right now, such as while saving.",
+          "summary": "when the value cannot change right now"
+        },
+        "composed-datepickerfield--in-form-field": {
+          "id": "composed-datepickerfield--in-form-field",
+          "name": "In Form Field",
+          "snippet": "const InFormField = () => <InvoiceForm />;",
+          "template": [
+            "const InFormField = () => <InvoiceForm />;"
+          ],
+          "description": "Inside `FormField`, leave `label` to FormField and pass `id`, `invalid`, `describedBy`, `onBlur`\nand `ref` through; RHF and zod own the value and the error.",
+          "summary": "inside a react-hook-form form via FormField"
+        },
+        "composed-datepickerfield--mobile": {
+          "id": "composed-datepickerfield--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <DatePickerField\n    label=\"Due date\"\n    defaultValue=\"2026-02-01\"\n    className=\"w-64\"\n    onBlur={fn()}\n    onValueChange={fn()}\n  />\n);",
+          "template": [
+            "const Mobile = () => (\n  <DatePickerField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Due date\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"2026-02-01\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onBlur",
+              "text": "\n    onBlur={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onValueChange",
+              "text": "\n    onValueChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue",
+                "className",
+                "onBlur",
+                "onValueChange"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "On screens below 768px the calendar opens in a bottom sheet, with `label` as its heading. Picking a\nday, a swipe down or a tap outside closes it.",
+          "summary": "on small screens, where the calendar opens as a bottom sheet"
+        },
+        "composed-datepickerfield--focus-after-outside-press": {
+          "id": "composed-datepickerfield--focus-after-outside-press",
+          "name": "Focus After Outside Press",
+          "snippet": "const FocusAfterOutsidePress = () => (\n  <DatePickerField label=\"Due date\" className=\"w-64\" onBlur={fn()} />\n);",
+          "template": [
+            "const FocusAfterOutsidePress = () => (\n  <DatePickerField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Due date\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": " className=\"w-64\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onBlur",
+              "text": " onBlur={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "className",
+                "onBlur"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "Chrome on Android cannot focus without scrolling, so Base UI leaves focus on `<body>` after a tap\noutside the sheet; the field takes it back, and `onBlur` runs when the user leaves.",
+          "summary": "focus after closing on Android"
+        },
+        "composed-datepickerfield--keyboard-on-mobile": {
+          "id": "composed-datepickerfield--keyboard-on-mobile",
+          "name": "Keyboard On Mobile",
+          "snippet": "const KeyboardOnMobile = () => (\n  <DatePickerField\n    label=\"Due date\"\n    defaultValue=\"2026-02-10\"\n    className=\"w-64\"\n  />\n);",
+          "template": [
+            "const KeyboardOnMobile = () => (\n  <DatePickerField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Due date\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"2026-02-10\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A keyboard opens the sheet at the selected day, as in the popover.",
+          "summary": "keyboard use in a narrow window"
+        },
+        "composed-datepickerfield--not-a-date": {
+          "id": "composed-datepickerfield--not-a-date",
+          "name": "Not A Date",
+          "snippet": "const NotADate = () => (\n  <DatePickerField\n    label=\"Due date\"\n    defaultValue=\"2026-02-31\"\n    name=\"dueDate\"\n    className=\"w-64\"\n  />\n);",
+          "template": [
+            "const NotADate = () => (\n  <DatePickerField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Due date\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"2026-02-31\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": "\n    name=\"dueDate\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": "\n    className=\"w-64\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue",
+                "name",
+                "className"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A string that is not a date counts as empty: no Clear, and the form gets `\"\"`.",
+          "summary": "a value from elsewhere that is not a date"
+        },
+        "composed-datepickerfield--in-form-field-on-mobile": {
+          "id": "composed-datepickerfield--in-form-field-on-mobile",
+          "name": "In Form Field On Mobile",
+          "snippet": "const InFormFieldOnMobile = () => <InvoiceForm />;",
+          "template": [
+            "const InFormFieldOnMobile = () => <InvoiceForm />;"
+          ],
+          "description": "Inside `FormField`, the sheet takes the form label as its heading.",
+          "summary": "a form on a small screen"
+        },
+        "composed-datepickerfield--blur-event": {
+          "id": "composed-datepickerfield--blur-event",
+          "name": "Blur Event",
+          "snippet": "const BlurEvent = () => <div className=\"grid gap-80\">\n  <DatePickerField label=\"Due date\" className=\"w-64\" onBlur={fn()} />\n  <Input aria-label=\"Note\" placeholder=\"Note\" className=\"w-64\" />\n</div>;",
+          "template": [
+            "const BlurEvent = () => <div className=\"grid gap-80\">\n  <DatePickerField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Due date\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": " className=\"w-64\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onBlur",
+              "text": " onBlur={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "className",
+                "onBlur"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n  <Input aria-label=\"Note\" placeholder=\"Note\" className=\"w-64\" />\n</div>;"
+          ],
+          "description": "`onBlur` is called when focus leaves the field, also by a click on another field while the calendar\nis open.",
+          "summary": "for validation on blur"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
