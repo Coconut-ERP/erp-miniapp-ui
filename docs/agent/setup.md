@@ -79,10 +79,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 ## Theme
 
 - Dark mode is the `.dark` class on `<html>` (the `dark:` variant is `&:is(.dark *)`). Toggle the class yourself.
+- `.light` on an element inside `.dark` gives that part of the page the light tokens. Add `bg-background text-foreground` to the same element, because its text color is otherwise inherited from the dark page. Only tokens switch: `dark:` classes, including those inside the components, still apply there.
 - To rebrand, override the tokens in your CSS after the `erp-miniapp-ui/styles.css` import:
 
 ```css
-:root {
+:root,
+.light {
   --primary: #0a7d3c;
 }
 

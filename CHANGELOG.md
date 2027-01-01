@@ -7,6 +7,16 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.0-rc.4] - 2027-01-01
+
+### Added
+
+- `.light` class in `styles.css`: an element with it inside `.dark` gets the light tokens. Add `bg-background text-foreground` to that element. Only tokens switch; `dark:` classes still apply inside it.
+
+### Changed
+
+- If your app overrides tokens in `:root` and has a `.light` class on an element other than `<html>`, write the override for `:root, .light`; otherwise that element gets the default tokens.
+
 ## [1.0.0-rc.3] - 2026-12-31
 
 ### Added

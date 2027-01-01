@@ -323,7 +323,9 @@ if (!setupSrc.includes("<!-- tokens -->"))
   fail("docs/agent/setup.md has no <!-- tokens --> placeholder")
 const css = readFileSync("src/styles.css", "utf8")
 const tokens = (selector) => {
-  const body = new RegExp(`^${selector} \\{([^}]*)\\}`, "m").exec(css)?.[1]
+  const body = new RegExp(`^${selector}(?:,[^{]*)? \\{([^}]*)\\}`, "m").exec(
+    css
+  )?.[1]
   if (!body) fail(`src/styles.css: no ${selector} block`)
   return new Map(
     [...body.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map((m) => [

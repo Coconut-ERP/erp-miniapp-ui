@@ -44,7 +44,8 @@
   --font-sans: "Inter Variable", sans-serif;
 }
 
-:root {
+:root,
+.light {
   --radius: 0.625rem;
   /* Tallest a bottom sheet gets below 768px; `sheetHeight` overrides it per component. */
   --sheet-max-height: 85dvh;
